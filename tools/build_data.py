@@ -392,24 +392,22 @@ def merge_d01(strings: dict) -> None:
 
 
 # ---------------------------------------------------------------- the debate stage (v2 stage prototype)
-# docs/data-schema.md §3.2. The designers' act scenes (design repo v2/demo/act1_scenes.csv, copied unchanged) and the
-# repo's own scenes in the same columns become the table d1Stage; the per-line staging overrides of the real debate's
-# playback become d1StageLine. Lines without an existing string key get placeholder keys STG_D01_<scene>_<line>
-# (zh-TW from the scene file, English from stage_placeholders.csv).
+# docs/data-schema.md §3.2. Every scene file the designers ship (design repo v2/demo/*_scenes.csv, copied unchanged into
+# source/staging/d1_scenes/) becomes the table d1Stage; the per-line staging overrides of the real debate's playback
+# become d1StageLine; the showcase's play list is source/staging/d1_show.csv. Lines without an existing string key
+# get placeholder keys STG_D01_<scene>_<line> (zh-TW from the scene file, English from stage_placeholders.csv).
 STAGE_DIR = ROOT / "source" / "staging"
-D1_SCENES_FILE = STAGE_DIR / "d1_act1_scenes.csv"       # design repo v2/demo/act1_scenes.csv (UTF-8 with BOM)
-D1_SCENES_LOCAL = STAGE_DIR / "d1_stage_local.csv"      # scenes written in this repo (the showcase's closing card)
+D1_SCENES_DIR = STAGE_DIR / "d1_scenes"                 # design repo v2/demo/*_scenes.csv (UTF-8 with BOM)
+# files whose scenes may use a name or word the build does not know yet: such a scene is skipped with a warning
+# (every other file must build completely)
+D1_SCENES_LENIENT = {"act3_scenes.csv", "ending_scenes.csv"}
+D1_SHOW_FILE = STAGE_DIR / "d1_show.csv"                # scene,skip_lines: the showcase's play list
 D1_DEBATE_STAGING = STAGE_DIR / "d1_debate_staging.csv"  # key,center,light,fx,note: overrides by line key
 STAGE_PLACEHOLDERS = LOC / "stage_placeholders.csv"
 STAGE_SCENE_COLUMNS = ["scene", "condition", "line", "speaker", "zh-TW", "existing_id", "left", "center", "right",
                        "cedric_face", "light", "fx", "line_condition"]
 STAGE_CHAPTER = 102
-# chapter 102 「演出試作」 (the title's dev chip): one d1show step; its arg is the scene playlist
-STAGE_STEPS = (("d1show", "", "act0_enter,act1_open,act1_04A,act1_cut_11,act1_win_cut,act2_card"),)
-# the showcase's one explicit rule (the scene file's conditions are documentation, not played): act0_enter has two
-# pairs of alternative rows (line_condition 熱身及格 / 熱身失敗); the showcase plays the passed warm-up's, rows 1 and
-# 8, and skips 2 and 9. d1Stage.showcase is false on the rows it skips; other callers of the scene player play all.
-STAGE_SHOW_SKIP = {"act0_enter": (2, 9)}
+STAGE_KIND = "d1show"     # chapter 102 「演出試作」 (the title's dev chip): one d1show step; its arg is the play list
 # a name in the scene file -> (speaker key, figure id on the d1debate stage); 旁白 = narration (no name plate)
 STAGE_PEOPLE = {"Sherefox": ("SPK_SHEREFOX", "sherefox"), "塞德里克": ("SPK_D01_CEDRIC", "cedric"),
                 "海德太太": ("SPK_MRS_HYDE", "mrs_hyde"), "巴斯克維爾": ("SPK_INSPECTOR_BASKERVILLE", "baskerville"),
@@ -423,23 +421,40 @@ STAGE_GRADES = {"cold": 1, "warm": 2}
 STAGE_FX = ("flash", "shake", "speed", "zoom_l", "zoom_c", "zoom_r", "card")
 
 
-def stage_words(light: str, fx: str, where: str) -> dict:
+def stage_show() -> list[tuple[str, set[int]]]:
+    """The showcase's play list (d1_show.csv): (scene, the line numbers it does not play)."""
+    if not D1_SHOW_FILE.exists():
+        err(f"{D1_SHOW_FILE.name} is missing")
+        return []
+    out = []
+    for r in read_csv(D1_SHOW_FILE):
+        try:
+            skips = {int(x) for x in r["skip_lines"].split()}
+        except ValueError:
+            err(f"{D1_SHOW_FILE.name} {r['scene']}: skip_lines {r['skip_lines']!r} is not a list of line numbers")
+            skips = set()
+        out.append((r["scene"], skips))
+    return out
+
+
+def stage_words(light: str, fx: str, where: str, bad=None) -> dict:
     """The light (state) and fx (one-shot) words of a stage row -> the d1Stage / d1StageLine number columns."""
+    bad = bad or err
     out = {"spot": 0, "grade": 0, "flash": 0, "shake": 0, "speed": 0, "zoom": 0, "card": 0}
     for w in light.split():
         if w in STAGE_SPOTS:
             if out["spot"]:
-                err(f"{where}: two spot words in light {light!r}")
+                bad(f"{where}: two spot words in light {light!r}")
             out["spot"] = STAGE_SPOTS[w]
         elif w in STAGE_GRADES:
             if out["grade"]:
-                err(f"{where}: two colour grades in light {light!r}")
+                bad(f"{where}: two colour grades in light {light!r}")
             out["grade"] = STAGE_GRADES[w]
         else:
-            err(f"{where}: unknown light word {w!r}")
+            bad(f"{where}: unknown light word {w!r}")
     for w in fx.split():
         if w not in STAGE_FX:
-            err(f"{where}: unknown fx word {w!r}")
+            bad(f"{where}: unknown fx word {w!r}")
         elif w.startswith("zoom_"):
             out["zoom"] = {"zoom_l": 1, "zoom_c": 2, "zoom_r": 3}[w]
         else:
@@ -456,81 +471,97 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                 err(f"{STAGE_PLACEHOLDERS.name}: {k} needs zh-TW and en")
             strings[k] = {"zh-TW": r["zh-TW"], "en": r["en"]}
     used_stg = set()
+    show = dict(stage_show())
 
-    def stg(key: str, zh: str, where: str) -> str:
+    def stg(key: str, zh: str, where: str, bad) -> str:
+        used_stg.add(key)
         r = en.get(key)
         if r is None or not r["en"]:
-            err(f"{where}: no English for {key} in {STAGE_PLACEHOLDERS.name}")
+            bad(f"{where}: no English for {key} in {STAGE_PLACEHOLDERS.name}")
             return key
         if r["zh-TW"] and r["zh-TW"] != zh:
-            err(f"{where}: {key} zh-TW in {STAGE_PLACEHOLDERS.name} differs from the scene file")
+            bad(f"{where}: {key} zh-TW in {STAGE_PLACEHOLDERS.name} differs from the scene file")
         strings[key] = {"zh-TW": zh, "en": r["en"]}
-        used_stg.add(key)
         return key
 
-    rows, seen = [], set()
-    for path in (D1_SCENES_FILE, D1_SCENES_LOCAL):
-        if not path.exists():
-            err(f"{path.name} is missing")
-            continue
+    rows, seen, scene_file = [], set(), {}
+    files = sorted(D1_SCENES_DIR.glob("*.csv"))
+    if not files:
+        err(f"{D1_SCENES_DIR.relative_to(ROOT)}: no scene files")
+    for path in files:
         src = read_csv(path)
         if src and list(src[0].keys()) != STAGE_SCENE_COLUMNS:
             err(f"{path.name}: columns {list(src[0].keys())} != {STAGE_SCENE_COLUMNS}")
             continue
+        by_scene: dict[str, list[dict]] = {}
         for r in src:
-            where = f"{path.name} {r['scene']}:{r['line']}"
-            rid = f"{r['scene']}:{r['line']}"
-            if rid in seen:
-                err(f"{where}: duplicate row")
-            seen.add(rid)
-            figs = {}
-            for col in ("left", "center", "right"):
-                name = r[col]
-                if name and name not in STAGE_PEOPLE:
-                    err(f"{where}: unknown person {name!r} in {col}")
-                figs[col] = STAGE_PEOPLE[name][1] if name in STAGE_PEOPLE else ""
-            spk = r["speaker"]
-            if spk and spk != STAGE_NARRATOR and spk not in STAGE_PEOPLE:
-                err(f"{where}: unknown speaker {spk!r}")
-            who, fig = STAGE_PEOPLE.get(spk, ("", ""))
-            if r["cedric_face"] not in STAGE_FACES:
-                err(f"{where}: unknown cedric_face {r['cedric_face']!r}")
-            w = stage_words(r["light"], r["fx"], where)
-            key = f"STG_D01_{r['scene']}_{r['line']}"
-            card_no = card_title = text = ""
-            if w["card"]:
-                no, _, title = r["zh-TW"].partition("\u3000")
-                if not title:
-                    err(f"{where}: a card's text is '<small line>　<title>' (full-width space)")
-                card_no, card_title = stg(key + "_NO", no, where), stg(key + "_TITLE", title, where)
-            elif r["existing_id"]:
-                text = r["existing_id"]
-            else:
-                text = stg(key, r["zh-TW"], where)
-            # who is lit: the speaker's slot (a bystander only when the row puts them in the centre)
-            focus = 0
-            if fig:
-                focus = {figs["left"]: 1, figs["center"]: 2, figs["right"]: 3}.get(fig, 0)
-                if not focus:
-                    warn(f"{where}: {spk} speaks but stands in no slot (name only)")
-            rows.append({"id": rid, "scene": r["scene"], "seq": leading_int(r["line"]), "who": who, "text": text,
-                         "style": 1 if spk == STAGE_NARRATOR else 0, "slot_l": figs["left"],
-                         "slot_c": figs["center"], "slot_r": figs["right"], "face": STAGE_FACES.get(r["cedric_face"], 0),
-                         "focus": focus, "light": r["light"], "fx": r["fx"], **w, "cardNo": card_no,
-                         "cardTitle": card_title, "condition": r["condition"], "lineCondition": r["line_condition"],
-                         "showcase": leading_int(r["line"]) not in STAGE_SHOW_SKIP.get(r["scene"], ())})
+            if r["scene"] in scene_file and scene_file[r["scene"]] != path.name:
+                err(f"{path.name}: scene {r['scene']} is also in {scene_file[r['scene']]}")
+            scene_file[r["scene"]] = path.name
+            by_scene.setdefault(r["scene"], []).append(r)
+        for scene, srows in by_scene.items():
+            problems: list[str] = []
+            bad = problems.append if path.name in D1_SCENES_LENIENT else err
+            built = []
+            for r in srows:
+                where = f"{path.name} {scene}:{r['line']}"
+                rid = f"{scene}:{r['line']}"
+                if rid in seen:
+                    err(f"{where}: duplicate row")
+                seen.add(rid)
+                figs = {}
+                for col in ("left", "center", "right"):
+                    name = r[col]
+                    if name and name not in STAGE_PEOPLE:
+                        bad(f"{where}: unknown person {name!r} in {col}")
+                    figs[col] = STAGE_PEOPLE[name][1] if name in STAGE_PEOPLE else ""
+                spk = r["speaker"]
+                if spk and spk != STAGE_NARRATOR and spk not in STAGE_PEOPLE:
+                    bad(f"{where}: unknown speaker {spk!r}")
+                who, fig = STAGE_PEOPLE.get(spk, ("", ""))
+                if r["cedric_face"] not in STAGE_FACES:
+                    bad(f"{where}: unknown cedric_face {r['cedric_face']!r}")
+                w = stage_words(r["light"], r["fx"], where, bad)
+                key = f"STG_D01_{scene}_{r['line']}"
+                card_no = card_title = text = ""
+                if w["card"]:
+                    no, _, title = r["zh-TW"].partition("\u3000")
+                    if not title:
+                        bad(f"{where}: a card's text is '<small line>　<title>' (full-width space)")
+                    card_no, card_title = stg(key + "_NO", no, where, bad), stg(key + "_TITLE", title, where, bad)
+                elif r["existing_id"]:
+                    text = r["existing_id"]
+                    if text not in strings:
+                        bad(f"{where}: existing_id {text} is not a string key")
+                else:
+                    text = stg(key, r["zh-TW"], where, bad)
+                # who is lit: the speaker's slot (a bystander only when the row puts them in the centre)
+                focus = 0
+                if fig:
+                    focus = {figs["left"]: 1, figs["center"]: 2, figs["right"]: 3}.get(fig, 0)
+                    if not focus:
+                        warn(f"{where}: {spk} speaks but stands in no slot (name only)")
+                built.append({"id": rid, "scene": scene, "seq": leading_int(r["line"]), "who": who, "text": text,
+                              "style": 1 if spk == STAGE_NARRATOR else 0, "slot_l": figs["left"],
+                              "slot_c": figs["center"], "slot_r": figs["right"],
+                              "face": STAGE_FACES.get(r["cedric_face"], 0), "focus": focus, "light": r["light"],
+                              "fx": r["fx"], **w, "cardNo": card_no, "cardTitle": card_title,
+                              "condition": r["condition"], "lineCondition": r["line_condition"],
+                              "showcase": leading_int(r["line"]) not in show.get(scene, set())})
+            if problems:
+                warn(f"{path.name}: scene {scene} skipped: " + "; ".join(problems))
+                continue
+            rows += built
     for k in en:
         if k.startswith("STG_D01_") and k not in used_stg:
             err(f"{STAGE_PLACEHOLDERS.name}: {k} names no scene line")
     scenes = {r["scene"] for r in rows}
-    for sc, lines_ in STAGE_SHOW_SKIP.items():
-        for n in lines_:
-            if f"{sc}:{n}" not in seen:
-                err(f"STAGE_SHOW_SKIP: {sc} has no line {n}")
-    for kind, _, arg in STAGE_STEPS:
-        for s in arg.split(","):
-            if s not in scenes:
-                err(f"steps {kind}: scene {s!r} is not in d1Stage")
+    for scene, skips in show.items():
+        if scene not in scenes:
+            err(f"{D1_SHOW_FILE.name}: scene {scene!r} is not in d1Stage")
+        for n in skips:
+            if f"{scene}:{n}" not in seen:
+                err(f"{D1_SHOW_FILE.name}: {scene} has no line {n}")
     lines = []
     if D1_DEBATE_STAGING.exists():
         for r in read_csv(D1_DEBATE_STAGING):
@@ -1569,9 +1600,8 @@ def main() -> int:
     for i, (k, scene, arg) in enumerate(D01_STEPS):
         steps.append({"id": f"D01_{i:02d}", "chapter": D01_CHAPTER, "idx": i, "kind": k, "sub": "", "scene": scene,
                       "arg": arg})
-    for i, (k, scene, arg) in enumerate(STAGE_STEPS):
-        steps.append({"id": f"STG_{i:02d}", "chapter": STAGE_CHAPTER, "idx": i, "kind": k, "sub": "", "scene": scene,
-                      "arg": arg})
+    steps.append({"id": "STG_00", "chapter": STAGE_CHAPTER, "idx": 0, "kind": STAGE_KIND, "sub": "", "scene": "",
+                  "arg": ",".join(sc for sc, _ in stage_show())})
 
     # ---- chapter titles: CHAP_0n_TITLE from the localization package; fallback: the closing-notes line
     # 「案件名稱：…。」 / "Case name: …."

@@ -52,11 +52,11 @@
     "shared/img/st-stamp-whiff-img.png",
     "shared/img/st-stamp-assist-img.png",
     "shared/img/st-stamp-hachiku-lost-img.png",
-    "shared/img/sto-c-martha.png",
-    "shared/img/sto-c-ced-uneasy.png",
-    "shared/img/sto-c-ced-cornered.png",
-    "shared/img/sto-c-ced-angry.png",
-    "shared/img/sto-c-ced-guilt.png",
+    "shared/img/cedric-uneasy.png",
+    "shared/img/cedric-cornered.png",
+    "shared/img/cedric-angry.png",
+    "shared/img/cedric-guilt.png",
+    "shared/img/fig-martha.png",
     "shared/img/bg-study.jpg",
     "shared/img/bg-basement.jpg",
     "shared/img/bg-attic.jpg",
@@ -70,14 +70,6 @@
   },
   "compileErrors": [],
   "compileWarnings": [
-    {
-      "col": 15,
-      "file": "d1inv.xt",
-      "line": 50,
-      "message": "image asset \"../shared/img/fig-martha.png\" not found",
-      "node": "fig-martha",
-      "ui": "d1inv"
-    },
     {
       "col": 0,
       "file": "../shared/base.xts",
@@ -27376,6 +27368,182 @@
     {
       "base": {
         "attrs": {
+          "bind:display": "face | eq(0)",
+          "class": "s-b00406",
+          "src": "../shared/img/ch-c-cedric-composed.png"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "9fad728d6e1e1045",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 261,
+      "outId": "cedric-composed",
+      "selfHash": "96cb28812a9a2543",
+      "sourceId": "D1Debate.dc.html:1/1/0/0/0",
+      "sourceName": "cedric-composed",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "face | eq(1)",
+          "class": "s-b00406",
+          "src": "../shared/img/cedric-uneasy.png"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "aa5fe851af7a0da6",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 262,
+      "outId": "cedric-uneasy",
+      "selfHash": "c2eeadadd9750f6a",
+      "sourceId": "D1Debate.dc.html:1/1/0/0/1",
+      "sourceName": "cedric-uneasy",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "face | eq(2)",
+          "class": "s-b00406",
+          "src": "../shared/img/cedric-cornered.png"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "11b096e100c17c48",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 263,
+      "outId": "cedric-cornered",
+      "selfHash": "47f68be2baf1d07f",
+      "sourceId": "D1Debate.dc.html:1/1/0/0/2",
+      "sourceName": "cedric-cornered",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "face | eq(3)",
+          "class": "s-b00406",
+          "src": "../shared/img/cedric-angry.png"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "8035afa38dc357c3",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 264,
+      "outId": "cedric-angry",
+      "selfHash": "216ca6614b8e646a",
+      "sourceId": "D1Debate.dc.html:1/1/0/0/3",
+      "sourceName": "cedric-angry",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "face | eq(4)",
+          "class": "s-b00406",
+          "src": "../shared/img/cedric-guilt.png"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "39410bb5c83cc4bb",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 265,
+      "outId": "cedric-guilt",
+      "selfHash": "7266076a19035779",
+      "sourceId": "D1Debate.dc.html:1/1/0/0/4",
+      "sourceName": "cedric-guilt",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {},
+        "decls": {
+          "height": "465px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "6fc9f3b9773eb09c",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 259,
+      "outId": "opp-fig",
+      "selfHash": "4c3408fdf5e269dd",
+      "sourceId": "D1Debate.dc.html:1/1/0/0",
+      "sourceName": "opp-fig",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "hudp s-66a9df"
+        },
+        "decls": {
+          "height": "465px",
+          "left": "968px",
+          "position": "absolute",
+          "top": "52px",
+          "width": "310px"
+        }
+      },
+      "contentHash": "a09da377e601ce7f",
+      "fidelity": "High",
+      "file": "D1Debate.dc.html",
+      "line": 258,
+      "outId": "hud-of",
+      "selfHash": "efdc3fad811482f8",
+      "sourceId": "D1Debate.dc.html:1/1/0",
+      "sourceName": "hud-of",
+      "ui": "d1debate",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
           "src": "../shared/img/bg-d01-parlour.jpg"
         },
         "decls": {
@@ -27390,10 +27558,10 @@
       "contentHash": "32fa53d1c985cbc8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 263,
+      "line": 276,
       "outId": "st-bg",
       "selfHash": "86a1f8ee383e0be7",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/0",
       "sourceName": "st-bg",
       "ui": "d1debate",
       "warnings": []
@@ -27410,10 +27578,10 @@
       "contentHash": "b929d7622f97c231",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 268,
+      "line": 281,
       "outId": "sto-c-sherefox",
       "selfHash": "8f6bfd5ca3c69871",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/0",
       "sourceName": "sto-c-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -27430,10 +27598,10 @@
       "contentHash": "a6eeacd1e172ee94",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 269,
+      "line": 282,
       "outId": "sto-c-arthur",
       "selfHash": "617c8a3b490a0be1",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/1",
       "sourceName": "sto-c-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -27450,10 +27618,10 @@
       "contentHash": "5027f02a5fb21ca9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 270,
+      "line": 283,
       "outId": "sto-c-baskerville",
       "selfHash": "125b82d1367d97eb",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/2",
       "sourceName": "sto-c-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -27470,10 +27638,10 @@
       "contentHash": "94c1b55034372611",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 271,
+      "line": 284,
       "outId": "sto-c-irene",
       "selfHash": "e898c30a8189cc8e",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/3",
       "sourceName": "sto-c-irene",
       "ui": "d1debate",
       "warnings": []
@@ -27483,18 +27651,18 @@
         "attrs": {
           "bind:display": "st_c_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "e1f7ed982cda4d76",
+      "contentHash": "0fb66bd1b54ce58f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 272,
-      "outId": "sto-c-martha",
-      "selfHash": "a5a8ecca0f1b2913",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/4",
-      "sourceName": "sto-c-martha",
+      "line": 285,
+      "outId": "fig-martha",
+      "selfHash": "e825aa0937538cbb",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/4",
+      "sourceName": "fig-martha",
       "ui": "d1debate",
       "warnings": []
     },
@@ -27510,10 +27678,10 @@
       "contentHash": "423b0c946da13bf1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 273,
+      "line": 286,
       "outId": "sto-c-mrs-hyde",
       "selfHash": "80b1daf9c3aea47c",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/5",
       "sourceName": "sto-c-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -27530,10 +27698,10 @@
       "contentHash": "d18d9f7c79fa441b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 274,
+      "line": 287,
       "outId": "sto-c-briggs",
       "selfHash": "47830734eee8d67f",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/6",
       "sourceName": "sto-c-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -27550,10 +27718,10 @@
       "contentHash": "063f40d50693cc55",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 276,
+      "line": 289,
       "outId": "sto-c-ced-composed",
       "selfHash": "0df946859c41048e",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/0",
       "sourceName": "sto-c-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -27563,17 +27731,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "2246a4e8c7fe2a21",
+      "contentHash": "eed19f3d4c3762e8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 277,
+      "line": 290,
       "outId": "sto-c-ced-uneasy",
-      "selfHash": "ad4ab721271f35d4",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7/1",
+      "selfHash": "adef8d520a80adfd",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/1",
       "sourceName": "sto-c-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -27583,17 +27751,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "9f4671f3941db38d",
+      "contentHash": "e59376eac5242e3f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 278,
+      "line": 291,
       "outId": "sto-c-ced-cornered",
-      "selfHash": "bd26639c78c58fdd",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7/2",
+      "selfHash": "63874dca01661d9a",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/2",
       "sourceName": "sto-c-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -27603,17 +27771,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "76f7fb63b5439f6a",
+      "contentHash": "211612f73106bcae",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 279,
+      "line": 292,
       "outId": "sto-c-ced-angry",
-      "selfHash": "6539728b48fd5644",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7/3",
+      "selfHash": "afa2b46716ba0d97",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/3",
       "sourceName": "sto-c-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -27623,17 +27791,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "3cc5437a007fa435",
+      "contentHash": "76d09d198e04013e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 280,
+      "line": 293,
       "outId": "sto-c-ced-guilt",
-      "selfHash": "7b0282232dc97399",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7/4",
+      "selfHash": "dd9d9aad7f434472",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/4",
       "sourceName": "sto-c-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -27651,13 +27819,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "d79996f726f99e72",
+      "contentHash": "1656c66c2abbeba5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 275,
+      "line": 288,
       "outId": "sto-c-cedric",
       "selfHash": "393e18b409363b54",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7",
       "sourceName": "sto-c-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -27675,13 +27843,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "6fee13d49c2fd822",
+      "contentHash": "82204c4cd20742e0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 266,
+      "line": 279,
       "outId": "st-out-c",
       "selfHash": "e52b2614b16f9bd0",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/0",
       "sourceName": "st-out-c",
       "ui": "d1debate",
       "warnings": []
@@ -27698,10 +27866,10 @@
       "contentHash": "bf170b47ea34ae07",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 288,
+      "line": 301,
       "outId": "stf-c-sherefox",
       "selfHash": "f2c6d9c6231d14a1",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/0",
       "sourceName": "stf-c-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -27718,10 +27886,10 @@
       "contentHash": "a89c62d99a9a7859",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 289,
+      "line": 302,
       "outId": "stf-c-arthur",
       "selfHash": "ba5d6eb3ff588791",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/1",
       "sourceName": "stf-c-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -27738,10 +27906,10 @@
       "contentHash": "35b56ab59248e431",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 290,
+      "line": 303,
       "outId": "stf-c-baskerville",
       "selfHash": "bf82408d6b619b53",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/2",
       "sourceName": "stf-c-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -27758,10 +27926,10 @@
       "contentHash": "1d31dd53d3e92d19",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 291,
+      "line": 304,
       "outId": "stf-c-irene",
       "selfHash": "38a6a33bbdb8b566",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/3",
       "sourceName": "stf-c-irene",
       "ui": "d1debate",
       "warnings": []
@@ -27771,17 +27939,17 @@
         "attrs": {
           "bind:display": "st_c | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "216f3f654259fd71",
+      "contentHash": "c8a673c2f895109a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 292,
+      "line": 305,
       "outId": "stf-c-martha",
-      "selfHash": "6bb507d7e0264c9d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/4",
+      "selfHash": "6470cf5e13182e47",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/4",
       "sourceName": "stf-c-martha",
       "ui": "d1debate",
       "warnings": []
@@ -27798,10 +27966,10 @@
       "contentHash": "fa88dcb1a6f239ae",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 293,
+      "line": 306,
       "outId": "stf-c-mrs-hyde",
       "selfHash": "3c6260cbf0f25ab8",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/5",
       "sourceName": "stf-c-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -27818,10 +27986,10 @@
       "contentHash": "bef308dc6c4aac7d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 294,
+      "line": 307,
       "outId": "stf-c-briggs",
       "selfHash": "88eb8ca2c1f02f63",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/6",
       "sourceName": "stf-c-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -27838,10 +28006,10 @@
       "contentHash": "9b40a021a433b203",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 296,
+      "line": 309,
       "outId": "stf-c-ced-composed",
       "selfHash": "09d555f5395d5205",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/0",
       "sourceName": "stf-c-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -27851,17 +28019,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "28f539cfaf9f8b92",
+      "contentHash": "87b287aa0ba5a94a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 297,
+      "line": 310,
       "outId": "stf-c-ced-uneasy",
-      "selfHash": "ec365cf54cd7af93",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7/1",
+      "selfHash": "2abc9fa414f9cdac",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/1",
       "sourceName": "stf-c-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -27871,17 +28039,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "0978e185fd0f0383",
+      "contentHash": "bd4a6985a9f2523a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 298,
+      "line": 311,
       "outId": "stf-c-ced-cornered",
-      "selfHash": "2622e4e7b1d7dda6",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7/2",
+      "selfHash": "714d9d628bf6a6ab",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/2",
       "sourceName": "stf-c-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -27891,17 +28059,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "eedb13d024bb1ec8",
+      "contentHash": "b5c5c77f5972cfaf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 299,
+      "line": 312,
       "outId": "stf-c-ced-angry",
-      "selfHash": "15f814a9a76851db",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7/3",
+      "selfHash": "654e4e0b1164477e",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/3",
       "sourceName": "stf-c-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -27911,17 +28079,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "f12f9ade1f1eb043",
+      "contentHash": "57d94e02716cf2d4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 300,
+      "line": 313,
       "outId": "stf-c-ced-guilt",
-      "selfHash": "dc1e7c0fcac2e91a",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7/4",
+      "selfHash": "90d082b8bb7566a3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/4",
       "sourceName": "stf-c-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -27939,13 +28107,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "1fb33c124966a323",
+      "contentHash": "671dda9c0c36e673",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 295,
+      "line": 308,
       "outId": "stf-c-cedric",
       "selfHash": "3f7025bb7a564c72",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7",
       "sourceName": "stf-c-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -27961,13 +28129,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "fcc4e5ead75eec5b",
+      "contentHash": "29911b5a8d0a459d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 287,
+      "line": 300,
       "outId": "st-face-c",
       "selfHash": "ada845740a46c735",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0",
       "sourceName": "st-face-c",
       "ui": "d1debate",
       "warnings": []
@@ -27983,13 +28151,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "ae6bb6cca7e27940",
+      "contentHash": "d40654c90aac326f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 285,
+      "line": 298,
       "outId": "st-ink-c",
       "selfHash": "d27994f5eac8f664",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0",
       "sourceName": "st-ink-c",
       "ui": "d1debate",
       "warnings": []
@@ -28005,13 +28173,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "b77c668f80639a86",
+      "contentHash": "72c176d14675011c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 284,
+      "line": 297,
       "outId": "st-push-c",
       "selfHash": "1119a9eef227ad24",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0",
       "sourceName": "st-push-c",
       "ui": "d1debate",
       "warnings": []
@@ -28030,13 +28198,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "4880ef8181e6f24b",
+      "contentHash": "ec3aa99c991f616d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 283,
+      "line": 296,
       "outId": "st-zoom-c",
       "selfHash": "3f34361cd00b6d2e",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1/1",
       "sourceName": "st-zoom-c",
       "ui": "d1debate",
       "warnings": []
@@ -28056,13 +28224,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "f72b2663b9971ae3",
+      "contentHash": "3b3fc085cb66ffd7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 264,
+      "line": 277,
       "outId": "st-slot-c",
       "selfHash": "4187de0585f1b5da",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/1",
       "sourceName": "st-slot-c",
       "ui": "d1debate",
       "warnings": []
@@ -28079,10 +28247,10 @@
       "contentHash": "d4f95237b2a047e0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 311,
+      "line": 324,
       "outId": "sto-l-sherefox",
       "selfHash": "3f2e0a018cb0d5b9",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/0",
       "sourceName": "sto-l-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -28099,10 +28267,10 @@
       "contentHash": "aab96f1c3d473931",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 312,
+      "line": 325,
       "outId": "sto-l-arthur",
       "selfHash": "66d1fc285c80b369",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/1",
       "sourceName": "sto-l-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -28119,10 +28287,10 @@
       "contentHash": "6bc2636539e29780",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 313,
+      "line": 326,
       "outId": "sto-l-baskerville",
       "selfHash": "eba11f2d438467eb",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/2",
       "sourceName": "sto-l-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -28139,10 +28307,10 @@
       "contentHash": "63cd38b9603d33a8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 314,
+      "line": 327,
       "outId": "sto-l-irene",
       "selfHash": "5ce00e62b9c64bfe",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/3",
       "sourceName": "sto-l-irene",
       "ui": "d1debate",
       "warnings": []
@@ -28152,17 +28320,17 @@
         "attrs": {
           "bind:display": "st_l_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "d89b48d91fd433af",
+      "contentHash": "f850ddc9676a5ab5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 315,
+      "line": 328,
       "outId": "sto-l-martha",
-      "selfHash": "1ad3aaa111731f6d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/4",
+      "selfHash": "2418771de3ff6e07",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/4",
       "sourceName": "sto-l-martha",
       "ui": "d1debate",
       "warnings": []
@@ -28179,10 +28347,10 @@
       "contentHash": "9f9d8f1b2efebc25",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 316,
+      "line": 329,
       "outId": "sto-l-mrs-hyde",
       "selfHash": "0863ec3aa2b09a1c",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/5",
       "sourceName": "sto-l-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -28199,10 +28367,10 @@
       "contentHash": "e7ceb101c748a1dd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 317,
+      "line": 330,
       "outId": "sto-l-briggs",
       "selfHash": "ec3f9cf1aa9f515b",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/6",
       "sourceName": "sto-l-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -28219,10 +28387,10 @@
       "contentHash": "8d3b3c214ec9919c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 319,
+      "line": 332,
       "outId": "sto-l-ced-composed",
       "selfHash": "6f344673c1fad827",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/0",
       "sourceName": "sto-l-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -28232,17 +28400,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "789143b5c1666f00",
+      "contentHash": "82153201ac915be0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 320,
+      "line": 333,
       "outId": "sto-l-ced-uneasy",
-      "selfHash": "dd7a96eab977ec09",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7/1",
+      "selfHash": "98bd20dae5dad74a",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/1",
       "sourceName": "sto-l-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -28252,17 +28420,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "ea8092128538cbb7",
+      "contentHash": "32133fe136b414c9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 321,
+      "line": 334,
       "outId": "sto-l-ced-cornered",
-      "selfHash": "1295deb1e1e21120",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7/2",
+      "selfHash": "cabbe4b9d56eef1d",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/2",
       "sourceName": "sto-l-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -28272,17 +28440,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "22df6ebff032a0bf",
+      "contentHash": "dd4af0dfc79126f1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 322,
+      "line": 335,
       "outId": "sto-l-ced-angry",
-      "selfHash": "d5ecadcb45b57bfd",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7/3",
+      "selfHash": "740c74ea2b258730",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/3",
       "sourceName": "sto-l-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -28292,17 +28460,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "89ef747e13ee9fff",
+      "contentHash": "ef3fe34700b6f7d9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 323,
+      "line": 336,
       "outId": "sto-l-ced-guilt",
-      "selfHash": "9deb763d03efc0c8",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7/4",
+      "selfHash": "d9163be7f1b3cc61",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/4",
       "sourceName": "sto-l-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -28320,13 +28488,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "b6b729db20af2648",
+      "contentHash": "00aa9ccdf0bf0ee5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 318,
+      "line": 331,
       "outId": "sto-l-cedric",
       "selfHash": "b4831e616ecb33ee",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7",
       "sourceName": "sto-l-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -28344,13 +28512,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "f04495dfaf0e035f",
+      "contentHash": "2ff3bdaeab287aa8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 309,
+      "line": 322,
       "outId": "st-out-l",
       "selfHash": "bcb090870ca0a31b",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/0",
       "sourceName": "st-out-l",
       "ui": "d1debate",
       "warnings": []
@@ -28367,10 +28535,10 @@
       "contentHash": "661e895bb16c9808",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 331,
+      "line": 344,
       "outId": "stf-l-sherefox",
       "selfHash": "801a036a7c69e1e9",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/0",
       "sourceName": "stf-l-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -28387,10 +28555,10 @@
       "contentHash": "821e6cb1f7c5ac92",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 332,
+      "line": 345,
       "outId": "stf-l-arthur",
       "selfHash": "60a2397ef84d3939",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/1",
       "sourceName": "stf-l-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -28407,10 +28575,10 @@
       "contentHash": "2d7a7f3ee3728b3d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 333,
+      "line": 346,
       "outId": "stf-l-baskerville",
       "selfHash": "49addcbcb5012aeb",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/2",
       "sourceName": "stf-l-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -28427,10 +28595,10 @@
       "contentHash": "bbc9fc966331cd7b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 334,
+      "line": 347,
       "outId": "stf-l-irene",
       "selfHash": "e3cb19ae4ded6c2e",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/3",
       "sourceName": "stf-l-irene",
       "ui": "d1debate",
       "warnings": []
@@ -28440,17 +28608,17 @@
         "attrs": {
           "bind:display": "st_l | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "a0593b633f612bba",
+      "contentHash": "abbe1c12a92e4773",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 335,
+      "line": 348,
       "outId": "stf-l-martha",
-      "selfHash": "4fd1bc9444aa7a77",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/4",
+      "selfHash": "4e618b66767d18b9",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/4",
       "sourceName": "stf-l-martha",
       "ui": "d1debate",
       "warnings": []
@@ -28467,10 +28635,10 @@
       "contentHash": "2c82d6bd76407e3e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 336,
+      "line": 349,
       "outId": "stf-l-mrs-hyde",
       "selfHash": "b2be67d2f6d47008",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/5",
       "sourceName": "stf-l-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -28487,10 +28655,10 @@
       "contentHash": "e0b664c33b040606",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 337,
+      "line": 350,
       "outId": "stf-l-briggs",
       "selfHash": "b80365e508fccd67",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/6",
       "sourceName": "stf-l-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -28507,10 +28675,10 @@
       "contentHash": "c2995657cb861175",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 339,
+      "line": 352,
       "outId": "stf-l-ced-composed",
       "selfHash": "0b42caca4d4bedc0",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/0",
       "sourceName": "stf-l-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -28520,17 +28688,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "ca40e993233ffd69",
+      "contentHash": "19c8e5b524ffd376",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 340,
+      "line": 353,
       "outId": "stf-l-ced-uneasy",
-      "selfHash": "fb3e05e49acdb5d2",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7/1",
+      "selfHash": "49659ae1cfe5b86b",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/1",
       "sourceName": "stf-l-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -28540,17 +28708,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "2368a588de4715ff",
+      "contentHash": "17e65a4e708faea5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 341,
+      "line": 354,
       "outId": "stf-l-ced-cornered",
-      "selfHash": "901358a56a21680f",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7/2",
+      "selfHash": "6ecbeee8c24db9bc",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/2",
       "sourceName": "stf-l-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -28560,17 +28728,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "bb9e89b661cc40b4",
+      "contentHash": "c7f13a63eef8153e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 342,
+      "line": 355,
       "outId": "stf-l-ced-angry",
-      "selfHash": "5a0bd7d6525c0c26",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7/3",
+      "selfHash": "7db5b96ae2556121",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/3",
       "sourceName": "stf-l-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -28580,17 +28748,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "48a87853b2a92ee7",
+      "contentHash": "f9f4b6610e6a58f7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 343,
+      "line": 356,
       "outId": "stf-l-ced-guilt",
-      "selfHash": "5be08fc2a29dc037",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7/4",
+      "selfHash": "75d72846955824b8",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/4",
       "sourceName": "stf-l-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -28608,13 +28776,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "9a001295e4b87103",
+      "contentHash": "e9ff0376210300e9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 338,
+      "line": 351,
       "outId": "stf-l-cedric",
       "selfHash": "9239cbf63d7689e4",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7",
       "sourceName": "stf-l-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -28630,13 +28798,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "918e2b99af789296",
+      "contentHash": "c355b44d3c5c7aca",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 330,
+      "line": 343,
       "outId": "st-face-l",
       "selfHash": "a35f2dcfcc760534",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0",
       "sourceName": "st-face-l",
       "ui": "d1debate",
       "warnings": []
@@ -28652,13 +28820,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "ef7c07da5e79caa2",
+      "contentHash": "934b514636f968c9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 328,
+      "line": 341,
       "outId": "st-ink-l",
       "selfHash": "0afb7ffa55ccf865",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0",
       "sourceName": "st-ink-l",
       "ui": "d1debate",
       "warnings": []
@@ -28674,13 +28842,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "ef6fa186835099c8",
+      "contentHash": "57b49cf881dfe7ea",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 327,
+      "line": 340,
       "outId": "st-push-l",
       "selfHash": "5360be1fe8ba0225",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0",
       "sourceName": "st-push-l",
       "ui": "d1debate",
       "warnings": []
@@ -28699,13 +28867,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "95fc75b1f3f1340e",
+      "contentHash": "658c5b3c1852eab3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 326,
+      "line": 339,
       "outId": "st-zoom-l",
       "selfHash": "155ef5037b345bf2",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2/1",
       "sourceName": "st-zoom-l",
       "ui": "d1debate",
       "warnings": []
@@ -28725,13 +28893,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "f60155a3a256ea80",
+      "contentHash": "d1d808eb73a93877",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 307,
+      "line": 320,
       "outId": "st-slot-l",
       "selfHash": "e71e16e75f1a060c",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/2",
       "sourceName": "st-slot-l",
       "ui": "d1debate",
       "warnings": []
@@ -28748,10 +28916,10 @@
       "contentHash": "d1e223e32656db72",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 354,
+      "line": 367,
       "outId": "sto-r-sherefox",
       "selfHash": "d62b8266d668937d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/0",
       "sourceName": "sto-r-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -28768,10 +28936,10 @@
       "contentHash": "85d8abed3f7f5f5a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 355,
+      "line": 368,
       "outId": "sto-r-arthur",
       "selfHash": "e56deecb6b0f9e4d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/1",
       "sourceName": "sto-r-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -28788,10 +28956,10 @@
       "contentHash": "76ad9c0717b6ddcb",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 356,
+      "line": 369,
       "outId": "sto-r-baskerville",
       "selfHash": "74504c4ff8f7d7ef",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/2",
       "sourceName": "sto-r-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -28808,10 +28976,10 @@
       "contentHash": "e70733312f68541f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 357,
+      "line": 370,
       "outId": "sto-r-irene",
       "selfHash": "2ed06faf134a04e2",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/3",
       "sourceName": "sto-r-irene",
       "ui": "d1debate",
       "warnings": []
@@ -28821,17 +28989,17 @@
         "attrs": {
           "bind:display": "st_r_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "d13d3560627c997c",
+      "contentHash": "94d1a26909acc1e0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 358,
+      "line": 371,
       "outId": "sto-r-martha",
-      "selfHash": "a3bf185e961da70d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/4",
+      "selfHash": "0ecb36b917fa5e6f",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/4",
       "sourceName": "sto-r-martha",
       "ui": "d1debate",
       "warnings": []
@@ -28848,10 +29016,10 @@
       "contentHash": "8a99c5a92665ccda",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 359,
+      "line": 372,
       "outId": "sto-r-mrs-hyde",
       "selfHash": "373f13e93abf80cc",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/5",
       "sourceName": "sto-r-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -28868,10 +29036,10 @@
       "contentHash": "6914849c474b01db",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 360,
+      "line": 373,
       "outId": "sto-r-briggs",
       "selfHash": "4de49d7eb77a47ff",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/6",
       "sourceName": "sto-r-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -28888,10 +29056,10 @@
       "contentHash": "adef921420ec0b30",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 362,
+      "line": 375,
       "outId": "sto-r-ced-composed",
       "selfHash": "9a157c8791231529",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/0",
       "sourceName": "sto-r-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -28901,17 +29069,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "bb0b98916b89bf44",
+      "contentHash": "f6148ca246927776",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 363,
+      "line": 376,
       "outId": "sto-r-ced-uneasy",
-      "selfHash": "16ca437a12a656a7",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7/1",
+      "selfHash": "dfdd8ad4a3214218",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/1",
       "sourceName": "sto-r-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -28921,17 +29089,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "f3d262af048b9070",
+      "contentHash": "8465b579003936c9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 364,
+      "line": 377,
       "outId": "sto-r-ced-cornered",
-      "selfHash": "4ac055245fe1cc5a",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7/2",
+      "selfHash": "4e107b9703f432d7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/2",
       "sourceName": "sto-r-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -28941,17 +29109,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "6b9f3a87c3ffb3cc",
+      "contentHash": "f3528e8a2dc53e70",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 365,
+      "line": 378,
       "outId": "sto-r-ced-angry",
-      "selfHash": "f44e984c99c62d3f",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7/3",
+      "selfHash": "9f9f13b593cac26a",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/3",
       "sourceName": "sto-r-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -28961,17 +29129,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "61d159a36a223895",
+      "contentHash": "3ff592b0f1879bcc",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 366,
+      "line": 379,
       "outId": "sto-r-ced-guilt",
-      "selfHash": "af5713a656d1b7e6",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7/4",
+      "selfHash": "fd625961301e68b7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/4",
       "sourceName": "sto-r-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -28989,13 +29157,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "911f07fc2a234bb4",
+      "contentHash": "9d59f096c7835e0c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 361,
+      "line": 374,
       "outId": "sto-r-cedric",
       "selfHash": "6b1bfb5f4884e402",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7",
       "sourceName": "sto-r-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -29013,13 +29181,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "0eeb107754c5a660",
+      "contentHash": "95799c4aefdacc95",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 352,
+      "line": 365,
       "outId": "st-out-r",
       "selfHash": "f165e6ded21efc59",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/0",
       "sourceName": "st-out-r",
       "ui": "d1debate",
       "warnings": []
@@ -29036,10 +29204,10 @@
       "contentHash": "a5b9c39296a86557",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 374,
+      "line": 387,
       "outId": "stf-r-sherefox",
       "selfHash": "3793f2311d17aa85",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/0",
       "sourceName": "stf-r-sherefox",
       "ui": "d1debate",
       "warnings": []
@@ -29056,10 +29224,10 @@
       "contentHash": "8d911dab088fb035",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 375,
+      "line": 388,
       "outId": "stf-r-arthur",
       "selfHash": "3a7210521cfb8f25",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/1",
       "sourceName": "stf-r-arthur",
       "ui": "d1debate",
       "warnings": []
@@ -29076,10 +29244,10 @@
       "contentHash": "49a687440e232085",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 376,
+      "line": 389,
       "outId": "stf-r-baskerville",
       "selfHash": "4cf2c90585d01a1f",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/2",
       "sourceName": "stf-r-baskerville",
       "ui": "d1debate",
       "warnings": []
@@ -29096,10 +29264,10 @@
       "contentHash": "c691d42b11812391",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 377,
+      "line": 390,
       "outId": "stf-r-irene",
       "selfHash": "6be0c35ac10470d2",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/3",
       "sourceName": "stf-r-irene",
       "ui": "d1debate",
       "warnings": []
@@ -29109,17 +29277,17 @@
         "attrs": {
           "bind:display": "st_r | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "cad7c793f0876f99",
+      "contentHash": "fcfba6b4fdd93e8f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 378,
+      "line": 391,
       "outId": "stf-r-martha",
-      "selfHash": "c7d755e96e82ab63",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/4",
+      "selfHash": "cc5803b1b7aa163d",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/4",
       "sourceName": "stf-r-martha",
       "ui": "d1debate",
       "warnings": []
@@ -29136,10 +29304,10 @@
       "contentHash": "b210d2aa886b37c2",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 379,
+      "line": 392,
       "outId": "stf-r-mrs-hyde",
       "selfHash": "fbc7f64df5244288",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/5",
       "sourceName": "stf-r-mrs-hyde",
       "ui": "d1debate",
       "warnings": []
@@ -29156,10 +29324,10 @@
       "contentHash": "059662500aefff9e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 380,
+      "line": 393,
       "outId": "stf-r-briggs",
       "selfHash": "dc0a7c77a1f68e53",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/6",
       "sourceName": "stf-r-briggs",
       "ui": "d1debate",
       "warnings": []
@@ -29176,10 +29344,10 @@
       "contentHash": "cfc48c0b16f629ce",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 382,
+      "line": 395,
       "outId": "stf-r-ced-composed",
       "selfHash": "c8c3accfb30c8fda",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/0",
       "sourceName": "stf-r-ced-composed",
       "ui": "d1debate",
       "warnings": []
@@ -29189,17 +29357,17 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
+          "src": "../shared/img/cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "0a1b421b695f09d5",
+      "contentHash": "2d90f59c9e5424dd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 383,
+      "line": 396,
       "outId": "stf-r-ced-uneasy",
-      "selfHash": "6c22e205c0b2df20",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7/1",
+      "selfHash": "628d31ad3e5f6ed1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/1",
       "sourceName": "stf-r-ced-uneasy",
       "ui": "d1debate",
       "warnings": []
@@ -29209,17 +29377,17 @@
         "attrs": {
           "bind:display": "face | eq(2)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-cornered.png"
+          "src": "../shared/img/cedric-cornered.png"
         },
         "decls": {}
       },
-      "contentHash": "d3f66b87886f12b5",
+      "contentHash": "5b918b8cb17c3557",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 384,
+      "line": 397,
       "outId": "stf-r-ced-cornered",
-      "selfHash": "82a5fe6011b18be9",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7/2",
+      "selfHash": "2136b7869e569b6e",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/2",
       "sourceName": "stf-r-ced-cornered",
       "ui": "d1debate",
       "warnings": []
@@ -29229,17 +29397,17 @@
         "attrs": {
           "bind:display": "face | eq(3)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-angry.png"
+          "src": "../shared/img/cedric-angry.png"
         },
         "decls": {}
       },
-      "contentHash": "afb32772d7ce8947",
+      "contentHash": "820537fc2507daaf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 385,
+      "line": 398,
       "outId": "stf-r-ced-angry",
-      "selfHash": "e06d41f364395fd0",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7/3",
+      "selfHash": "d42a020d1bbda54b",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/3",
       "sourceName": "stf-r-ced-angry",
       "ui": "d1debate",
       "warnings": []
@@ -29249,17 +29417,17 @@
         "attrs": {
           "bind:display": "face | eq(4)",
           "class": "st-art",
-          "src": "../shared/img/sto-c-ced-guilt.png"
+          "src": "../shared/img/cedric-guilt.png"
         },
         "decls": {}
       },
-      "contentHash": "49067bb4fb74ecad",
+      "contentHash": "e3553b30619820fd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 386,
+      "line": 399,
       "outId": "stf-r-ced-guilt",
-      "selfHash": "22218f8b07faba4d",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7/4",
+      "selfHash": "19d19e5497f4555e",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/4",
       "sourceName": "stf-r-ced-guilt",
       "ui": "d1debate",
       "warnings": []
@@ -29277,13 +29445,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "d1b6c0f7559f3e93",
+      "contentHash": "f3c7fd138177a591",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 381,
+      "line": 394,
       "outId": "stf-r-cedric",
       "selfHash": "3e41907ee1011034",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7",
       "sourceName": "stf-r-cedric",
       "ui": "d1debate",
       "warnings": []
@@ -29299,13 +29467,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "3649451b0a17aa43",
+      "contentHash": "8234581d037630d8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 373,
+      "line": 386,
       "outId": "st-face-r",
       "selfHash": "ea86022a2afa799e",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0",
       "sourceName": "st-face-r",
       "ui": "d1debate",
       "warnings": []
@@ -29321,13 +29489,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "3eab530a574365ba",
+      "contentHash": "3cd245663e70c842",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 371,
+      "line": 384,
       "outId": "st-ink-r",
       "selfHash": "3bf08cc427c5fa73",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0",
       "sourceName": "st-ink-r",
       "ui": "d1debate",
       "warnings": []
@@ -29343,13 +29511,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "7d1562a09d0eabc7",
+      "contentHash": "ed7bf57c102d346b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 370,
+      "line": 383,
       "outId": "st-push-r",
       "selfHash": "2d76ec7c62873b33",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0",
       "sourceName": "st-push-r",
       "ui": "d1debate",
       "warnings": []
@@ -29368,13 +29536,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "82c0496d610b20ea",
+      "contentHash": "547a945fbe4b6586",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 369,
+      "line": 382,
       "outId": "st-zoom-r",
       "selfHash": "f1ca1ec2bad57fba",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3/1",
       "sourceName": "st-zoom-r",
       "ui": "d1debate",
       "warnings": []
@@ -29394,13 +29562,13 @@
           "width": "440px"
         }
       },
-      "contentHash": "f04a8e370c520f5a",
+      "contentHash": "ab486f1ec1b370e8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 350,
+      "line": 363,
       "outId": "st-slot-r",
       "selfHash": "5b7c87f438e46a86",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/3",
       "sourceName": "st-slot-r",
       "ui": "d1debate",
       "warnings": []
@@ -29423,10 +29591,10 @@
       "contentHash": "a01bdb6b5432a6e6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 393,
+      "line": 406,
       "outId": "st-spot-l",
       "selfHash": "ad2d47cf6f63ca38",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/4",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/4",
       "sourceName": "st-spot-l",
       "ui": "d1debate",
       "warnings": []
@@ -29449,10 +29617,10 @@
       "contentHash": "14878e2dc584466b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 394,
+      "line": 407,
       "outId": "st-spot-c",
       "selfHash": "5b4872bdb81ca7f2",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/5",
       "sourceName": "st-spot-c",
       "ui": "d1debate",
       "warnings": []
@@ -29475,10 +29643,10 @@
       "contentHash": "d0ead26fa31a2153",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 395,
+      "line": 408,
       "outId": "st-spot-r",
       "selfHash": "9fb7104643eb3071",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/6",
       "sourceName": "st-spot-r",
       "ui": "d1debate",
       "warnings": []
@@ -29501,10 +29669,10 @@
       "contentHash": "00596271d95b2ac6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 396,
+      "line": 409,
       "outId": "st-cold",
       "selfHash": "03152b38ce0ef125",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/7",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/7",
       "sourceName": "st-cold",
       "ui": "d1debate",
       "warnings": []
@@ -29527,10 +29695,10 @@
       "contentHash": "ba25b3d37747a507",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 397,
+      "line": 410,
       "outId": "st-warm",
       "selfHash": "bfeae5695db08181",
-      "sourceId": "D1Debate.dc.html:1/1/0/0/8",
+      "sourceId": "D1Debate.dc.html:1/1/1/0/8",
       "sourceName": "st-warm",
       "ui": "d1debate",
       "warnings": []
@@ -29546,13 +29714,13 @@
           "width": "1280px"
         }
       },
-      "contentHash": "13a7136a767c714f",
+      "contentHash": "02328256bb2672dc",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 261,
+      "line": 274,
       "outId": "st-scene",
       "selfHash": "33fcd78db74ddd32",
-      "sourceId": "D1Debate.dc.html:1/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/0",
       "sourceName": "st-scene",
       "ui": "d1debate",
       "warnings": []
@@ -29573,10 +29741,10 @@
       "contentHash": "b9e1c1a99aec90d6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 402,
+      "line": 415,
       "outId": "st-speed-a-svg",
       "selfHash": "e815a989e82b1a02",
-      "sourceId": "D1Debate.dc.html:1/1/0/1/0/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/1/0/0",
       "sourceName": "st-speed-a-svg",
       "ui": "d1debate",
       "warnings": []
@@ -29595,10 +29763,10 @@
       "contentHash": "84f88fc943901d0d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 401,
+      "line": 414,
       "outId": "st-speed-a",
       "selfHash": "c11c2d00e263ea71",
-      "sourceId": "D1Debate.dc.html:1/1/0/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/1/0",
       "sourceName": "st-speed-a",
       "ui": "d1debate",
       "warnings": []
@@ -29619,10 +29787,10 @@
       "contentHash": "7813be116a4591ed",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 405,
+      "line": 418,
       "outId": "st-speed-b-svg",
       "selfHash": "3dd0d34c5e22ab27",
-      "sourceId": "D1Debate.dc.html:1/1/0/1/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/1/1/0",
       "sourceName": "st-speed-b-svg",
       "ui": "d1debate",
       "warnings": []
@@ -29641,10 +29809,10 @@
       "contentHash": "4cc4ad69bfc48bfe",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 404,
+      "line": 417,
       "outId": "st-speed-b",
       "selfHash": "5d732dd25e31c422",
-      "sourceId": "D1Debate.dc.html:1/1/0/1/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/1/1",
       "sourceName": "st-speed-b",
       "ui": "d1debate",
       "warnings": []
@@ -29665,10 +29833,10 @@
       "contentHash": "ae762580fa2020b4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 399,
+      "line": 412,
       "outId": "st-speed",
       "selfHash": "d45d76cd17f43b11",
-      "sourceId": "D1Debate.dc.html:1/1/0/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/1",
       "sourceName": "st-speed",
       "ui": "d1debate",
       "warnings": []
@@ -29692,10 +29860,10 @@
       "contentHash": "418f19c4acc3598c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 408,
+      "line": 421,
       "outId": "st-sys",
       "selfHash": "74eb53b1e29306be",
-      "sourceId": "D1Debate.dc.html:1/1/0/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/2",
       "sourceName": "st-sys",
       "ui": "d1debate",
       "warnings": []
@@ -29716,10 +29884,10 @@
       "contentHash": "341472428fd112bf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 412,
+      "line": 425,
       "outId": "st-rule",
       "selfHash": "0916d03715178e32",
-      "sourceId": "D1Debate.dc.html:1/1/0/3/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/3/0",
       "sourceName": "st-rule",
       "ui": "d1debate",
       "warnings": []
@@ -29743,10 +29911,10 @@
       "contentHash": "f7df5393d37810ce",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 413,
+      "line": 426,
       "outId": "st-who",
       "selfHash": "6968b1ceb3fbb07e",
-      "sourceId": "D1Debate.dc.html:1/1/0/3/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/3/1",
       "sourceName": "st-who",
       "ui": "d1debate",
       "warnings": []
@@ -29768,10 +29936,10 @@
       "contentHash": "69aeab36b9f28629",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 414,
+      "line": 427,
       "outId": "st-who-rule",
       "selfHash": "9cbf6467d413dabd",
-      "sourceId": "D1Debate.dc.html:1/1/0/3/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/3/2",
       "sourceName": "st-who-rule",
       "ui": "d1debate",
       "warnings": []
@@ -29794,10 +29962,10 @@
       "contentHash": "54055023e9191fe6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 415,
+      "line": 428,
       "outId": "st-line",
       "selfHash": "3f5719b2d4a0b096",
-      "sourceId": "D1Debate.dc.html:1/1/0/3/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/3/3",
       "sourceName": "st-line",
       "ui": "d1debate",
       "warnings": []
@@ -29819,10 +29987,10 @@
       "contentHash": "d39e35b7fc013046",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 417,
+      "line": 430,
       "outId": "st-more",
       "selfHash": "c0f0150160c64817",
-      "sourceId": "D1Debate.dc.html:1/1/0/3/4",
+      "sourceId": "D1Debate.dc.html:1/1/1/3/4",
       "sourceName": "st-more",
       "ui": "d1debate",
       "warnings": []
@@ -29845,10 +30013,10 @@
       "contentHash": "f0fb87c379fba4e1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 410,
+      "line": 423,
       "outId": "st-dlg",
       "selfHash": "58b281772df6ed26",
-      "sourceId": "D1Debate.dc.html:1/1/0/3",
+      "sourceId": "D1Debate.dc.html:1/1/1/3",
       "sourceName": "st-dlg",
       "ui": "d1debate",
       "warnings": []
@@ -29870,10 +30038,10 @@
       "contentHash": "d4ea20e9e6a856f9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 420,
+      "line": 433,
       "outId": "st-me-l",
       "selfHash": "a98b9cdf1147e9ab",
-      "sourceId": "D1Debate.dc.html:1/1/0/4/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/4/0",
       "sourceName": "st-me-l",
       "ui": "d1debate",
       "warnings": []
@@ -29896,10 +30064,10 @@
       "contentHash": "bcf8bd37b025f61e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 422,
+      "line": 435,
       "outId": "st-me-fill",
       "selfHash": "8bc09dd2628347f5",
-      "sourceId": "D1Debate.dc.html:1/1/0/4/1/0",
+      "sourceId": "D1Debate.dc.html:1/1/1/4/1/0",
       "sourceName": "st-me-fill",
       "ui": "d1debate",
       "warnings": []
@@ -29920,10 +30088,10 @@
       "contentHash": "324a69bfda6a12a4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 421,
+      "line": 434,
       "outId": "st-me-track",
       "selfHash": "2ea18e57d5cf3916",
-      "sourceId": "D1Debate.dc.html:1/1/0/4/1",
+      "sourceId": "D1Debate.dc.html:1/1/1/4/1",
       "sourceName": "st-me-track",
       "ui": "d1debate",
       "warnings": []
@@ -29947,10 +30115,10 @@
       "contentHash": "932f14dcd571c4d9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 424,
+      "line": 437,
       "outId": "st-me-n",
       "selfHash": "07531a0668a5a03e",
-      "sourceId": "D1Debate.dc.html:1/1/0/4/2",
+      "sourceId": "D1Debate.dc.html:1/1/1/4/2",
       "sourceName": "st-me-n",
       "ui": "d1debate",
       "warnings": []
@@ -29971,10 +30139,10 @@
       "contentHash": "304d88fa03e9d1ee",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 419,
+      "line": 432,
       "outId": "st-me",
       "selfHash": "b6241d2057ae7dc2",
-      "sourceId": "D1Debate.dc.html:1/1/0/4",
+      "sourceId": "D1Debate.dc.html:1/1/1/4",
       "sourceName": "st-me",
       "ui": "d1debate",
       "warnings": []
@@ -29996,10 +30164,10 @@
       "contentHash": "3d258ba4e3f71938",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 426,
+      "line": 439,
       "outId": "st-float-me",
       "selfHash": "05e448a4dbdbab6a",
-      "sourceId": "D1Debate.dc.html:1/1/0/5",
+      "sourceId": "D1Debate.dc.html:1/1/1/5",
       "sourceName": "st-float-me",
       "ui": "d1debate",
       "warnings": []
@@ -30020,10 +30188,10 @@
       "contentHash": "5a7ff3aa2eba24d3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 429,
+      "line": 442,
       "outId": "st-flash",
       "selfHash": "2c2f321595228934",
-      "sourceId": "D1Debate.dc.html:1/1/0/6",
+      "sourceId": "D1Debate.dc.html:1/1/1/6",
       "sourceName": "st-flash",
       "ui": "d1debate",
       "warnings": []
@@ -30044,190 +30212,14 @@
           "width": "1280px"
         }
       },
-      "contentHash": "5ecd89febe15bef7",
+      "contentHash": "ec90ba523db81829",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 260,
+      "line": 273,
       "outId": "stage",
       "selfHash": "a2e6c822472e1fbd",
-      "sourceId": "D1Debate.dc.html:1/1/0",
-      "sourceName": "stage",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "bind:display": "face | eq(0)",
-          "class": "s-b00406",
-          "src": "../shared/img/ch-c-cedric-composed.png"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "9fad728d6e1e1045",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 437,
-      "outId": "cedric-composed",
-      "selfHash": "96cb28812a9a2543",
-      "sourceId": "D1Debate.dc.html:1/1/1/0/0",
-      "sourceName": "cedric-composed",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "bind:display": "face | eq(1)",
-          "class": "s-b00406",
-          "src": "../shared/img/sto-c-ced-uneasy.png"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "f487da2b853a6f5f",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 438,
-      "outId": "cedric-uneasy",
-      "selfHash": "fe228e0f8cf57b01",
-      "sourceId": "D1Debate.dc.html:1/1/1/0/1",
-      "sourceName": "cedric-uneasy",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "bind:display": "face | eq(2)",
-          "class": "s-b00406",
-          "src": "../shared/img/sto-c-ced-cornered.png"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "7d8274c9c784350a",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 439,
-      "outId": "cedric-cornered",
-      "selfHash": "6872779e7acf460a",
-      "sourceId": "D1Debate.dc.html:1/1/1/0/2",
-      "sourceName": "cedric-cornered",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "bind:display": "face | eq(3)",
-          "class": "s-b00406",
-          "src": "../shared/img/sto-c-ced-angry.png"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "e985f335d99ce2ba",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 440,
-      "outId": "cedric-angry",
-      "selfHash": "d6a21c11a3f4310f",
-      "sourceId": "D1Debate.dc.html:1/1/1/0/3",
-      "sourceName": "cedric-angry",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "bind:display": "face | eq(4)",
-          "class": "s-b00406",
-          "src": "../shared/img/sto-c-ced-guilt.png"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "7082e905c413df3e",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 441,
-      "outId": "cedric-guilt",
-      "selfHash": "3583aa241f3fee68",
-      "sourceId": "D1Debate.dc.html:1/1/1/0/4",
-      "sourceName": "cedric-guilt",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {},
-        "decls": {
-          "height": "465px",
-          "left": "0px",
-          "position": "absolute",
-          "top": "0px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "049953ab47cdc3e9",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 435,
-      "outId": "opp-fig",
-      "selfHash": "4c3408fdf5e269dd",
-      "sourceId": "D1Debate.dc.html:1/1/1/0",
-      "sourceName": "opp-fig",
-      "ui": "d1debate",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "class": "hudp s-66a9df"
-        },
-        "decls": {
-          "height": "465px",
-          "left": "968px",
-          "position": "absolute",
-          "top": "52px",
-          "width": "310px"
-        }
-      },
-      "contentHash": "16a7fb145c768412",
-      "fidelity": "High",
-      "file": "D1Debate.dc.html",
-      "line": 434,
-      "outId": "hud-of",
-      "selfHash": "efdc3fad811482f8",
       "sourceId": "D1Debate.dc.html:1/1/1",
-      "sourceName": "hud-of",
+      "sourceName": "stage",
       "ui": "d1debate",
       "warnings": []
     },
@@ -30249,7 +30241,7 @@
       "contentHash": "477c78a18fb1e8ad",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 445,
+      "line": 447,
       "outId": "opp-name",
       "selfHash": "3e36efc61a0a3e24",
       "sourceId": "D1Debate.dc.html:1/1/2/0",
@@ -30273,7 +30265,7 @@
       "contentHash": "9307cefd51a70d78",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 444,
+      "line": 446,
       "outId": "opp-plate",
       "selfHash": "3acbad0f1d1e52e1",
       "sourceId": "D1Debate.dc.html:1/1/2",
@@ -30297,7 +30289,7 @@
       "contentHash": "19a8269baaceadee",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 449,
+      "line": 451,
       "outId": "mast-bg",
       "selfHash": "f64c063c7aca9db3",
       "sourceId": "D1Debate.dc.html:1/1/3",
@@ -30319,7 +30311,7 @@
       "contentHash": "c1debcafd166d062",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 451,
+      "line": 453,
       "outId": "mast-name",
       "selfHash": "a4578f86d2cfb95c",
       "sourceId": "D1Debate.dc.html:1/1/4/0",
@@ -30342,7 +30334,7 @@
       "contentHash": "96a0ea49aa325a7e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 452,
+      "line": 454,
       "outId": "mast-extra",
       "selfHash": "2c37a84ce1fbbc92",
       "sourceId": "D1Debate.dc.html:1/1/4/1",
@@ -30365,7 +30357,7 @@
       "contentHash": "8b2ab1352fcdc09b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 453,
+      "line": 455,
       "outId": "round",
       "selfHash": "613b5313f4e1febc",
       "sourceId": "D1Debate.dc.html:1/1/4/2",
@@ -30391,7 +30383,7 @@
       "contentHash": "ca3c832604cac4ef",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 450,
+      "line": 452,
       "outId": "mast",
       "selfHash": "9b959e24cb54e915",
       "sourceId": "D1Debate.dc.html:1/1/4",
@@ -30416,7 +30408,7 @@
       "contentHash": "58dfe66e1168f077",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 457,
+      "line": 459,
       "outId": "btn-record-t",
       "selfHash": "26b72e206b74781a",
       "sourceId": "D1Debate.dc.html:1/1/5/0",
@@ -30441,7 +30433,7 @@
       "contentHash": "43fa9af70dc262ef",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 455,
+      "line": 457,
       "outId": "btn-record",
       "selfHash": "ece8f7c352abe1f9",
       "sourceId": "D1Debate.dc.html:1/1/5",
@@ -30467,7 +30459,7 @@
       "contentHash": "4a9eed91e6af9efc",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 462,
+      "line": 464,
       "outId": "opp-cred-l",
       "selfHash": "c319df4892daf029",
       "sourceId": "D1Debate.dc.html:1/1/6/0",
@@ -30494,7 +30486,7 @@
       "contentHash": "1cb27a5292da07ef",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 463,
+      "line": 465,
       "outId": "opp-cred-n",
       "selfHash": "b33bdaa36d601a18",
       "sourceId": "D1Debate.dc.html:1/1/6/1",
@@ -30520,7 +30512,7 @@
       "contentHash": "b88acb814394a535",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 465,
+      "line": 467,
       "outId": "opp-fill",
       "selfHash": "f15d53533d0e62e3",
       "sourceId": "D1Debate.dc.html:1/1/6/2/0",
@@ -30544,7 +30536,7 @@
       "contentHash": "9fac2f47ded0edd2",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 464,
+      "line": 466,
       "outId": "opp-track",
       "selfHash": "c9357a0fce3bfcf8",
       "sourceId": "D1Debate.dc.html:1/1/6/2",
@@ -30568,7 +30560,7 @@
       "contentHash": "93ad7f2dafe97837",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 461,
+      "line": 463,
       "outId": "opp-cred",
       "selfHash": "bb72f4bb905ada54",
       "sourceId": "D1Debate.dc.html:1/1/6",
@@ -30593,7 +30585,7 @@
       "contentHash": "71026fd763d8d632",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 469,
+      "line": 471,
       "outId": "float-opp",
       "selfHash": "cdffd3831ed6168a",
       "sourceId": "D1Debate.dc.html:1/1/7/0",
@@ -30617,7 +30609,7 @@
       "contentHash": "845ca82e3b5347bd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 468,
+      "line": 470,
       "outId": "scn-fo",
       "selfHash": "25b2c506113ef6df",
       "sourceId": "D1Debate.dc.html:1/1/7",
@@ -30642,7 +30634,7 @@
       "contentHash": "27500b67b33fe84d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 474,
+      "line": 476,
       "outId": "guard-down-t",
       "selfHash": "e4312b19d4afe42a",
       "sourceId": "D1Debate.dc.html:1/1/8/0",
@@ -30667,7 +30659,7 @@
       "contentHash": "ffbab1f30e6c6ef0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 473,
+      "line": 475,
       "outId": "guard-down",
       "selfHash": "cc8fe72064a33ed7",
       "sourceId": "D1Debate.dc.html:1/1/8",
@@ -30692,7 +30684,7 @@
       "contentHash": "0d6e45cbbce0c113",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 478,
+      "line": 480,
       "outId": "g-p-n",
       "selfHash": "cafa88f6c5998555",
       "sourceId": "D1Debate.dc.html:1/1/9/0/0",
@@ -30717,7 +30709,7 @@
       "contentHash": "f4cd0693939e4eaa",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 479,
+      "line": 481,
       "outId": "g-p-b0",
       "selfHash": "f3178af9035473d8",
       "sourceId": "D1Debate.dc.html:1/1/9/0/1",
@@ -30742,7 +30734,7 @@
       "contentHash": "3a17ac38b75c153a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 480,
+      "line": 482,
       "outId": "g-p-b1",
       "selfHash": "b3467b7166f807a3",
       "sourceId": "D1Debate.dc.html:1/1/9/0/2",
@@ -30767,7 +30759,7 @@
       "contentHash": "b35fc288112189f3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 481,
+      "line": 483,
       "outId": "g-p-b2",
       "selfHash": "8921c45c055043f6",
       "sourceId": "D1Debate.dc.html:1/1/9/0/3",
@@ -30791,7 +30783,7 @@
       "contentHash": "b108cbee90ac2ebf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 482,
+      "line": 484,
       "outId": "g-p-s1",
       "selfHash": "6cef1a2e0eae94ba",
       "sourceId": "D1Debate.dc.html:1/1/9/0/4",
@@ -30815,7 +30807,7 @@
       "contentHash": "213d4ff617e47f5b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 483,
+      "line": 485,
       "outId": "g-p-s2",
       "selfHash": "d7df255221e59b34",
       "sourceId": "D1Debate.dc.html:1/1/9/0/5",
@@ -30839,7 +30831,7 @@
       "contentHash": "d5ee1d27012a9f53",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 484,
+      "line": 486,
       "outId": "g-p-s3",
       "selfHash": "c3d7680c807222d9",
       "sourceId": "D1Debate.dc.html:1/1/9/0/6",
@@ -30866,7 +30858,7 @@
       "contentHash": "427ecc66f77058e2",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 477,
+      "line": 479,
       "outId": "g-p",
       "selfHash": "cb246ca5b22a6a0a",
       "sourceId": "D1Debate.dc.html:1/1/9/0",
@@ -30891,7 +30883,7 @@
       "contentHash": "802b7596b36a9b69",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 487,
+      "line": 489,
       "outId": "g-g-n",
       "selfHash": "42014b66234a4092",
       "sourceId": "D1Debate.dc.html:1/1/9/1/0",
@@ -30916,7 +30908,7 @@
       "contentHash": "2146d680338bcd8d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 488,
+      "line": 490,
       "outId": "g-g-b0",
       "selfHash": "040df248bb57fbbf",
       "sourceId": "D1Debate.dc.html:1/1/9/1/1",
@@ -30941,7 +30933,7 @@
       "contentHash": "aec4720d9379b6a6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 489,
+      "line": 491,
       "outId": "g-g-b1",
       "selfHash": "d1f5e925a152d852",
       "sourceId": "D1Debate.dc.html:1/1/9/1/2",
@@ -30966,7 +30958,7 @@
       "contentHash": "882586ee4be35746",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 490,
+      "line": 492,
       "outId": "g-g-b2",
       "selfHash": "f44506d4a35a341d",
       "sourceId": "D1Debate.dc.html:1/1/9/1/3",
@@ -30990,7 +30982,7 @@
       "contentHash": "75b7c879c34078d6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 491,
+      "line": 493,
       "outId": "g-g-s1",
       "selfHash": "59e18c9cf8196ecd",
       "sourceId": "D1Debate.dc.html:1/1/9/1/4",
@@ -31014,7 +31006,7 @@
       "contentHash": "e7f569b6881dc430",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 492,
+      "line": 494,
       "outId": "g-g-s2",
       "selfHash": "7bc93c7cd64870b1",
       "sourceId": "D1Debate.dc.html:1/1/9/1/5",
@@ -31038,7 +31030,7 @@
       "contentHash": "e03b601f9c6cef31",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 493,
+      "line": 495,
       "outId": "g-g-s3",
       "selfHash": "a0b8a540f525a804",
       "sourceId": "D1Debate.dc.html:1/1/9/1/6",
@@ -31065,7 +31057,7 @@
       "contentHash": "1d9200a0ae4a2252",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 486,
+      "line": 488,
       "outId": "g-g",
       "selfHash": "aad3843ec6aa66e2",
       "sourceId": "D1Debate.dc.html:1/1/9/1",
@@ -31090,7 +31082,7 @@
       "contentHash": "e466b5eedcea0172",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 496,
+      "line": 498,
       "outId": "g-a-n",
       "selfHash": "c336dde53d365bc8",
       "sourceId": "D1Debate.dc.html:1/1/9/2/0",
@@ -31115,7 +31107,7 @@
       "contentHash": "912b7fdd822ae591",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 497,
+      "line": 499,
       "outId": "g-a-b0",
       "selfHash": "b4ed0d946146bf29",
       "sourceId": "D1Debate.dc.html:1/1/9/2/1",
@@ -31140,7 +31132,7 @@
       "contentHash": "8277608733c30f5c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 498,
+      "line": 500,
       "outId": "g-a-b1",
       "selfHash": "c8c4d6c9e85f3994",
       "sourceId": "D1Debate.dc.html:1/1/9/2/2",
@@ -31165,7 +31157,7 @@
       "contentHash": "70bb4bfbde69a22f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 499,
+      "line": 501,
       "outId": "g-a-b2",
       "selfHash": "16bbfd5bb8e92ddf",
       "sourceId": "D1Debate.dc.html:1/1/9/2/3",
@@ -31189,7 +31181,7 @@
       "contentHash": "86a3d4469e70daf1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 500,
+      "line": 502,
       "outId": "g-a-s1",
       "selfHash": "9003f955f2cd5267",
       "sourceId": "D1Debate.dc.html:1/1/9/2/4",
@@ -31213,7 +31205,7 @@
       "contentHash": "379980c52314a97c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 501,
+      "line": 503,
       "outId": "g-a-s2",
       "selfHash": "48893d19542c7cab",
       "sourceId": "D1Debate.dc.html:1/1/9/2/5",
@@ -31237,7 +31229,7 @@
       "contentHash": "6f59584fd663229f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 502,
+      "line": 504,
       "outId": "g-a-s3",
       "selfHash": "59c73d3c8f1fe816",
       "sourceId": "D1Debate.dc.html:1/1/9/2/6",
@@ -31264,7 +31256,7 @@
       "contentHash": "811e90f11e3cdb42",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 495,
+      "line": 497,
       "outId": "g-a",
       "selfHash": "13c5dc8ad99f3ebe",
       "sourceId": "D1Debate.dc.html:1/1/9/2",
@@ -31288,7 +31280,7 @@
       "contentHash": "8a764013c27eb3b0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 476,
+      "line": 478,
       "outId": "psych",
       "selfHash": "a3b1a211ee8bc29e",
       "sourceId": "D1Debate.dc.html:1/1/9",
@@ -31314,7 +31306,7 @@
       "contentHash": "ac4d6bf06b083a2e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 508,
+      "line": 510,
       "outId": "ochain-title",
       "selfHash": "414432e6f3a17ac8",
       "sourceId": "D1Debate.dc.html:1/1/10/0",
@@ -31343,7 +31335,7 @@
       "contentHash": "4fa1b94e39ee26ed",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 509,
+      "line": 511,
       "outId": "ochain-hint",
       "selfHash": "a9120014ed33bca7",
       "sourceId": "D1Debate.dc.html:1/1/10/1",
@@ -31369,7 +31361,7 @@
       "contentHash": "d696b3598cfb95ec",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 511,
+      "line": 513,
       "outId": "ochain-empty",
       "selfHash": "ba0ce5e9cb79b67e",
       "sourceId": "D1Debate.dc.html:1/1/10/2",
@@ -31395,7 +31387,7 @@
       "contentHash": "3ca91fdc912d819e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 518,
+      "line": 520,
       "outId": "oc-iss",
       "selfHash": "22e9e19454ac85f2",
       "sourceId": "D1Debate.dc.html:1/1/10/3/0/0",
@@ -31421,7 +31413,7 @@
       "contentHash": "ef540d9647752932",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 519,
+      "line": 521,
       "outId": "oc-t",
       "selfHash": "d170c8cd8e221483",
       "sourceId": "D1Debate.dc.html:1/1/10/3/0/1",
@@ -31446,7 +31438,7 @@
       "contentHash": "59c8496433544a3b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 516,
+      "line": 518,
       "outId": "oc",
       "selfHash": "7652632f7f0e40d2",
       "sourceId": "D1Debate.dc.html:1/1/10/3/0",
@@ -31473,7 +31465,7 @@
       "contentHash": "be6dd845c917a837",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 513,
+      "line": 515,
       "outId": "ochain",
       "selfHash": "a264bd941b2edec1",
       "sourceId": "D1Debate.dc.html:1/1/10/3",
@@ -31497,7 +31489,7 @@
       "contentHash": "3350ca8d3892ce12",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 507,
+      "line": 509,
       "outId": "ochain-box",
       "selfHash": "bfb6bd576c12ce9f",
       "sourceId": "D1Debate.dc.html:1/1/10",
@@ -31522,7 +31514,7 @@
       "contentHash": "e5b7f88966606147",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 526,
+      "line": 528,
       "outId": "pk-ev-k",
       "selfHash": "e624ad1f8010c1ce",
       "sourceId": "D1Debate.dc.html:1/1/11/0",
@@ -31548,7 +31540,7 @@
       "contentHash": "4f30e7a78ddf2aac",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 531,
+      "line": 533,
       "outId": "evc-t",
       "selfHash": "f7e04bab5d3d1f5b",
       "sourceId": "D1Debate.dc.html:1/1/11/1/0/0/0",
@@ -31573,7 +31565,7 @@
       "contentHash": "9a1982069c7b41c6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 529,
+      "line": 531,
       "outId": "evc",
       "selfHash": "3e6219155870590c",
       "sourceId": "D1Debate.dc.html:1/1/11/1/0/0",
@@ -31596,7 +31588,7 @@
       "contentHash": "aea4622dd9e8553b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 528,
+      "line": 530,
       "outId": "evs",
       "selfHash": "69bd3fad878be97d",
       "sourceId": "D1Debate.dc.html:1/1/11/1/0",
@@ -31619,7 +31611,7 @@
       "contentHash": "d9af4f63d49226b6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 527,
+      "line": 529,
       "outId": "pk-ev-scroll",
       "selfHash": "f78a9ae2f1e88dd6",
       "sourceId": "D1Debate.dc.html:1/1/11/1",
@@ -31644,7 +31636,7 @@
       "contentHash": "d38c05acc7c9639a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 535,
+      "line": 537,
       "outId": "pk-cl-k",
       "selfHash": "ec376175ce88f5b9",
       "sourceId": "D1Debate.dc.html:1/1/11/2",
@@ -31670,7 +31662,7 @@
       "contentHash": "cdf0c47c9ba7542e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 541,
+      "line": 543,
       "outId": "clm-kind",
       "selfHash": "5070221d6a7e4d69",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/0",
@@ -31696,7 +31688,7 @@
       "contentHash": "f63a97d8b16460dd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 542,
+      "line": 544,
       "outId": "clm-t",
       "selfHash": "08f22fcd4af673aa",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/1",
@@ -31719,7 +31711,7 @@
       "contentHash": "07b6d907692656f0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 544,
+      "line": 546,
       "outId": "clm-iss",
       "selfHash": "c76bb7089ec16798",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2/0",
@@ -31739,7 +31731,7 @@
       "contentHash": "5bae6c37681cbddb",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 545,
+      "line": 547,
       "outId": "clm-crack",
       "selfHash": "cef86666f5a94ba4",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2/1",
@@ -31758,7 +31750,7 @@
       "contentHash": "72af6e8b520b988e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 546,
+      "line": 548,
       "outId": "clm-stand",
       "selfHash": "a244e3bedbb27d66",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2/2",
@@ -31777,7 +31769,7 @@
       "contentHash": "864e4f0f4f029c28",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 547,
+      "line": 549,
       "outId": "clm-note",
       "selfHash": "439e015c4d68dab6",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2/3",
@@ -31796,7 +31788,7 @@
       "contentHash": "a8207d715eb42e73",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 548,
+      "line": 550,
       "outId": "clm-extra",
       "selfHash": "fdd19e48d3adae2c",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2/4",
@@ -31822,7 +31814,7 @@
       "contentHash": "7e6ecdce439f0acd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 543,
+      "line": 545,
       "outId": "clm-tags",
       "selfHash": "0b5ab6d8320a852d",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0/2",
@@ -31851,7 +31843,7 @@
       "contentHash": "25be08accff797cf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 538,
+      "line": 540,
       "outId": "clm",
       "selfHash": "16a04595d1975366",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0/0",
@@ -31874,7 +31866,7 @@
       "contentHash": "efc7ab2e54594b64",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 537,
+      "line": 539,
       "outId": "cls",
       "selfHash": "9c7812e6b820fc55",
       "sourceId": "D1Debate.dc.html:1/1/11/3/0",
@@ -31897,7 +31889,7 @@
       "contentHash": "0a2bf7a81f68b514",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 536,
+      "line": 538,
       "outId": "pk-cl-scroll",
       "selfHash": "2ae1ed19a12930b9",
       "sourceId": "D1Debate.dc.html:1/1/11/3",
@@ -31922,7 +31914,7 @@
       "contentHash": "501dc118744dc482",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 525,
+      "line": 527,
       "outId": "picker",
       "selfHash": "8339bb4b1246d058",
       "sourceId": "D1Debate.dc.html:1/1/11",
@@ -31948,7 +31940,7 @@
       "contentHash": "2c10943069e54e8f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 560,
+      "line": 562,
       "outId": "hint-who",
       "selfHash": "fa1248bde99dbb5d",
       "sourceId": "D1Debate.dc.html:1/1/12/0/0",
@@ -31974,7 +31966,7 @@
       "contentHash": "13985c071032c923",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 561,
+      "line": 563,
       "outId": "hint-text",
       "selfHash": "c5fba2a4e2207cc4",
       "sourceId": "D1Debate.dc.html:1/1/12/0/1",
@@ -31999,7 +31991,7 @@
       "contentHash": "a5b736da019e923d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 558,
+      "line": 560,
       "outId": "hint-box",
       "selfHash": "253f6add8c124d9e",
       "sourceId": "D1Debate.dc.html:1/1/12/0",
@@ -32025,7 +32017,7 @@
       "contentHash": "906a7f60ed21c987",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 565,
+      "line": 567,
       "outId": "hint2-who",
       "selfHash": "e9c3c84dbf6dfe11",
       "sourceId": "D1Debate.dc.html:1/1/12/1/0",
@@ -32051,7 +32043,7 @@
       "contentHash": "840e3382442c906e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 566,
+      "line": 568,
       "outId": "hint2-text",
       "selfHash": "d373bc10760459c2",
       "sourceId": "D1Debate.dc.html:1/1/12/1/1",
@@ -32076,7 +32068,7 @@
       "contentHash": "95f04e8bc8c6bee6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 563,
+      "line": 565,
       "outId": "hint2-box",
       "selfHash": "69a9e0e5a1d14a1f",
       "sourceId": "D1Debate.dc.html:1/1/12/1",
@@ -32101,7 +32093,7 @@
       "contentHash": "f935f2f3348b5bc3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 557,
+      "line": 559,
       "outId": "hint-wrap",
       "selfHash": "1654e8d03065873f",
       "sourceId": "D1Debate.dc.html:1/1/12",
@@ -32128,7 +32120,7 @@
       "contentHash": "914069e29e7807d9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 572,
+      "line": 574,
       "outId": "tell-head",
       "selfHash": "1e5bb18d4465d8a4",
       "sourceId": "D1Debate.dc.html:1/1/13/0",
@@ -32154,7 +32146,7 @@
       "contentHash": "2f0bf8a8b74a7cf1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 574,
+      "line": 576,
       "outId": "tell-last-t",
       "selfHash": "a273f75ca6297fc2",
       "sourceId": "D1Debate.dc.html:1/1/13/1/0",
@@ -32179,7 +32171,7 @@
       "contentHash": "cd36979976f78e3d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 573,
+      "line": 575,
       "outId": "tell-last",
       "selfHash": "312be5c81ce329a5",
       "sourceId": "D1Debate.dc.html:1/1/13/1",
@@ -32205,7 +32197,7 @@
       "contentHash": "f2d91cbb6cf86b78",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 577,
+      "line": 579,
       "outId": "tell-hes",
       "selfHash": "f3636587eaa6768c",
       "sourceId": "D1Debate.dc.html:1/1/13/2/0",
@@ -32231,7 +32223,7 @@
       "contentHash": "85641a1cc3d14cde",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 578,
+      "line": 580,
       "outId": "tell-card",
       "selfHash": "ba36a8d0bcba1447",
       "sourceId": "D1Debate.dc.html:1/1/13/2/1",
@@ -32256,7 +32248,7 @@
       "contentHash": "7de091b4845416ea",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 576,
+      "line": 578,
       "outId": "tell-bubble",
       "selfHash": "41e652d19fd57942",
       "sourceId": "D1Debate.dc.html:1/1/13/2",
@@ -32282,7 +32274,7 @@
       "contentHash": "6f714a97994756e7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 580,
+      "line": 582,
       "outId": "clar-c",
       "selfHash": "595532ba243f7fd8",
       "sourceId": "D1Debate.dc.html:1/1/13/3",
@@ -32308,7 +32300,7 @@
       "contentHash": "bd1b3d5d9bb94970",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 581,
+      "line": 583,
       "outId": "clar-v",
       "selfHash": "a86bf4353321ad0d",
       "sourceId": "D1Debate.dc.html:1/1/13/4",
@@ -32333,7 +32325,7 @@
       "contentHash": "9dccee3f6fa48956",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 585,
+      "line": 587,
       "outId": "cand-a-0",
       "selfHash": "76f48866f3891331",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/0",
@@ -32358,7 +32350,7 @@
       "contentHash": "1c198bc4292e400a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 586,
+      "line": 588,
       "outId": "cand-a-1",
       "selfHash": "9c444cbbf20b5740",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/1",
@@ -32383,7 +32375,7 @@
       "contentHash": "5d9a9b798a7ba15f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 587,
+      "line": 589,
       "outId": "cand-a-2",
       "selfHash": "c45d4305d3eef7bd",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/2",
@@ -32408,7 +32400,7 @@
       "contentHash": "e9303375a942d15e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 588,
+      "line": 590,
       "outId": "cand-a-3",
       "selfHash": "04740c4e27c7684c",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/3",
@@ -32433,7 +32425,7 @@
       "contentHash": "9ad0fbc40a997b29",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 589,
+      "line": 591,
       "outId": "cand-a-4",
       "selfHash": "c04c88180708c0c6",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/4",
@@ -32458,7 +32450,7 @@
       "contentHash": "ff4fcf410e310749",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 590,
+      "line": 592,
       "outId": "cand-a-lk",
       "selfHash": "77cd6fc2dea9d00c",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0/5",
@@ -32487,7 +32479,7 @@
       "contentHash": "2b2618506ede83d0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 583,
+      "line": 585,
       "outId": "cand-a",
       "selfHash": "a3506557cf3e75ad",
       "sourceId": "D1Debate.dc.html:1/1/13/5/0",
@@ -32511,7 +32503,7 @@
       "contentHash": "3e316a97906522cf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 592,
+      "line": 594,
       "outId": "cand-sep",
       "selfHash": "a74acd2629f504c3",
       "sourceId": "D1Debate.dc.html:1/1/13/5/1",
@@ -32536,7 +32528,7 @@
       "contentHash": "9c0a1b73fa8c0f66",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 595,
+      "line": 597,
       "outId": "cand-b-0",
       "selfHash": "7b07ead7a51c3cd0",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/0",
@@ -32561,7 +32553,7 @@
       "contentHash": "07ee6f7425829d3a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 596,
+      "line": 598,
       "outId": "cand-b-1",
       "selfHash": "299a41a8e228113b",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/1",
@@ -32586,7 +32578,7 @@
       "contentHash": "12c6f4604d8a40d1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 597,
+      "line": 599,
       "outId": "cand-b-2",
       "selfHash": "e064946f8c2c191e",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/2",
@@ -32611,7 +32603,7 @@
       "contentHash": "3a41d7b63110f15c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 598,
+      "line": 600,
       "outId": "cand-b-3",
       "selfHash": "b5bf3168f37890f7",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/3",
@@ -32636,7 +32628,7 @@
       "contentHash": "b98b25ca98732915",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 599,
+      "line": 601,
       "outId": "cand-b-4",
       "selfHash": "eb217eb1b23eb599",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/4",
@@ -32661,7 +32653,7 @@
       "contentHash": "eda662916bae2a99",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 600,
+      "line": 602,
       "outId": "cand-b-lk",
       "selfHash": "a62748d5a09fe075",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2/5",
@@ -32691,7 +32683,7 @@
       "contentHash": "c130dcc366e33c6e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 593,
+      "line": 595,
       "outId": "cand-b",
       "selfHash": "2d853c4373453143",
       "sourceId": "D1Debate.dc.html:1/1/13/5/2",
@@ -32716,7 +32708,7 @@
       "contentHash": "e1b59faf2cf7a2d4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 582,
+      "line": 584,
       "outId": "tell-cands",
       "selfHash": "d86db7c77c888cf1",
       "sourceId": "D1Debate.dc.html:1/1/13/5",
@@ -32743,7 +32735,7 @@
       "contentHash": "eac908971fef58af",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 603,
+      "line": 605,
       "outId": "tell-pos",
       "selfHash": "bf3a9437fa80f64d",
       "sourceId": "D1Debate.dc.html:1/1/13/6",
@@ -32770,7 +32762,7 @@
       "contentHash": "a90797564703b408",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 604,
+      "line": 606,
       "outId": "tell-gesture",
       "selfHash": "496626454f3a9604",
       "sourceId": "D1Debate.dc.html:1/1/13/7",
@@ -32797,7 +32789,7 @@
       "contentHash": "90aa0d1b87f5c5b5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 605,
+      "line": 607,
       "outId": "tell-dying",
       "selfHash": "110a3801a046fa1b",
       "sourceId": "D1Debate.dc.html:1/1/13/8",
@@ -32822,7 +32814,7 @@
       "contentHash": "9c3078b5fcaaf5fd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 571,
+      "line": 573,
       "outId": "tell",
       "selfHash": "7351f8431138d7d7",
       "sourceId": "D1Debate.dc.html:1/1/13",
@@ -32847,7 +32839,7 @@
       "contentHash": "afb5011a41c9a68d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 610,
+      "line": 612,
       "outId": "me-cred-l",
       "selfHash": "aadab855bf712478",
       "sourceId": "D1Debate.dc.html:1/1/14/0",
@@ -32873,7 +32865,7 @@
       "contentHash": "227d653b5d5c93b0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 612,
+      "line": 614,
       "outId": "me-fill",
       "selfHash": "7d7852866d0b57e3",
       "sourceId": "D1Debate.dc.html:1/1/14/1/0",
@@ -32897,7 +32889,7 @@
       "contentHash": "5e47057b32647339",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 611,
+      "line": 613,
       "outId": "me-track",
       "selfHash": "bfe82ca5b4c3a814",
       "sourceId": "D1Debate.dc.html:1/1/14/1",
@@ -32924,7 +32916,7 @@
       "contentHash": "f52c108e0a9fb4c5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 614,
+      "line": 616,
       "outId": "me-cred-n",
       "selfHash": "5051b3873673bb7c",
       "sourceId": "D1Debate.dc.html:1/1/14/2",
@@ -32951,7 +32943,7 @@
       "contentHash": "f748e8bd4d2d70fd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 615,
+      "line": 617,
       "outId": "me-combo",
       "selfHash": "0b763b7995edf34f",
       "sourceId": "D1Debate.dc.html:1/1/14/3",
@@ -32976,7 +32968,7 @@
       "contentHash": "6f8afb50d645e39e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 617,
+      "line": 619,
       "outId": "me-hk-n",
       "selfHash": "fab9ca8a66d0dbfd",
       "sourceId": "D1Debate.dc.html:1/1/14/4/0",
@@ -33003,7 +32995,7 @@
       "contentHash": "a144e080566db250",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 616,
+      "line": 618,
       "outId": "me-hk",
       "selfHash": "d3500edf8352a7e6",
       "sourceId": "D1Debate.dc.html:1/1/14/4",
@@ -33029,7 +33021,7 @@
       "contentHash": "8072c3a22f1be1c4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 619,
+      "line": 621,
       "outId": "me-shisshu",
       "selfHash": "189415fe83aaef6d",
       "sourceId": "D1Debate.dc.html:1/1/14/5",
@@ -33053,7 +33045,7 @@
       "contentHash": "fc426fa528fac1d5",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 609,
+      "line": 611,
       "outId": "me-cred",
       "selfHash": "d2bd0abdbaf86816",
       "sourceId": "D1Debate.dc.html:1/1/14",
@@ -33078,7 +33070,7 @@
       "contentHash": "b6b1606afa85a1ca",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 623,
+      "line": 625,
       "outId": "float-me",
       "selfHash": "6e22a7b660fb627a",
       "sourceId": "D1Debate.dc.html:1/1/15/0",
@@ -33102,7 +33094,7 @@
       "contentHash": "b3c3d14718f51b8a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 622,
+      "line": 624,
       "outId": "hud-fm",
       "selfHash": "f37f7bcb08039193",
       "sourceId": "D1Debate.dc.html:1/1/15",
@@ -33127,7 +33119,7 @@
       "contentHash": "28c5398de7f50ac8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 630,
+      "line": 632,
       "outId": "pchain-title",
       "selfHash": "b5adefc84294b77f",
       "sourceId": "D1Debate.dc.html:1/1/16/0",
@@ -33154,7 +33146,7 @@
       "contentHash": "c12009c01aae76c2",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 632,
+      "line": 634,
       "outId": "ronpa-ready-t",
       "selfHash": "7b4c06a16457afb4",
       "sourceId": "D1Debate.dc.html:1/1/16/1/0",
@@ -33179,7 +33171,7 @@
       "contentHash": "1bd90818e36fc4bd",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 631,
+      "line": 633,
       "outId": "ronpa-ready",
       "selfHash": "8a52d18c52389322",
       "sourceId": "D1Debate.dc.html:1/1/16/1",
@@ -33206,7 +33198,7 @@
       "contentHash": "9f2f63d8580aa742",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 634,
+      "line": 636,
       "outId": "ronpa-t",
       "selfHash": "1107666ab55ad92a",
       "sourceId": "D1Debate.dc.html:1/1/16/2",
@@ -33232,7 +33224,7 @@
       "contentHash": "ae4da180c0bd0f43",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 635,
+      "line": 637,
       "outId": "pchain-empty",
       "selfHash": "23427f6cc757ff8a",
       "sourceId": "D1Debate.dc.html:1/1/16/3",
@@ -33258,7 +33250,7 @@
       "contentHash": "79deeedfd249277e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 639,
+      "line": 641,
       "outId": "pc-iss",
       "selfHash": "91d2eaa13058e1af",
       "sourceId": "D1Debate.dc.html:1/1/16/4/0/0",
@@ -33283,7 +33275,7 @@
       "contentHash": "116ac3578b5421c8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 640,
+      "line": 642,
       "outId": "pc-crack",
       "selfHash": "cc7785309bcc45ab",
       "sourceId": "D1Debate.dc.html:1/1/16/4/0/1",
@@ -33309,7 +33301,7 @@
       "contentHash": "f6df8e65ef031f1c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 643,
+      "line": 645,
       "outId": "pc-t",
       "selfHash": "8c898b05da0301de",
       "sourceId": "D1Debate.dc.html:1/1/16/4/0/2",
@@ -33333,7 +33325,7 @@
       "contentHash": "81332c1c598a11cb",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 638,
+      "line": 640,
       "outId": "pc",
       "selfHash": "dc3290162d587d97",
       "sourceId": "D1Debate.dc.html:1/1/16/4/0",
@@ -33360,7 +33352,7 @@
       "contentHash": "222d99b9452e9233",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 637,
+      "line": 639,
       "outId": "pchain",
       "selfHash": "941bf6557e5e928a",
       "sourceId": "D1Debate.dc.html:1/1/16/4",
@@ -33384,7 +33376,7 @@
       "contentHash": "32660777257eb154",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 629,
+      "line": 631,
       "outId": "pchain-box",
       "selfHash": "7e282369b2bfcab4",
       "sourceId": "D1Debate.dc.html:1/1/16",
@@ -33408,7 +33400,7 @@
       "contentHash": "62db93fd3dfbf4d6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 650,
+      "line": 652,
       "outId": "sum-claim",
       "selfHash": "5a8ee620f7dd21a4",
       "sourceId": "D1Debate.dc.html:1/1/17/0",
@@ -33432,7 +33424,7 @@
       "contentHash": "7d639c901c42879d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 651,
+      "line": 653,
       "outId": "sum-arrow",
       "selfHash": "b1a4d60d665bfd23",
       "sourceId": "D1Debate.dc.html:1/1/17/1",
@@ -33456,7 +33448,7 @@
       "contentHash": "2c2784a7227ce72b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 652,
+      "line": 654,
       "outId": "sum-target",
       "selfHash": "d7ddbefaf76821b7",
       "sourceId": "D1Debate.dc.html:1/1/17/2",
@@ -33479,7 +33471,7 @@
       "contentHash": "0d7a45bb418cce46",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 653,
+      "line": 655,
       "outId": "sum-pv",
       "selfHash": "40e44bd2a489910b",
       "sourceId": "D1Debate.dc.html:1/1/17/3",
@@ -33504,7 +33496,7 @@
       "contentHash": "ebde9b1eb6cc0c9f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 654,
+      "line": 656,
       "outId": "sum-cc",
       "selfHash": "e17feca8fad1dd4f",
       "sourceId": "D1Debate.dc.html:1/1/17/4",
@@ -33529,7 +33521,7 @@
       "contentHash": "6f73a4372f212c67",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 655,
+      "line": 657,
       "outId": "sum-armed",
       "selfHash": "4f2e9bf60224c421",
       "sourceId": "D1Debate.dc.html:1/1/17/5",
@@ -33560,7 +33552,7 @@
       "contentHash": "fa66f191635b5b62",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 649,
+      "line": 651,
       "outId": "confirm",
       "selfHash": "2b46d582d216cd5a",
       "sourceId": "D1Debate.dc.html:1/1/17",
@@ -33587,7 +33579,7 @@
       "contentHash": "ea71d660312f635e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 659,
+      "line": 661,
       "outId": "desc-line",
       "selfHash": "937f4f46fb8cf762",
       "sourceId": "D1Debate.dc.html:1/1/18",
@@ -33612,7 +33604,7 @@
       "contentHash": "53c0f094dce47630",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 668,
+      "line": 670,
       "outId": "act-1-k",
       "selfHash": "cea8fee9a9cf550b",
       "sourceId": "D1Debate.dc.html:1/1/19/0/0/0",
@@ -33637,7 +33629,7 @@
       "contentHash": "3348864b5cda2193",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 669,
+      "line": 671,
       "outId": "act-1-t",
       "selfHash": "816c9fcbfd04e3f8",
       "sourceId": "D1Debate.dc.html:1/1/19/0/0/1",
@@ -33663,7 +33655,7 @@
       "contentHash": "79fb9461713a036f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 666,
+      "line": 668,
       "outId": "act-1",
       "selfHash": "f4f5a4197a7d1a87",
       "sourceId": "D1Debate.dc.html:1/1/19/0/0",
@@ -33688,7 +33680,7 @@
       "contentHash": "9a925c226199f2fb",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 671,
+      "line": 673,
       "outId": "grp-rebut",
       "selfHash": "5fa092ceb4da4db4",
       "sourceId": "D1Debate.dc.html:1/1/19/0/1",
@@ -33713,7 +33705,7 @@
       "contentHash": "f4b2dac4e06841b6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 674,
+      "line": 676,
       "outId": "act-2-k",
       "selfHash": "3ec9b5a5f5b82cd0",
       "sourceId": "D1Debate.dc.html:1/1/19/0/2/0",
@@ -33738,7 +33730,7 @@
       "contentHash": "ad1663036efd7c4d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 675,
+      "line": 677,
       "outId": "act-2-t",
       "selfHash": "3bfe89df247e089b",
       "sourceId": "D1Debate.dc.html:1/1/19/0/2/1",
@@ -33766,7 +33758,7 @@
       "contentHash": "340a439396b5a769",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 672,
+      "line": 674,
       "outId": "act-2",
       "selfHash": "1c1c5ef2bb38c5aa",
       "sourceId": "D1Debate.dc.html:1/1/19/0/2",
@@ -33791,7 +33783,7 @@
       "contentHash": "7e283d508be39179",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 679,
+      "line": 681,
       "outId": "act-3-k",
       "selfHash": "23b745e2caa9d950",
       "sourceId": "D1Debate.dc.html:1/1/19/0/3/0",
@@ -33816,7 +33808,7 @@
       "contentHash": "3620c1252aad95b0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 680,
+      "line": 682,
       "outId": "act-3-t",
       "selfHash": "ef95ee2ccbc24b96",
       "sourceId": "D1Debate.dc.html:1/1/19/0/3/1",
@@ -33845,7 +33837,7 @@
       "contentHash": "79693f9124a1e9ac",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 677,
+      "line": 679,
       "outId": "act-3",
       "selfHash": "dfa1948c9ba45970",
       "sourceId": "D1Debate.dc.html:1/1/19/0/3",
@@ -33870,7 +33862,7 @@
       "contentHash": "10e6c24c8b72e493",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 684,
+      "line": 686,
       "outId": "act-4-k",
       "selfHash": "ee5df605bd96140b",
       "sourceId": "D1Debate.dc.html:1/1/19/0/4/0",
@@ -33895,7 +33887,7 @@
       "contentHash": "84109c8f117fe766",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 685,
+      "line": 687,
       "outId": "act-4-t",
       "selfHash": "6b0359c31ba4ca8d",
       "sourceId": "D1Debate.dc.html:1/1/19/0/4/1",
@@ -33923,7 +33915,7 @@
       "contentHash": "19e4a00977d5e301",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 682,
+      "line": 684,
       "outId": "act-4",
       "selfHash": "4e007a7689b7b871",
       "sourceId": "D1Debate.dc.html:1/1/19/0/4",
@@ -33948,7 +33940,7 @@
       "contentHash": "72fec448f1599a59",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 689,
+      "line": 691,
       "outId": "guard-t",
       "selfHash": "7aef2240aeba4e89",
       "sourceId": "D1Debate.dc.html:1/1/19/0/5/0",
@@ -33973,7 +33965,7 @@
       "contentHash": "c96996ea3072f0b1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 690,
+      "line": 692,
       "outId": "guard-lamp",
       "selfHash": "5b84e4f51928d3b4",
       "sourceId": "D1Debate.dc.html:1/1/19/0/5/1",
@@ -33999,7 +33991,7 @@
       "contentHash": "583095e148fc508f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 691,
+      "line": 693,
       "outId": "guard-n",
       "selfHash": "77768cb1c4e9e9a9",
       "sourceId": "D1Debate.dc.html:1/1/19/0/5/2",
@@ -34028,7 +34020,7 @@
       "contentHash": "ca042479f5e09756",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 687,
+      "line": 689,
       "outId": "btn-guard",
       "selfHash": "82de5e1aedb03498",
       "sourceId": "D1Debate.dc.html:1/1/19/0/5",
@@ -34052,7 +34044,7 @@
       "contentHash": "ef5f7cd3e7aa196d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 665,
+      "line": 667,
       "outId": "acts-0",
       "selfHash": "a01874c94b85e686",
       "sourceId": "D1Debate.dc.html:1/1/19/0",
@@ -34077,7 +34069,7 @@
       "contentHash": "9a46886abc0cb2a6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 695,
+      "line": 697,
       "outId": "eg-head",
       "selfHash": "db1a1226bd90a2f6",
       "sourceId": "D1Debate.dc.html:1/1/19/1/0",
@@ -34102,7 +34094,7 @@
       "contentHash": "0c78e7660ccae3f2",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 696,
+      "line": 698,
       "outId": "eg-prompt",
       "selfHash": "4cbb4a34ecd35712",
       "sourceId": "D1Debate.dc.html:1/1/19/1/1",
@@ -34127,7 +34119,7 @@
       "contentHash": "14f515cd809bfebf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 699,
+      "line": 701,
       "outId": "act-5-t",
       "selfHash": "d1dbcd9fea911ea4",
       "sourceId": "D1Debate.dc.html:1/1/19/1/2/0",
@@ -34153,7 +34145,7 @@
       "contentHash": "a92f7263c878b7f7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 697,
+      "line": 699,
       "outId": "act-5",
       "selfHash": "30501c39e1abd94c",
       "sourceId": "D1Debate.dc.html:1/1/19/1/2",
@@ -34178,7 +34170,7 @@
       "contentHash": "cd01885aa49f2f52",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 703,
+      "line": 705,
       "outId": "act-6-t",
       "selfHash": "943c00c2a0a773d2",
       "sourceId": "D1Debate.dc.html:1/1/19/1/3/0",
@@ -34204,7 +34196,7 @@
       "contentHash": "55b1d83d1e29b2a3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 701,
+      "line": 703,
       "outId": "act-6",
       "selfHash": "ff0933972ceafcf8",
       "sourceId": "D1Debate.dc.html:1/1/19/1/3",
@@ -34228,7 +34220,7 @@
       "contentHash": "e0fc63c752b5e983",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 694,
+      "line": 696,
       "outId": "acts-1",
       "selfHash": "8804f089754111b4",
       "sourceId": "D1Debate.dc.html:1/1/19/1",
@@ -34253,7 +34245,7 @@
       "contentHash": "5837e76157f430d4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 707,
+      "line": 709,
       "outId": "ls-prompt",
       "selfHash": "ae2258c903dda1dc",
       "sourceId": "D1Debate.dc.html:1/1/19/2/0",
@@ -34278,7 +34270,7 @@
       "contentHash": "7e120e6a2c5beef3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 710,
+      "line": 712,
       "outId": "act-7-t",
       "selfHash": "c6f406dd2d3a254d",
       "sourceId": "D1Debate.dc.html:1/1/19/2/1/0",
@@ -34304,7 +34296,7 @@
       "contentHash": "7045a83331927ac6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 708,
+      "line": 710,
       "outId": "act-7",
       "selfHash": "e127b4f789de2cf2",
       "sourceId": "D1Debate.dc.html:1/1/19/2/1",
@@ -34329,7 +34321,7 @@
       "contentHash": "55fbb987284a9e9f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 714,
+      "line": 716,
       "outId": "act-6b-t",
       "selfHash": "c950b8f49d961c87",
       "sourceId": "D1Debate.dc.html:1/1/19/2/2/0",
@@ -34355,7 +34347,7 @@
       "contentHash": "4b06f84e130861e4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 712,
+      "line": 714,
       "outId": "act-6b",
       "selfHash": "fc74328d0fea02d0",
       "sourceId": "D1Debate.dc.html:1/1/19/2/2",
@@ -34379,7 +34371,7 @@
       "contentHash": "2730884071b4d329",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 706,
+      "line": 708,
       "outId": "acts-2",
       "selfHash": "bca1160c9fd3ab72",
       "sourceId": "D1Debate.dc.html:1/1/19/2",
@@ -34404,7 +34396,7 @@
       "contentHash": "a3fcdb3ece89a628",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 664,
+      "line": 666,
       "outId": "acts",
       "selfHash": "1550d1b0919734b7",
       "sourceId": "D1Debate.dc.html:1/1/19",
@@ -34429,7 +34421,7 @@
       "contentHash": "eaede6365610a4cf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 720,
+      "line": 722,
       "outId": "btn-lock-t",
       "selfHash": "e3f0d486ea3685d6",
       "sourceId": "D1Debate.dc.html:1/1/20/0",
@@ -34456,7 +34448,7 @@
       "contentHash": "152ab120ca01e1da",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 718,
+      "line": 720,
       "outId": "btn-lock",
       "selfHash": "dc48d69f6539e62d",
       "sourceId": "D1Debate.dc.html:1/1/20",
@@ -34481,7 +34473,7 @@
       "contentHash": "bb458ccb29279dd3",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 724,
+      "line": 726,
       "outId": "hit",
       "selfHash": "3acc6c0887e12521",
       "sourceId": "D1Debate.dc.html:1/1/21",
@@ -34506,7 +34498,7 @@
       "contentHash": "f3d43e841db04ac1",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 730,
+      "line": 732,
       "outId": "rec-title",
       "selfHash": "ac6d351b0ec5f99f",
       "sourceId": "D1Debate.dc.html:1/1/22/0/0",
@@ -34531,7 +34523,7 @@
       "contentHash": "13efb6f7eb79f759",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 731,
+      "line": 733,
       "outId": "rec-desc",
       "selfHash": "35bce78553326dcd",
       "sourceId": "D1Debate.dc.html:1/1/22/0/1",
@@ -34557,7 +34549,7 @@
       "contentHash": "3fae1af76764fd33",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 732,
+      "line": 734,
       "outId": "rec-cracks",
       "selfHash": "bd93acbd54481679",
       "sourceId": "D1Debate.dc.html:1/1/22/0/2",
@@ -34582,7 +34574,7 @@
       "contentHash": "ae72635cd0eaaba9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 734,
+      "line": 736,
       "outId": "rec-close-t",
       "selfHash": "cbc42001182d2bbf",
       "sourceId": "D1Debate.dc.html:1/1/22/0/3/0",
@@ -34607,7 +34599,7 @@
       "contentHash": "2672affe4c2954d8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 733,
+      "line": 735,
       "outId": "rec-close",
       "selfHash": "1e54284506c94a29",
       "sourceId": "D1Debate.dc.html:1/1/22/0/3",
@@ -34631,7 +34623,7 @@
       "contentHash": "e99cbc775c351f6d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 736,
+      "line": 738,
       "outId": "rec-rule",
       "selfHash": "18fb64b13fba48a1",
       "sourceId": "D1Debate.dc.html:1/1/22/0/4",
@@ -34654,7 +34646,7 @@
       "contentHash": "97d1d0d7a5e619d0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 740,
+      "line": 742,
       "outId": "rec-n",
       "selfHash": "ae999427b5175d52",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/0",
@@ -34678,7 +34670,7 @@
       "contentHash": "7159261f520ec05e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 741,
+      "line": 743,
       "outId": "rec-t",
       "selfHash": "160082bd8e566b7e",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/1",
@@ -34701,7 +34693,7 @@
       "contentHash": "2240d95be3c2fc1b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 742,
+      "line": 744,
       "outId": "rec-use",
       "selfHash": "441255de19050991",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/2",
@@ -34723,7 +34715,7 @@
       "contentHash": "947f08e9d0390a3a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 743,
+      "line": 745,
       "outId": "rec-soph",
       "selfHash": "2a8c489bc43ce8fb",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/3",
@@ -34745,7 +34737,7 @@
       "contentHash": "5a7d66542fcecada",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 744,
+      "line": 746,
       "outId": "rec-crack",
       "selfHash": "6eb69242f034d6ac",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/4",
@@ -34767,7 +34759,7 @@
       "contentHash": "efdec068c212af49",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 745,
+      "line": 747,
       "outId": "rec-state",
       "selfHash": "25d4f1d6db71a843",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0/5",
@@ -34798,7 +34790,7 @@
       "contentHash": "e4c8fdc5612241ae",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 739,
+      "line": 741,
       "outId": "rec",
       "selfHash": "702545baad6a152b",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0/0",
@@ -34821,7 +34813,7 @@
       "contentHash": "58ba21184c96071b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 738,
+      "line": 740,
       "outId": "recs",
       "selfHash": "92b0555e896ac9f9",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5/0",
@@ -34844,7 +34836,7 @@
       "contentHash": "59e48f121de1464c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 737,
+      "line": 739,
       "outId": "rec-scroll",
       "selfHash": "de3947ee55989b18",
       "sourceId": "D1Debate.dc.html:1/1/22/0/5",
@@ -34869,7 +34861,7 @@
       "contentHash": "2278afe37b2f67f9",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 729,
+      "line": 731,
       "outId": "record-panel",
       "selfHash": "2e95815766560be4",
       "sourceId": "D1Debate.dc.html:1/1/22/0",
@@ -34893,7 +34885,7 @@
       "contentHash": "e9ea73360fc85250",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
-      "line": 728,
+      "line": 730,
       "outId": "record",
       "selfHash": "b5f98c072ea7f825",
       "sourceId": "D1Debate.dc.html:1/1/22",
@@ -34915,7 +34907,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "b8eae8c9e4276460",
+      "contentHash": "38232c5e2a6401cf",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 253,
@@ -34971,7 +34963,7 @@
           "width": "100vw"
         }
       },
-      "contentHash": "8c0860657ffae4f3",
+      "contentHash": "5196292ff62976c4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 243,
@@ -35250,7 +35242,7 @@
       "base": {
         "attrs": {
           "class": "fig",
-          "src": "../shared/img/sto-c-martha.png"
+          "src": "../shared/img/fig-martha.png"
         },
         "decls": {
           "height": "381px",
@@ -35259,18 +35251,16 @@
           "width": "254px"
         }
       },
-      "contentHash": "cc1a836ac2f21a5c",
-      "fidelity": "Medium",
+      "contentHash": "25f05693bd6ed33e",
+      "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 92,
       "outId": "fig-martha",
-      "selfHash": "7236b3a07f6ca79d",
+      "selfHash": "95619ed8f1cd370b",
       "sourceId": "D1Inv.dc.html:1/0/0/0/8/0",
       "sourceName": "fig-martha",
       "ui": "d1inv",
-      "warnings": [
-        "d1inv.xt:50: image asset \"../shared/img/fig-martha.png\" not found"
-      ]
+      "warnings": []
     },
     {
       "base": {
@@ -35285,7 +35275,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "6733bb0a67a3d046",
+      "contentHash": "0b4475a2861f89f3",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 91,
@@ -35355,7 +35345,7 @@
           "width": "100%"
         }
       },
-      "contentHash": "8e92555d0bf28743",
+      "contentHash": "7c2764d4f18a0578",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 75,
@@ -35380,7 +35370,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "0e12efe8f6aac729",
+      "contentHash": "990f0d802c209ab5",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 74,
@@ -35650,7 +35640,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "00e072a339e40b59",
+      "contentHash": "ab8f438beadc09d4",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 73,
@@ -36307,7 +36297,7 @@
           "width": "100vw"
         }
       },
-      "contentHash": "dd1c973959f37305",
+      "contentHash": "62cc61b323cdddf2",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
       "line": 66,
@@ -40335,6 +40325,340 @@
   },
   "rasterized": [],
   "reimport": [
+    {
+      "added": [],
+      "conflicts": 0,
+      "failureRatio": 0.0,
+      "fallback": "",
+      "missing": [],
+      "pairs": [
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "title",
+          "oldId": "title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "kicker",
+          "oldId": "kicker"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lang-toggle",
+          "oldId": "lang-toggle"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lang-label",
+          "oldId": "lang-label"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lang-switch",
+          "oldId": "lang-switch"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lang-zh",
+          "oldId": "lang-zh"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lang-en",
+          "oldId": "lang-en"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-top",
+          "oldId": "rule-top"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-dock",
+          "oldId": "mast-dock"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "masthead",
+          "oldId": "masthead"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "masthead-art",
+          "oldId": "masthead-art"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-tick",
+          "oldId": "mast-tick"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Stroke",
+          "oldId": "Stroke"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-mast-thick",
+          "oldId": "rule-mast-thick"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-mast-thin",
+          "oldId": "rule-mast-thin"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "paper-name",
+          "oldId": "paper-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-name",
+          "oldId": "rule-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lead",
+          "oldId": "lead"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lead-kicker",
+          "oldId": "lead-kicker"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lead-headline",
+          "oldId": "lead-headline"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lead-rule",
+          "oldId": "lead-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "lead-deck",
+          "oldId": "lead-deck"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-v2",
+          "oldId": "btn-v2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-v2-k",
+          "oldId": "btn-v2-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-v2-t",
+          "oldId": "btn-v2-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-v2-n",
+          "oldId": "btn-v2-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-v2-dev",
+          "oldId": "btn-v2-dev"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-stage-dev",
+          "oldId": "btn-stage-dev"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-column",
+          "oldId": "rule-column"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "contents",
+          "oldId": "contents"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "contents-heading",
+          "oldId": "contents-heading"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch1",
+          "oldId": "btn-ch1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch1-no",
+          "oldId": "btn-ch1-no"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch1-title",
+          "oldId": "btn-ch1-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch2",
+          "oldId": "btn-ch2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch2-no",
+          "oldId": "btn-ch2-no"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch2-title",
+          "oldId": "btn-ch2-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch3",
+          "oldId": "btn-ch3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch3-no",
+          "oldId": "btn-ch3-no"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-ch3-title",
+          "oldId": "btn-ch3-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "contents-foot",
+          "oldId": "contents-foot"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-settings",
+          "oldId": "btn-settings"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-quit",
+          "oldId": "btn-quit"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rule-foot",
+          "oldId": "rule-foot"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-card",
+          "oldId": "end-card"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-dock",
+          "oldId": "end-dock"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-mast",
+          "oldId": "end-mast"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-mast-art",
+          "oldId": "end-mast-art"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-rule-a",
+          "oldId": "end-rule-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-rule-b",
+          "oldId": "end-rule-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-text",
+          "oldId": "end-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-rule-c",
+          "oldId": "end-rule-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-rule-d",
+          "oldId": "end-rule-d"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "end-name",
+          "oldId": "end-name"
+        }
+      ],
+      "ui": "title"
+    },
     {
       "added": [],
       "conflicts": 0,
@@ -46113,6 +46437,364 @@
         {
           "by": "name",
           "confidence": 1.0,
+          "newId": "cutin",
+          "oldId": "cutin"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-grp",
+          "oldId": "big-grp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "veil",
+          "oldId": "veil"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "band",
+          "oldId": "band"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "band-r1",
+          "oldId": "band-r1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "band-r2",
+          "oldId": "band-r2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-art",
+          "oldId": "big-art"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-ronpa",
+          "oldId": "big-cut-ronpa"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-shaken",
+          "oldId": "big-cut-shaken"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-hachiku3",
+          "oldId": "big-cut-hachiku3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-konju",
+          "oldId": "big-cut-konju"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-shisshu",
+          "oldId": "big-cut-shisshu"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-brink",
+          "oldId": "big-cut-brink"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-reverse",
+          "oldId": "big-cut-reverse"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-double",
+          "oldId": "big-cut-double"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-cut-counter",
+          "oldId": "big-cut-counter"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "big-sub",
+          "oldId": "big-sub"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cutfx-speed",
+          "oldId": "cutfx-speed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cutfx-svg",
+          "oldId": "cutfx-svg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Rays",
+          "oldId": "Rays"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cutfx-flash",
+          "oldId": "cutfx-flash"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-grp",
+          "oldId": "card-grp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-veil",
+          "oldId": "card-veil"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-band",
+          "oldId": "card-band"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-no",
+          "oldId": "card-no"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-rule",
+          "oldId": "card-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "card-title",
+          "oldId": "card-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stamp-tr",
+          "oldId": "stamp-tr"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-parry",
+          "oldId": "st-stamp-parry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-parry-img",
+          "oldId": "st-stamp-parry-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-clash",
+          "oldId": "st-stamp-clash"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-clash-img",
+          "oldId": "st-stamp-clash-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-v2-tr",
+          "oldId": "st-v2-tr"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-seen",
+          "oldId": "st-stamp-seen"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-seen-img",
+          "oldId": "st-stamp-seen-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stamp-tr-sub",
+          "oldId": "stamp-tr-sub"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-parry",
+          "oldId": "sts-stamp-parry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-clash",
+          "oldId": "sts-stamp-clash"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-seen",
+          "oldId": "sts-stamp-seen"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stamp-bl",
+          "oldId": "stamp-bl"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-trap",
+          "oldId": "st-stamp-trap"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-trap-img",
+          "oldId": "st-stamp-trap-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-whiff",
+          "oldId": "st-stamp-whiff"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-whiff-img",
+          "oldId": "st-stamp-whiff-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-assist",
+          "oldId": "st-stamp-assist"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-assist-img",
+          "oldId": "st-stamp-assist-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-hachiku-lost",
+          "oldId": "st-stamp-hachiku-lost"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-hachiku-lost-img",
+          "oldId": "st-stamp-hachiku-lost-img"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-v2-bl",
+          "oldId": "st-v2-bl"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-stamp-hachiku",
+          "oldId": "st-stamp-hachiku"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-hk-seal",
+          "oldId": "st-hk-seal"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-hk-n",
+          "oldId": "st-hk-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stamp-bl-sub",
+          "oldId": "stamp-bl-sub"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-trap",
+          "oldId": "sts-stamp-trap"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-whiff",
+          "oldId": "sts-stamp-whiff"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-assist",
+          "oldId": "sts-stamp-assist"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-hachiku-lost",
+          "oldId": "sts-stamp-hachiku-lost"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sts-stamp-hachiku",
+          "oldId": "sts-stamp-hachiku"
+        }
+      ],
+      "ui": "cutin"
+    },
+    {
+      "added": [],
+      "conflicts": 0,
+      "failureRatio": 0.0,
+      "fallback": "",
+      "missing": [],
+      "pairs": [
+        {
+          "by": "name",
+          "confidence": 1.0,
           "newId": "result",
           "oldId": "result"
         },
@@ -48621,10 +49303,10 @@
   "totals": {
     "assets": 62,
     "dropped": 0,
-    "high": 1648,
+    "high": 1649,
     "inlineSvg": 61,
     "low": 0,
-    "medium": 1,
+    "medium": 0,
     "nodes": 1649,
     "rasterized": 0,
     "vectors": 0

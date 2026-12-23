@@ -385,36 +385,6 @@ assets:
     source: import:claude-design
     status: draft
     measured: { w: 631, h: 640, alpha: true }
-  - id: sto-c-ced-angry
-    type: image
-    file: shared/img/sto-c-ced-angry.png
-    source: import:claude-design
-    status: draft
-    measured: { w: 1024, h: 1536, alpha: true }
-  - id: sto-c-ced-cornered
-    type: image
-    file: shared/img/sto-c-ced-cornered.png
-    source: import:claude-design
-    status: draft
-    measured: { w: 1024, h: 1536, alpha: true }
-  - id: sto-c-ced-guilt
-    type: image
-    file: shared/img/sto-c-ced-guilt.png
-    source: import:claude-design
-    status: draft
-    measured: { w: 1024, h: 1536, alpha: true }
-  - id: sto-c-ced-uneasy
-    type: image
-    file: shared/img/sto-c-ced-uneasy.png
-    source: import:claude-design
-    status: draft
-    measured: { w: 1024, h: 1536, alpha: true }
-  - id: sto-c-martha
-    type: image
-    file: shared/img/sto-c-martha.png
-    source: import:claude-design
-    status: draft
-    measured: { w: 1024, h: 1536, alpha: true }
   - id: ui-cork
     type: image
     file: shared/img/ui-cork.jpg

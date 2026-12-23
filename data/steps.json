@@ -37,5 +37,5 @@
 {"id":"D01_08","chapter":101,"idx":8,"kind":"paper","sub":"","scene":"S09","arg":"D01_CLOSE"},
 {"id":"D01_09","chapter":101,"idx":9,"kind":"d1notes","sub":"","scene":"S10","arg":""},
 {"id":"D01_10","chapter":101,"idx":10,"kind":"d1end","sub":"","scene":"S11","arg":""},
-{"id":"STG_00","chapter":102,"idx":0,"kind":"d1show","sub":"","scene":"","arg":"act0_enter,act1_open,act1_04A,act1_cut_11,act1_win_cut,act2_card"}
+{"id":"STG_00","chapter":102,"idx":0,"kind":"d1show","sub":"","scene":"","arg":"entry_open,entry_reason_1,entry_answer_1,entry_reason_2,entry_answer_2,entry_reason_3,entry_answer_3,entry_win,method_open,method_land_W1A,method_land_05A,method_cut_06A,method_win"}
 ]

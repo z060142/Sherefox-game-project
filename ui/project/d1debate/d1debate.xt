@@ -106,6 +106,15 @@
     <div id="d1debate" tabindex="0" autofocus="" on:port(float_opp_seq)="play(float-opp)" on:port(float_me_seq)="play(float-me)" on:port(line_seq)="play(line-in)" on:port(shatter_seq)="play(shatter)" on:port(face)="play(face-in)" on:port(st_shake_seq)="play(st-shake)" on:port(st_speed_seq)="play(st-speed)" on:port(st_flash_seq)="play(st-flash)" on:port(st_l)="play(st-in-l)" on:port(st_c)="play(st-in-c)" on:port(st_r)="play(st-in-r)" on:port(st_l_out_seq)="play(st-out-l)" on:port(st_c_out_seq)="play(st-out-c)" on:port(st_r_out_seq)="play(st-out-r)" on:port(opp_push_seq)="play(opp-push)" on:key(1)="if port(phase) eq 0 set(pick_act, 1)" on:key(2)="if port(phase) eq 0 set(pick_act, 2)" on:key(3)="if port(phase) eq 0 set(pick_act, 3)" on:key(4)="if port(phase) eq 0 set(pick_act, 4)" on:key(V)="if port(phase) eq 0 emit(guard)" on:key(R)="state(Open, toggle, target=#record)" on:key(Enter)="if port(phase) eq 0 and port(can_lock) eq true emit(lock); if port(phase) eq 1 emit(skip)" on:key(Space)="if port(phase) eq 1 emit(skip)" on:key(Escape)="emit(settings)" on:key(F1)="emit(settings)">
       <img id="bg-d01-parlour" src="../shared/img/bg-d01-parlour.jpg"/>
       <div id="sheet" bind:class.stage="phase | eq(1)" bind:class.scn="stage_scene">
+        <div id="hud-of" class="hudp s-66a9df">
+          <div id="opp-fig">
+            <img id="cedric-composed" class="s-b00406" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+            <img id="cedric-uneasy" class="s-b00406" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+            <img id="cedric-cornered" class="s-b00406" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+            <img id="cedric-angry" class="s-b00406" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+            <img id="cedric-guilt" class="s-b00406" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
+          </div>
+        </div>
         <div id="stage" class="s-66a9df" bind:class.on="phase | eq(1)">
           <div id="st-scene">
             <img id="st-bg" src="../shared/img/bg-d01-parlour.jpg"/>
@@ -115,15 +124,15 @@
                 <img id="sto-c-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_c_out | eq('arthur')"/>
                 <img id="sto-c-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_c_out | eq('baskerville')"/>
                 <img id="sto-c-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_c_out | eq('irene')"/>
-                <img id="sto-c-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_c_out | eq('martha')"/>
+                <img id="fig-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_c_out | eq('martha')"/>
                 <img id="sto-c-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_c_out | eq('mrs_hyde')"/>
                 <img id="sto-c-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_c_out | eq('briggs')"/>
                 <div id="sto-c-cedric" bind:display="st_c_out | eq('cedric')">
                   <img id="sto-c-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                  <img id="sto-c-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                  <img id="sto-c-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                  <img id="sto-c-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                  <img id="sto-c-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                  <img id="sto-c-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-c-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-c-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-c-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                 </div>
               </div>
               <div id="st-zoom-c" class="zm" bind:class.on="st_zoom | eq(2)">
@@ -134,15 +143,15 @@
                       <img id="stf-c-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_c | eq('arthur')"/>
                       <img id="stf-c-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_c | eq('baskerville')"/>
                       <img id="stf-c-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_c | eq('irene')"/>
-                      <img id="stf-c-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_c | eq('martha')"/>
+                      <img id="stf-c-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_c | eq('martha')"/>
                       <img id="stf-c-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_c | eq('mrs_hyde')"/>
                       <img id="stf-c-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_c | eq('briggs')"/>
                       <div id="stf-c-cedric" bind:display="st_c | eq('cedric')">
                         <img id="stf-c-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                        <img id="stf-c-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                        <img id="stf-c-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                        <img id="stf-c-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                        <img id="stf-c-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                        <img id="stf-c-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-c-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-c-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-c-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                       </div>
                     </div>
                   </div>
@@ -155,15 +164,15 @@
                 <img id="sto-l-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_l_out | eq('arthur')"/>
                 <img id="sto-l-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_l_out | eq('baskerville')"/>
                 <img id="sto-l-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_l_out | eq('irene')"/>
-                <img id="sto-l-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_l_out | eq('martha')"/>
+                <img id="sto-l-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_l_out | eq('martha')"/>
                 <img id="sto-l-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_l_out | eq('mrs_hyde')"/>
                 <img id="sto-l-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_l_out | eq('briggs')"/>
                 <div id="sto-l-cedric" bind:display="st_l_out | eq('cedric')">
                   <img id="sto-l-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                  <img id="sto-l-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                  <img id="sto-l-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                  <img id="sto-l-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                  <img id="sto-l-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                  <img id="sto-l-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-l-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-l-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-l-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                 </div>
               </div>
               <div id="st-zoom-l" class="zm" bind:class.on="st_zoom | eq(1)">
@@ -174,15 +183,15 @@
                       <img id="stf-l-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_l | eq('arthur')"/>
                       <img id="stf-l-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_l | eq('baskerville')"/>
                       <img id="stf-l-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_l | eq('irene')"/>
-                      <img id="stf-l-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_l | eq('martha')"/>
+                      <img id="stf-l-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_l | eq('martha')"/>
                       <img id="stf-l-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_l | eq('mrs_hyde')"/>
                       <img id="stf-l-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_l | eq('briggs')"/>
                       <div id="stf-l-cedric" bind:display="st_l | eq('cedric')">
                         <img id="stf-l-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                        <img id="stf-l-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                        <img id="stf-l-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                        <img id="stf-l-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                        <img id="stf-l-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                        <img id="stf-l-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-l-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-l-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-l-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                       </div>
                     </div>
                   </div>
@@ -195,15 +204,15 @@
                 <img id="sto-r-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_r_out | eq('arthur')"/>
                 <img id="sto-r-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_r_out | eq('baskerville')"/>
                 <img id="sto-r-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_r_out | eq('irene')"/>
-                <img id="sto-r-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_r_out | eq('martha')"/>
+                <img id="sto-r-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_r_out | eq('martha')"/>
                 <img id="sto-r-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_r_out | eq('mrs_hyde')"/>
                 <img id="sto-r-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_r_out | eq('briggs')"/>
                 <div id="sto-r-cedric" bind:display="st_r_out | eq('cedric')">
                   <img id="sto-r-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                  <img id="sto-r-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                  <img id="sto-r-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                  <img id="sto-r-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                  <img id="sto-r-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                  <img id="sto-r-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-r-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-r-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-r-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                 </div>
               </div>
               <div id="st-zoom-r" class="zm" bind:class.on="st_zoom | eq(3)">
@@ -214,15 +223,15 @@
                       <img id="stf-r-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_r | eq('arthur')"/>
                       <img id="stf-r-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_r | eq('baskerville')"/>
                       <img id="stf-r-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_r | eq('irene')"/>
-                      <img id="stf-r-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_r | eq('martha')"/>
+                      <img id="stf-r-martha" class="st-art" src="../shared/img/fig-martha.png" bind:display="st_r | eq('martha')"/>
                       <img id="stf-r-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_r | eq('mrs_hyde')"/>
                       <img id="stf-r-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_r | eq('briggs')"/>
                       <div id="stf-r-cedric" bind:display="st_r | eq('cedric')">
                         <img id="stf-r-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-                        <img id="stf-r-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-                        <img id="stf-r-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-                        <img id="stf-r-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-                        <img id="stf-r-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                        <img id="stf-r-ced-uneasy" class="st-art" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-r-ced-cornered" class="st-art" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-r-ced-angry" class="st-art" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-r-ced-guilt" class="st-art" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
                       </div>
                     </div>
                   </div>
@@ -264,15 +273,6 @@
           </div>
           <div id="st-float-me" class="float scnh s-66a9df" bind:text="float_me"/>
           <div id="st-flash"/>
-        </div>
-        <div id="hud-of" class="hudp s-66a9df">
-          <div id="opp-fig">
-            <img id="cedric-composed" class="s-b00406" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-            <img id="cedric-uneasy" class="s-b00406" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
-            <img id="cedric-cornered" class="s-b00406" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
-            <img id="cedric-angry" class="s-b00406" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
-            <img id="cedric-guilt" class="s-b00406" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
-          </div>
         </div>
         <div id="opp-plate" class="hudp name-plate">
           <div id="opp-name" class="opp-name" bind:text="opp_name">塞德里克</div>
@@ -551,414 +551,6 @@
       width: 1280px;
     }
     /* import: D1Debate.dc.html:1/1/0 */
-    #stage {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0 */
-    #st-scene {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/0 */
-    #st-bg {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1 */
-    #st-slot-c {
-      height: 660px;
-      left: 420px;
-      position: absolute;
-      top: 64px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/0 */
-    #st-out-c {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/0/7 */
-    #sto-c-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/1 */
-    #st-zoom-c {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/1/0 */
-    #st-push-c {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0 */
-    #st-ink-c {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0/0 */
-    #st-face-c {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7 */
-    #stf-c-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2 */
-    #st-slot-l {
-      height: 660px;
-      left: 20px;
-      position: absolute;
-      top: 64px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/0 */
-    #st-out-l {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/0/7 */
-    #sto-l-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/1 */
-    #st-zoom-l {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/1/0 */
-    #st-push-l {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0 */
-    #st-ink-l {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0/0 */
-    #st-face-l {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7 */
-    #stf-l-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3 */
-    #st-slot-r {
-      height: 660px;
-      left: 820px;
-      position: absolute;
-      top: 64px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/0 */
-    #st-out-r {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/0/7 */
-    #sto-r-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/1 */
-    #st-zoom-r {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/1/0 */
-    #st-push-r {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0 */
-    #st-ink-r {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0/0 */
-    #st-face-r {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7 */
-    #stf-r-cedric {
-      height: 660px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 440px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/4 */
-    #st-spot-l {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/5 */
-    #st-spot-c {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/6 */
-    #st-spot-r {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/7 */
-    #st-cold {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/0/8 */
-    #st-warm {
-      height: 738px;
-      left: -16px;
-      position: absolute;
-      top: -9px;
-      width: 1312px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/1 */
-    #st-speed {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/1/0 */
-    #st-speed-a {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/1/0/0 */
-    #st-speed-a-svg {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/1/1 */
-    #st-speed-b {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/1/1/0 */
-    #st-speed-b-svg {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/2 */
-    #st-sys {
-      height: 44px;
-      left: 140px;
-      position: absolute;
-      top: 492px;
-      width: 1000px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3 */
-    #st-dlg {
-      height: 160px;
-      left: 140px;
-      position: absolute;
-      top: 544px;
-      width: 1000px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3/0 */
-    #st-rule {
-      height: 1px;
-      left: 0px;
-      position: absolute;
-      top: 3px;
-      width: 1000px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3/1 */
-    #st-who {
-      height: 22px;
-      left: 32px;
-      position: absolute;
-      top: 14px;
-      width: 600px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3/2 */
-    #st-who-rule {
-      height: 1px;
-      left: 32px;
-      position: absolute;
-      top: 38px;
-      width: 48px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3/3 */
-    #st-line {
-      height: 102px;
-      left: 32px;
-      position: absolute;
-      top: 44px;
-      width: 936px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/3/4 */
-    #st-more {
-      height: 16px;
-      left: 940px;
-      position: absolute;
-      top: 136px;
-      width: 40px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/4 */
-    #st-me {
-      height: 34px;
-      left: 12px;
-      position: absolute;
-      top: 56px;
-      width: 446px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/4/0 */
-    #st-me-l {
-      height: 20px;
-      left: 10px;
-      position: absolute;
-      top: 6px;
-      width: 140px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/4/1 */
-    #st-me-track {
-      height: 14px;
-      left: 154px;
-      position: absolute;
-      top: 9px;
-      width: 190px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/4/1/0 */
-    #st-me-fill {
-      height: 12px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 88%;
-    }
-    /* import: D1Debate.dc.html:1/1/0/4/2 */
-    #st-me-n {
-      height: 20px;
-      left: 346px;
-      position: absolute;
-      top: 6px;
-      width: 90px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/5 */
-    #st-float-me {
-      height: 36px;
-      left: 220px;
-      position: absolute;
-      top: 88px;
-      width: 180px;
-    }
-    /* import: D1Debate.dc.html:1/1/0/6 */
-    #st-flash {
-      height: 720px;
-      left: 0px;
-      position: absolute;
-      top: 0px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/1 */
     #hud-of {
       height: 465px;
       left: 968px;
@@ -966,7 +558,7 @@
       top: 52px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0 */
+    /* import: D1Debate.dc.html:1/1/0/0 */
     #opp-fig {
       height: 465px;
       left: 0px;
@@ -974,7 +566,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0/0 */
+    /* import: D1Debate.dc.html:1/1/0/0/0 */
     #cedric-composed {
       height: 465px;
       left: 0px;
@@ -982,7 +574,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0/1 */
+    /* import: D1Debate.dc.html:1/1/0/0/1 */
     #cedric-uneasy {
       height: 465px;
       left: 0px;
@@ -990,7 +582,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0/2 */
+    /* import: D1Debate.dc.html:1/1/0/0/2 */
     #cedric-cornered {
       height: 465px;
       left: 0px;
@@ -998,7 +590,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0/3 */
+    /* import: D1Debate.dc.html:1/1/0/0/3 */
     #cedric-angry {
       height: 465px;
       left: 0px;
@@ -1006,13 +598,421 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0/4 */
+    /* import: D1Debate.dc.html:1/1/0/0/4 */
     #cedric-guilt {
       height: 465px;
       left: 0px;
       position: absolute;
       top: 0px;
       width: 310px;
+    }
+    /* import: D1Debate.dc.html:1/1/1 */
+    #stage {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0 */
+    #st-scene {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/0 */
+    #st-bg {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1 */
+    #st-slot-c {
+      height: 660px;
+      left: 420px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/0 */
+    #st-out-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/0/7 */
+    #sto-c-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/1 */
+    #st-zoom-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/1/0 */
+    #st-push-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/1/0/0 */
+    #st-ink-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/1/0/0/0 */
+    #st-face-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7 */
+    #stf-c-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2 */
+    #st-slot-l {
+      height: 660px;
+      left: 20px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/0 */
+    #st-out-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/0/7 */
+    #sto-l-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/1 */
+    #st-zoom-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/1/0 */
+    #st-push-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/1/0/0 */
+    #st-ink-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/1/0/0/0 */
+    #st-face-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7 */
+    #stf-l-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3 */
+    #st-slot-r {
+      height: 660px;
+      left: 820px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/0 */
+    #st-out-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/0/7 */
+    #sto-r-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/1 */
+    #st-zoom-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/1/0 */
+    #st-push-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/1/0/0 */
+    #st-ink-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/1/0/0/0 */
+    #st-face-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7 */
+    #stf-r-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/4 */
+    #st-spot-l {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/5 */
+    #st-spot-c {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/6 */
+    #st-spot-r {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/7 */
+    #st-cold {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/8 */
+    #st-warm {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/1 */
+    #st-speed {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/1/0 */
+    #st-speed-a {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/1/0/0 */
+    #st-speed-a-svg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/1/1 */
+    #st-speed-b {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/1/1/0 */
+    #st-speed-b-svg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/2 */
+    #st-sys {
+      height: 44px;
+      left: 140px;
+      position: absolute;
+      top: 492px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3 */
+    #st-dlg {
+      height: 160px;
+      left: 140px;
+      position: absolute;
+      top: 544px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/0 */
+    #st-rule {
+      height: 1px;
+      left: 0px;
+      position: absolute;
+      top: 3px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/1 */
+    #st-who {
+      height: 22px;
+      left: 32px;
+      position: absolute;
+      top: 14px;
+      width: 600px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/2 */
+    #st-who-rule {
+      height: 1px;
+      left: 32px;
+      position: absolute;
+      top: 38px;
+      width: 48px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/3 */
+    #st-line {
+      height: 102px;
+      left: 32px;
+      position: absolute;
+      top: 44px;
+      width: 936px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/4 */
+    #st-more {
+      height: 16px;
+      left: 940px;
+      position: absolute;
+      top: 136px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4 */
+    #st-me {
+      height: 34px;
+      left: 12px;
+      position: absolute;
+      top: 56px;
+      width: 446px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4/0 */
+    #st-me-l {
+      height: 20px;
+      left: 10px;
+      position: absolute;
+      top: 6px;
+      width: 140px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4/1 */
+    #st-me-track {
+      height: 14px;
+      left: 154px;
+      position: absolute;
+      top: 9px;
+      width: 190px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4/1/0 */
+    #st-me-fill {
+      height: 12px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 88%;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4/2 */
+    #st-me-n {
+      height: 20px;
+      left: 346px;
+      position: absolute;
+      top: 6px;
+      width: 90px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/5 */
+    #st-float-me {
+      height: 36px;
+      left: 220px;
+      position: absolute;
+      top: 88px;
+      width: 180px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/6 */
+    #st-flash {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
     }
     /* import: D1Debate.dc.html:1/1/2 */
     #opp-plate {
@@ -2619,7 +2619,7 @@
   <style src="d1debate.xts"/>
   <timelines>
     @timeline face-in {
-      #st-face-r {
+      #opp-fig {
         0ms {
           opacity: 0.4;
         }
@@ -2627,7 +2627,7 @@
           opacity: 1;
         }
       }
-      #opp-fig {
+      #st-face-r {
         0ms {
           opacity: 0.4;
         }

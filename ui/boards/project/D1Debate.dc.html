@@ -253,6 +253,19 @@
   <div id="sheet" data-xt-timeline="intro: 0 opacity 0, 400ms ease-out opacity 1" data-xt-bind="class.stage=phase | eq(1); class.scn=stage_scene"
        style="position: absolute; left: calc(50% - 640px); top: calc(50% - 360px); width: 1280px; height: 720px;">
 
+  <!-- Cedric: one portrait per expression (face 0 composed, 1 uneasy, 2 cornered, 3 angry, 4 guilt). It comes first: the stage
+       below reuses its images (and their names in the project); on the stage it is hidden with the HUD. -->
+  <div id="hud-of" class="hudp" style="position: absolute; left: 968px; top: 52px; width: 310px; height: 465px; pointer-events: none;">
+  <div id="opp-fig" data-xt-timeline="face-in: 0 opacity 0.4, 380ms ease-out opacity 1"
+       style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px;">
+    <img id="cedric-composed" src="/_blob/char_cedric_composed.png" data-xt-bind="display=face | eq(0)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
+    <img id="cedric-uneasy" src="/_blob/char_cedric_uneasy.png" data-xt-bind="display=face | eq(1)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
+    <img id="cedric-cornered" src="/_blob/char_cedric_cornered.png" data-xt-bind="display=face | eq(2)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
+    <img id="cedric-angry" src="/_blob/char_cedric_angry.png" data-xt-bind="display=face | eq(3)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
+    <img id="cedric-guilt" src="/_blob/char_cedric_guilt.png" data-xt-bind="display=face | eq(4)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
+  </div>
+  </div>
+
   <!-- The stage (v2 stage prototype; ui-contracts d1debate stage): while the playback shows its steps (phase 1) the
        HUD panels fade out and the scene is played here: three slots (Sherefox left, Cedric right, a bystander in
        the centre), the speaker lit, light (spot / colour grade), one-shots (flash, shake, speed lines, push-in),
@@ -269,7 +282,7 @@
           <img id="sto-c-arthur" class="st-art" src="/_blob/char_arthur.png" data-xt-bind="display=st_c_out | eq('arthur')">
           <img id="sto-c-baskerville" class="st-art" src="/_blob/char_baskerville.png" data-xt-bind="display=st_c_out | eq('baskerville')">
           <img id="sto-c-irene" class="st-art" src="/_blob/char_irene.png" data-xt-bind="display=st_c_out | eq('irene')">
-          <img id="sto-c-martha" class="st-art" src="/_blob/char_martha.png" data-xt-bind="display=st_c_out | eq('martha')">
+          <img id="fig-martha" class="st-art" src="/_blob/char_martha.png" data-xt-bind="display=st_c_out | eq('martha')">
           <img id="sto-c-mrs-hyde" class="st-art" src="/_blob/char_mrs_hyde.png" data-xt-bind="display=st_c_out | eq('mrs_hyde')">
           <img id="sto-c-briggs" class="st-art" src="/_blob/char_briggs.png" data-xt-bind="display=st_c_out | eq('briggs')">
           <div id="sto-c-cedric" data-xt-bind="display=st_c_out | eq('cedric')" style="position: absolute; left: 0px; top: 0px; width: 440px; height: 660px;">
@@ -430,17 +443,6 @@
   </div>
 
 
-  <!-- Cedric: one portrait per expression (face 0 composed, 1 uneasy, 2 cornered, 3 angry, 4 guilt). -->
-  <div id="hud-of" class="hudp" style="position: absolute; left: 968px; top: 52px; width: 310px; height: 465px; pointer-events: none;">
-  <div id="opp-fig" data-xt-timeline="face-in: 0 opacity 0.4, 380ms ease-out opacity 1"
-       style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px;">
-    <img id="cedric-composed" src="/_blob/char_cedric_composed.png" data-xt-bind="display=face | eq(0)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
-    <img id="cedric-uneasy" src="/_blob/char_cedric_uneasy.png" data-xt-bind="display=face | eq(1)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
-    <img id="cedric-cornered" src="/_blob/char_cedric_cornered.png" data-xt-bind="display=face | eq(2)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
-    <img id="cedric-angry" src="/_blob/char_cedric_angry.png" data-xt-bind="display=face | eq(3)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
-    <img id="cedric-guilt" src="/_blob/char_cedric_guilt.png" data-xt-bind="display=face | eq(4)" style="position: absolute; left: 0px; top: 0px; width: 310px; height: 465px; object-fit: contain;">
-  </div>
-  </div>
   <div id="opp-plate" class="hudp name-plate" style="position: absolute; left: 1000px; top: 512px; width: 250px; height: 34px;">
     <div id="opp-name" class="opp-name" data-xt-bind="text=opp_name" style="position: absolute; left: 0px; top: 0px; width: 250px; height: 34px;">塞德里克</div>
   </div>

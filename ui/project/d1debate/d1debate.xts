@@ -13,37 +13,37 @@
   object-fit: cover;
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/0 */
+/* import: D1Debate.dc.html:1/1/1/0/0 */
 #st-bg {
   object-fit: cover;
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/4 */
+/* import: D1Debate.dc.html:1/1/1/0/4 */
 #st-spot-l {
   background-gradient: radial-gradient(230px 400px at 256px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/5 */
+/* import: D1Debate.dc.html:1/1/1/0/5 */
 #st-spot-c {
   background-gradient: radial-gradient(230px 400px at 656px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/6 */
+/* import: D1Debate.dc.html:1/1/1/0/6 */
 #st-spot-r {
   background-gradient: radial-gradient(230px 400px at 1056px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/7 */
+/* import: D1Debate.dc.html:1/1/1/0/7 */
 #st-cold {
   background-color: #1f3d6b4d;
 }
 
-/* import: D1Debate.dc.html:1/1/0/0/8 */
+/* import: D1Debate.dc.html:1/1/1/0/8 */
 #st-warm {
   background-color: #b8742a33;
 }
 
-/* import: D1Debate.dc.html:1/1/0/6 */
+/* import: D1Debate.dc.html:1/1/1/6 */
 #st-flash {
   background-color: #ffffff;
   opacity: 0;

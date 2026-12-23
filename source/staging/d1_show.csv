@@ -1,0 +1,14 @@
+scene,skip_lines
+entry_open,
+entry_reason_1,
+entry_answer_1,
+entry_reason_2,
+entry_answer_2,
+entry_reason_3,
+entry_answer_3,
+entry_win,
+method_open,
+method_land_W1A,
+method_land_05A,
+method_cut_06A,
+method_win,2
