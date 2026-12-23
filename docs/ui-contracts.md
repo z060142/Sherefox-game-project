@@ -650,7 +650,7 @@ d1debate（v2 demo M3）：加 `ronpa_ready_text`（string，in：`UI_V2_RONPA_R
 | `st_flash_seq`、`st_shake_seq`、`st_speed_seq` | number | in | 白閃 120 ms、背景與人物震動 300 ms（對白框不動）、集中線 500 ms（在對白框之下） |
 | `stage_scene` | bool | in | 戲段播放（試作）：兩邊的可信度也隱藏 |
 | `opp_push_seq` | number | in | 截斷成功：塞德里克推近再回來 |
-| `st_wait` | bool | in | 播放（或戲段播放器的一列）正在等玩家按下一步：對白框的 ▶ 只在這時顯示 |
+| `st_wait` | bool | in | 播放（或戲段播放器的一列）正在等玩家按下一步：▶ 只在這時顯示，而且畫面上恰好一個。有對白框時在對白框（`#st-more`）；只有系統說明時在說明帶右端（`#st-cap-more`）；操作卡開著時為 false，由卡片自己的 ▶ 表示 |
 | `ops_on` | bool | in | 試作的操作卡（`#ops`）：客廳背景變暗、沒有立繪，一張奶油色面板，右下 ▶（卡片一定在等玩家） |
 | `ops_stage`、`ops_title` | string | in | 卡片上方的小字（階段）與大字（標題） |
 | `ops_t1`～`ops_t4`、`ops_t_note`、`ops_has_t` | string、bool | in | 「桌上」：各段一個籌碼（空字串不顯示）；整個在括號裡的值是淡色文字 `ops_t_note`；`ops_has_t` false 時整段隱藏 |
