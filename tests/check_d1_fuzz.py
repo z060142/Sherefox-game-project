@@ -453,11 +453,17 @@ def plan(lo: str, seed: int) -> Plan:
         p.situations |= situations(s, pa, ev, s2)
         LN.tell_lines(s, d.tell, memo)
         steps = LN.round_steps(s, pa, oa, ev, s2, memo)
-        # -- the playback: a click per step (anywhere for the first half: the whole screen skips; then where nothing
-        # is while choosing), a few on ui#cutin, a margin
-        nclick = len(steps) + 8
+        # -- the playback: fast clicks (anywhere for the first half of the text steps: the whole screen advances; then
+        # where nothing is while choosing), a few on ui#cutin. A text step waits for a click, a record without text
+        # may take one too, a click between two steps is lost: twice the text steps and records (ref round_steps,
+        # records), a margin; the clicks after the playback land on nothing. The first len(steps) + 8 draw from the
+        # seed's random stream as before (so every seed still makes the same choices), the rest are plain
+        nclick = 2 * (len(steps) + len(LN.records(ev, s))) + 8
         rec.t += 5
         for k in range(nclick):
+            if k >= len(steps) + 8:
+                rec.click("d1debate", gd.SKIP_XY, SKIP_GAP[0])
+                continue
             xy = (py.randint(20, 1260), py.randint(60, 700)) if k < len(steps) // 2 else gd.SKIP_XY
             rec.click("d1debate", xy, py.randint(*SKIP_GAP))
             if py.random() < 0.25:

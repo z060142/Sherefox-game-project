@@ -215,7 +215,7 @@ E5_REACHED = {("S3", 6): ["TELL_D01_REBUT_1"], ("S3", 7): ["TELL_D01_REBUT_2"], 
               ("S4", 5): ["STATE_D01_ART_CORNERED"], ("S6", 1): ["SYS_D01_PRIVATE", "SYS_D01_COVER_WASTED"]}
 LANG_SWITCH = ("S1", 4)        # (scenario, round): English chosen in the settings overlay before that round's choice
 CUTIN_CLICKS = ("S2", 5)       # (scenario, round): the playback is clicked on ui#cutin and ui#d1debate
-NO_SKIP = {("S1", 3), ("S2", 6), ("S6", 1),   # rounds played back without clicks (the failed 拆台, his last card, E5:
+SLOW = {("S1", 3), ("S2", 6), ("S6", 1),      # rounds clicked slowly (gen_d1_play.SLOW_GAP; the failed 拆台, his last card, E5:
                                               # Arthur's first 破竹 line and the private matter)
            # E7: the rounds of the review screenshots (--shots: each new line at its own pace)
            ("S7", 2), ("S7", 4), ("S7", 5), ("S7", 7), ("S7", 11), ("S7", 12), ("S8", 7), ("S8", 8), ("S9", 7),
@@ -227,7 +227,7 @@ def record(name: str, rt: RT.Route) -> tuple[int, dict]:
     rec.click("title", gd.TITLE_V2, 40)
     rec.t += 40
     gd.opening(rec)
-    for n, (s, pa, _) in enumerate(gd.forced(rt), start=1):
+    for n, (s, pa, oa) in enumerate(gd.forced(rt), start=1):
         if (name, n) == LANG_SWITCH:
             rec.lines.append(cp_json({"t": rec.t + 10, "u": gp.key("d1debate", gp.KEY_F1)}))
             rec.t += 10 + gp.SETTLE
@@ -263,13 +263,15 @@ def record(name: str, rt: RT.Route) -> tuple[int, dict]:
         rec.marks[f"chosen{n}"] = rec.t + 4
         rec.click("d1debate", gd.LOCK_XY)
         rec.marks[f"lock{n}"] = rec.t
-        if (name, n) in NO_SKIP:       # the playback at its own pace: the review screenshots see whole lines
-            rec.t += gd.NO_SKIP_WAIT
-        for k in range(0 if (name, n) in NO_SKIP else gd.SKIPS):
-            ui = "cutin" if (name, n) == CUTIN_CLICKS and k % 2 == 0 else "d1debate"
-            rec.click(ui, gd.SKIP_XY, gd.SKIP_GAP)
-            if ui == "cutin":
+        # one click per text step (ref round_steps; a text step waits for it), slowly in SLOW (the review screenshots
+        # see whole lines); in CUTIN_CLICKS a click on ui#cutin a few ticks after each one (it must not advance)
+        gap = gd.SLOW_GAP if (name, n) in SLOW else gd.ADV_GAP
+        for _ in range(gd.text_steps(s, pa, oa, rec.memo)):
+            rec.advance(n, 1, gap)
+            if (name, n) == CUTIN_CLICKS:
+                rec.click("cutin", gd.SKIP_XY, 6)
                 rec.marks.setdefault("cutin_clicks", []).append(rec.t)
+                rec.t -= 6
         rec.t += gd.ROUND_TAIL
     rec.marks["end"] = rec.t
     gd.outro(rec, gd.outcome_of(gd.forced(rt)))
@@ -299,6 +301,8 @@ def check(name: str, rt: RT.Route, end: int, marks: dict, fails: list):
     # E5: the whole playback and the tell's lines against ref, and the E5 lines this scenario is here to reach
     seed = gd.CV.ui_debate_seed(1)
     bad += cd.check_steps(tr, rounds, marks, lang_of, seed, marks["end"])
+    # text waits for the player: one text step per advance click (the ui#cutin clicks of CUTIN_CLICKS move nothing)
+    bad += cd.check_advance(tr, rounds, marks, marks["end"])[0]
     bad += reached(name, rounds, seed)
     bad += cd.check_e8(tr, rounds, marks, lang_of, seed)        # E8: preview, cost, description, tags, counts
     bad += e8_reached(name, rounds, seed)

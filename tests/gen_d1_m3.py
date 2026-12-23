@@ -47,7 +47,7 @@ NOTES = ["PN1", "PN2", "PN3", "PN4", "OBS01"]
 APPRS = ["A01", "A02", "A04"]
 ROUTE_A = RT.ROUTES["A"].loadout
 HARNESS = TESTS / "d1m3_harness"
-NO_SKIP = {2, 3}           # debate rounds played back without clicks
+SLOW = {2, 3}              # debate rounds clicked slowly (gen_d1_play.SLOW_GAP: the screenshots of a line and a stamp)
 ASK_LINES = ["L003", "L004", "L006", "L007", "L008", "L011", "L012"]   # S06 Ask Arthur lines
 
 # board coordinates (1280x720; ui/boards/project/D1Inv, D1Book, D1Carry, Title)
@@ -176,7 +176,7 @@ def debate(r: Rec) -> None:
     """Route A clicked the M2 way; marks the picker right after the evidence of each claim is chosen."""
     rounds = gd.forced("A")
     gd.opening(r)             # S07 L001-L003 on the vn, then L004 (v2 demo 4.3)
-    for n, (s, pa, _) in enumerate(rounds, start=1):
+    for n, (s, pa, oa) in enumerate(rounds, start=1):
         act = gd.PA_ACT[pa.kind]
         r.click("d1debate", gd.ACT_XY[act], 12)
         if pa.claim is not None:
@@ -195,11 +195,8 @@ def debate(r: Rec) -> None:
         r.marks[f"chosen{n}"] = r.t + 4
         r.click("d1debate", gd.LOCK_XY)
         r.marks[f"lock{n}"] = r.t
-        if n in NO_SKIP:          # the playback runs at its own pace (screenshots of a full line and of a stamp)
-            r.t += gd.NO_SKIP_WAIT
-        else:
-            for _ in range(gd.SKIPS):
-                r.click("d1debate", gd.SKIP_XY, gd.SKIP_GAP)
+        # one click per text step (a text step waits for it); slowly in SLOW (screenshots of a full line and a stamp)
+        r.advance(n, gd.text_steps(s, pa, oa, r.memo), gd.SLOW_GAP if n in SLOW else gd.ADV_GAP)
         r.t += gd.ROUND_TAIL
     r.marks["end"] = r.t
     gd.outro(r, gd.outcome_of(rounds))     # S07 L012-L015 on the vn

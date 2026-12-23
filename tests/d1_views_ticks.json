@@ -1,5 +1,5 @@
 {
-"ticks": 14916,
+"ticks": 19166,
 "views": {
 "E01": "01C",
 "E02": "02C",
@@ -9892,7 +9892,7 @@
 ]
 },
 {
-"t": 10436,
+"t": 10456,
 "kind": "claims",
 "what": "Argue: the picker starts on E01's view",
 "sel": [
@@ -9901,7 +9901,7 @@
 "ev": "E01"
 },
 {
-"t": 10448,
+"t": 10468,
 "kind": "evs",
 "what": "chip E01 at centre",
 "sel": [
@@ -9909,7 +9909,7 @@
 ]
 },
 {
-"t": 10448,
+"t": 10468,
 "kind": "claims",
 "what": "chip E01 at centre: the picker starts on its view 01C",
 "sel": [
@@ -9918,7 +9918,7 @@
 "ev": "E01"
 },
 {
-"t": 10460,
+"t": 10480,
 "kind": "evs",
 "what": "chip E01 at left",
 "sel": [
@@ -9926,7 +9926,7 @@
 ]
 },
 {
-"t": 10460,
+"t": 10480,
 "kind": "claims",
 "what": "chip E01 at left: the picker starts on its view 01C",
 "sel": [
@@ -9935,7 +9935,7 @@
 "ev": "E01"
 },
 {
-"t": 10472,
+"t": 10492,
 "kind": "evs",
 "what": "chip E01 at right",
 "sel": [
@@ -9943,7 +9943,7 @@
 ]
 },
 {
-"t": 10472,
+"t": 10492,
 "kind": "claims",
 "what": "chip E01 at right: the picker starts on its view 01C",
 "sel": [
@@ -9952,7 +9952,7 @@
 "ev": "E01"
 },
 {
-"t": 10484,
+"t": 10504,
 "kind": "evs",
 "what": "chip E01 at top",
 "sel": [
@@ -9960,7 +9960,7 @@
 ]
 },
 {
-"t": 10484,
+"t": 10504,
 "kind": "claims",
 "what": "chip E01 at top: the picker starts on its view 01C",
 "sel": [
@@ -9969,7 +9969,7 @@
 "ev": "E01"
 },
 {
-"t": 10496,
+"t": 10516,
 "kind": "evs",
 "what": "chip E01 at bottom",
 "sel": [
@@ -9977,7 +9977,7 @@
 ]
 },
 {
-"t": 10496,
+"t": 10516,
 "kind": "claims",
 "what": "chip E01 at bottom: the picker starts on its view 01C",
 "sel": [
@@ -9986,7 +9986,7 @@
 "ev": "E01"
 },
 {
-"t": 10508,
+"t": 10528,
 "kind": "claims",
 "what": "E01 claim 01A at centre",
 "sel": [
@@ -9995,7 +9995,7 @@
 "ev": "E01"
 },
 {
-"t": 10520,
+"t": 10540,
 "kind": "claims",
 "what": "E01 claim 01A at left",
 "sel": [
@@ -10004,7 +10004,7 @@
 "ev": "E01"
 },
 {
-"t": 10532,
+"t": 10552,
 "kind": "claims",
 "what": "E01 claim 01A at right",
 "sel": [
@@ -10013,7 +10013,7 @@
 "ev": "E01"
 },
 {
-"t": 10544,
+"t": 10564,
 "kind": "claims",
 "what": "E01 claim 01A at top",
 "sel": [
@@ -10022,7 +10022,7 @@
 "ev": "E01"
 },
 {
-"t": 10556,
+"t": 10576,
 "kind": "claims",
 "what": "E01 claim 01A at bottom",
 "sel": [
@@ -10031,7 +10031,7 @@
 "ev": "E01"
 },
 {
-"t": 10568,
+"t": 10588,
 "kind": "claims",
 "what": "E01 claim 01B at centre",
 "sel": [
@@ -10040,7 +10040,7 @@
 "ev": "E01"
 },
 {
-"t": 10580,
+"t": 10600,
 "kind": "claims",
 "what": "E01 claim 01B at left",
 "sel": [
@@ -10049,7 +10049,7 @@
 "ev": "E01"
 },
 {
-"t": 10592,
+"t": 10612,
 "kind": "claims",
 "what": "E01 claim 01B at right",
 "sel": [
@@ -10058,7 +10058,7 @@
 "ev": "E01"
 },
 {
-"t": 10604,
+"t": 10624,
 "kind": "claims",
 "what": "E01 claim 01B at top",
 "sel": [
@@ -10067,7 +10067,7 @@
 "ev": "E01"
 },
 {
-"t": 10616,
+"t": 10636,
 "kind": "claims",
 "what": "E01 claim 01B at bottom",
 "sel": [
@@ -10076,7 +10076,7 @@
 "ev": "E01"
 },
 {
-"t": 10628,
+"t": 10648,
 "kind": "claims",
 "what": "E01 claim 01C at centre",
 "sel": [
@@ -10085,7 +10085,7 @@
 "ev": "E01"
 },
 {
-"t": 10640,
+"t": 10660,
 "kind": "claims",
 "what": "E01 claim 01C at left",
 "sel": [
@@ -10094,7 +10094,7 @@
 "ev": "E01"
 },
 {
-"t": 10652,
+"t": 10672,
 "kind": "claims",
 "what": "E01 claim 01C at right",
 "sel": [
@@ -10103,7 +10103,7 @@
 "ev": "E01"
 },
 {
-"t": 10664,
+"t": 10684,
 "kind": "claims",
 "what": "E01 claim 01C at top",
 "sel": [
@@ -10112,7 +10112,7 @@
 "ev": "E01"
 },
 {
-"t": 10676,
+"t": 10696,
 "kind": "claims",
 "what": "E01 claim 01C at bottom",
 "sel": [
@@ -10121,7 +10121,7 @@
 "ev": "E01"
 },
 {
-"t": 10688,
+"t": 10708,
 "kind": "claims",
 "what": "E01 claim 01D at centre",
 "sel": [
@@ -10130,7 +10130,7 @@
 "ev": "E01"
 },
 {
-"t": 10700,
+"t": 10720,
 "kind": "claims",
 "what": "E01 claim 01D at left",
 "sel": [
@@ -10139,7 +10139,7 @@
 "ev": "E01"
 },
 {
-"t": 10712,
+"t": 10732,
 "kind": "claims",
 "what": "E01 claim 01D at right",
 "sel": [
@@ -10148,7 +10148,7 @@
 "ev": "E01"
 },
 {
-"t": 10724,
+"t": 10744,
 "kind": "claims",
 "what": "E01 claim 01D at top",
 "sel": [
@@ -10157,7 +10157,7 @@
 "ev": "E01"
 },
 {
-"t": 10736,
+"t": 10756,
 "kind": "claims",
 "what": "E01 claim 01D at bottom",
 "sel": [
@@ -10166,7 +10166,7 @@
 "ev": "E01"
 },
 {
-"t": 10748,
+"t": 10768,
 "kind": "evs",
 "what": "chip E02 at centre",
 "sel": [
@@ -10174,7 +10174,7 @@
 ]
 },
 {
-"t": 10748,
+"t": 10768,
 "kind": "claims",
 "what": "chip E02 at centre: the picker starts on its view 02C",
 "sel": [
@@ -10183,7 +10183,7 @@
 "ev": "E02"
 },
 {
-"t": 10760,
+"t": 10780,
 "kind": "evs",
 "what": "chip E02 at left",
 "sel": [
@@ -10191,7 +10191,7 @@
 ]
 },
 {
-"t": 10760,
+"t": 10780,
 "kind": "claims",
 "what": "chip E02 at left: the picker starts on its view 02C",
 "sel": [
@@ -10200,7 +10200,7 @@
 "ev": "E02"
 },
 {
-"t": 10772,
+"t": 10792,
 "kind": "evs",
 "what": "chip E02 at right",
 "sel": [
@@ -10208,7 +10208,7 @@
 ]
 },
 {
-"t": 10772,
+"t": 10792,
 "kind": "claims",
 "what": "chip E02 at right: the picker starts on its view 02C",
 "sel": [
@@ -10217,7 +10217,7 @@
 "ev": "E02"
 },
 {
-"t": 10784,
+"t": 10804,
 "kind": "evs",
 "what": "chip E02 at top",
 "sel": [
@@ -10225,7 +10225,7 @@
 ]
 },
 {
-"t": 10784,
+"t": 10804,
 "kind": "claims",
 "what": "chip E02 at top: the picker starts on its view 02C",
 "sel": [
@@ -10234,7 +10234,7 @@
 "ev": "E02"
 },
 {
-"t": 10796,
+"t": 10816,
 "kind": "evs",
 "what": "chip E02 at bottom",
 "sel": [
@@ -10242,7 +10242,7 @@
 ]
 },
 {
-"t": 10796,
+"t": 10816,
 "kind": "claims",
 "what": "chip E02 at bottom: the picker starts on its view 02C",
 "sel": [
@@ -10251,7 +10251,7 @@
 "ev": "E02"
 },
 {
-"t": 10808,
+"t": 10828,
 "kind": "claims",
 "what": "E02 claim 02B at centre",
 "sel": [
@@ -10260,7 +10260,7 @@
 "ev": "E02"
 },
 {
-"t": 10820,
+"t": 10840,
 "kind": "claims",
 "what": "E02 claim 02B at left",
 "sel": [
@@ -10269,7 +10269,7 @@
 "ev": "E02"
 },
 {
-"t": 10832,
+"t": 10852,
 "kind": "claims",
 "what": "E02 claim 02B at right",
 "sel": [
@@ -10278,7 +10278,7 @@
 "ev": "E02"
 },
 {
-"t": 10844,
+"t": 10864,
 "kind": "claims",
 "what": "E02 claim 02B at top",
 "sel": [
@@ -10287,7 +10287,7 @@
 "ev": "E02"
 },
 {
-"t": 10856,
+"t": 10876,
 "kind": "claims",
 "what": "E02 claim 02B at bottom",
 "sel": [
@@ -10296,7 +10296,7 @@
 "ev": "E02"
 },
 {
-"t": 10868,
+"t": 10888,
 "kind": "claims",
 "what": "E02 claim 02C at centre",
 "sel": [
@@ -10305,7 +10305,7 @@
 "ev": "E02"
 },
 {
-"t": 10880,
+"t": 10900,
 "kind": "claims",
 "what": "E02 claim 02C at left",
 "sel": [
@@ -10314,7 +10314,7 @@
 "ev": "E02"
 },
 {
-"t": 10892,
+"t": 10912,
 "kind": "claims",
 "what": "E02 claim 02C at right",
 "sel": [
@@ -10323,7 +10323,7 @@
 "ev": "E02"
 },
 {
-"t": 10904,
+"t": 10924,
 "kind": "claims",
 "what": "E02 claim 02C at top",
 "sel": [
@@ -10332,7 +10332,7 @@
 "ev": "E02"
 },
 {
-"t": 10916,
+"t": 10936,
 "kind": "claims",
 "what": "E02 claim 02C at bottom",
 "sel": [
@@ -10341,7 +10341,7 @@
 "ev": "E02"
 },
 {
-"t": 10928,
+"t": 10948,
 "kind": "evs",
 "what": "chip E04 at centre",
 "sel": [
@@ -10349,7 +10349,7 @@
 ]
 },
 {
-"t": 10928,
+"t": 10948,
 "kind": "claims",
 "what": "chip E04 at centre: the picker starts on its view 04B",
 "sel": [
@@ -10358,7 +10358,7 @@
 "ev": "E04"
 },
 {
-"t": 10940,
+"t": 10960,
 "kind": "evs",
 "what": "chip E04 at left",
 "sel": [
@@ -10366,7 +10366,7 @@
 ]
 },
 {
-"t": 10940,
+"t": 10960,
 "kind": "claims",
 "what": "chip E04 at left: the picker starts on its view 04B",
 "sel": [
@@ -10375,7 +10375,7 @@
 "ev": "E04"
 },
 {
-"t": 10952,
+"t": 10972,
 "kind": "evs",
 "what": "chip E04 at right",
 "sel": [
@@ -10383,7 +10383,7 @@
 ]
 },
 {
-"t": 10952,
+"t": 10972,
 "kind": "claims",
 "what": "chip E04 at right: the picker starts on its view 04B",
 "sel": [
@@ -10392,7 +10392,7 @@
 "ev": "E04"
 },
 {
-"t": 10964,
+"t": 10984,
 "kind": "evs",
 "what": "chip E04 at top",
 "sel": [
@@ -10400,7 +10400,7 @@
 ]
 },
 {
-"t": 10964,
+"t": 10984,
 "kind": "claims",
 "what": "chip E04 at top: the picker starts on its view 04B",
 "sel": [
@@ -10409,7 +10409,7 @@
 "ev": "E04"
 },
 {
-"t": 10976,
+"t": 10996,
 "kind": "evs",
 "what": "chip E04 at bottom",
 "sel": [
@@ -10417,7 +10417,7 @@
 ]
 },
 {
-"t": 10976,
+"t": 10996,
 "kind": "claims",
 "what": "chip E04 at bottom: the picker starts on its view 04B",
 "sel": [
@@ -10426,7 +10426,7 @@
 "ev": "E04"
 },
 {
-"t": 10988,
+"t": 11008,
 "kind": "claims",
 "what": "E04 claim 04A at centre",
 "sel": [
@@ -10435,7 +10435,7 @@
 "ev": "E04"
 },
 {
-"t": 11000,
+"t": 11020,
 "kind": "claims",
 "what": "E04 claim 04A at left",
 "sel": [
@@ -10444,7 +10444,7 @@
 "ev": "E04"
 },
 {
-"t": 11012,
+"t": 11032,
 "kind": "claims",
 "what": "E04 claim 04A at right",
 "sel": [
@@ -10453,7 +10453,7 @@
 "ev": "E04"
 },
 {
-"t": 11024,
+"t": 11044,
 "kind": "claims",
 "what": "E04 claim 04A at top",
 "sel": [
@@ -10462,7 +10462,7 @@
 "ev": "E04"
 },
 {
-"t": 11036,
+"t": 11056,
 "kind": "claims",
 "what": "E04 claim 04A at bottom",
 "sel": [
@@ -10471,7 +10471,7 @@
 "ev": "E04"
 },
 {
-"t": 11048,
+"t": 11068,
 "kind": "claims",
 "what": "E04 claim 04B at centre",
 "sel": [
@@ -10480,7 +10480,7 @@
 "ev": "E04"
 },
 {
-"t": 11060,
+"t": 11080,
 "kind": "claims",
 "what": "E04 claim 04B at left",
 "sel": [
@@ -10489,7 +10489,7 @@
 "ev": "E04"
 },
 {
-"t": 11072,
+"t": 11092,
 "kind": "claims",
 "what": "E04 claim 04B at right",
 "sel": [
@@ -10498,7 +10498,7 @@
 "ev": "E04"
 },
 {
-"t": 11084,
+"t": 11104,
 "kind": "claims",
 "what": "E04 claim 04B at top",
 "sel": [
@@ -10507,7 +10507,7 @@
 "ev": "E04"
 },
 {
-"t": 11096,
+"t": 11116,
 "kind": "claims",
 "what": "E04 claim 04B at bottom",
 "sel": [
@@ -10516,7 +10516,7 @@
 "ev": "E04"
 },
 {
-"t": 11108,
+"t": 11128,
 "kind": "claims",
 "what": "E04 claim 04C at centre",
 "sel": [
@@ -10525,7 +10525,7 @@
 "ev": "E04"
 },
 {
-"t": 11120,
+"t": 11140,
 "kind": "claims",
 "what": "E04 claim 04C at left",
 "sel": [
@@ -10534,7 +10534,7 @@
 "ev": "E04"
 },
 {
-"t": 11132,
+"t": 11152,
 "kind": "claims",
 "what": "E04 claim 04C at right",
 "sel": [
@@ -10543,7 +10543,7 @@
 "ev": "E04"
 },
 {
-"t": 11144,
+"t": 11164,
 "kind": "claims",
 "what": "E04 claim 04C at top",
 "sel": [
@@ -10552,7 +10552,7 @@
 "ev": "E04"
 },
 {
-"t": 11156,
+"t": 11176,
 "kind": "claims",
 "what": "E04 claim 04C at bottom",
 "sel": [
@@ -10561,7 +10561,7 @@
 "ev": "E04"
 },
 {
-"t": 11168,
+"t": 11188,
 "kind": "evs",
 "what": "chip E05 at centre",
 "sel": [
@@ -10569,7 +10569,7 @@
 ]
 },
 {
-"t": 11168,
+"t": 11188,
 "kind": "claims",
 "what": "chip E05 at centre: the picker starts on its view 05B",
 "sel": [
@@ -10578,7 +10578,7 @@
 "ev": "E05"
 },
 {
-"t": 11180,
+"t": 11200,
 "kind": "evs",
 "what": "chip E05 at left",
 "sel": [
@@ -10586,7 +10586,7 @@
 ]
 },
 {
-"t": 11180,
+"t": 11200,
 "kind": "claims",
 "what": "chip E05 at left: the picker starts on its view 05B",
 "sel": [
@@ -10595,7 +10595,7 @@
 "ev": "E05"
 },
 {
-"t": 11192,
+"t": 11212,
 "kind": "evs",
 "what": "chip E05 at right",
 "sel": [
@@ -10603,7 +10603,7 @@
 ]
 },
 {
-"t": 11192,
+"t": 11212,
 "kind": "claims",
 "what": "chip E05 at right: the picker starts on its view 05B",
 "sel": [
@@ -10612,7 +10612,7 @@
 "ev": "E05"
 },
 {
-"t": 11204,
+"t": 11224,
 "kind": "evs",
 "what": "chip E05 at top",
 "sel": [
@@ -10620,7 +10620,7 @@
 ]
 },
 {
-"t": 11204,
+"t": 11224,
 "kind": "claims",
 "what": "chip E05 at top: the picker starts on its view 05B",
 "sel": [
@@ -10629,7 +10629,7 @@
 "ev": "E05"
 },
 {
-"t": 11216,
+"t": 11236,
 "kind": "evs",
 "what": "chip E05 at bottom",
 "sel": [
@@ -10637,7 +10637,7 @@
 ]
 },
 {
-"t": 11216,
+"t": 11236,
 "kind": "claims",
 "what": "chip E05 at bottom: the picker starts on its view 05B",
 "sel": [
@@ -10646,7 +10646,7 @@
 "ev": "E05"
 },
 {
-"t": 11228,
+"t": 11248,
 "kind": "claims",
 "what": "E05 claim 05A at centre",
 "sel": [
@@ -10655,7 +10655,7 @@
 "ev": "E05"
 },
 {
-"t": 11240,
+"t": 11260,
 "kind": "claims",
 "what": "E05 claim 05A at left",
 "sel": [
@@ -10664,7 +10664,7 @@
 "ev": "E05"
 },
 {
-"t": 11252,
+"t": 11272,
 "kind": "claims",
 "what": "E05 claim 05A at right",
 "sel": [
@@ -10673,7 +10673,7 @@
 "ev": "E05"
 },
 {
-"t": 11264,
+"t": 11284,
 "kind": "claims",
 "what": "E05 claim 05A at top",
 "sel": [
@@ -10682,7 +10682,7 @@
 "ev": "E05"
 },
 {
-"t": 11276,
+"t": 11296,
 "kind": "claims",
 "what": "E05 claim 05A at bottom",
 "sel": [
@@ -10691,7 +10691,7 @@
 "ev": "E05"
 },
 {
-"t": 11288,
+"t": 11308,
 "kind": "claims",
 "what": "E05 claim 05B at centre",
 "sel": [
@@ -10700,7 +10700,7 @@
 "ev": "E05"
 },
 {
-"t": 11300,
+"t": 11320,
 "kind": "claims",
 "what": "E05 claim 05B at left",
 "sel": [
@@ -10709,7 +10709,7 @@
 "ev": "E05"
 },
 {
-"t": 11312,
+"t": 11332,
 "kind": "claims",
 "what": "E05 claim 05B at right",
 "sel": [
@@ -10718,7 +10718,7 @@
 "ev": "E05"
 },
 {
-"t": 11324,
+"t": 11344,
 "kind": "claims",
 "what": "E05 claim 05B at top",
 "sel": [
@@ -10727,7 +10727,7 @@
 "ev": "E05"
 },
 {
-"t": 11336,
+"t": 11356,
 "kind": "claims",
 "what": "E05 claim 05B at bottom",
 "sel": [
@@ -10736,7 +10736,7 @@
 "ev": "E05"
 },
 {
-"t": 11348,
+"t": 11368,
 "kind": "evs",
 "what": "chip E06 at centre",
 "sel": [
@@ -10744,7 +10744,7 @@
 ]
 },
 {
-"t": 11348,
+"t": 11368,
 "kind": "claims",
 "what": "chip E06 at centre: the picker starts on its view 06A",
 "sel": [
@@ -10753,7 +10753,7 @@
 "ev": "E06"
 },
 {
-"t": 11360,
+"t": 11380,
 "kind": "evs",
 "what": "chip E06 at left",
 "sel": [
@@ -10761,7 +10761,7 @@
 ]
 },
 {
-"t": 11360,
+"t": 11380,
 "kind": "claims",
 "what": "chip E06 at left: the picker starts on its view 06A",
 "sel": [
@@ -10770,7 +10770,7 @@
 "ev": "E06"
 },
 {
-"t": 11372,
+"t": 11392,
 "kind": "evs",
 "what": "chip E06 at right",
 "sel": [
@@ -10778,7 +10778,7 @@
 ]
 },
 {
-"t": 11372,
+"t": 11392,
 "kind": "claims",
 "what": "chip E06 at right: the picker starts on its view 06A",
 "sel": [
@@ -10787,7 +10787,7 @@
 "ev": "E06"
 },
 {
-"t": 11384,
+"t": 11404,
 "kind": "evs",
 "what": "chip E06 at top",
 "sel": [
@@ -10795,7 +10795,7 @@
 ]
 },
 {
-"t": 11384,
+"t": 11404,
 "kind": "claims",
 "what": "chip E06 at top: the picker starts on its view 06A",
 "sel": [
@@ -10804,7 +10804,7 @@
 "ev": "E06"
 },
 {
-"t": 11396,
+"t": 11416,
 "kind": "evs",
 "what": "chip E06 at bottom",
 "sel": [
@@ -10812,7 +10812,7 @@
 ]
 },
 {
-"t": 11396,
+"t": 11416,
 "kind": "claims",
 "what": "chip E06 at bottom: the picker starts on its view 06A",
 "sel": [
@@ -10821,7 +10821,7 @@
 "ev": "E06"
 },
 {
-"t": 11408,
+"t": 11428,
 "kind": "claims",
 "what": "E06 claim 06A at centre",
 "sel": [
@@ -10830,7 +10830,7 @@
 "ev": "E06"
 },
 {
-"t": 11420,
+"t": 11440,
 "kind": "claims",
 "what": "E06 claim 06A at left",
 "sel": [
@@ -10839,7 +10839,7 @@
 "ev": "E06"
 },
 {
-"t": 11432,
+"t": 11452,
 "kind": "claims",
 "what": "E06 claim 06A at right",
 "sel": [
@@ -10848,7 +10848,7 @@
 "ev": "E06"
 },
 {
-"t": 11444,
+"t": 11464,
 "kind": "claims",
 "what": "E06 claim 06A at top",
 "sel": [
@@ -10857,7 +10857,7 @@
 "ev": "E06"
 },
 {
-"t": 11456,
+"t": 11476,
 "kind": "claims",
 "what": "E06 claim 06A at bottom",
 "sel": [
@@ -10866,7 +10866,7 @@
 "ev": "E06"
 },
 {
-"t": 11468,
+"t": 11488,
 "kind": "claims",
 "what": "E06 claim 06B at centre",
 "sel": [
@@ -10875,7 +10875,7 @@
 "ev": "E06"
 },
 {
-"t": 11480,
+"t": 11500,
 "kind": "claims",
 "what": "E06 claim 06B at left",
 "sel": [
@@ -10884,7 +10884,7 @@
 "ev": "E06"
 },
 {
-"t": 11492,
+"t": 11512,
 "kind": "claims",
 "what": "E06 claim 06B at right",
 "sel": [
@@ -10893,7 +10893,7 @@
 "ev": "E06"
 },
 {
-"t": 11504,
+"t": 11524,
 "kind": "claims",
 "what": "E06 claim 06B at top",
 "sel": [
@@ -10902,7 +10902,7 @@
 "ev": "E06"
 },
 {
-"t": 11516,
+"t": 11536,
 "kind": "claims",
 "what": "E06 claim 06B at bottom",
 "sel": [
@@ -10911,7 +10911,7 @@
 "ev": "E06"
 },
 {
-"t": 11528,
+"t": 11548,
 "kind": "claims",
 "what": "E06 claim 06C at centre",
 "sel": [
@@ -10920,7 +10920,7 @@
 "ev": "E06"
 },
 {
-"t": 11540,
+"t": 11560,
 "kind": "claims",
 "what": "E06 claim 06C at left",
 "sel": [
@@ -10929,7 +10929,7 @@
 "ev": "E06"
 },
 {
-"t": 11552,
+"t": 11572,
 "kind": "claims",
 "what": "E06 claim 06C at right",
 "sel": [
@@ -10938,7 +10938,7 @@
 "ev": "E06"
 },
 {
-"t": 11564,
+"t": 11584,
 "kind": "claims",
 "what": "E06 claim 06C at top",
 "sel": [
@@ -10947,7 +10947,7 @@
 "ev": "E06"
 },
 {
-"t": 11576,
+"t": 11596,
 "kind": "claims",
 "what": "E06 claim 06C at bottom",
 "sel": [
@@ -10956,7 +10956,7 @@
 "ev": "E06"
 },
 {
-"t": 11588,
+"t": 11608,
 "kind": "evs",
 "what": "chip E07 at centre",
 "sel": [
@@ -10964,7 +10964,7 @@
 ]
 },
 {
-"t": 11588,
+"t": 11608,
 "kind": "claims",
 "what": "chip E07 at centre: the picker starts on its view 07B",
 "sel": [
@@ -10973,7 +10973,7 @@
 "ev": "E07"
 },
 {
-"t": 11600,
+"t": 11620,
 "kind": "evs",
 "what": "chip E07 at left",
 "sel": [
@@ -10981,7 +10981,7 @@
 ]
 },
 {
-"t": 11600,
+"t": 11620,
 "kind": "claims",
 "what": "chip E07 at left: the picker starts on its view 07B",
 "sel": [
@@ -10990,7 +10990,7 @@
 "ev": "E07"
 },
 {
-"t": 11612,
+"t": 11632,
 "kind": "evs",
 "what": "chip E07 at right",
 "sel": [
@@ -10998,7 +10998,7 @@
 ]
 },
 {
-"t": 11612,
+"t": 11632,
 "kind": "claims",
 "what": "chip E07 at right: the picker starts on its view 07B",
 "sel": [
@@ -11007,7 +11007,7 @@
 "ev": "E07"
 },
 {
-"t": 11624,
+"t": 11644,
 "kind": "evs",
 "what": "chip E07 at top",
 "sel": [
@@ -11015,7 +11015,7 @@
 ]
 },
 {
-"t": 11624,
+"t": 11644,
 "kind": "claims",
 "what": "chip E07 at top: the picker starts on its view 07B",
 "sel": [
@@ -11024,7 +11024,7 @@
 "ev": "E07"
 },
 {
-"t": 11636,
+"t": 11656,
 "kind": "evs",
 "what": "chip E07 at bottom",
 "sel": [
@@ -11032,7 +11032,7 @@
 ]
 },
 {
-"t": 11636,
+"t": 11656,
 "kind": "claims",
 "what": "chip E07 at bottom: the picker starts on its view 07B",
 "sel": [
@@ -11041,7 +11041,7 @@
 "ev": "E07"
 },
 {
-"t": 11648,
+"t": 11668,
 "kind": "claims",
 "what": "E07 claim 07A at centre",
 "sel": [
@@ -11050,7 +11050,7 @@
 "ev": "E07"
 },
 {
-"t": 11660,
+"t": 11680,
 "kind": "claims",
 "what": "E07 claim 07A at left",
 "sel": [
@@ -11059,7 +11059,7 @@
 "ev": "E07"
 },
 {
-"t": 11672,
+"t": 11692,
 "kind": "claims",
 "what": "E07 claim 07A at right",
 "sel": [
@@ -11068,7 +11068,7 @@
 "ev": "E07"
 },
 {
-"t": 11684,
+"t": 11704,
 "kind": "claims",
 "what": "E07 claim 07A at top",
 "sel": [
@@ -11077,7 +11077,7 @@
 "ev": "E07"
 },
 {
-"t": 11696,
+"t": 11716,
 "kind": "claims",
 "what": "E07 claim 07A at bottom",
 "sel": [
@@ -11086,7 +11086,7 @@
 "ev": "E07"
 },
 {
-"t": 11708,
+"t": 11728,
 "kind": "claims",
 "what": "E07 claim 07B at centre",
 "sel": [
@@ -11095,7 +11095,7 @@
 "ev": "E07"
 },
 {
-"t": 11720,
+"t": 11740,
 "kind": "claims",
 "what": "E07 claim 07B at left",
 "sel": [
@@ -11104,7 +11104,7 @@
 "ev": "E07"
 },
 {
-"t": 11732,
+"t": 11752,
 "kind": "claims",
 "what": "E07 claim 07B at right",
 "sel": [
@@ -11113,7 +11113,7 @@
 "ev": "E07"
 },
 {
-"t": 11744,
+"t": 11764,
 "kind": "claims",
 "what": "E07 claim 07B at top",
 "sel": [
@@ -11122,7 +11122,7 @@
 "ev": "E07"
 },
 {
-"t": 11756,
+"t": 11776,
 "kind": "claims",
 "what": "E07 claim 07B at bottom",
 "sel": [
@@ -11131,7 +11131,7 @@
 "ev": "E07"
 },
 {
-"t": 11768,
+"t": 11788,
 "kind": "evs",
 "what": "chip E08 at centre",
 "sel": [
@@ -11139,14 +11139,14 @@
 ]
 },
 {
-"t": 11768,
+"t": 11788,
 "kind": "claims",
 "what": "chip E08 at centre: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11780,
+"t": 11800,
 "kind": "evs",
 "what": "chip E08 at left",
 "sel": [
@@ -11154,14 +11154,14 @@
 ]
 },
 {
-"t": 11780,
+"t": 11800,
 "kind": "claims",
 "what": "chip E08 at left: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11792,
+"t": 11812,
 "kind": "evs",
 "what": "chip E08 at right",
 "sel": [
@@ -11169,14 +11169,14 @@
 ]
 },
 {
-"t": 11792,
+"t": 11812,
 "kind": "claims",
 "what": "chip E08 at right: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11804,
+"t": 11824,
 "kind": "evs",
 "what": "chip E08 at top",
 "sel": [
@@ -11184,14 +11184,14 @@
 ]
 },
 {
-"t": 11804,
+"t": 11824,
 "kind": "claims",
 "what": "chip E08 at top: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11816,
+"t": 11836,
 "kind": "evs",
 "what": "chip E08 at bottom",
 "sel": [
@@ -11199,14 +11199,14 @@
 ]
 },
 {
-"t": 11816,
+"t": 11836,
 "kind": "claims",
 "what": "chip E08 at bottom: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11828,
+"t": 11848,
 "kind": "claims",
 "what": "E08 claim 08A at centre",
 "sel": [
@@ -11215,7 +11215,7 @@
 "ev": "E08"
 },
 {
-"t": 11840,
+"t": 11860,
 "kind": "claims",
 "what": "E08 claim 08A at left",
 "sel": [
@@ -11224,7 +11224,7 @@
 "ev": "E08"
 },
 {
-"t": 11852,
+"t": 11872,
 "kind": "claims",
 "what": "E08 claim 08A at right",
 "sel": [
@@ -11233,7 +11233,7 @@
 "ev": "E08"
 },
 {
-"t": 11864,
+"t": 11884,
 "kind": "claims",
 "what": "E08 claim 08A at top",
 "sel": [
@@ -11242,7 +11242,7 @@
 "ev": "E08"
 },
 {
-"t": 11876,
+"t": 11896,
 "kind": "claims",
 "what": "E08 claim 08A at bottom",
 "sel": [
@@ -11251,7 +11251,7 @@
 "ev": "E08"
 },
 {
-"t": 11888,
+"t": 11908,
 "kind": "claims",
 "what": "E08 claim 08B at centre",
 "sel": [
@@ -11260,7 +11260,7 @@
 "ev": "E08"
 },
 {
-"t": 11900,
+"t": 11920,
 "kind": "claims",
 "what": "E08 claim 08B at left",
 "sel": [
@@ -11269,7 +11269,7 @@
 "ev": "E08"
 },
 {
-"t": 11912,
+"t": 11932,
 "kind": "claims",
 "what": "E08 claim 08B at right",
 "sel": [
@@ -11278,7 +11278,7 @@
 "ev": "E08"
 },
 {
-"t": 11924,
+"t": 11944,
 "kind": "claims",
 "what": "E08 claim 08B at top",
 "sel": [
@@ -11287,7 +11287,7 @@
 "ev": "E08"
 },
 {
-"t": 11936,
+"t": 11956,
 "kind": "claims",
 "what": "E08 claim 08B at bottom",
 "sel": [
@@ -11296,7 +11296,7 @@
 "ev": "E08"
 },
 {
-"t": 11948,
+"t": 11968,
 "kind": "evs",
 "what": "chip E10 at centre",
 "sel": [
@@ -11304,7 +11304,7 @@
 ]
 },
 {
-"t": 11948,
+"t": 11968,
 "kind": "claims",
 "what": "chip E10 at centre: the picker starts on its view 10B",
 "sel": [
@@ -11313,7 +11313,7 @@
 "ev": "E10"
 },
 {
-"t": 11960,
+"t": 11980,
 "kind": "evs",
 "what": "chip E10 at left",
 "sel": [
@@ -11321,7 +11321,7 @@
 ]
 },
 {
-"t": 11960,
+"t": 11980,
 "kind": "claims",
 "what": "chip E10 at left: the picker starts on its view 10B",
 "sel": [
@@ -11330,7 +11330,7 @@
 "ev": "E10"
 },
 {
-"t": 11972,
+"t": 11992,
 "kind": "evs",
 "what": "chip E10 at right",
 "sel": [
@@ -11338,7 +11338,7 @@
 ]
 },
 {
-"t": 11972,
+"t": 11992,
 "kind": "claims",
 "what": "chip E10 at right: the picker starts on its view 10B",
 "sel": [
@@ -11347,7 +11347,7 @@
 "ev": "E10"
 },
 {
-"t": 11984,
+"t": 12004,
 "kind": "evs",
 "what": "chip E10 at top",
 "sel": [
@@ -11355,7 +11355,7 @@
 ]
 },
 {
-"t": 11984,
+"t": 12004,
 "kind": "claims",
 "what": "chip E10 at top: the picker starts on its view 10B",
 "sel": [
@@ -11364,7 +11364,7 @@
 "ev": "E10"
 },
 {
-"t": 11996,
+"t": 12016,
 "kind": "evs",
 "what": "chip E10 at bottom",
 "sel": [
@@ -11372,7 +11372,7 @@
 ]
 },
 {
-"t": 11996,
+"t": 12016,
 "kind": "claims",
 "what": "chip E10 at bottom: the picker starts on its view 10B",
 "sel": [
@@ -11381,7 +11381,7 @@
 "ev": "E10"
 },
 {
-"t": 12008,
+"t": 12028,
 "kind": "claims",
 "what": "E10 claim 10A at centre",
 "sel": [
@@ -11390,7 +11390,7 @@
 "ev": "E10"
 },
 {
-"t": 12020,
+"t": 12040,
 "kind": "claims",
 "what": "E10 claim 10A at left",
 "sel": [
@@ -11399,7 +11399,7 @@
 "ev": "E10"
 },
 {
-"t": 12032,
+"t": 12052,
 "kind": "claims",
 "what": "E10 claim 10A at right",
 "sel": [
@@ -11408,7 +11408,7 @@
 "ev": "E10"
 },
 {
-"t": 12044,
+"t": 12064,
 "kind": "claims",
 "what": "E10 claim 10A at top",
 "sel": [
@@ -11417,7 +11417,7 @@
 "ev": "E10"
 },
 {
-"t": 12056,
+"t": 12076,
 "kind": "claims",
 "what": "E10 claim 10A at bottom",
 "sel": [
@@ -11426,7 +11426,7 @@
 "ev": "E10"
 },
 {
-"t": 12068,
+"t": 12088,
 "kind": "claims",
 "what": "E10 claim 10B at centre",
 "sel": [
@@ -11435,7 +11435,7 @@
 "ev": "E10"
 },
 {
-"t": 12080,
+"t": 12100,
 "kind": "claims",
 "what": "E10 claim 10B at left",
 "sel": [
@@ -11444,7 +11444,7 @@
 "ev": "E10"
 },
 {
-"t": 12092,
+"t": 12112,
 "kind": "claims",
 "what": "E10 claim 10B at right",
 "sel": [
@@ -11453,7 +11453,7 @@
 "ev": "E10"
 },
 {
-"t": 12104,
+"t": 12124,
 "kind": "claims",
 "what": "E10 claim 10B at top",
 "sel": [
@@ -11462,7 +11462,7 @@
 "ev": "E10"
 },
 {
-"t": 12116,
+"t": 12136,
 "kind": "claims",
 "what": "E10 claim 10B at bottom",
 "sel": [
@@ -11471,7 +11471,7 @@
 "ev": "E10"
 },
 {
-"t": 12128,
+"t": 12148,
 "kind": "evs",
 "what": "chip E11 at centre",
 "sel": [
@@ -11479,7 +11479,7 @@
 ]
 },
 {
-"t": 12128,
+"t": 12148,
 "kind": "claims",
 "what": "chip E11 at centre: the picker starts on its view 11A",
 "sel": [
@@ -11488,7 +11488,7 @@
 "ev": "E11"
 },
 {
-"t": 12140,
+"t": 12160,
 "kind": "evs",
 "what": "chip E11 at left",
 "sel": [
@@ -11496,7 +11496,7 @@
 ]
 },
 {
-"t": 12140,
+"t": 12160,
 "kind": "claims",
 "what": "chip E11 at left: the picker starts on its view 11A",
 "sel": [
@@ -11505,7 +11505,7 @@
 "ev": "E11"
 },
 {
-"t": 12152,
+"t": 12172,
 "kind": "evs",
 "what": "chip E11 at right",
 "sel": [
@@ -11513,7 +11513,7 @@
 ]
 },
 {
-"t": 12152,
+"t": 12172,
 "kind": "claims",
 "what": "chip E11 at right: the picker starts on its view 11A",
 "sel": [
@@ -11522,7 +11522,7 @@
 "ev": "E11"
 },
 {
-"t": 12164,
+"t": 12184,
 "kind": "evs",
 "what": "chip E11 at top",
 "sel": [
@@ -11530,7 +11530,7 @@
 ]
 },
 {
-"t": 12164,
+"t": 12184,
 "kind": "claims",
 "what": "chip E11 at top: the picker starts on its view 11A",
 "sel": [
@@ -11539,7 +11539,7 @@
 "ev": "E11"
 },
 {
-"t": 12176,
+"t": 12196,
 "kind": "evs",
 "what": "chip E11 at bottom",
 "sel": [
@@ -11547,7 +11547,7 @@
 ]
 },
 {
-"t": 12176,
+"t": 12196,
 "kind": "claims",
 "what": "chip E11 at bottom: the picker starts on its view 11A",
 "sel": [
@@ -11556,7 +11556,7 @@
 "ev": "E11"
 },
 {
-"t": 12188,
+"t": 12208,
 "kind": "claims",
 "what": "E11 claim 11A at centre",
 "sel": [
@@ -11565,7 +11565,7 @@
 "ev": "E11"
 },
 {
-"t": 12200,
+"t": 12220,
 "kind": "claims",
 "what": "E11 claim 11A at left",
 "sel": [
@@ -11574,7 +11574,7 @@
 "ev": "E11"
 },
 {
-"t": 12212,
+"t": 12232,
 "kind": "claims",
 "what": "E11 claim 11A at right",
 "sel": [
@@ -11583,7 +11583,7 @@
 "ev": "E11"
 },
 {
-"t": 12224,
+"t": 12244,
 "kind": "claims",
 "what": "E11 claim 11A at top",
 "sel": [
@@ -11592,7 +11592,7 @@
 "ev": "E11"
 },
 {
-"t": 12236,
+"t": 12256,
 "kind": "claims",
 "what": "E11 claim 11A at bottom",
 "sel": [
@@ -11601,7 +11601,7 @@
 "ev": "E11"
 },
 {
-"t": 12248,
+"t": 12268,
 "kind": "claims",
 "what": "E11 claim 11B at centre",
 "sel": [
@@ -11610,7 +11610,7 @@
 "ev": "E11"
 },
 {
-"t": 12260,
+"t": 12280,
 "kind": "claims",
 "what": "E11 claim 11B at left",
 "sel": [
@@ -11619,7 +11619,7 @@
 "ev": "E11"
 },
 {
-"t": 12272,
+"t": 12292,
 "kind": "claims",
 "what": "E11 claim 11B at right",
 "sel": [
@@ -11628,7 +11628,7 @@
 "ev": "E11"
 },
 {
-"t": 12284,
+"t": 12304,
 "kind": "claims",
 "what": "E11 claim 11B at top",
 "sel": [
@@ -11637,7 +11637,7 @@
 "ev": "E11"
 },
 {
-"t": 12296,
+"t": 12316,
 "kind": "claims",
 "what": "E11 claim 11B at bottom",
 "sel": [
@@ -11646,7 +11646,7 @@
 "ev": "E11"
 },
 {
-"t": 14756,
+"t": 19006,
 "kind": "chain",
 "what": "round 7: his link F1 at centre",
 "sel": [
@@ -11654,7 +11654,7 @@
 ]
 },
 {
-"t": 14768,
+"t": 19018,
 "kind": "chain",
 "what": "round 7: his link F1 at left",
 "sel": [
@@ -11662,7 +11662,7 @@
 ]
 },
 {
-"t": 14780,
+"t": 19030,
 "kind": "chain",
 "what": "round 7: his link F1 at right",
 "sel": [
@@ -11670,7 +11670,7 @@
 ]
 },
 {
-"t": 14792,
+"t": 19042,
 "kind": "chain",
 "what": "round 7: his link F1 at top",
 "sel": [
@@ -11678,7 +11678,7 @@
 ]
 },
 {
-"t": 14804,
+"t": 19054,
 "kind": "chain",
 "what": "round 7: his link F1 at bottom",
 "sel": [
@@ -11686,7 +11686,7 @@
 ]
 },
 {
-"t": 14816,
+"t": 19066,
 "kind": "chain",
 "what": "round 7: his link F2 at centre",
 "sel": [
@@ -11694,7 +11694,7 @@
 ]
 },
 {
-"t": 14828,
+"t": 19078,
 "kind": "chain",
 "what": "round 7: his link F2 at left",
 "sel": [
@@ -11702,7 +11702,7 @@
 ]
 },
 {
-"t": 14840,
+"t": 19090,
 "kind": "chain",
 "what": "round 7: his link F2 at right",
 "sel": [
@@ -11710,7 +11710,7 @@
 ]
 },
 {
-"t": 14852,
+"t": 19102,
 "kind": "chain",
 "what": "round 7: his link F2 at top",
 "sel": [
@@ -11718,7 +11718,7 @@
 ]
 },
 {
-"t": 14864,
+"t": 19114,
 "kind": "chain",
 "what": "round 7: his link F2 at bottom",
 "sel": [

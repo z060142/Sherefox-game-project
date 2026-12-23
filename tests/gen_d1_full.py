@@ -109,8 +109,8 @@ def carry(r: gm.Rec, route: str) -> None:
 def debate(r: gm.Rec, route: str) -> None:
     rounds = gd.forced(route)
     gd.opening(r)
-    for n, (s, pa, _) in enumerate(rounds, start=1):
-        r.round(s, pa, n)
+    for n, (s, pa, oa) in enumerate(rounds, start=1):
+        r.round(s, pa, n, oa)
     r.marks["end"] = r.t
     outcome = gd.outcome_of(rounds)
     gd.outro(r, outcome)

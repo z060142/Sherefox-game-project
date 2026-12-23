@@ -201,7 +201,7 @@ uv run tests/check_d1_play.py [--shots DIR]
 
 `check_d1_play.py` regenerates the recordings (`tests/gen_d1_play.py`) and replays them with `--ports`. Each one starts
 at the title's v2 entry and plays the whole D01 debate by clicking the `d1debate` screen (action, evidence, claim,
-target, cover, lock, one click per playback record), then (4.4) the ending: S08, the result screen, S09, S10 and S11's back to title
+target, cover, lock, one click per text step of the playback), then (4.4) the ending: S08, the result screen, S09, S10 and S11's back to title
 (E8: first a click beside the button and a wait; `check_d1_full` checks S11 is still shown then, with its heading
 UI_V2_NEXT_PLACEHOLDER and the button UI_V2_BACK_TITLE; `check_d1_m3` checks the carry confirm box no longer carries
 UI_V2_CARRY_LEFT_ASK: S06 L009 already ends with the question).
@@ -214,7 +214,7 @@ UI_V2_CARRY_LEFT_ASK: S06 L009 already ends with the question).
 | `replay after a win`, `replay after a loss [en]` | `d1_twiceA.atrec`, `d1_twiceD.atrec` on harnesses A, D | v2 demo E6: route A (won) / D (lost) to the end and back to the title, then the dev entry again: the second debate's first visible tick shows a new debate and its round 1 the engine's |
 | `seeded AI (seed 3)` | `d1_bot.atrec` on the game itself | nothing pinned: the engine's AI on the debate seed the UI draws from the run's rng (`check_debate_v2.py` `ui_debate_seed`) against the moves of ref `play.bot` on the same seed; the outcome matches ref |
 
-Since v2 demo 4.3 each recording also clicks S07 L001-L003 on the vn before the debate, skips the opening step (S07
+Since v2 demo 4.3 each recording also clicks S07 L001-L003 on the vn before the debate, clicks the opening step (S07
 L004) and clicks the lines after it (L012-L015 after a win, L017-L019 after a loss) before the ending. For the
 four routes the check also compares the whole playback step by step with ref `sherefox_ref.v2.lines` (name plate, line
 and system line of every step, in order; the opening step; the tell line `hint_who` / `hint` of every round, from
@@ -513,6 +513,18 @@ four rows from it, the confirm row with its full title and a card's, our chain a
 then the public record (14 rows a page). Shots in zh-TW and en under `DIR/labels/<lang>/`. E7: before shooting it checks
 the labels against the design's keys (a claim `CLM_D01_<id>` / `_SHORT`; a 抓住他的話 row `UI_V2_SEIZE` in the picker
 and the caught U card's `CARD_D01_<U>_SHORT` on the chains and in the record) and exits 1 on a mismatch.
+
+Text waits for the player (playtest fix on `v2-stage`, docs/flows.md §4.12): a playback step with a spoken line, a
+system line or narration stays until the advance click; only the steps without text (numbers only, a cut-in only,
+nothing) go on after their dwell. Every D01 recording generator therefore clicks exactly once per text step: the count
+is `len(ref lines.round_steps(...))` per round (`gen_d1_play.text_steps`, the debate's `Memo` started by `opening`),
+the clicks `ADV_GAP` (150 ticks; measured at most 102 from a click to the next text step) apart, `SLOW_GAP` (300) in
+the rounds the review screenshots use; the fuzz keeps fast clicks, twice the text steps and records plus a margin
+(extra clicks land on nothing). `check_d1_play` adds: (a) `check_wait`: route A's round 1 is left alone 16 s after
+its lock; 15 s after it the round's first text step is still the only one shown, with the advance mark `st_wait` on;
+(b) `check_advance` (every route and the seeded AI): one text step before each click, none after the last, `st_wait`
+on just before every click and off while choosing, the opening L004 once before its click; (c) every record with
+numbers only (a float without a new step) went on before the next click, and at least one was played.
 
 ## The debate stage (v2 stage prototype)
 

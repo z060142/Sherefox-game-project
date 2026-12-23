@@ -40,7 +40,8 @@ CLAIM_ACTS = (1, 2, 3, 5, 7)
 OPP_WORDS = ["attack", "force", "rebut", "parry", "last"]          # tell_a / tell_b 0..4
 ISSUE = {"機": "OPP", "法": "METHOD", "動": "MOTIVE"}               # ISSUE_D01_<x>[_SHORT]
 SEQ_BASE = 100000   # cut-in sequence numbers start here: v1's debate_ui writes the same ports from 0 up
-# Playback dwell after a record (seconds): nothing, a number only, a system line, a spoken line, a cut-in, 論破.
+# Playback dwell after a record (seconds): nothing, a number only, a system line, a spoken line, a cut-in, 論破. Only
+# the steps without text use it: a step with a line waits for the player's advance (u1.wt).
 DWELL = [0.001, 0.5, 1.8, 2.4, 1.6, 4.0]
 DELAY = 0.1      # d1Start / d1Lock -> the engine's outputs are read (written after this flow; queries next tick)
 HOLD = 0.6       # after the last record, before the next round is shown
@@ -319,7 +320,7 @@ def gen_d01ui() -> Graph:
     for k in ("ph", "act", "armed", "stAt", "rsAt", "lockAt", "r2", "ref", "pb", "pbAt", "ev", "hpM", "hpO", "pat",
               "endAt", "soph", "intBlk", "rmN", "patD", "tail", "sub", "intro", "crk", "p1f", "p1u", "clsh", "clsP",
               "cutOk", "m8", "m9", "m10", "hush", "hkA", "hkP", "shk", "shkP", "psn", "gsv", "nb", "nbP", "co", "coK",
-              "sc", "sr", "sci", "sFrom", "sNx", "sShow", "sAt", "sGo"):
+              "sc", "sr", "sci", "sFrom", "sNx", "sShow", "sAt", "sGo", "wt"):
         g.mget("d_" + k, "u1", g.k(k))
     for k in ("ev", "claim", "target", "hintK", "hintW", "hint2K", "hint2W", "cen"):
         g.mget("s_" + k, "u1S", g.k(k))
@@ -806,8 +807,13 @@ def gen_d01ui() -> Graph:
            "world.d1Cue")
     parse = stage("parseG", "d_pb == 2")
     setn(parse, "pb", g.k(3))
-    waitP = stage("waitG", "d_pb == 3 && now >= d_pbAt")
-    setn(g.when("skipG", f"{P}.skip", T("skipOn", "d_ph == 2 && d_pb == 3")), "pbAt", "now")
+    # a step that shows text (a spoken line, a system line, narration) waits for the player (u1.wt, set when it is
+    # parsed); a step without text goes on after its dwell. The advance input (ui#d1debate.skip: a click on the
+    # screen, Space) ends either at once.
+    waitP = stage("waitG", "d_pb == 3 && !d_wt && now >= d_pbAt")
+    skipP = g.when("skipG", f"{P}.skip", T("skipOn", "d_ph == 2 && d_pb == 3"))
+    setn(skipP, "pbAt", "now")
+    setn(skipP, "wt", g.k(0))
     for k in range(11):
         g.cget(f"f{k}", "u1F", g.k(k))
         g.cget(f"n{k}", "u1N", g.k(k))
@@ -1253,6 +1259,16 @@ def gen_d01ui() -> Graph:
     g.edge(mom, "world.bgmD1")
     g.lookup("dwellS", DWELL, "dwell")
     setn(parse, "pbAt", g.x("pbAtN", "now + dwellS"))
+    # a step with text stays until the player advances (its cut-in or stamp plays meanwhile and changes nothing);
+    # DWELL is then only the pace of the steps without text (numbers only, nothing)
+    g.n("txtSpN", g.cmp("txtSpC", "spLine", g.k(""), "ne"))
+    g.n("txtSyN", g.cmp("txtSyC", "syKey", g.k(""), "ne"))
+    setn(parse, "wt", g.x("hasText", "txtSpN || txtSyN"))
+    # the advance mark (▶) in the stage's dialogue box: only while the playback, or the scene player on a row, waits
+    # for the player
+    g.x("stWait", "(d_ph == 2 && d_pb == 3 && d_wt == 1) || "
+                  "(d_sc == 1 && d_sr >= 0 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0)")
+    g.edge("stWait_t", f"{P}.st_wait")
 
     # ---- the ports
     g.x("phOut", "d_ph == 2 ? 1 : d_ph == 3 ? 2 : 0")

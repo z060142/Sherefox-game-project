@@ -91,6 +91,7 @@
     st_speed_seq: number in = 0
     stage_scene: bool in = false
     opp_push_seq: number in = 0
+    st_wait: bool in = false
     hover: string out = ""
     pick_act: number out = 0
     pick_ev: string out = ""
@@ -262,7 +263,7 @@
             <div id="st-who" class="st-who" bind:text="speech_who" bind:display="speech_who | ne('')">Sherefox</div>
             <div id="st-who-rule" class="st-who-r" bind:display="speech_who | ne('')"/>
             <div id="st-line" class="st-line" bind:text="speech">總閥上有新鮮的扳動痕跡。燈不是自己暗的，是有人在地下室把它關小了。</div>
-            <div id="st-more" class="st-more">▶</div>
+            <div id="st-more" class="st-more" bind:display="st_wait">▶</div>
           </div>
           <div id="st-me" class="st-me scnh">
             <div id="st-me-l" class="cred-l">@UI_V2_CRED_PLAYER</div>

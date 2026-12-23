@@ -301,8 +301,8 @@ def debate(r: Rec, vw: Views) -> None:
                 r.click("d1debate", xy, 12)
                 r.expect("claims", f"{ev} claim {c} at {point}", sel=[c], ev=ev)
     # route A to round ROUND_TARGET (gen_d1_m3 debate(): the M2 way, playback skipped)
-    for n, (s, pa, _) in enumerate(rounds[:ROUND_TARGET - 1], start=1):
-        r.round(s, pa, n)
+    for n, (s, pa, oa) in enumerate(rounds[:ROUND_TARGET - 1], start=1):
+        r.round(s, pa, n, oa)
     s = rounds[ROUND_TARGET - 1][0]
     chain = [nd.card for nd in s.opp_chain]
     r.click("d1debate", gd.ACT_XY[3], 12)

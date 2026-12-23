@@ -5,7 +5,7 @@
 """Write the v2 demo D01 debate recordings (docs/flows.md §4.12, tests/README.md) and their forced-opponent harnesses.
 
 Every recording starts at the title, clicks the v2 entry and plays the D01 debate by clicking the d1debate screen
-(action, evidence, claim, target, cover, lock; a click per playback record), then (4.4) the S07 lines after it, the result
+(action, evidence, claim, target, cover, lock; a click per text step of the playback, ref lines.round_steps), then (4.4) the S07 lines after it, the result
 step (S08 lines, the result screen), the S09 paper, S10 Arthur's notes and the S11 placeholder's back to title:
 
 - tests/d1_routeA.atrec (tests/d1play_harnessA): ref route A (ch §12.1), the opponent's moves pinned by the harness
@@ -19,7 +19,7 @@ step (S08 lines, the result screen), the S09 paper, S10 Arthur's notes and the S
   debate seed the debate UI draws from the run's rng (BOT_DEBATE_SEED, tests/check_debate_v2.py ui_debate_seed: the
   first atrium.rng value of the run); the player's moves are ref play.bot's against ref policy.decide on that seed,
   so the recording is valid only while the engine and ref draw the same numbers.
-- tests/d1_shots.atrec (tests/d1play_harnessA, route A): no playback clicks in round 8 (the Break plays out), for the
+- tests/d1_shots.atrec (tests/d1play_harnessA, route A): round 8 (the Break) clicked slowly (SLOW_GAP), for the
   screenshots of tests/check_d1_play.py --shots.
 - tests/d1_twiceA.atrec, tests/d1_twiceD.atrec (v2 demo E6): route A (a win) / D (a loss) as above, back to the title,
   then the dev entry again up to the second debate's round 1 (its first ticks: check_d1_play; its music:
@@ -64,10 +64,14 @@ END_STRAY_XY = (640, 250)  # D1End: the newspaper's silhouette (nothing to click
 PA_ACT = {PA.ARGUE: 1, PA.INTERCEPT: 2, PA.DISMANTLE: 3, PA.STALL: 4, PA.CUT: 5, PA.ACCEPT: 6, PA.LAST_STAND: 7}
 VN_XY = (640, 300)        # Vn #hit (the S07 lines before and after the debate)
 VN_WAIT = 30              # ticks between vn clicks (the standees' fade-in is over)
-SKIPS = 60                # playback clicks per round (a click shows the next step)
-NO_SKIP_WAIT = 2700      # a round played back at its own pace (every step its full dwell)
-SKIP_GAP = 5
-ROUND_TAIL = 70           # after the last click: the hold (0.6 s) and the next round's lists
+# The playback (docs/flows.md §4.12): a step that shows text waits for the advance click; the records without text
+# (numbers only, a cut-in only, nothing) go on after their dwell. So a round gets exactly one click per text step (ref
+# lines.round_steps, text_steps), each ADV_GAP after the one before: longer than the records without text that can
+# follow a step, so that every click lands on a waiting text step.
+ADV_GAP = 150             # measured: at most 102 ticks from a click to the next text step (a 1.6 s cut-in alone)
+OPEN_WAIT = 40            # the last S07 line before -> the click on L004 (shown about 0.2 s after it)
+SLOW_GAP = 300            # a round clicked slowly (the review screenshots: each step and its cut-in in full)
+ROUND_TAIL = 200          # after the last click: the records without text after it, the hold (0.6 s), the lists
 
 
 def ev_xy(i: int) -> tuple[int, int]:
@@ -100,6 +104,7 @@ class Rec:
         self.lines = [json.dumps({"atrec": 1, "step": STEP, "seed": seed, "game": game})]
         self.t = 0
         self.marks: dict[str, int] = {}
+        self.memo = None      # the debate's ref lines.Memo (opening() starts one): the once-per-debate lines
 
     def click(self, ui: str, xy, wait: int = GAP) -> None:
         self.t += wait
@@ -117,7 +122,14 @@ class Rec:
         self.t += dt
         self.lines.append(json.dumps({"t": self.t, "u": events}, ensure_ascii=False))
 
-    def round(self, s, pa, n: int, skips: int = SKIPS) -> None:
+    def advance(self, n: int, steps: int, gap: int = ADV_GAP, ui: str = "d1debate") -> None:
+        """`steps` advance clicks on the playback (round n; marks adv<n>: their ticks)."""
+        for _ in range(steps):
+            self.click(ui, SKIP_XY, gap)
+            self.marks.setdefault(f"adv{n}", []).append(self.t)
+
+    def round(self, s, pa, n: int, oa, gap: int = ADV_GAP, hold: int = 0) -> None:
+        """Round n chosen and locked, then one click per text step (`hold`: no input for that many ticks first)."""
         act = PA_ACT[pa.kind]
         self.click("d1debate", ACT_XY[act], 12)
         if pa.claim is not None:
@@ -135,13 +147,21 @@ class Rec:
         self.marks[f"chosen{n}"] = self.t + 4
         self.click("d1debate", LOCK_XY)
         self.marks[f"lock{n}"] = self.t
-        for _ in range(skips):
-            self.click("d1debate", SKIP_XY, SKIP_GAP)
+        self.t += hold
+        self.advance(n, text_steps(s, pa, oa, self.memo), gap)
         self.t += ROUND_TAIL
 
     def write(self, name: str, tail: int) -> int:
         (TESTS / f"{name}.atrec").write_text("\n".join(self.lines) + "\n", encoding="utf-8", newline="\n")
         return self.t + tail
+
+
+def text_steps(s, pa, oa, memo) -> int:
+    """The number of text steps the playback shows for one round (ref lines.round_steps, the steps the checks compare
+    with the screen; it updates the debate's `memo`)."""
+    from sherefox_ref.v2 import lines as LN
+    s2, ev = resolve_round(s, pa, oa)
+    return len(LN.round_steps(s, pa, oa, ev, s2, memo))
 
 
 def forced(route) -> list:
@@ -159,15 +179,17 @@ def forced(route) -> list:
 
 
 def opening(rec: Rec) -> None:
-    """The d1debate step has begun: S07 L001-L003 on the vn (a click each), then the debate screen with S07 L004 (a
-    click skips its dwell) before round 1 (v2 demo 4.3, docs/flows.md §4.12)."""
+    """The d1debate step has begun: S07 L001-L003 on the vn (a click each), then the debate screen with S07 L004 (it
+    waits for its click) before round 1 (v2 demo 4.3, docs/flows.md §4.12). A new debate: a new ref lines.Memo."""
     from sherefox_ref.v2 import lines as LN
+    rec.memo = LN.Memo()
     for lid in LN.PRE_LINES:
         rec.marks[f"pre_{lid}"] = rec.t + 20
         rec.click("vn", VN_XY, VN_WAIT)
     rec.marks["start"] = rec.t
-    rec.t += 20
+    rec.t += OPEN_WAIT
     rec.click("d1debate", SKIP_XY, 0)
+    rec.marks["adv0"] = [rec.t]
     rec.t += 60
 
 
@@ -218,14 +240,15 @@ def epilogue(rec: Rec, final, back: bool = True) -> None:
         rec.t += 40
 
 
-def play(rec: Rec, rounds: list, no_skip: set[int] = frozenset(), outcome: str | None = None, final=None) -> None:
+def play(rec: Rec, rounds: list, slow: set[int] = frozenset(), outcome: str | None = None, final=None,
+         holds: dict[int, int] | None = None) -> None:
+    """The debate from the title: `rounds` = [(state before, player action, opponent action)]; rounds in `slow` are
+    clicked SLOW_GAP apart; holds[n] = ticks without input after round n's lock."""
     rec.click("title", TITLE_V2, 40)
     rec.t += 40
     opening(rec)
-    for n, (s, pa, _) in enumerate(rounds, start=1):
-        rec.round(s, pa, n, 0 if n in no_skip else SKIPS)
-        if n in no_skip:
-            rec.t += NO_SKIP_WAIT
+    for n, (s, pa, oa) in enumerate(rounds, start=1):
+        rec.round(s, pa, n, oa, SLOW_GAP if n in slow else ADV_GAP, (holds or {}).get(n, 0))
     rec.marks["end"] = rec.t
     outro(rec, outcome)
     if outcome is not None:
@@ -244,6 +267,21 @@ def again(rec: Rec) -> None:
         rec.marks[k] = before[k]
     rec.marks["again_r1"] = rec.t + 20
     rec.t += 40
+
+
+def bot_rounds(bot) -> list:
+    """(state before, player action, his action) per round of the seeded bot run (check_debate_v2.play_debate: his
+    move is ref policy.decide on the debate seed, drawn in the same order here)."""
+    from sherefox_ref.v2.policy import RngChooser, decide
+    from sherefox_ref.v2.rng import DebateRng
+    ch = RngChooser(DebateRng(bot.seed))
+    out = []
+    for pa, _, s, s2, ev, _ in bot.steps:
+        oa = decide(s, ch).action
+        if resolve_round(s, pa, oa) != (s2, ev):
+            raise SystemExit("bot_rounds: the replay differs from check_debate_v2.play_debate")
+        out.append((s, pa, oa))
+    return out
 
 
 def outcome_of(rounds: list) -> str | None:
@@ -315,6 +353,9 @@ def build_harness(route: str, rt=None, out: Path | None = None, pin: bool = True
 
 RECORDINGS = (("d1_routeA", "A", set()), ("d1_routeB", "B", set()), ("d1_routeC", "C", set()),
               ("d1_routeD", "D", set()), ("d1_shots", "A", {8}))
+# tests/check_d1_play.py check_wait: route A's round 1 is left alone this long after its lock (its first text step must
+# still be on screen 15 s later)
+WAIT_ROUND, WAIT_TICKS = 1, 16 * 60
 ROUTES = ("A", "B", "C", "D")
 TWICE = (("d1_twiceA", "A"), ("d1_twiceD", "D"))
 
@@ -323,9 +364,10 @@ def main() -> int:
     ticks = {}
     for route in ROUTES:
         build_harness(route)
-    for name, route, no_skip in RECORDINGS:
+    for name, route, slow in RECORDINGS:
         r = Rec(f"tests/d1play_harness{route}")
-        play(r, forced(route), no_skip, outcome_of(forced(route)))
+        play(r, forced(route), slow, outcome_of(forced(route)),
+             holds={WAIT_ROUND: WAIT_TICKS} if name == "d1_routeA" else None)
         ticks[name] = r.write(name, 60)
         ticks[name + "_marks"] = r.marks
     # v2 demo E6: a whole debate (a win, a loss), back to the title, the dev entry again (V1 first tick, V2 music)
@@ -337,7 +379,7 @@ def main() -> int:
         ticks[name + "_marks"] = r.marks
     bot = CV.play_debate("bot", RT.ROUTES["A"].loadout, BOT_DEBATE_SEED)
     r = Rec(".", BOT_SEED)
-    play(r, [(st[2], st[0], None) for st in bot.steps], outcome=bot.steps[-1][3].outcome, final=bot.steps[-1][3])
+    play(r, bot_rounds(bot), outcome=bot.steps[-1][3].outcome, final=bot.steps[-1][3])
     ticks["d1_bot"] = r.write("d1_bot", 60)
     ticks["d1_bot_marks"] = r.marks
     (TESTS / "d1_ticks.json").write_text(json.dumps(ticks, indent=1) + "\n", encoding="utf-8", newline="\n")

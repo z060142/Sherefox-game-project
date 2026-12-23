@@ -353,6 +353,8 @@ def fresh_ports(lang: str) -> dict:
         # not a scene
         "st_l": "sherefox", "st_c": "", "st_r": "cedric", "st_focus": 0.0, "st_style": 0.0, "st_spot": 0.0,
         "st_grade": 0.0, "st_zoom": 0.0, "stage_scene": False,
+        # nothing waits for the player yet (S07 L004 is shown a few ticks later): no advance mark
+        "st_wait": False,
     }
     want.update({k: [] for k in FIRST_TICK_LISTS})
     return want
@@ -460,6 +462,92 @@ def check_steps(tr, rounds: list, marks: dict, lang, seed: int, end: int) -> lis
         got_t = tell_shown(tr, marks[f"chosen{n}"])
         if got_t != [(S[lang][w], S[lang][k]) for w, k in hint]:
             bad.append(f"R{n}: tell lines {got_t!r} (want {hint})")
+    return bad
+
+
+# ---- the playback waits for the player on text (docs/flows.md §4.12): one advance click, one text step
+
+def playback_events(tr, lo: int, hi: int) -> list[tuple[int, str]]:
+    """(tick, what) of every playback change in ticks lo..hi-1: 'text' (a step with a line), 'step' (a step without
+    one), 'num' (a float without a new step: a record with numbers only), 'phase' (the round shown, the debate over)."""
+    out = []
+    for t, p, v, c in tr.ticks:
+        if not lo <= t < hi:
+            continue
+        if "d1debate.line_seq" in c:
+            out.append((t, "text" if p.get("d1debate.speech") or p.get("d1debate.sys_line") else "step"))
+        elif "d1debate.float_opp_seq" in c or "d1debate.float_me_seq" in c:
+            out.append((t, "num"))
+        elif "d1debate.phase" in c:
+            out.append((t, "phase"))
+    return out
+
+
+def check_advance(tr, rounds: list, marks: dict, end: int) -> tuple[list[str], int]:
+    """(b) Each advance click (marks adv<n>) moves exactly one text step: the round's first text step before its first
+    click, one more after each click but the last, none after the last; the advance mark (st_wait) is on just before
+    every click and off while choosing. (c) A record with numbers only (a float without a new step) goes on by itself:
+    the playback changes again before the next click. Returns the failures and the number of such records seen."""
+    bad, nums = [], 0
+    at_tick = {t: p for t, p, v, c in tr.ticks}
+
+    def port(t: int, name: str):
+        ts = [x for x in at_tick if x <= t]
+        return at_tick[max(ts)].get(name) if ts else None
+    clicks0 = marks.get("adv0", [])
+    intro = [t for t, w in playback_events(tr, marks["start"], marks["lock1"]) if w == "text"]
+    if len(clicks0) != 1 or len([t for t in intro if t < clicks0[0]]) != 1 or [t for t in intro if t >= clicks0[0]]:
+        bad.append(f"opening: text steps at {intro}, click {clicks0}")
+    for n in range(1, len(rounds) + 1):
+        lo, hi = marks[f"lock{n}"], marks.get(f"lock{n + 1}", end)
+        cl = marks.get(f"adv{n}", [])
+        ev = playback_events(tr, lo, hi)
+        texts = [t for t, w in ev if w == "text"]
+        edges = [lo] + cl + [hi]
+        per = [len([t for t in texts if edges[i] <= t < edges[i + 1]]) for i in range(len(edges) - 1)]
+        if per != [1] * len(cl) + [0]:
+            bad.append(f"R{n}: text steps between the clicks {per} (want one before each click, none after the last)")
+        for c in cl:
+            if port(c - 1, "d1debate.st_wait") is not True:
+                bad.append(f"R{n}: no advance mark at tick {c - 1}, before the click at {c}")
+        if port(marks[f"chosen{n}"], "d1debate.st_wait") is not False:
+            bad.append(f"R{n}: the advance mark is on while choosing")
+        for i, (t, w) in enumerate(ev):
+            if w != "num":
+                continue
+            nxt = next((t2 for t2, _ in ev[i + 1:] if t2 > t), hi)
+            if any(t <= c < nxt for c in cl):
+                bad.append(f"R{n}: the record with numbers only at tick {t} waited for the click")
+            else:
+                nums += 1
+    return bad, nums
+
+
+def check_wait(tr, rounds: list, marks: dict, lang: str, n: int, ticks: int) -> list[str]:
+    """(a) Round n was left without input for `ticks` after its lock: 15 s after the lock its first text step (ref
+    round_steps) is still the one on screen, with the advance mark, and it was the only text step shown."""
+    from sherefox_ref.v2 import lines as LN
+    from sherefox_ref.v2.resolve import resolve_round
+    memo = LN.Memo()
+    for s, pa, oa in rounds[:n - 1]:
+        s2, ev = resolve_round(s, pa, oa)
+        LN.round_steps(s, pa, oa, ev, s2, memo)
+    s, pa, oa = rounds[n - 1]
+    s2, ev = resolve_round(s, pa, oa)
+    first = LN.round_steps(s, pa, oa, ev, s2, memo)[0]
+    lo = marks[f"lock{n}"]
+    t15 = lo + 15 * 60
+    if ticks < 15 * 60 or marks[f"adv{n}"][0] <= t15:
+        return [f"R{n}: the recording does not leave the playback alone for 15 s"]
+    got = ui_steps(tr, lo, t15 + 1)
+    p = [pp for t, pp, v, c in tr.ticks if t <= t15][-1]
+    now = (p.get("d1debate.speech_who", ""), p.get("d1debate.speech", ""), p.get("d1debate.sys_line", ""))
+    bad = []
+    if len(got) != 1 or not step_ok(lang, first, got[0][1]) or not step_ok(lang, first, now):
+        bad.append(f"R{n}: 15 s after the lock: steps shown {[g for _, g in got]}, on screen {now} (want {show(first)})")
+    if p.get("d1debate.st_wait") is not True or p.get("d1debate.phase") != 1.0:
+        bad.append(f"R{n}: 15 s after the lock the playback is not waiting (st_wait {p.get('d1debate.st_wait')!r}, "
+                   f"phase {p.get('d1debate.phase')!r})")
     return bad
 
 
@@ -688,8 +776,11 @@ def expected(rounds: list) -> tuple[int, int, str]:
     return s2.grade, s2.round - 1, s2.outcome
 
 
+NUMS = [0]   # records with numbers only that went on by themselves, over every recording checked (check_advance)
+
+
 def check(label: str, rec: str, game: str, ticks: int, marks: dict, want: tuple[int, int, str], lang: str,
-          fails: list, route: str | None = None) -> None:
+          fails: list, route: str | None = None, rounds: list | None = None) -> None:
     events, err = run(rec, game, ticks, lang)
     tr = cp.Trace(events)
     at_over = [p for t, p, v, c in tr.ticks if t <= marks["over"]][-1]
@@ -717,6 +808,13 @@ def check(label: str, rec: str, game: str, ticks: int, marks: dict, want: tuple[
         bad += check_sample(tr, route, marks, lang, marks["end"])
         bad += check_vn(tr, marks, lang, LN.PRE_LINES, "pre")
         bad += check_vn(tr, marks, lang, LN.outro(outcome), "post")
+    if rounds or route:
+        rounds = rounds or gd.forced(route)
+        b, k = check_advance(tr, rounds, marks, marks["end"])
+        bad += b
+        NUMS[0] += k
+        if rec == "d1_routeA":
+            bad += check_wait(tr, rounds, marks, lang, gd.WAIT_ROUND, gd.WAIT_TICKS)
     noise = [ln for ln in err.split("\n") if ln.strip() and not ln.startswith("render: off")]
     if noise:
         bad.append("stderr: " + " | ".join(noise[:5]))
@@ -805,7 +903,12 @@ def main() -> int:
         bot = gd.CV.play_debate("bot", gd.RT.ROUTES["A"].loadout, gd.BOT_DEBATE_SEED)
         last = bot.steps[-1][3]
         check(f"seeded AI (seed {gd.BOT_SEED})", "d1_bot", ".", ticks["d1_bot"], ticks["d1_bot_marks"],
-              (last.grade, last.round - 1, last.outcome), "zh-TW", fails)
+              (last.grade, last.round - 1, last.outcome), "zh-TW", fails, rounds=gd.bot_rounds(bot))
+        if NUMS[0] == 0:
+            fails.append("numbers only")
+            print("FAIL numbers only: no record with numbers only was played (check_advance (c) not reached)")
+        else:
+            print(f"PASS numbers only: {NUMS[0]} records with numbers only went on without a click")
         for label, rec, route, lang in (("replay after a win", "d1_twiceA", "A", "zh-TW"),
                                         ("replay after a loss [en]", "d1_twiceD", "D", "en")):
             check_twice(label, rec, f"tests/d1play_harness{route}", ticks[rec], ticks[rec + "_marks"], lang, fails)
