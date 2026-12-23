@@ -638,6 +638,23 @@ d1debate（v2 demo M3）：加 `ronpa_ready_text`（string，in：`UI_V2_RONPA_R
 - d1debate：浮動數字 `#float-me`／`#float-opp` 加 `pointer-events: none`（淡出後仍擋住說法選擇器第 4 列的點擊，5.2 的發現；匯入後落在共用的 `pointer-events: none` 類別）。其他 D01 板子沒有蓋在可點元素上的隱形或裝飾元素（d1inv 的數字徽章、d1debate 的 `#hint-wrap`、cutin 原本就是 `pointer-events: none`）。
 - d1debate（V4）：英文的說法選擇器每列標題可換兩行（12／14 px，`line-clamp: 2`，標籤列下移到 30 px；英文的標籤 10 px）；確認列：說法 290 px、目標 330 px、援護 110 px（說法與目標都顯示全名）。鏈上的節（`ochain`／`pchain` 的 `label`）與公開紀錄（`record.label`）收短標（`docs/flows.md` §4.12 E6）。
 
+### d1debate 舞台（v2 舞台試作，分支 `v2-stage`）
+
+| port | 型別 | 方向 | 意義 |
+|---|---|---|---|
+| `st_l`、`st_c`、`st_r` | string | in | 三個位置的立繪 id（`sherefox`、`cedric`、`arthur`、`baskerville`、`irene`、`martha`、`mrs_hyde`、`briggs`；空字串＝無人）；`cedric` 依 `face` 換表情 |
+| `st_l_out`、`st_c_out`、`st_r_out`、`st_*_out_seq` | string、number | in | 剛離開該位置的立繪；序號變更時淡出（200 ms） |
+| `st_focus` | number | in | 亮的位置 0～3（vn 的亮暗做法：其他位置變暗；0 都不暗） |
+| `st_style` | number | in | 0 對白、1 旁白（筆記樣式，無名牌） |
+| `st_spot`、`st_grade`、`st_zoom` | number | in | 聚光（1～3：場景暗到約 45%，該位置一圈柔光）、色調（1 冷、2 暖）、推近（1～3：1.12 倍）；換列時 250 ms 交叉淡化 |
+| `st_flash_seq`、`st_shake_seq`、`st_speed_seq` | number | in | 白閃 120 ms、背景與人物震動 300 ms（對白框不動）、集中線 500 ms（在對白框之下） |
+| `stage_scene` | bool | in | 戲段播放（試作）：兩邊的可信度也隱藏 |
+| `opp_push_seq` | number | in | 截斷成功：塞德里克推近再回來 |
+
+UI 側：`#stage` 在 `#sheet` 最底層，`phase` 1 時淡入（200 ms）；HUD 面板（鏈、說法選擇器、預兆、量表、行動與鎖定、確認列、說明、公開紀錄鈕、塞德里克的頭像）加 `hudp`，`#sheet.stage` 時淡出；報頭與對手可信度留著，我方可信度在舞台上另有一條（報頭下方）。人物進場：滑入 24 px＋200 ms 淡入（`port(st_x)`）。對白框是 vn 的樣子（名牌、台詞、▶），系統台詞是框上方的字幕帶。原本的播放帶 `#band` 拿掉；整個畫面的 `#hit` 照舊（播放中點任何地方＝下一筆）。自訂 shader（v3-op 的 spotlight／speedlines）沒有用：dc 轉換器丟掉 `effect: custom()` 與 effect 參數的關鍵影格，所以聚光是 radial-gradient、集中線是 SVG 三角形。
+
+cutin 追加：`card_no`、`card_title`（string，已在地化）、`card_seq`（number）＝幕的字卡（奶油色紙帶、深墨字、銅線，約 1.8 秒：進、停、出）；`cut_fx_seq`（number）＝集中線與白閃。title 追加：`stagedev`（event，out）＝「開發：演出試作」（`UI_STG_DEV_CHIP`）。
+
 ### D01 各畫面追加（E8，企劃對 E7 未顯示字串的裁定）
 
 - d1debate：新 `in` port（皆 string，預設空字串）：`preview_text`（確認列的 `UI_V2_DMG_PREVIEW`）、`crack_cost_text`（確認列的 `UI_V2_CLAIM_CRACK_COST`）、`desc_text`（一行說明）、`guard_left_text`（援護按鈕上的 `UI_V2_SUPPORT_LEFT`）、`tell_possible`（模糊預兆的 `UI_V2_TELL_POSSIBLE`）、`record_cracks`（公開紀錄標題列的 `UI_V2_RECORD_CRACKS`）；新 `out` port `hover`（string，`set`）：滑鼠進入 截斷／拆台／打迷糊仗／援護 寫 `act2`／`act3`／`act4`／`guard`，進入一列說法寫該列的 `id`，離開寫空字串。`claims` 的 struct 加 `note: string`（`UI_V2_CLAIM_RESTATE`／`UI_V2_CLAIM_VOID`，已在地化；作廢的列 `ok` 0）。算法與條件見 `docs/flows.md` §4.12 E8。

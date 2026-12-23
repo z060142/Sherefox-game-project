@@ -514,6 +514,22 @@ then the public record (14 rows a page). Shots in zh-TW and en under `DIR/labels
 the labels against the design's keys (a claim `CLM_D01_<id>` / `_SHORT`; a 抓住他的話 row `UI_V2_SEIZE` in the picker
 and the caught U card's `CARD_D01_<U>_SHORT` on the chains and in the record) and exits 1 on a mismatch.
 
+## The debate stage (v2 stage prototype)
+
+```
+uv run tests/check_d1_stage.py [--shots DIR]
+```
+
+`check_d1_stage.py` regenerates `tests/d1_stage.atrec` and `tests/d1_stage_ticks.json` (`tests/gen_d1_stage.py`: the
+title's 開發：演出試作 chip, a click per scene row, none on a title card) and replays it with `--ports` in zh-TW and en:
+every row of the showcase's playlist (the d1show step's `steps.arg`, the rows `d1Stage.showcase` keeps) reaches
+`ui#d1debate` on its row (line, name plate, slots, who is lit, Cedric's face, spot, colour grade, zoom, and each
+flash / shake / speed one-shot exactly on its row), two title cards on `ui#cutin` with no line while they play, scene
+mode and phase 1 throughout, the title at the end. Then `tests/d1_bot.atrec` (the game's own AI): every playback line
+shows with phase 1, Sherefox left and Cedric right, the speaker's slot lit, a bystander in the centre; the centre is
+empty when the choice comes back. `--shots DIR` writes one wgpu screenshot per showcase beat (`beats` in the ticks
+file). No temp files are left behind.
+
 ## Temp-leak check (D01 checks)
 
 The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`) count only what

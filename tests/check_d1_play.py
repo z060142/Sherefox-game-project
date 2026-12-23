@@ -308,7 +308,10 @@ def check_lines(tr, rounds: list, marks: dict, lang_of, end: int) -> list[str]:
 
 FIRST_TICK_SKIP = {"line_seq", "float_opp_seq", "float_me_seq", "shatter_seq",          # triggers: any value
                    "pick_act", "pick_ev", "pick_claim", "pick_target", "guard", "lock", "skip", "settings",
-                   "hover"}  # outputs
+                   "hover",  # outputs
+                   # the stage (v2 stage prototype): one-shot counters, and the figure that left a slot (any value)
+                   "st_l_out_seq", "st_c_out_seq", "st_r_out_seq", "st_flash_seq", "st_shake_seq", "st_speed_seq",
+                   "opp_push_seq", "st_l_out", "st_c_out", "st_r_out"}
 FIRST_TICK_LISTS = ("ochain", "pchain", "ev_list", "claims", "record")
 
 
@@ -346,6 +349,10 @@ def fresh_ports(lang: str) -> dict:
         # E8: no preview, crack cost, description or vague-tell line yet; cover 1 left; no cracks on the record
         "preview_text": "", "crack_cost_text": "", "desc_text": "", "tell_possible": "",
         "guard_left_text": f("UI_V2_SUPPORT_LEFT", n=1), "record_cracks": f("UI_V2_RECORD_CRACKS", n=0),
+        # the stage (v2 stage prototype): Sherefox left, Cedric right, nobody in the centre, nobody lit, no light,
+        # not a scene
+        "st_l": "sherefox", "st_c": "", "st_r": "cedric", "st_focus": 0.0, "st_style": 0.0, "st_spot": 0.0,
+        "st_grade": 0.0, "st_zoom": 0.0, "stage_scene": False,
     }
     want.update({k: [] for k in FIRST_TICK_LISTS})
     return want
