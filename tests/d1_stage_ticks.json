@@ -1,5 +1,5 @@
 {
- "ticks": 4394,
+ "ticks": 4578,
  "rows": [
   [
    "entry_open:1",
@@ -102,88 +102,96 @@
    2280
   ],
   [
-   "method_land_W1A:1",
+   "method_open:7",
    2372
   ],
   [
-   "method_land_W1A:2",
+   "method_open:8",
    2464
   ],
   [
-   "method_land_W1A:3",
+   "method_land_W1A:1",
    2556
   ],
   [
-   "method_land_05A:1",
+   "method_land_W1A:2",
    2648
   ],
   [
-   "method_land_05A:2",
+   "method_land_W1A:3",
    2740
   ],
   [
-   "method_land_05A:3",
+   "method_land_05A:1",
    2832
   ],
   [
-   "method_land_05A:4",
+   "method_land_05A:2",
    2924
   ],
   [
-   "method_cut_06A:1",
+   "method_land_05A:3",
    3016
   ],
   [
-   "method_cut_06A:2",
+   "method_land_05A:4",
    3108
   ],
   [
-   "method_cut_06A:3",
+   "method_cut_06A:1",
    3200
   ],
   [
-   "method_cut_06A:4",
+   "method_cut_06A:2",
    3292
   ],
   [
-   "method_cut_06A:5",
+   "method_cut_06A:3",
    3384
   ],
   [
-   "method_cut_06A:6",
+   "method_cut_06A:4",
    3476
   ],
   [
-   "method_cut_06A:7",
+   "method_cut_06A:5",
    3568
   ],
   [
-   "method_win:1",
+   "method_cut_06A:6",
    3660
   ],
   [
-   "method_win:3",
+   "method_cut_06A:7",
    3752
   ],
   [
-   "method_win:4",
+   "method_win:1",
    3844
   ],
   [
-   "method_win:5",
+   "method_win:3",
    3936
   ],
   [
-   "method_win:6",
+   "method_win:4",
    4028
   ],
   [
-   "method_win:7",
+   "method_win:5",
    4120
   ],
   [
-   "method_win:8",
+   "method_win:6",
    4212
+  ],
+  [
+   "method_win:7",
+   4304
+  ],
+  [
+   "method_win:8",
+   4396
   ]
  ],
  "beats": {
@@ -191,10 +199,10 @@
   "entry_answer": 590,
   "entry_win": 1332,
   "method_card": 1840,
-  "method_land": 2476,
-  "method_cut_06A_speed": 3022,
-  "method_cut_06A_shake": 3482,
-  "method_cut_06A_zoom": 3584,
-  "method_win": 3948
+  "method_land": 2660,
+  "method_cut_06A_speed": 3206,
+  "method_cut_06A_shake": 3666,
+  "method_cut_06A_zoom": 3768,
+  "method_win": 4132
  }
 }

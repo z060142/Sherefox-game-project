@@ -1681,6 +1681,7 @@ STG_D01_act1_open_5,"...W-well, that is cast-iron proof of a sort too!"
 STG_D01_act1_open_6,"Aunt was there as well. You'll put in a word for me, won't you?"
 STG_D01_act1_open_7,I was watching my husband the whole time. Who sat beside me... I did not notice.
 STG_D01_act1_open_8,(His smile falters for a moment) ...Of course. Who would notice such things at a time like that.
+STG_D01_act1_open_9,(Swaps in a few other things) Everything to do with the seats and the lamps is on the table now.
 STG_D01_act1_win_cut_1,"Very well, the candle. I got up once to fetch a candle and forgot to mention it. That's all."
 STG_D01_act1_win_cut_2,"First it was the brandy, now it's a candle. Will it be 'I misremembered' next?"
 STG_D01_act1_win_cut_3,"Now hold on, hold on. Didn't you just say you never took a single step away?"
@@ -1706,9 +1707,9 @@ STG_D01_act3_dismantle_L2_6,A s-spare key? Why did nobody tell me something this
 STG_D01_act3_dismantle_L2_7,"You did not ask. It was kept in the right-hand drawer of the study desk, in a little velvet pouch. Only the family knew."
 STG_D01_act3_dismantle_L2_8,(Hurrying back from the study) The pouch is still in the drawer. But it's empty.
 STG_D01_act3_dismantle_L2_9,Th-the locksmith was alone in the study all afternoon! He could rummage through any drawer he liked!
-STG_D01_deflect_method_1,Not again! We are discussing how the case was opened. No skipping ahead!
+STG_D01_deflect_method_1,"Stop, stop, stop! We are discussing how the case was opened! I'll make a note of that for now! (Makes a note in his notebook)"
 STG_D01_deflect_method_2,"No need to rush, Miss Fox."
-STG_D01_deflect_opp_1,"Stop! Miss Fox, we are discussing who had the chance to do it! That can wait!"
+STG_D01_deflect_opp_1,Stop! We are discussing who had the chance to do it! That can wait! (Makes a note in his notebook)
 STG_D01_deflect_opp_2,"Quite right, Inspector. One point at a time, please."
 STG_D01_entry_answer_1_1,"You caught the man, but where's the codicil? You searched him from head to toe and didn't find so much as a scrap of paper."
 STG_D01_entry_answer_1_2,(Leafs through his notebook) ...Th-that just means we haven't found it yet!
@@ -1766,6 +1767,8 @@ STG_D01_method_open_3,You hear that! Exactly what I thought!
 STG_D01_method_open_4,(Quietly) That's what worries me most.
 STG_D01_method_open_5,I didn't! I mended that lock properly!
 STG_D01_method_open_6,The prisoner will not interrupt!
+STG_D01_method_open_7,"The evidence is right here! The brass case, emptied out!"
+STG_D01_method_open_8,"(Sets things on the table) What will be useful for this point, I've laid out here too."
 STG_D01_method_win_1,"...All I meant was that the locksmith ""might"" have tampered with it."
 STG_D01_method_win_2,"(Scratches his head) Keys, locks, work orders... the more I hear, the less it looks like the locksmith's doing."
 STG_D01_method_win_3,"On this point, Miss Fox is right! You there, take the locksmith's cuffs off! ...Only for now!"
@@ -1774,7 +1777,8 @@ STG_D01_method_win_5,"At the very back, Martha quietly lets out a breath."
 STG_D01_method_win_6,How touching. Then did the codicil grow legs and walk off by itself?
 STG_D01_method_win_7,Of course not. Whoever took it was in this house last night.
 STG_D01_method_win_8,"Next point! When the lights went out, who had the chance to do it!"
-STG_D01_recall_1,"Inspector, the matter you said we'd discuss later: may we discuss it now? ""{claim}""."
+STG_D01_recall_1,"(Leafs through his notebook) Wait, Miss Fox said earlier... ""{claim}"", correct? Right, now you may speak!"
+STG_D01_recall_2,"Inspector, you really did write it down."
 STG_D01_timeout_lose_1,"Outside, a carriage draws up, then comes a knock at the door."
 STG_D01_timeout_lose_2,"The van is here, time's up! That's enough!"
 STG_D01_timeout_lose_3,"Inspector, just five more minutes!"

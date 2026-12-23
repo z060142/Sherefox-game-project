@@ -1681,6 +1681,7 @@ STG_D01_act1_open_5,……那、那也是一種鐵證！
 STG_D01_act1_open_6,嬸嬸當時也在。您願意替我說句話吧？
 STG_D01_act1_open_7,我一直看著外子。旁邊坐著誰……我沒有留意。
 STG_D01_act1_open_8,（笑容停了一下）……當然。在那種時候，誰會留意這些呢。
+STG_D01_act1_open_9,（換上另外幾樣東西）跟座位和燈有關的，都在桌上了。
 STG_D01_act1_win_cut_1,好吧，是蠟燭。我起身添過一次蠟燭，一時忘了說，就這樣。
 STG_D01_act1_win_cut_2,剛才是酒，現在是蠟燭。等一下會不會變成我記錯了？
 STG_D01_act1_win_cut_3,慢著慢著。你剛才不是說，一步都沒離開過？
@@ -1706,9 +1707,9 @@ STG_D01_act3_dismantle_L2_6,備、備用鑰匙？這麼重要的事，怎麼沒�
 STG_D01_act3_dismantle_L2_7,您沒有問。收在書房書桌右邊的抽屜，裝在小絨布袋裡。這件事，只有家裡人知道。
 STG_D01_act3_dismantle_L2_8,（從書房快步走回來）袋子還在抽屜裡。可是，裡面是空的。
 STG_D01_act3_dismantle_L2_9,鎖、鎖匠下午一個人待在書房！抽屜他愛怎麼翻就怎麼翻！
-STG_D01_deflect_method_1,又來了！現在談的是筒子怎麼打開的，不准跳題！
+STG_D01_deflect_method_1,停停停！現在談的是筒子怎麼打開的！那個本警督先記著！（在筆記本上記了一筆）
 STG_D01_deflect_method_2,不必著急，狐狸小姐。
-STG_D01_deflect_opp_1,停！狐狸小姐，現在談的是誰有機會下手！那個等一下再說！
+STG_D01_deflect_opp_1,停！現在談的是誰有機會下手！那個等一下再說！（在筆記本上記了一筆）
 STG_D01_deflect_opp_2,警督說得是。請一件一件來吧。
 STG_D01_entry_answer_1_1,人是抓到了，可是附錄呢？您搜過他全身，連一張紙片都沒有找到喔。
 STG_D01_entry_answer_1_2,（翻筆記本）……那、那只是還沒找到而已！
@@ -1766,6 +1767,8 @@ STG_D01_method_open_3,聽見沒有！跟本警督想的一模一樣！
 STG_D01_method_open_4,（低聲）這才是最讓人擔心的地方。
 STG_D01_method_open_5,我沒有！鎖我明明修得好好的！
 STG_D01_method_open_6,犯人不要插嘴！
+STG_D01_method_open_7,物證就擺在這裡！被掏空的黃銅筒！
+STG_D01_method_open_8,（把東西放上桌）這一件用得到的，我也先擺在這裡了。
 STG_D01_method_win_1,……我的意思只是，鎖匠「可能」動了手腳。
 STG_D01_method_win_2,（搔頭）鑰匙、鎖、工作單……本警督越聽，越覺得不像鎖匠做的。
 STG_D01_method_win_3,這一件，狐狸小姐有理！來人，把鎖匠的手銬鬆開！……只是先鬆開而已！
@@ -1774,7 +1777,8 @@ STG_D01_method_win_5,站在最後面的瑪莎，悄悄鬆了一口氣。
 STG_D01_method_win_6,真是感人。那麼附錄是自己長了腳走掉的嗎？
 STG_D01_method_win_7,當然不是。拿走它的人，昨晚就在這棟屋子裡喔。
 STG_D01_method_win_8,下一件！燈滅的時候，誰有機會下手！
-STG_D01_recall_1,警督，您剛才說等一下再談的那件事，現在可以談了吧？「{claim}」。
+STG_D01_recall_1,（翻筆記本）等等，剛才狐狸小姐說過……「{claim}」，沒錯吧？好，現在可以說了！
+STG_D01_recall_2,警督，您真的有記下來耶。
 STG_D01_timeout_lose_1,門外傳來馬車停下的聲音，接著是敲門聲。
 STG_D01_timeout_lose_2,囚車到了，時間到！到此為止！
 STG_D01_timeout_lose_3,警督，再五分鐘就好！
