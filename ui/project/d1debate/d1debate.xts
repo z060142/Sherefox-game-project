@@ -13,30 +13,66 @@
   object-fit: cover;
 }
 
-/* import: D1Debate.dc.html:1/1/9/1 */
+/* import: D1Debate.dc.html:1/1/0/0/0 */
+#st-bg {
+  object-fit: cover;
+}
+
+/* import: D1Debate.dc.html:1/1/0/0/4 */
+#st-spot-l {
+  background-gradient: radial-gradient(230px 400px at 256px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
+}
+
+/* import: D1Debate.dc.html:1/1/0/0/5 */
+#st-spot-c {
+  background-gradient: radial-gradient(230px 400px at 656px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
+}
+
+/* import: D1Debate.dc.html:1/1/0/0/6 */
+#st-spot-r {
+  background-gradient: radial-gradient(230px 400px at 1056px 360px, #fff1cc38 0%, #fff1cc1a 40%, #0a080600 58%, #0a0806 82%, #0a0806 100%);
+}
+
+/* import: D1Debate.dc.html:1/1/0/0/7 */
+#st-cold {
+  background-color: #1f3d6b4d;
+}
+
+/* import: D1Debate.dc.html:1/1/0/0/8 */
+#st-warm {
+  background-color: #b8742a33;
+}
+
+/* import: D1Debate.dc.html:1/1/0/6 */
+#st-flash {
+  background-color: #ffffff;
+  opacity: 0;
+}
+
+/* import: D1Debate.dc.html:1/1/10/1 */
 #ochain-hint {
   color: #b8322a;
   text-align: right;
   text-transform: none;
 }
 
-/* import: D1Debate.dc.html:1/1/12/1/0 */
+/* import: D1Debate.dc.html:1/1/13/1/0 */
 #tell-last-t {
   font-size: 13px;
 }
 
-/* import: D1Debate.dc.html:1/1/13/3 */
+/* import: D1Debate.dc.html:1/1/14/3 */
 #me-combo {
   color: #a65432;
 }
 
-/* import: D1Debate.dc.html:1/1/13/4/0 */
+/* import: D1Debate.dc.html:1/1/14/4/0 */
 #me-hk-n {
   color: #2f6b3a;
   line-height: 24px;
 }
 
-/* import: D1Debate.dc.html:1/1/16/5 */
+/* import: D1Debate.dc.html:1/1/17/5 */
 #sum-armed {
   text-align: right;
 }
@@ -877,6 +913,147 @@
   white-space: nowrap;
 }
 
+.hudp {
+  opacity: 1;
+  transition: opacity 200ms linear;
+}
+
+#sheet.stage .hudp {
+  opacity: 0;
+}
+
+#sheet.scn .scnh {
+  opacity: 0;
+}
+
+#stage {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+#stage.on {
+  opacity: 1;
+}
+
+.st-art {
+  object-fit: contain;
+}
+
+.sfig {
+  effect: color-adjust(brightness(0) saturate(0));
+  transition: effect 220ms ease-out;
+}
+
+.sfig.dim {
+  effect: color-adjust(brightness(-0.14) saturate(-0.5));
+}
+
+.sfig.dim.narr {
+  effect: color-adjust(brightness(0) saturate(0));
+}
+
+.zm {
+  transition: transform 250ms ease-out;
+}
+
+.lit {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.lit.on {
+  opacity: 1;
+}
+
+#st-spot-l.lit.on, #st-spot-c.lit.on, #st-spot-r.lit.on {
+  opacity: 0.6;
+}
+
+.st-dlg {
+  background-color: var(--paper);
+  border-top-width: 3px;
+  border-top-color: #123a31;
+  border-bottom-width: 1px;
+  border-bottom-color: #123a31;
+  effect: shadow(4px 4px 0px 0px #092e2859);
+}
+
+.st-rule {
+  background-color: var(--ink);
+}
+
+.st-who {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--copper);
+  white-space: nowrap;
+}
+
+.st-who-r {
+  background-color: var(--copper);
+}
+
+.st-line {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 22px;
+  line-height: 34px;
+  color: var(--ink);
+  line-clamp: 3;
+}
+
+:lang(en) .st-line {
+  font-size: 20px;
+  line-height: 31px;
+}
+
+.st-dlg.note {
+  background-color: var(--paper-old);
+  border-top-color: var(--copper);
+}
+
+.st-dlg.note .st-line {
+  font-style: italic;
+  color: var(--ink-deep);
+}
+
+.st-more {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--copper);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.st-sys {
+  background-color: #092e28e6;
+  border-left-width: 4px;
+  border-left-color: #b8322a;
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #f3eedf;
+  line-clamp: 2;
+}
+
+:lang(en) .st-sys {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.st-me {
+  background-color: #f3eedfeb;
+  border-top-width: 3px;
+  border-top-color: #123a31;
+  border-bottom-width: 1px;
+  border-bottom-color: #123a31;
+  effect: shadow(3px 3px 0px 0px #092e2859);
+}
+
 .band {
   background-color: #092e28eb;
   border-top-width: 2px;
@@ -1004,6 +1181,7 @@
   --ink-deep: #092e28;
   --lamp-gold: #e0a050;
   --paper: #f3eedf;
+  --paper-old: #e3d9c2;
   --vermilion: #b8322a;
 }
 

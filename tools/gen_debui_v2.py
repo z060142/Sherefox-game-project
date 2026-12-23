@@ -44,6 +44,12 @@ SEQ_BASE = 100000   # cut-in sequence numbers start here: v1's debate_ui writes 
 DWELL = [0.001, 0.5, 1.8, 2.4, 1.6, 4.0]
 DELAY = 0.1      # d1Start / d1Lock -> the engine's outputs are read (written after this flow; queries next tick)
 HOLD = 0.6       # after the last record, before the next round is shown
+STAGE_TITLE = "CHAP_STG_TITLE"   # the stage showcase's name on the masthead
+# the debate's bystanders on the stage: speaker key -> figure id (the centre slot; ui-contracts d1debate stage)
+BYSTANDERS = {"SPK_ARTHUR": "arthur", "SPK_INSPECTOR_BASKERVILLE": "baskerville", "SPK_IRENE": "irene",
+              "SPK_MARTHA": "martha", "SPK_MRS_HYDE": "mrs_hyde", "SPK_BRIGGS": "briggs"}
+CARD_SECS = 1.8
+SC_START = 0.05  # the scene player: start -> its first row (the playlist list reads back first)  # the stage: an act title card (ui#cutin card timeline: in, hold, out) before the row goes on
 KITCHEN = ("E07", ("06B",))   # ch §12.0 BEAT_D01_REFUTED_1/2: only 06B refuted with the handkerchief
 SH, CE, AR = "SPK_SHEREFOX", "SPK_D01_CEDRIC", "SPK_ARTHUR"
 MRS, BRI, MAR, IRE, INS = "SPK_MRS_HYDE", "SPK_BRIGGS", "SPK_MARTHA", "SPK_IRENE", "SPK_INSPECTOR_BASKERVILLE"
@@ -227,10 +233,18 @@ def tables() -> dict[str, list[dict]]:
 SIGNALS = {
     "bgmD1": {"type": "string", "initial": ""},    # d01_debate_ui -> music: the debate's music moment (4.3)
     "d1Cue": {"type": "string", "initial": ""},    # d01_debate_ui -> dialogue: S07's lines after it (postWin / postLose)
+    # the stage's scene player (docs/flows.md §4.12 stage): world.d1Scene (a d1Stage scene id or a comma list) is
+    # played on world.d1ScenePlay; world.d1SceneDone when its last row is done. The showcase step (d1show) plays its
+    # steps.arg the same way.
+    "d1Scene": {"type": "string", "initial": ""},
+    "d1ScenePlay": {"type": "pulse"},
+    "d1SceneDone": {"type": "pulse"},
+    "d1ShowEnd": {"type": "pulse"},     # the showcase's scenes are done: main goes back to the title
 }
 COLLECTIONS = {
-    "u1": {"kind": "map", "type": "number", "capacity": 96},
-    "u1S": {"kind": "map", "type": "string", "capacity": 24},
+    "u1": {"kind": "map", "type": "number", "capacity": 112},
+    "u1S": {"kind": "map", "type": "string", "capacity": 32},
+    "u1Pl": {"kind": "list", "type": "string", "capacity": 16},         # the stage: the scene playlist
     "u1F": {"kind": "list", "type": "string", "capacity": 16},          # the record being played, split at |
     "u1N": {"kind": "list", "type": "number", "capacity": 16},
     "u1G": {"kind": "list", "type": "string", "capacity": 16},          # the next record (lookahead), split at |
@@ -304,9 +318,10 @@ def gen_d01ui() -> Graph:
     # ---- UI state
     for k in ("ph", "act", "armed", "stAt", "rsAt", "lockAt", "r2", "ref", "pb", "pbAt", "ev", "hpM", "hpO", "pat",
               "endAt", "soph", "intBlk", "rmN", "patD", "tail", "sub", "intro", "crk", "p1f", "p1u", "clsh", "clsP",
-              "cutOk", "m8", "m9", "m10", "hush", "hkA", "hkP", "shk", "shkP", "psn", "gsv", "nb", "nbP", "co", "coK"):
+              "cutOk", "m8", "m9", "m10", "hush", "hkA", "hkP", "shk", "shkP", "psn", "gsv", "nb", "nbP", "co", "coK",
+              "sc", "sr", "sci", "sFrom", "sNx", "sShow", "sAt", "sGo"):
         g.mget("d_" + k, "u1", g.k(k))
-    for k in ("ev", "claim", "target", "hintK", "hintW", "hint2K", "hint2W"):
+    for k in ("ev", "claim", "target", "hintK", "hintW", "hint2K", "hint2W", "cen"):
         g.mget("s_" + k, "u1S", g.k(k))
     g.n("hasClaimN", g.cmp("hasClaimC", "s_claim", g.k(""), "ne"))
     g.n("hasTgtN", g.cmp("hasTgtC", "s_target", g.k(""), "ne"))
@@ -383,6 +398,63 @@ def gen_d01ui() -> Graph:
     # the end, so the playback ends after it and shows the round)
     for k, v in (("intro", 1), ("ph", 2), ("pb", 2), ("sub", 0), ("ev", 999)):
         setn(stT, k, g.k(v))
+
+    # ---- the stage's scene player (docs/flows.md §4.12 stage; d1Stage, docs/data-schema.md §3.2): plays the rows of
+    # the scenes of a playlist on the stage, one row a click; a card row shows the act title card (ui#cutin) and waits
+    # CARD_SECS (its line, if any, after it; a row without a line goes on by itself). u1 sc = playing, sr = the row
+    # shown, sci = the playlist index, sFrom = the row to search the scene from, sNx = fetch the next row on the next
+    # beat, sShow = the row was just chosen (its one-shots on the next beat, when its values read back), sAt = the
+    # card's end. The showcase step (d1show) plays its steps.arg; world.d1ScenePlay plays world.d1Scene.
+    g.cmp("isShowK", "world.stepKind", g.k("d1show"))
+    showB = g.when("showB", "world.stepBegin", "isShowK")
+    g.edge(showB, g.eff("clrSh_u1", "atrium.map.clear", "u1"))
+    g.edge(showB, g.eff("clrSh_u1S", "atrium.map.clear", "u1S"))
+    scGo = g.merge("scGo", showB, "world.d1ScenePlay")
+    g.edge(scGo, g.eff("plClr", "atrium.coll.clear", "u1Pl"))
+    g.edge(scGo, add_all(g, "plAdd", "u1Pl", g.sel("plSrc", "isShowK", "world.stepArg", "world.d1Scene")))
+    for k, v in (("sc", 1), ("sci", 0), ("sFrom", 0), ("sNx", 0), ("sShow", 0), ("sAt", 0), ("sr", -1)):
+        setn(scGo, k, g.k(v))
+    # the playlist's own queries (its count, its entries) read the new list only a tick or two later: the first row
+    # is fetched SC_START seconds after the start
+    setn(scGo, "sGo", g.x("scGoAt", f"now + {SC_START}"))
+    setn(stage("scStartG", "d_sc == 1 && d_sGo > 0 && now >= d_sGo", "sGo"), "sNx", g.k(1))
+    setn(showB, "ph", g.k(2))     # the showcase: the screen is busy (phase 1: the stage, a click goes on)
+    g.count("plN", "u1Pl")
+    g.cget("plCur", "u1Pl", g.p("d_sci"))
+    # the showcase skips the rows its rule names (d1Stage.showcase false); other callers play every row
+    g.tfind("scRowAll", "d1Stage", "scene", "plCur", frm=g.p("d_sFrom"))
+    g.tfind("scRowSh", "d1Stage", "scene", "plCur", filters={"showcase": "true"}, frm=g.p("d_sFrom"))
+    scRowF = g.put("scRowF", g.sel("scRowSel", "isShowK", "scRowSh", "scRowAll"))
+    scStep = stage("scStepG", "d_sc == 1 && d_sNx == 1")
+    scRowP = g.when("scRowG", scStep, T("scRowOk", "scRowF >= 0"))
+    setn(scRowP, "sr", scRowF)
+    setn(scRowP, "sFrom", g.x("scFromN", "scRowF + 1"))
+    setn(scRowP, "sNx", g.k(0))
+    setn(scRowP, "sShow", g.k(1))
+    scNext = g.when("scNextG", scStep, T("scNextOk", "scRowF < 0 && d_sci + 1 < plN"))
+    setn(scNext, "sci", g.x("sciN", "d_sci + 1"))
+    setn(scNext, "sFrom", g.k(0))
+    scDone = g.when("scDoneG", scStep, T("scDoneOk", "scRowF < 0 && d_sci + 1 >= plN"))
+    setn(scDone, "sc", g.k(0))
+    setn(scDone, "sNx", g.k(0))
+    g.edge(scDone, "world.d1SceneDone")
+    g.edge(g.when("scShowEndG", scDone, "isShowK"), "world.d1ShowEnd")    # main: back to the title
+    sr = g.p("d_sr")
+    sw = {}
+    for col in ("who", "text", "slot_l", "slot_c", "slot_r", "cardNo", "cardTitle"):
+        sw[col] = g.tget("sw_" + col, "d1Stage", col, sr)
+    for col in ("face", "focus", "style", "spot", "grade", "zoom", "flash", "shake", "speed", "card"):
+        sw[col] = g.tget("sw_" + col, "d1Stage", col, sr, "number")
+    scShow = stage("scShowG", "d_sShow == 1", "sShow")
+    scCard = g.when("scCardG", scShow, T("scCardOk", "sw_card == 1"))
+    setn(scCard, "sAt", g.x("scCardEnd", f"now + {CARD_SECS}"))
+    g.n("swHasText", g.cmp("swHasTextC", sw["text"], g.k(""), "ne"))
+    scLineP = g.when("scLineG", scShow, T("scLineOk", "sw_card == 0"))
+    scCardOut = stage("scCardOutG", "d_sc == 1 && d_sAt > 0 && now >= d_sAt", "sAt")
+    scCardLine = g.when("scCardLineG", scCardOut, T("scCardLineOk", "swHasText"))
+    setn(g.when("scCardOnG", scCardOut, T("scCardOnOk", "!swHasText")), "sNx", g.k(1))
+    setn(g.when("scSkipG", f"{P}.skip", T("scSkipOk", "d_sc == 1 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0")),
+         "sNx", g.k(1))
 
     # ---- a round is shown: latch the engine, reset the choice, rebuild the lists on the next beat
     rs = g.merge("rs", rsT)
@@ -1015,8 +1087,14 @@ def gen_d01ui() -> Graph:
     g.textf("lineT", pattern="lineK.text", item="rfItemT.text", place="rfPlaceT.text")
     # E6 (V1): blank until this debate's first playback step (the debate before left its last line here)
     frPb = fresh("frPb", showP)
-    g.edge(g.sel("whoOut", frPb, g.k(""), "whoT.text"), f"{P}.speech_who")
-    g.edge(g.sel("lineOut", frPb, g.k(""), "lineT.text"), f"{P}.speech")
+    # the stage's scene rows write the same three lines (the line waits while a card plays)
+    g.n("scOnN", g.cmp("scOnC", g.p("d_sc"), g.k(1)))
+    g.text("swWhoT", sw["who"])
+    g.text("swTextT", sw["text"])
+    g.x("swMute", "d_sAt > 0")
+    swLine = g.sel("swLine", "swMute_t", g.k(""), "swTextT.text")
+    g.edge(g.sel("whoOutS", "scOnC", "swWhoT.text", g.sel("whoOut", frPb, g.k(""), "whoT.text")), f"{P}.speech_who")
+    g.edge(g.sel("lineOutS", "scOnC", swLine, g.sel("lineOut", frPb, g.k(""), "lineT.text")), f"{P}.speech")
     # values: hp after (pDmg / oDmg n3, lastStand n4), damage n1 / n3, the values of oHeal, the gauge's name, ...
     # v2 demo 4.4: every credibility and damage number is shown the way the chapter's §12 tables write it: at most two
     # decimals (R2: round(x * 100) / 100; the framework prints the shortest form), never below 0
@@ -1053,10 +1131,13 @@ def gen_d01ui() -> Graph:
                        fact="vFactT.text", formula=lat["vFormula"], dmg_p=lat["vDmgP"], hp_o=lat["vHpO"],
                        dmg_o=lat["vDmg"], pct=lat["vPct"], n=lat["vRmN"], person="vPersonT.text",
                        issues=lat["vIss"])
-    g.edge(g.sel("sysOut", frPb, g.k(""), sys_text), f"{P}.sys_line")
+    g.edge(g.sel("sysOutS", "scOnC", g.k(""), g.sel("sysOut", frPb, g.k(""), sys_text)), f"{P}.sys_line")
     g.counter("lineSeq", initial=0)
     g.edge(showP, "lineSeq.increment")
+    g.edge(scLineP, "lineSeq.increment")
+    g.edge(scCardLine, "lineSeq.increment")
     g.edge("lineSeq.value", f"{P}.line_seq")
+    debate_stage(g, T, sets, sw, who, line, showP, rs, frPb, scShow)
 
     # numbers: the gauges follow the records (after values); floats
     pdP = g.when("pdG", parse, MN("pdOn", "k_pDmg"))
@@ -1123,6 +1204,13 @@ def gen_d01ui() -> Graph:
     g.counter("stSeq", initial=0)
     g.edge(stP, "stSeq.increment")
     g.edge(g.x("stSeqOut", f"stSeq == 0 ? 0 : stSeq + {SEQ_BASE}"), "ui#cutin.stamp_seq")
+    # the stage prototype: the successful intercept's 截 seal (sm1, the endgame's sm9) also bursts speed lines and a
+    # white flash in ui#cutin (cut_fx_seq) and pushes Cedric's figure in and back (d1debate opp_push_seq), on the
+    # seal's own pulse: nothing waits longer
+    g.counter("cutFxSeq", initial=0)
+    g.edge(g.when("cutFxG", stP, T("cutFxOk", "sm1 || sm9")), "cutFxSeq.increment")
+    g.edge("cutFxSeq.value", "ui#cutin.cut_fx_seq")
+    g.edge("cutFxSeq.value", f"{P}.opp_push_seq")
     # the translation line under a big word (English, when cut-in subtitles are on); the text seals need none
     subKey = g.latch("subKeyL", g.fmt("subKey", "{a}_SUB", bid), bigP)
     g.text("subT", subKey)
@@ -1171,7 +1259,9 @@ def gen_d01ui() -> Graph:
     g.edge("phOut", f"{P}.phase")
     g.edge("modeN", f"{P}.mode")
     g.edge("act", f"{P}.act")
-    g.edge(g.textf("roundT", key="UI_V2_ROUND", n="L_Round", max="L_RoundLimit"), f"{P}.round_text")
+    # the stage's scene rows: the masthead names the showcase instead of the round
+    g.edge(g.sel("roundOut", "scOnC", g.text("stChapT", g.k(STAGE_TITLE)),
+                 g.textf("roundT", key="UI_V2_ROUND", n="L_Round", max="L_RoundLimit")), f"{P}.round_text")
     g.edge("oppName.text", f"{P}.opp_name")
     g.edge(g.textf("credOpp", key="UI_V2_CRED_OPP", name="oppName.text"), f"{P}.opp_cred")
     g.edge(g.textf("ocTitle", key="UI_V2_CHAIN_OPP", name="oppName.text"), f"{P}.ochain_title")
@@ -1187,7 +1277,7 @@ def gen_d01ui() -> Graph:
         bands.append(f"band{v}")
     # Cedric's face: guilt > angry > cornered > uneasy > composed (G over, A over, P over, any band wavering)
     g.x("face", "L_OverG ? 4 : L_OverA ? 3 : L_OverP ? 2 : (bandP + bandG + bandA > 0 || L_Broken) ? 1 : 0")
-    g.edge("face", f"{P}.face")
+    g.edge(g.sel("faceOut", "scOnC", sw["face"], "face"), f"{P}.face")
     g.edge(g.textf("comboT", key="UI_V2_COMBO", n="L_PCombo"), f"{P}.combo_text")
     g.edge("L_Hachiku", f"{P}.hachiku")
     g.edge(g.textf("hachikuT", key="UI_STATE_HACHIKU", n="L_Hachiku"), f"{P}.hachiku_text")
@@ -1316,6 +1406,76 @@ def gen_d01ui() -> Graph:
     g.edge("pickOn_t", f"{P}.picker_on")
     e8_ports(g, T)
     return g
+
+
+def debate_stage(g: Graph, T, sets, sw: dict, who: str, line: str, showP: str, rs: str, frPb: str,
+                 scShow: str) -> None:
+    """The stage (docs/flows.md §4.12 stage; ui-contracts d1debate stage): who stands where, who is lit, the light and
+    the one-shots. A scene row (d1Stage, the scene player) says all of it; in the debate's playback Sherefox stands
+    left and Cedric right, a bystander who speaks comes into the centre (u1S cen, until the next round is shown), the
+    speaker is lit, and a line with a row in d1StageLine (source/staging/d1_debate_staging.csv) adds its centre
+    figure, light and one-shots on that step. The playback's order and dwell are not touched."""
+    # the bystander of this step: the override's centre figure, else the speaker's figure (BYSTANDERS)
+    ovRow = g.tfind("ovRow", "d1StageLine", "key", line)
+    g.tget("ovCen", "d1StageLine", "center", ovRow)
+    for col in ("spot", "grade", "zoom", "flash", "shake", "speed"):
+        g.tget(f"ovT_{col}", "d1StageLine", col, ovRow, "number")
+        g.x(f"ov_{col}", f"ovRow >= 0 ? ovT_{col} : 0")
+    g.n("ovCenN", g.cmp("ovCenC", "ovCen", g.k(""), "ne"))
+    figW = ssel(g, "stFigW", [(g.cmp(f"stFw{i}", who, g.k(k)), g.k(f)) for i, (k, f) in enumerate(BYSTANDERS.items())],
+                g.k(""))
+    g.n("figWN", g.cmp("figWC", figW, g.k(""), "ne"))
+    cenNew = g.sel("cenNew", "ovCenC", "ovCen", figW)
+    sets(g.when("cenG", showP, T("cenOk", "ovRow >= 0 && ovCenN || figWN")), "cen", cenNew)
+    sets(rs, "cen", g.k(""))
+    # who is lit: Sherefox 1, Cedric 3, the bystander 2; nobody (0) on a system line or a line without a name plate
+    g.n("fSh", g.cmp("fShC", who, g.k(SH)))
+    g.n("fCe", g.cmp("fCeC", who, g.k(CE)))
+    g.n("whoNoneN", g.cmp("whoNoneC", who, g.k("")))
+    g.n("lineSomeN", g.cmp("lineSomeC", line, g.k(""), "ne"))
+    g.x("stFocusV", "fSh ? 1 : fCe ? 3 : figWN ? 2 : 0")
+    g.x("stStyleV", "whoNoneN && lineSomeN ? 1 : 0")
+    lat = {nm: g.latch(f"stL_{nm}", src, showP) for nm, src in
+           (("focus", "stFocusV"), ("style", "stStyleV"), ("spot", "ov_spot"), ("grade", "ov_grade"),
+            ("zoom", "ov_zoom"))}
+    scOn = "scOnC"
+    slots = {"l": g.sel("stLOut", scOn, sw["slot_l"], g.k("sherefox")), "c": g.sel("stCOut", scOn, sw["slot_c"], "s_cen"),
+             "r": g.sel("stROut", scOn, sw["slot_r"], g.k("cedric"))}
+    for x, val in slots.items():
+        g.edge(val, f"{P}.st_{x}")
+        # a figure leaving the slot fades out: on a change, the figure before it (the latch still holds it when the
+        # first edge samples it) goes to st_<x>_out and its counter plays the fade
+        g.node(f"st{x}Chg", "filter", op="deadband", threshold=0)
+        g.edge(val, f"st{x}Chg.in")
+        g.node(f"st{x}Was", "filter", op="sample")
+        g.node(f"st{x}Prev", "filter", op="sample")
+        g.edge(f"st{x}Prev.out", f"st{x}Was.in")
+        g.edge(val, f"st{x}Prev.in")
+        g.edge(f"st{x}Chg.passed", f"st{x}Was.trigger")
+        g.edge(f"st{x}Chg.passed", f"st{x}Prev.trigger")
+        g.put(f"st{x}WasV", f"st{x}Was.out")
+        g.n(f"st{x}WasN", g.cmp(f"st{x}WasC", f"st{x}Was.out", g.k(""), "ne"))
+        g.edge(f"st{x}Was.out", f"{P}.st_{x}_out")
+        g.counter(f"st{x}OutSeq", initial=0)
+        g.edge(g.when(f"st{x}OutG", f"st{x}Chg.passed", T(f"st{x}OutOk", f"st{x}WasN")), f"st{x}OutSeq.increment")
+        g.edge(f"st{x}OutSeq.value", f"{P}.st_{x}_out_seq")
+    for nm in ("focus", "style", "spot", "grade", "zoom"):
+        # E6 (V1) like the playback line: nothing of the debate before until this debate's first playback step
+        g.edge(g.sel(f"st{nm}Out", scOn, sw[nm], g.sel(f"st{nm}Db", frPb, g.k(0), lat[nm])), f"{P}.st_{nm}")
+    g.edge("scOnC", f"{P}.stage_scene")
+    # the one-shots: a counter each (the UI plays on a change); a scene row's when it shows, an override's on its step
+    for nm in ("flash", "shake", "speed"):
+        g.counter(f"st{nm}Seq", initial=0)
+        g.edge(g.when(f"st{nm}Sc", scShow, T(f"st{nm}ScOk", f"sw_{nm} == 1")), f"st{nm}Seq.increment")
+        g.edge(g.when(f"st{nm}Db", showP, T(f"st{nm}DbOk", f"ov_{nm} == 1")), f"st{nm}Seq.increment")
+        g.edge(f"st{nm}Seq.value", f"{P}.st_{nm}_seq")
+    # the act title card (ui#cutin card / card_no / card_title / card_seq): a scene row with fx card
+    cardP = g.when("stCardG", scShow, T("stCardOk", "sw_card == 1"))
+    g.edge(g.text("stCardNoT", g.latch("stCardNoL", sw["cardNo"], cardP)), "ui#cutin.card_no")
+    g.edge(g.text("stCardTiT", g.latch("stCardTiL", sw["cardTitle"], cardP)), "ui#cutin.card_title")
+    g.counter("stCardSeq", initial=0)
+    g.edge(cardP, "stCardSeq.increment")
+    g.edge("stCardSeq.value", "ui#cutin.card_seq")
 
 
 def e8_ports(g: Graph, T) -> None:

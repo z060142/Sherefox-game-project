@@ -3,3 +3,7 @@
 *.jpg binary
 *.ttf binary
 *.otf binary
+
+# XTFrame custom shaders (.xtfx) and their meta files: byte-exact (packing reads and rewrites the meta)
+*.xtfx -text
+*.xtfx.meta -text

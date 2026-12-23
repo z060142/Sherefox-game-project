@@ -368,6 +368,13 @@ def d01_dev_row() -> str:
     return next(s["id"] for s in load("steps") if s["chapter"] == D01_CHAPTER and s["kind"] == D01_DEV_KIND)
 
 
+STAGE_KIND = "d1show"   # the stage showcase (chapter 102): the title's second dev chip enters its row
+
+
+def stage_row() -> str:
+    return next(s["id"] for s in load("steps") if s["kind"] == STAGE_KIND)
+
+
 def scene_key(g: "Graph", name: str, chapter: str, scene: str) -> str:
     """script.sceneKey of a chapter's scene: CH0{chapter}_{scene} for v1 (chapters 1-9), D01_{scene} for the v2 demo
     (chapter 101; tools/build_data.py build_d01_script)."""
@@ -851,30 +858,48 @@ def gen_main() -> Graph:
     # tells the debate to load route A's fixed set (a chapter choice clears it)
     # the v2 demo's S11 back to title (4.4) also goes through chPick: it samples -1 (no step) instead of the chosen
     # row (one value into cur.set; these edges come before every other edge of the same pulses)
+    # the stage showcase (title.stagedev, chapter 102's d1show row) enters the same way; when its scenes are done
+    # (world.d1ShowEnd: d01_debate_ui, its scene player done on a d1show step) it goes back to the title like S11's back
+    showEnd = "world.d1ShowEnd"
     g.toggle("endBack")
     g.edge("ui#d1end.back", "endBack.setTrue")
+    g.edge(showEnd, "endBack.setTrue")
     g.edge("ui#title.chapter.emitted", "endBack.setFalse")
     g.edge("ui#title.v2dev", "endBack.setFalse")
+    g.edge("ui#title.stagedev", "endBack.setFalse")
     g.node("devRow", "atrium.table.find", table="steps", column="id")
     g.edge(g.k(d01_dev_row()), "devRow.value")
-    g.node("entry", "state", initial="ch", states=["ch", "dev"],
-           transitions=[{"from": "*", "on": "ch", "to": "ch"}, {"from": "*", "on": "dev", "to": "dev"}])
+    g.node("stageRow", "atrium.table.find", table="steps", column="id")
+    g.edge(g.k(stage_row()), "stageRow.value")
+    g.node("entry", "state", initial="ch", states=["ch", "dev", "stage"],
+           transitions=[{"from": "*", "on": "ch", "to": "ch"}, {"from": "*", "on": "dev", "to": "dev"},
+                        {"from": "*", "on": "stage", "to": "stage"}])
     g.edge("ui#title.chapter.emitted", "entry.ch")
     g.edge("ui#title.v2dev", "entry.dev")
+    g.edge("ui#title.stagedev", "entry.stage")
     g.toggle("d1dev")
     g.edge("ui#title.v2dev", "d1dev.setTrue")
     g.edge("ui#title.chapter.emitted", "d1dev.setFalse")
+    g.edge("ui#title.stagedev", "d1dev.setFalse")
     g.edge("d1dev.value", "world.d1Dev")
     g.node("entryDev", "compare", op="eq")
     g.edge("entry.index", "entryDev.a")
     g.edge(g.k(1), "entryDev.b")
+    g.node("pickRow0", "select")
+    g.edge("entryDev.out", "pickRow0.cond")
+    g.edge("devRow.row", "pickRow0.a")
+    g.edge("chStart.row", "pickRow0.b")
+    g.node("entryStage", "compare", op="eq")
+    g.edge("entry.index", "entryStage.a")
+    g.edge(g.k(2), "entryStage.b")
     g.node("pickRow", "select")
-    g.edge("entryDev.out", "pickRow.cond")
-    g.edge("devRow.row", "pickRow.a")
-    g.edge("chStart.row", "pickRow.b")
+    g.edge("entryStage.out", "pickRow.cond")
+    g.edge("stageRow.row", "pickRow.a")
+    g.edge("pickRow0.out", "pickRow.b")
     g.node("pickGo", "merge")
     g.edge("ui#title.chapter.emitted", "pickGo.in")
     g.edge("ui#title.v2dev", "pickGo.in")
+    g.edge("ui#title.stagedev", "pickGo.in")
     g.edge("ui#title.chapter", "chText.in")
     g.edge("chText.out", "chStart.value")
     g.edge("zeroText.out", "chStart.filterValue")
@@ -887,7 +912,7 @@ def gen_main() -> Graph:
     g.gate("sameGate")
     g.edge("same.out", "sameGate.guard")
     g.edge("pickGo.out", "sameGate.go")
-    g.edge(g.merge("chPickGo", "pickGo.out", "ui#d1end.back"), "chPick.trigger")
+    g.edge(g.merge("chPickGo", "pickGo.out", "ui#d1end.back", showEnd), "chPick.trigger")
     g.edge("chPick.out", "cur.set")
     # A retried debate (A-14) starts without its opening lines (docs/flows.md §4.2): world.debRetrying is true from
     # the retry until the step after it begins (written before the step begins: the toggle's edges come first)
@@ -940,12 +965,13 @@ def gen_main() -> Graph:
                            ("isDeb", "debate", None), ("isWarm", "warmup", None), ("isRes", "result", "result"),
                            ("isD1Inv", "d1investigate", "d1inv"), ("isD1Car", "d1carry", "d1carry"),
                            ("isD1Deb", "d1debate", None), ("isD1Warm", "d1warmup", "d1warm"),
-                           ("isD1Res", "d1result", "vn"), ("isD1Note", "d1notes", "vn"), ("isD1End", "d1end", "d1end")):
+                           ("isD1Res", "d1result", "vn"), ("isD1Note", "d1notes", "vn"), ("isD1End", "d1end", "d1end"),
+                           ("isD1Show", STAGE_KIND, "d1debate")):
         g.const(name + "Tag", tag)
         g.node(name, "compare", op="eq")
         g.edge("kind.value", name + ".a")
         g.edge(name + "Tag.out", name + ".b")
-        if scr and scr in D1_LATE:
+        if scr and (scr in D1_LATE or name == "isD1Show"):
             # v2 demo E6: a D01 screen whose flow fills its ports when the step begins is shown one tick later, so its
             # first visible frame has them (not the board's defaults or the chapter played before)
             late_start, late_tick = g.timer(name + "Late")
@@ -977,6 +1003,7 @@ def gen_main() -> Graph:
     # placeholder's back goes to the title
     g.edge("world.d1ResScreen", "screen.to_d1result")
     g.edge("ui#d1end.back", "screen.to_title")
+    g.edge(showEnd, "screen.to_title")
     g.edge(g.when("debPreG", "rebegin.out", "debPre_t"), "screen.to_vn")
     g.edge(g.when("debNoPreG", "rebegin.out", "debNoPre_t"), "screen.to_debate")
     g.edge(g.when("d1NoPreG", "rebegin.out", "d1NoPre_t"), "screen.to_d1debate")
@@ -2270,7 +2297,7 @@ def gen_music() -> Graph:
     # ---- the moment
     cur = g.k("title")   # no step, or the end step once its card is dismissed
     for kind, mom in (("result", "result"), ("board", "board"), ("investigate", "investigate"), ("vn", "daily"),
-                      ("paper", "daily")):
+                      ("paper", "daily"), (STAGE_KIND, "debate")):     # the stage showcase: the debate's track
         cur = g.sel(f"m_{kind}", g.cmp(f"is_{kind}", "world.stepKind", g.k(kind)), g.k(mom), cur)
     g.n("isEndN", g.cmp("is_end", "world.stepKind", g.k("end")))
     g.n("cardN", "world.endCard")

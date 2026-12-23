@@ -1,0 +1,13 @@
+version: 1
+id: 5c3c2470-cc76-4f6f-9830-a5bc80f6ef0d
+type: image
+title: sto-c-ced-guilt
+status: draft
+source:
+  kind: import:claude-design
+  ref: /_blob/char_cedric_guilt.png
+content: sha256:ee1abea73bd3a37a4c00183a0e2531f400439665f65a6d9235efefb2c2f1ad1a
+measured:
+  w: 1024
+  h: 1536
+  alpha: true

@@ -217,13 +217,29 @@
       }
     },
     {
+      "id": "stageRow",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "steps",
+        "column": "id"
+      }
+    },
+    {
+      "id": "K1",
+      "type": "constant",
+      "params": {
+        "value": "STG_00"
+      }
+    },
+    {
       "id": "entry",
       "type": "state",
       "params": {
         "initial": "ch",
         "states": [
           "ch",
-          "dev"
+          "dev",
+          "stage"
         ],
         "transitions": [
           {
@@ -235,6 +251,11 @@
             "from": "*",
             "on": "dev",
             "to": "dev"
+          },
+          {
+            "from": "*",
+            "on": "stage",
+            "to": "stage"
           }
         ]
       }
@@ -254,10 +275,28 @@
       }
     },
     {
-      "id": "K1",
+      "id": "K2",
       "type": "constant",
       "params": {
         "value": 1
+      }
+    },
+    {
+      "id": "pickRow0",
+      "type": "select"
+    },
+    {
+      "id": "entryStage",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "K3",
+      "type": "constant",
+      "params": {
+        "value": 2
       }
     },
     {
@@ -269,7 +308,7 @@
       "type": "merge"
     },
     {
-      "id": "K2",
+      "id": "K4",
       "type": "constant",
       "params": {
         "value": -1
@@ -321,7 +360,7 @@
       }
     },
     {
-      "id": "K3",
+      "id": "K5",
       "type": "constant",
       "params": {
         "value": "D01_CLOSE"
@@ -449,7 +488,7 @@
       }
     },
     {
-      "id": "K4",
+      "id": "K6",
       "type": "constant",
       "params": {
         "value": 101
@@ -700,11 +739,25 @@
       }
     },
     {
+      "id": "isD1ShowTag",
+      "type": "constant",
+      "params": {
+        "value": "d1show"
+      }
+    },
+    {
+      "id": "isD1Show",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
       "id": "isDebN",
       "type": "select"
     },
     {
-      "id": "K5",
+      "id": "K7",
       "type": "constant",
       "params": {
         "value": 0
@@ -1320,6 +1373,15 @@
       }
     },
     {
+      "id": "isD1ShowLate",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": false,
+        "repeat": false
+      }
+    },
+    {
       "id": "d1bkLate",
       "type": "timer",
       "params": {
@@ -1419,6 +1481,10 @@
       "to": "endBack.setTrue"
     },
     {
+      "from": "world.d1ShowEnd",
+      "to": "endBack.setTrue"
+    },
+    {
       "from": "ui#title.chapter.emitted",
       "to": "endBack.setFalse"
     },
@@ -1427,8 +1493,16 @@
       "to": "endBack.setFalse"
     },
     {
+      "from": "ui#title.stagedev",
+      "to": "endBack.setFalse"
+    },
+    {
       "from": "K0.out",
       "to": "devRow.value"
+    },
+    {
+      "from": "K1.out",
+      "to": "stageRow.value"
     },
     {
       "from": "ui#title.chapter.emitted",
@@ -1439,11 +1513,19 @@
       "to": "entry.dev"
     },
     {
+      "from": "ui#title.stagedev",
+      "to": "entry.stage"
+    },
+    {
       "from": "ui#title.v2dev",
       "to": "d1dev.setTrue"
     },
     {
       "from": "ui#title.chapter.emitted",
+      "to": "d1dev.setFalse"
+    },
+    {
+      "from": "ui#title.stagedev",
       "to": "d1dev.setFalse"
     },
     {
@@ -1455,19 +1537,39 @@
       "to": "entryDev.a"
     },
     {
-      "from": "K1.out",
+      "from": "K2.out",
       "to": "entryDev.b"
     },
     {
       "from": "entryDev.out",
-      "to": "pickRow.cond"
+      "to": "pickRow0.cond"
     },
     {
       "from": "devRow.row",
-      "to": "pickRow.a"
+      "to": "pickRow0.a"
     },
     {
       "from": "chStart.row",
+      "to": "pickRow0.b"
+    },
+    {
+      "from": "entry.index",
+      "to": "entryStage.a"
+    },
+    {
+      "from": "K3.out",
+      "to": "entryStage.b"
+    },
+    {
+      "from": "entryStage.out",
+      "to": "pickRow.cond"
+    },
+    {
+      "from": "stageRow.row",
+      "to": "pickRow.a"
+    },
+    {
+      "from": "pickRow0.out",
       "to": "pickRow.b"
     },
     {
@@ -1476,6 +1578,10 @@
     },
     {
       "from": "ui#title.v2dev",
+      "to": "pickGo.in"
+    },
+    {
+      "from": "ui#title.stagedev",
       "to": "pickGo.in"
     },
     {
@@ -1495,7 +1601,7 @@
       "to": "pickOrBack.cond"
     },
     {
-      "from": "K2.out",
+      "from": "K4.out",
       "to": "pickOrBack.a"
     },
     {
@@ -1528,6 +1634,10 @@
     },
     {
       "from": "ui#d1end.back",
+      "to": "chPickGo.in"
+    },
+    {
+      "from": "world.d1ShowEnd",
       "to": "chPickGo.in"
     },
     {
@@ -1595,7 +1705,7 @@
       "to": "argD1Close.a"
     },
     {
-      "from": "K3.out",
+      "from": "K5.out",
       "to": "argD1Close.b"
     },
     {
@@ -1659,7 +1769,7 @@
       "to": "sceneKeyIsD1.a"
     },
     {
-      "from": "K4.out",
+      "from": "K6.out",
       "to": "sceneKeyIsD1.b"
     },
     {
@@ -1867,15 +1977,31 @@
       "to": "screen.to_d1end"
     },
     {
+      "from": "kind.value",
+      "to": "isD1Show.a"
+    },
+    {
+      "from": "isD1ShowTag.out",
+      "to": "isD1Show.b"
+    },
+    {
+      "from": "isD1Show.true",
+      "to": "isD1ShowLate.start"
+    },
+    {
+      "from": "isD1ShowLate.tick",
+      "to": "screen.to_d1debate"
+    },
+    {
       "from": "isDeb.out",
       "to": "isDebN.cond"
     },
     {
-      "from": "K1.out",
+      "from": "K2.out",
       "to": "isDebN.a"
     },
     {
-      "from": "K5.out",
+      "from": "K7.out",
       "to": "isDebN.b"
     },
     {
@@ -1883,11 +2009,11 @@
       "to": "isWarmN.cond"
     },
     {
-      "from": "K1.out",
+      "from": "K2.out",
       "to": "isWarmN.a"
     },
     {
-      "from": "K5.out",
+      "from": "K7.out",
       "to": "isWarmN.b"
     },
     {
@@ -1895,11 +2021,11 @@
       "to": "retryN.cond"
     },
     {
-      "from": "K1.out",
+      "from": "K2.out",
       "to": "retryN.a"
     },
     {
-      "from": "K5.out",
+      "from": "K7.out",
       "to": "retryN.b"
     },
     {
@@ -1907,11 +2033,11 @@
       "to": "isD1DebN.cond"
     },
     {
-      "from": "K1.out",
+      "from": "K2.out",
       "to": "isD1DebN.a"
     },
     {
-      "from": "K5.out",
+      "from": "K7.out",
       "to": "isD1DebN.b"
     },
     {
@@ -2028,6 +2154,10 @@
     },
     {
       "from": "ui#d1end.back",
+      "to": "screen.to_title"
+    },
+    {
+      "from": "world.d1ShowEnd",
       "to": "screen.to_title"
     },
     {

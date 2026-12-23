@@ -12,6 +12,7 @@
     open_settings: event out
     quit: event out
     v2dev: event out
+    stagedev: event out
   </ports>
 
   <body on:show="play(intro)">
@@ -49,6 +50,7 @@
         <div id="btn-v2-n" class="v2-n">@UI_V2_DEMO_NOTE</div>
       </div>
       <div id="btn-v2-dev" class="v2-dev" tabindex="0" on:click="emit(v2dev)">@UI_V2_DEV_DEBATE</div>
+      <div id="btn-stage-dev" class="v2-dev" tabindex="0" on:click="emit(stagedev)">@UI_STG_DEV_CHIP</div>
       <div id="rule-column" class="rule-thin"/>
       <div id="contents">
         <div id="contents-heading" class="kicker s-7ee933">@UI_TITLE_CONTENTS</div>
@@ -282,6 +284,14 @@
       width: 188px;
     }
     /* import: Title.dc.html:1/11 */
+    #btn-stage-dev {
+      bottom: calc(1safe-bottom + 38px);
+      height: 24px;
+      left: calc(51.28% - 96.41px);
+      position: absolute;
+      width: 188px;
+    }
+    /* import: Title.dc.html:1/12 */
     #rule-column {
       bottom: calc(1safe-bottom + 18px);
       height: 384px;
@@ -289,7 +299,7 @@
       position: absolute;
       width: 1px;
     }
-    /* import: Title.dc.html:1/12 */
+    /* import: Title.dc.html:1/13 */
     #contents {
       anchor: right bottom;
       display: flex;
@@ -298,58 +308,58 @@
       offset: 16px 18px;
       size: 408px 384px;
     }
-    /* import: Title.dc.html:1/12/0 */
+    /* import: Title.dc.html:1/13/0 */
     #contents-heading {
       flex-shrink: 0;
       height: 28px;
       width: 408px;
     }
-    /* import: Title.dc.html:1/12/1 */
+    /* import: Title.dc.html:1/13/1 */
     #btn-ch1 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/12/1/0 */
+    /* import: Title.dc.html:1/13/1/0 */
     #btn-ch1-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/1/1 */
+    /* import: Title.dc.html:1/13/1/1 */
     #btn-ch1-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/2 */
+    /* import: Title.dc.html:1/13/2 */
     #btn-ch2 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/12/2/0 */
+    /* import: Title.dc.html:1/13/2/0 */
     #btn-ch2-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/2/1 */
+    /* import: Title.dc.html:1/13/2/1 */
     #btn-ch2-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/3 */
+    /* import: Title.dc.html:1/13/3 */
     #btn-ch3 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/12/3/0 */
+    /* import: Title.dc.html:1/13/3/0 */
     #btn-ch3-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/3/1 */
+    /* import: Title.dc.html:1/13/3/1 */
     #btn-ch3-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/12/4 */
+    /* import: Title.dc.html:1/13/4 */
     #contents-foot {
       display: flex;
       flex-direction: row;
@@ -362,17 +372,17 @@
       padding-top: 12px;
       width: 408px;
     }
-    /* import: Title.dc.html:1/13 */
+    /* import: Title.dc.html:1/14 */
     #rule-foot {
       anchor: left bottom;
       offset: 16px 9px;
       size: 1184px 1px;
     }
-    /* import: Title.dc.html:1/14 */
+    /* import: Title.dc.html:1/15 */
     #end-card {
       anchor: stretch stretch screen;
     }
-    /* import: Title.dc.html:1/14/0 */
+    /* import: Title.dc.html:1/15/0 */
     #end-dock {
       height: 720px;
       left: calc(50% - 640px);
@@ -380,7 +390,7 @@
       top: calc(50% - 360px);
       width: 1280px;
     }
-    /* import: Title.dc.html:1/14/0/0 */
+    /* import: Title.dc.html:1/15/0/0 */
     #end-mast {
       height: 136px;
       left: 340px;
@@ -389,7 +399,7 @@
       top: 96px;
       width: 600px;
     }
-    /* import: Title.dc.html:1/14/0/0/0 */
+    /* import: Title.dc.html:1/15/0/0/0 */
     #end-mast-art {
       height: 200px;
       left: 0px;
@@ -397,7 +407,7 @@
       top: -27px;
       width: 600px;
     }
-    /* import: Title.dc.html:1/14/0/1 */
+    /* import: Title.dc.html:1/15/0/1 */
     #end-rule-a {
       height: 3px;
       left: 240px;
@@ -405,7 +415,7 @@
       top: 252px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/14/0/2 */
+    /* import: Title.dc.html:1/15/0/2 */
     #end-rule-b {
       height: 1px;
       left: 240px;
@@ -413,7 +423,7 @@
       top: 258px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/14/0/3 */
+    /* import: Title.dc.html:1/15/0/3 */
     #end-text {
       height: 160px;
       left: 240px;
@@ -421,7 +431,7 @@
       top: 284px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/14/0/4 */
+    /* import: Title.dc.html:1/15/0/4 */
     #end-rule-c {
       height: 1px;
       left: 240px;
@@ -429,7 +439,7 @@
       top: 470px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/14/0/5 */
+    /* import: Title.dc.html:1/15/0/5 */
     #end-rule-d {
       height: 3px;
       left: 240px;
@@ -437,7 +447,7 @@
       top: 474px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/14/0/6 */
+    /* import: Title.dc.html:1/15/0/6 */
     #end-name {
       height: 28px;
       left: 340px;

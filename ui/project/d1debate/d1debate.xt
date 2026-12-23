@@ -72,6 +72,25 @@
     guard_left_text: string in = ""
     tell_possible: string in = ""
     record_cracks: string in = ""
+    st_l: string in = ""
+    st_c: string in = ""
+    st_r: string in = ""
+    st_l_out: string in = ""
+    st_c_out: string in = ""
+    st_r_out: string in = ""
+    st_l_out_seq: number in = 0
+    st_c_out_seq: number in = 0
+    st_r_out_seq: number in = 0
+    st_focus: number in = 0
+    st_style: number in = 0
+    st_spot: number in = 0
+    st_grade: number in = 0
+    st_zoom: number in = 0
+    st_flash_seq: number in = 0
+    st_shake_seq: number in = 0
+    st_speed_seq: number in = 0
+    stage_scene: bool in = false
+    opp_push_seq: number in = 0
     hover: string out = ""
     pick_act: number out = 0
     pick_ev: string out = ""
@@ -84,17 +103,178 @@
   </ports>
 
   <body on:show="play(intro)" key-activation="none">
-    <div id="d1debate" tabindex="0" autofocus="" on:port(float_opp_seq)="play(float-opp)" on:port(float_me_seq)="play(float-me)" on:port(line_seq)="play(line-in)" on:port(shatter_seq)="play(shatter)" on:port(face)="play(face-in)" on:key(1)="if port(phase) eq 0 set(pick_act, 1)" on:key(2)="if port(phase) eq 0 set(pick_act, 2)" on:key(3)="if port(phase) eq 0 set(pick_act, 3)" on:key(4)="if port(phase) eq 0 set(pick_act, 4)" on:key(V)="if port(phase) eq 0 emit(guard)" on:key(R)="state(Open, toggle, target=#record)" on:key(Enter)="if port(phase) eq 0 and port(can_lock) eq true emit(lock); if port(phase) eq 1 emit(skip)" on:key(Space)="if port(phase) eq 1 emit(skip)" on:key(Escape)="emit(settings)" on:key(F1)="emit(settings)">
+    <div id="d1debate" tabindex="0" autofocus="" on:port(float_opp_seq)="play(float-opp)" on:port(float_me_seq)="play(float-me)" on:port(line_seq)="play(line-in)" on:port(shatter_seq)="play(shatter)" on:port(face)="play(face-in)" on:port(st_shake_seq)="play(st-shake)" on:port(st_speed_seq)="play(st-speed)" on:port(st_flash_seq)="play(st-flash)" on:port(st_l)="play(st-in-l)" on:port(st_c)="play(st-in-c)" on:port(st_r)="play(st-in-r)" on:port(st_l_out_seq)="play(st-out-l)" on:port(st_c_out_seq)="play(st-out-c)" on:port(st_r_out_seq)="play(st-out-r)" on:port(opp_push_seq)="play(opp-push)" on:key(1)="if port(phase) eq 0 set(pick_act, 1)" on:key(2)="if port(phase) eq 0 set(pick_act, 2)" on:key(3)="if port(phase) eq 0 set(pick_act, 3)" on:key(4)="if port(phase) eq 0 set(pick_act, 4)" on:key(V)="if port(phase) eq 0 emit(guard)" on:key(R)="state(Open, toggle, target=#record)" on:key(Enter)="if port(phase) eq 0 and port(can_lock) eq true emit(lock); if port(phase) eq 1 emit(skip)" on:key(Space)="if port(phase) eq 1 emit(skip)" on:key(Escape)="emit(settings)" on:key(F1)="emit(settings)">
       <img id="bg-d01-parlour" src="../shared/img/bg-d01-parlour.jpg"/>
-      <div id="sheet">
-        <div id="opp-fig">
-          <img id="cedric-composed" class="s-b00406" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
-          <img id="cedric-uneasy" class="s-b00406" src="../shared/img/cedric-uneasy.png" bind:display="face | eq(1)"/>
-          <img id="cedric-cornered" class="s-b00406" src="../shared/img/cedric-cornered.png" bind:display="face | eq(2)"/>
-          <img id="cedric-angry" class="s-b00406" src="../shared/img/cedric-angry.png" bind:display="face | eq(3)"/>
-          <img id="cedric-guilt" class="s-b00406" src="../shared/img/cedric-guilt.png" bind:display="face | eq(4)"/>
+      <div id="sheet" bind:class.stage="phase | eq(1)" bind:class.scn="stage_scene">
+        <div id="stage" class="s-66a9df" bind:class.on="phase | eq(1)">
+          <div id="st-scene">
+            <img id="st-bg" src="../shared/img/bg-d01-parlour.jpg"/>
+            <div id="st-slot-c" class="sfig" bind:class.dim="st_focus | ne(2)" bind:class.narr="st_focus | eq(0)">
+              <div id="st-out-c" class="s-efadb3">
+                <img id="sto-c-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_c_out | eq('sherefox')"/>
+                <img id="sto-c-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_c_out | eq('arthur')"/>
+                <img id="sto-c-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_c_out | eq('baskerville')"/>
+                <img id="sto-c-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_c_out | eq('irene')"/>
+                <img id="sto-c-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_c_out | eq('martha')"/>
+                <img id="sto-c-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_c_out | eq('mrs_hyde')"/>
+                <img id="sto-c-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_c_out | eq('briggs')"/>
+                <div id="sto-c-cedric" bind:display="st_c_out | eq('cedric')">
+                  <img id="sto-c-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                  <img id="sto-c-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-c-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-c-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-c-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                </div>
+              </div>
+              <div id="st-zoom-c" class="zm" bind:class.on="st_zoom | eq(2)">
+                <div id="st-push-c">
+                  <div id="st-ink-c">
+                    <div id="st-face-c">
+                      <img id="stf-c-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_c | eq('sherefox')"/>
+                      <img id="stf-c-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_c | eq('arthur')"/>
+                      <img id="stf-c-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_c | eq('baskerville')"/>
+                      <img id="stf-c-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_c | eq('irene')"/>
+                      <img id="stf-c-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_c | eq('martha')"/>
+                      <img id="stf-c-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_c | eq('mrs_hyde')"/>
+                      <img id="stf-c-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_c | eq('briggs')"/>
+                      <div id="stf-c-cedric" bind:display="st_c | eq('cedric')">
+                        <img id="stf-c-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                        <img id="stf-c-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-c-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-c-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-c-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="st-slot-l" class="sfig" bind:class.dim="st_focus | ne(1)" bind:class.narr="st_focus | eq(0)">
+              <div id="st-out-l" class="s-efadb3">
+                <img id="sto-l-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_l_out | eq('sherefox')"/>
+                <img id="sto-l-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_l_out | eq('arthur')"/>
+                <img id="sto-l-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_l_out | eq('baskerville')"/>
+                <img id="sto-l-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_l_out | eq('irene')"/>
+                <img id="sto-l-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_l_out | eq('martha')"/>
+                <img id="sto-l-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_l_out | eq('mrs_hyde')"/>
+                <img id="sto-l-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_l_out | eq('briggs')"/>
+                <div id="sto-l-cedric" bind:display="st_l_out | eq('cedric')">
+                  <img id="sto-l-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                  <img id="sto-l-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-l-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-l-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-l-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                </div>
+              </div>
+              <div id="st-zoom-l" class="zm" bind:class.on="st_zoom | eq(1)">
+                <div id="st-push-l">
+                  <div id="st-ink-l">
+                    <div id="st-face-l">
+                      <img id="stf-l-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_l | eq('sherefox')"/>
+                      <img id="stf-l-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_l | eq('arthur')"/>
+                      <img id="stf-l-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_l | eq('baskerville')"/>
+                      <img id="stf-l-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_l | eq('irene')"/>
+                      <img id="stf-l-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_l | eq('martha')"/>
+                      <img id="stf-l-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_l | eq('mrs_hyde')"/>
+                      <img id="stf-l-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_l | eq('briggs')"/>
+                      <div id="stf-l-cedric" bind:display="st_l | eq('cedric')">
+                        <img id="stf-l-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                        <img id="stf-l-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-l-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-l-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-l-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="st-slot-r" class="sfig" bind:class.dim="st_focus | ne(3)" bind:class.narr="st_focus | eq(0)">
+              <div id="st-out-r" class="s-efadb3">
+                <img id="sto-r-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_r_out | eq('sherefox')"/>
+                <img id="sto-r-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_r_out | eq('arthur')"/>
+                <img id="sto-r-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_r_out | eq('baskerville')"/>
+                <img id="sto-r-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_r_out | eq('irene')"/>
+                <img id="sto-r-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_r_out | eq('martha')"/>
+                <img id="sto-r-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_r_out | eq('mrs_hyde')"/>
+                <img id="sto-r-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_r_out | eq('briggs')"/>
+                <div id="sto-r-cedric" bind:display="st_r_out | eq('cedric')">
+                  <img id="sto-r-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                  <img id="sto-r-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                  <img id="sto-r-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                  <img id="sto-r-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                  <img id="sto-r-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                </div>
+              </div>
+              <div id="st-zoom-r" class="zm" bind:class.on="st_zoom | eq(3)">
+                <div id="st-push-r">
+                  <div id="st-ink-r">
+                    <div id="st-face-r">
+                      <img id="stf-r-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_r | eq('sherefox')"/>
+                      <img id="stf-r-arthur" class="st-art" src="../shared/img/ch-c-arthur.png" bind:display="st_r | eq('arthur')"/>
+                      <img id="stf-r-baskerville" class="st-art" src="../shared/img/ch-c-baskerville.png" bind:display="st_r | eq('baskerville')"/>
+                      <img id="stf-r-irene" class="st-art" src="../shared/img/ch-c-irene.png" bind:display="st_r | eq('irene')"/>
+                      <img id="stf-r-martha" class="st-art" src="../shared/img/sto-c-martha.png" bind:display="st_r | eq('martha')"/>
+                      <img id="stf-r-mrs-hyde" class="st-art" src="../shared/img/ch-c-mrs-hyde.png" bind:display="st_r | eq('mrs_hyde')"/>
+                      <img id="stf-r-briggs" class="st-art" src="../shared/img/ch-c-briggs.png" bind:display="st_r | eq('briggs')"/>
+                      <div id="stf-r-cedric" bind:display="st_r | eq('cedric')">
+                        <img id="stf-r-ced-composed" class="st-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+                        <img id="stf-r-ced-uneasy" class="st-art" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+                        <img id="stf-r-ced-cornered" class="st-art" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+                        <img id="stf-r-ced-angry" class="st-art" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+                        <img id="stf-r-ced-guilt" class="st-art" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="st-spot-l" class="lit" bind:class.on="st_spot | eq(1)"/>
+            <div id="st-spot-c" class="lit" bind:class.on="st_spot | eq(2)"/>
+            <div id="st-spot-r" class="lit" bind:class.on="st_spot | eq(3)"/>
+            <div id="st-cold" class="lit" bind:class.on="st_grade | eq(1)"/>
+            <div id="st-warm" class="lit" bind:class.on="st_grade | eq(2)"/>
+          </div>
+          <div id="st-speed" class="s-efadb3">
+            <div id="st-speed-a">
+              <svg id="st-speed-a-svg" viewBox="0 0 1280 720">
+                <path id="Rays" d="M1590 353 L1104 360 L1590 367 Z M1578 461 L1041 406 L1576 472 Z M1548 552 L1021 445 L1538 571 Z M1499 638 L1046 493 L1494 645 Z M1449 701 L1072 548 L1433 718 Z M1378 769 L1049 591 L1367 778 Z M1290 834 L971 606 L1276 843 Z M1178 896 L876 602 L1155 906 Z M1034 952 L801 607 L1023 955 Z M898 986 L749 642 L869 991 Z M756 1005 L696 694 L741 1006 Z M639 1010 L633 723 L617 1010 Z M527 1005 L573 707 L503 1003 Z M404 990 L526 657 L392 987 Z M283 962 L484 612 L255 954 Z M139 912 L423 596 L128 908 Z M17 851 L330 597 L-2 839 Z M-89 777 L236 586 L-103 765 Z M-168 702 L190 547 L-176 693 Z M-220 636 L207 493 L-232 617 Z M-265 558 L245 445 L-268 550 Z M-293 481 L249 407 L-298 462 Z M-309 381 L201 367 L-310 369 Z M-302 275 L142 312 L-299 263 Z M-270 173 L133 250 L-262 155 Z M-214 76 L192 209 L-209 69 Z M-157 6 L279 194 L-140 -11 Z M-84 -61 L340 183 L-74 -69 Z M-6 -116 L360 149 L9 -126 Z M92 -171 L369 89 L113 -181 Z M224 -225 L412 34 L236 -228 Z M363 -262 L497 19 L392 -267 Z M522 -285 L586 47 L535 -286 Z M655 -290 L652 83 L680 -289 Z M778 -283 L703 89 L800 -281 Z M892 -267 L764 61 L906 -264 Z M997 -242 L841 36 L1025 -234 Z M1126 -198 L914 50 L1136 -194 Z M1244 -142 L954 106 L1265 -130 Z M1360 -64 L963 174 L1372 -54 Z M1449 19 L979 220 L1458 30 Z M1509 97 L1035 245 L1520 115 Z M1552 178 L1115 267 L1555 185 Z M1576 247 L1165 302 L1580 267 Z" fill="#fff6e0" fill-opacity="0.85"/>
+              </svg>
+            </div>
+            <div id="st-speed-b">
+              <svg id="st-speed-b-svg" viewBox="0 0 1280 720">
+                <path id="Rays" d="M1587 413 L1159 394 L1584 433 Z M1564 511 L1091 437 L1560 522 Z M1529 589 L1020 461 L1521 603 Z M1484 659 L993 489 L1472 674 Z M1419 732 L1007 538 L1412 739 Z M1341 799 L1012 600 L1320 814 Z M1223 873 L963 648 L1213 879 Z M1095 930 L870 656 L1074 938 Z M957 973 L777 636 L936 978 Z M825 998 L714 626 L810 999 Z M716 1008 L667 650 L686 1009 Z M593 1009 L613 694 L581 1009 Z M479 1001 L543 717 L452 997 Z M339 976 L473 691 L321 972 Z M196 934 L426 631 L180 929 Z M68 879 L394 576 L45 867 Z M-48 808 L344 551 L-55 803 Z M-124 746 L263 545 L-141 730 Z M-190 676 L183 531 L-198 667 Z M-239 607 L151 493 L-246 594 Z M-279 526 L178 439 L-285 508 Z M-306 423 L227 386 L-307 415 Z M-308 322 L244 340 L-306 301 Z M-285 211 L214 289 L-281 202 Z M-244 123 L175 230 L-235 107 Z M-192 46 L177 180 L-181 32 Z M-129 -22 L237 157 L-120 -30 Z M-59 -80 L324 155 L-39 -95 Z M45 -146 L394 148 L54 -152 Z M162 -202 L436 112 L186 -211 Z M308 -249 L478 52 L327 -254 Z M456 -278 L542 5 L472 -280 Z M584 -289 L617 5 L613 -290 Z M711 -288 L677 45 L722 -288 Z M814 -279 L721 88 L843 -275 Z M938 -257 L769 100 L954 -253 Z M1065 -221 L847 85 L1083 -215 Z M1194 -168 L945 77 L1216 -157 Z M1319 -94 L1021 108 L1328 -89 Z M1408 -22 L1039 168 L1426 -5 Z M1481 58 L1016 227 L1487 66 Z M1527 127 L1011 266 L1535 142 Z M1561 201 L1056 292 L1567 217 Z M1584 290 L1130 326 L1586 299 Z" fill="#fff6e0" fill-opacity="0.85"/>
+              </svg>
+            </div>
+          </div>
+          <div id="st-sys" class="st-sys" bind:text="sys_line" bind:display="sys_line | ne('')">接上一節（手法）。論證 12 × 1 × 1.1 × 1.25 ＝ 16.5。</div>
+          <div id="st-dlg" class="st-dlg" bind:display="speech | ne('')" bind:class.note="st_style | eq(1)">
+            <div id="st-rule" class="st-rule"/>
+            <div id="st-who" class="st-who" bind:text="speech_who" bind:display="speech_who | ne('')">Sherefox</div>
+            <div id="st-who-rule" class="st-who-r" bind:display="speech_who | ne('')"/>
+            <div id="st-line" class="st-line" bind:text="speech">總閥上有新鮮的扳動痕跡。燈不是自己暗的，是有人在地下室把它關小了。</div>
+            <div id="st-more" class="st-more">▶</div>
+          </div>
+          <div id="st-me" class="st-me scnh">
+            <div id="st-me-l" class="cred-l">@UI_V2_CRED_PLAYER</div>
+            <div id="st-me-track" class="track">
+              <div id="st-me-fill" class="fill-me" bind:width="hp_me | range(0, hp_me_max, 0%, 100%)" bind:display="hp_me_max | gt(0)"/>
+            </div>
+            <div id="st-me-n" class="cred-n" bind:text="format('{0} / {1}', hp_me, hp_me_max)" bind:display="hp_me_max | gt(0)">124 / 140</div>
+          </div>
+          <div id="st-float-me" class="float scnh s-66a9df" bind:text="float_me"/>
+          <div id="st-flash"/>
         </div>
-        <div id="opp-plate" class="name-plate">
+        <div id="hud-of" class="hudp s-66a9df">
+          <div id="opp-fig">
+            <img id="cedric-composed" class="s-b00406" src="../shared/img/ch-c-cedric-composed.png" bind:display="face | eq(0)"/>
+            <img id="cedric-uneasy" class="s-b00406" src="../shared/img/sto-c-ced-uneasy.png" bind:display="face | eq(1)"/>
+            <img id="cedric-cornered" class="s-b00406" src="../shared/img/sto-c-ced-cornered.png" bind:display="face | eq(2)"/>
+            <img id="cedric-angry" class="s-b00406" src="../shared/img/sto-c-ced-angry.png" bind:display="face | eq(3)"/>
+            <img id="cedric-guilt" class="s-b00406" src="../shared/img/sto-c-ced-guilt.png" bind:display="face | eq(4)"/>
+          </div>
+        </div>
+        <div id="opp-plate" class="hudp name-plate">
           <div id="opp-name" class="opp-name" bind:text="opp_name">塞德里克</div>
         </div>
         <div id="mast-bg" class="s-e8d5ea"/>
@@ -103,21 +283,23 @@
           <div id="mast-extra" class="extra">@UI_PAPER_EXTRA</div>
           <div id="round" class="round" bind:text="round_text">第 3 回合／20</div>
         </div>
-        <div id="btn-record" class="bbtn" on:click(left)="state(Open, toggle, target=#record)">
+        <div id="btn-record" class="hudp bbtn" on:click(left)="state(Open, toggle, target=#record)">
           <div id="btn-record-t" class="bbtn-t">@UI_V2_RECORD</div>
         </div>
-        <div id="opp-cred" class="paper">
+        <div id="opp-cred" class="scnh paper">
           <div id="opp-cred-l" class="cred-l" bind:text="opp_cred">塞德里克 的可信度</div>
           <div id="opp-cred-n" class="cred-n" bind:text="format('{0} / {1}', hp_opp, hp_opp_max)" bind:display="hp_opp_max | gt(0)">180.5 / 230</div>
           <div id="opp-track" class="track">
             <div id="opp-fill" class="fill-opp" bind:width="hp_opp | range(0, hp_opp_max, 0%, 100%)" bind:display="hp_opp_max | gt(0)"/>
           </div>
         </div>
-        <div id="float-opp" class="float s-66a9df" bind:text="float_opp"/>
-        <div id="guard-down" class="plate red" bind:display="guard_down">
+        <div id="scn-fo" class="scnh s-66a9df">
+          <div id="float-opp" class="float s-66a9df" bind:text="float_opp"/>
+        </div>
+        <div id="guard-down" class="hudp plate red" bind:display="guard_down">
           <div id="guard-down-t" class="plate-t">@UI_V2_GUARD_DOWN</div>
         </div>
-        <div id="psych" class="paper">
+        <div id="psych" class="hudp paper">
           <div id="g-p" class="gauge" bind:class.b0="band_p | eq(0)" bind:class.b1="band_p | eq(1)" bind:class.b2="band_p | eq(2)">
             <div id="g-p-n" class="g-name">@UI_V2_GAUGE_PRESSURE</div>
             <div id="g-p-b0" class="g-band gb-0">@UI_V2_GAUGE_CALM</div>
@@ -146,7 +328,7 @@
             <div id="g-a-s3" class="seg s3"/>
           </div>
         </div>
-        <div id="ochain-box" class="paper">
+        <div id="ochain-box" class="hudp paper">
           <div id="ochain-title" class="kicker" bind:text="ochain_title">塞德里克 的推理鏈</div>
           <div id="ochain-hint" class="kicker" bind:display="need_target">@UI_V2_REBUT_PICK_LINK</div>
           <div id="ochain-empty" class="empty" bind:display="ochain | item(0) | item(id) | eq('')">@UI_V2_CHAIN_EMPTY</div>
@@ -157,7 +339,7 @@
             </div>
           </repeat>
         </div>
-        <div id="picker" class="paper" bind:display="picker_on">
+        <div id="picker" class="hudp paper" bind:display="picker_on">
           <div id="pk-ev-k" class="kicker">@UI_V2_PICK_EVIDENCE</div>
           <div id="pk-ev-scroll">
             <repeat id="evs" port="ev_list">
@@ -183,7 +365,7 @@
             </repeat>
           </div>
         </div>
-        <div id="hint-wrap" class="s-66a9df" bind:display="phase | eq(0)">
+        <div id="hint-wrap" class="hudp s-66a9df" bind:display="phase | eq(0)">
           <div id="hint-box" class="bubble" bind:display="hint | ne('')">
             <div id="hint-who" class="kicker" bind:text="hint_who">塞德里克</div>
             <div id="hint-text" class="hint-t" bind:text="hint">我受夠這場鬧劇了。</div>
@@ -193,7 +375,7 @@
             <div id="hint2-text" class="hint-t" bind:text="hint2">他摘手套了——準備接住。</div>
           </div>
         </div>
-        <div id="tell" class="paper" bind:display="tell_on">
+        <div id="tell" class="hudp paper" bind:display="tell_on">
           <div id="tell-head" class="kicker" bind:text="tell_head" bind:display="mode | ne(1)">他正要說</div>
           <div id="tell-last" class="plate red" bind:display="mode | eq(1)">
             <div id="tell-last-t" class="plate-t">@UI_V2_LAST_CARD</div>
@@ -227,7 +409,7 @@
           <div id="tell-gesture" class="gesture" bind:text="tell_gesture" bind:display="tell_gesture | ne('')">整理黑領巾、微微一笑</div>
           <div id="tell-dying" class="dying-t" bind:text="dying_text" bind:display="dying">垂死反撲：打中只扣 10</div>
         </div>
-        <div id="me-cred" class="paper">
+        <div id="me-cred" class="hudp paper">
           <div id="me-cred-l" class="cred-l">@UI_V2_CRED_PLAYER</div>
           <div id="me-track" class="track">
             <div id="me-fill" class="fill-me" bind:width="hp_me | range(0, hp_me_max, 0%, 100%)" bind:display="hp_me_max | gt(0)"/>
@@ -239,8 +421,10 @@
           </div>
           <div id="me-shisshu" class="shis-t" bind:display="shisshu">@UI_V2_SHISHOU_HINT</div>
         </div>
-        <div id="float-me" class="float s-66a9df" bind:text="float_me"/>
-        <div id="pchain-box" class="paper">
+        <div id="hud-fm" class="hudp s-66a9df">
+          <div id="float-me" class="float s-66a9df" bind:text="float_me"/>
+        </div>
+        <div id="pchain-box" class="hudp paper">
           <div id="pchain-title" class="kicker">@UI_V2_CHAIN_PLAYER</div>
           <div id="ronpa-ready" class="plate red" bind:display="ronpa_ready">
             <div id="ronpa-ready-t" class="plate-t" bind:text="ronpa_ready_text">他破防了。這回合接上就論破！</div>
@@ -257,7 +441,7 @@
             </div>
           </repeat>
         </div>
-        <div id="confirm" class="confirm">
+        <div id="confirm" class="hudp confirm">
           <div id="sum-claim" class="sum-t" bind:text="sel_claim_text">鎖匠傍晚就走了</div>
           <div id="sum-arrow" class="sum-a" bind:display="sel_target_text | ne('')">→</div>
           <div id="sum-target" class="sum-t" bind:text="sel_target_text" bind:display="sel_target_text | ne('')"/>
@@ -265,8 +449,8 @@
           <div id="sum-cc" class="sum-cc" bind:text="crack_cost_text" bind:display="crack_cost_text | ne('')">可信度 −10，先前那句失效</div>
           <div id="sum-armed" class="sum-a" bind:display="guard_armed">@UI_V2_SUPPORT_ARMED</div>
         </div>
-        <div id="desc-line" class="desc-l s-66a9df" bind:text="desc_text" bind:display="desc_text | ne('')">說些不著邊際的話。不接節；他開口時我方只受一半傷害，他反駁時會落空。</div>
-        <div id="acts" class="acts" bind:class.busy="phase | ne(0)">
+        <div id="desc-line" class="hudp desc-l s-66a9df" bind:text="desc_text" bind:display="desc_text | ne('')">說些不著邊際的話。不接節；他開口時我方只受一半傷害，他反駁時會落空。</div>
+        <div id="acts" class="hudp acts" bind:class.busy="phase | ne(0)">
           <div id="acts-0" bind:display="mode | eq(0)">
             <div id="act-1" class="tblock" on:click(left)="if port(phase) eq 0 set(pick_act, 1)" bind:class.on="act | eq(1)">
               <div id="act-1-k" class="tb-k">1</div>
@@ -311,16 +495,10 @@
             </div>
           </div>
         </div>
-        <div id="btn-lock" class="lockb" on:click(left)="if port(phase) eq 0 and port(can_lock) eq true emit(lock)" bind:class.off="can_lock | not" bind:display="mode | lt(3)">
+        <div id="btn-lock" class="hudp lockb" on:click(left)="if port(phase) eq 0 and port(can_lock) eq true emit(lock)" bind:class.off="can_lock | not" bind:display="mode | lt(3)">
           <div id="btn-lock-t" class="lockb-t">@UI_V2_LOCK_IN</div>
         </div>
         <div id="hit" on:click(left)="emit(skip)" bind:display="phase | eq(1)"/>
-        <div id="band" class="band" on:click(left)="emit(skip)" bind:display="phase | eq(1)">
-          <div id="band-who" class="who" bind:text="speech_who">Sherefox</div>
-          <div id="band-speech" class="speech" bind:text="speech">總閥上有新鮮的扳動痕跡。燈不是自己暗的，是有人在地下室把它關小了。</div>
-          <div id="band-sys" class="sysl" bind:text="sys_line" bind:display="sys_line | ne('')">接上一節（手法）。論證 12 × 1 × 1.1 × 1.25 ＝ 16.5。</div>
-          <div id="band-more" class="more">▶</div>
-        </div>
         <div id="record" class="s-66a9df">
           <div id="record-panel" class="sheet-big s-e1040c">
             <div id="rec-title" class="h1">@UI_V2_RECORD</div>
@@ -373,14 +551,430 @@
       width: 1280px;
     }
     /* import: D1Debate.dc.html:1/1/0 */
-    #opp-fig {
+    #stage {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0 */
+    #st-scene {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/0 */
+    #st-bg {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1 */
+    #st-slot-c {
+      height: 660px;
+      left: 420px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/0 */
+    #st-out-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/0/7 */
+    #sto-c-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/1 */
+    #st-zoom-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/1/0 */
+    #st-push-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0 */
+    #st-ink-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0/0 */
+    #st-face-c {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/1/1/0/0/0/7 */
+    #stf-c-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2 */
+    #st-slot-l {
+      height: 660px;
+      left: 20px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/0 */
+    #st-out-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/0/7 */
+    #sto-l-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/1 */
+    #st-zoom-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/1/0 */
+    #st-push-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0 */
+    #st-ink-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0/0 */
+    #st-face-l {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/2/1/0/0/0/7 */
+    #stf-l-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3 */
+    #st-slot-r {
+      height: 660px;
+      left: 820px;
+      position: absolute;
+      top: 64px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/0 */
+    #st-out-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/0/7 */
+    #sto-r-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/1 */
+    #st-zoom-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/1/0 */
+    #st-push-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0 */
+    #st-ink-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0/0 */
+    #st-face-r {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/3/1/0/0/0/7 */
+    #stf-r-cedric {
+      height: 660px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 440px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/4 */
+    #st-spot-l {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/5 */
+    #st-spot-c {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/6 */
+    #st-spot-r {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/7 */
+    #st-cold {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/0/8 */
+    #st-warm {
+      height: 738px;
+      left: -16px;
+      position: absolute;
+      top: -9px;
+      width: 1312px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/1 */
+    #st-speed {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/1/0 */
+    #st-speed-a {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/1/0/0 */
+    #st-speed-a-svg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/1/1 */
+    #st-speed-b {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/1/1/0 */
+    #st-speed-b-svg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/2 */
+    #st-sys {
+      height: 44px;
+      left: 140px;
+      position: absolute;
+      top: 492px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3 */
+    #st-dlg {
+      height: 160px;
+      left: 140px;
+      position: absolute;
+      top: 544px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3/0 */
+    #st-rule {
+      height: 1px;
+      left: 0px;
+      position: absolute;
+      top: 3px;
+      width: 1000px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3/1 */
+    #st-who {
+      height: 22px;
+      left: 32px;
+      position: absolute;
+      top: 14px;
+      width: 600px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3/2 */
+    #st-who-rule {
+      height: 1px;
+      left: 32px;
+      position: absolute;
+      top: 38px;
+      width: 48px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3/3 */
+    #st-line {
+      height: 102px;
+      left: 32px;
+      position: absolute;
+      top: 44px;
+      width: 936px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/3/4 */
+    #st-more {
+      height: 16px;
+      left: 940px;
+      position: absolute;
+      top: 136px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/4 */
+    #st-me {
+      height: 34px;
+      left: 12px;
+      position: absolute;
+      top: 56px;
+      width: 446px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/4/0 */
+    #st-me-l {
+      height: 20px;
+      left: 10px;
+      position: absolute;
+      top: 6px;
+      width: 140px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/4/1 */
+    #st-me-track {
+      height: 14px;
+      left: 154px;
+      position: absolute;
+      top: 9px;
+      width: 190px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/4/1/0 */
+    #st-me-fill {
+      height: 12px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 88%;
+    }
+    /* import: D1Debate.dc.html:1/1/0/4/2 */
+    #st-me-n {
+      height: 20px;
+      left: 346px;
+      position: absolute;
+      top: 6px;
+      width: 90px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/5 */
+    #st-float-me {
+      height: 36px;
+      left: 220px;
+      position: absolute;
+      top: 88px;
+      width: 180px;
+    }
+    /* import: D1Debate.dc.html:1/1/0/6 */
+    #st-flash {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/1 */
+    #hud-of {
       height: 465px;
       left: 968px;
       position: absolute;
       top: 52px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/0/0 */
+    /* import: D1Debate.dc.html:1/1/1/0 */
+    #opp-fig {
+      height: 465px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 310px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/0/0 */
     #cedric-composed {
       height: 465px;
       left: 0px;
@@ -388,7 +982,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/0/1 */
+    /* import: D1Debate.dc.html:1/1/1/0/1 */
     #cedric-uneasy {
       height: 465px;
       left: 0px;
@@ -396,7 +990,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/0/2 */
+    /* import: D1Debate.dc.html:1/1/1/0/2 */
     #cedric-cornered {
       height: 465px;
       left: 0px;
@@ -404,7 +998,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/0/3 */
+    /* import: D1Debate.dc.html:1/1/1/0/3 */
     #cedric-angry {
       height: 465px;
       left: 0px;
@@ -412,7 +1006,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/0/4 */
+    /* import: D1Debate.dc.html:1/1/1/0/4 */
     #cedric-guilt {
       height: 465px;
       left: 0px;
@@ -420,7 +1014,7 @@
       top: 0px;
       width: 310px;
     }
-    /* import: D1Debate.dc.html:1/1/1 */
+    /* import: D1Debate.dc.html:1/1/2 */
     #opp-plate {
       height: 34px;
       left: 1000px;
@@ -428,7 +1022,7 @@
       top: 512px;
       width: 250px;
     }
-    /* import: D1Debate.dc.html:1/1/1/0 */
+    /* import: D1Debate.dc.html:1/1/2/0 */
     #opp-name {
       height: 34px;
       left: 0px;
@@ -436,7 +1030,7 @@
       top: 0px;
       width: 250px;
     }
-    /* import: D1Debate.dc.html:1/1/2 */
+    /* import: D1Debate.dc.html:1/1/3 */
     #mast-bg {
       height: 44px;
       left: 12px;
@@ -444,7 +1038,7 @@
       top: 6px;
       width: 600px;
     }
-    /* import: D1Debate.dc.html:1/1/3 */
+    /* import: D1Debate.dc.html:1/1/4 */
     #mast {
       align-items: center;
       display: flex;
@@ -456,23 +1050,23 @@
       top: 13px;
       width: 584px;
     }
-    /* import: D1Debate.dc.html:1/1/3/0 */
+    /* import: D1Debate.dc.html:1/1/4/0 */
     #mast-name {
       flex-shrink: 0;
       height: 30px;
     }
-    /* import: D1Debate.dc.html:1/1/3/1 */
+    /* import: D1Debate.dc.html:1/1/4/1 */
     #mast-extra {
       flex-shrink: 0;
       height: 26px;
       width: 64px;
     }
-    /* import: D1Debate.dc.html:1/1/3/2 */
+    /* import: D1Debate.dc.html:1/1/4/2 */
     #round {
       flex-shrink: 0;
       height: 30px;
     }
-    /* import: D1Debate.dc.html:1/1/4 */
+    /* import: D1Debate.dc.html:1/1/5 */
     #btn-record {
       height: 34px;
       left: 624px;
@@ -480,7 +1074,7 @@
       top: 10px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/4/0 */
+    /* import: D1Debate.dc.html:1/1/5/0 */
     #btn-record-t {
       height: 30px;
       left: 4px;
@@ -488,7 +1082,7 @@
       top: 2px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/5 */
+    /* import: D1Debate.dc.html:1/1/6 */
     #opp-cred {
       height: 50px;
       left: 824px;
@@ -496,7 +1090,7 @@
       top: 6px;
       width: 444px;
     }
-    /* import: D1Debate.dc.html:1/1/5/0 */
+    /* import: D1Debate.dc.html:1/1/6/0 */
     #opp-cred-l {
       height: 20px;
       left: 10px;
@@ -504,7 +1098,7 @@
       top: 3px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/5/1 */
+    /* import: D1Debate.dc.html:1/1/6/1 */
     #opp-cred-n {
       height: 20px;
       left: 310px;
@@ -512,7 +1106,7 @@
       top: 3px;
       width: 124px;
     }
-    /* import: D1Debate.dc.html:1/1/5/2 */
+    /* import: D1Debate.dc.html:1/1/6/2 */
     #opp-track {
       height: 14px;
       left: 10px;
@@ -520,7 +1114,7 @@
       top: 27px;
       width: 424px;
     }
-    /* import: D1Debate.dc.html:1/1/5/2/0 */
+    /* import: D1Debate.dc.html:1/1/6/2/0 */
     #opp-fill {
       height: 12px;
       left: 0px;
@@ -528,15 +1122,23 @@
       top: 0px;
       width: 78%;
     }
-    /* import: D1Debate.dc.html:1/1/6 */
-    #float-opp {
+    /* import: D1Debate.dc.html:1/1/7 */
+    #scn-fo {
       height: 36px;
       left: 1080px;
       position: absolute;
       top: 56px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/7 */
+    /* import: D1Debate.dc.html:1/1/7/0 */
+    #float-opp {
+      height: 36px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 180px;
+    }
+    /* import: D1Debate.dc.html:1/1/8 */
     #guard-down {
       height: 26px;
       left: 836px;
@@ -544,7 +1146,7 @@
       top: 64px;
       width: 126px;
     }
-    /* import: D1Debate.dc.html:1/1/7/0 */
+    /* import: D1Debate.dc.html:1/1/8/0 */
     #guard-down-t {
       height: 24px;
       left: 4px;
@@ -552,7 +1154,7 @@
       top: 1px;
       width: 118px;
     }
-    /* import: D1Debate.dc.html:1/1/8 */
+    /* import: D1Debate.dc.html:1/1/9 */
     #psych {
       height: 172px;
       left: 824px;
@@ -560,7 +1162,7 @@
       top: 96px;
       width: 150px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0 */
+    /* import: D1Debate.dc.html:1/1/9/0 */
     #g-p {
       height: 50px;
       left: 8px;
@@ -568,7 +1170,7 @@
       top: 6px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/0 */
+    /* import: D1Debate.dc.html:1/1/9/0/0 */
     #g-p-n {
       height: 20px;
       left: 0px;
@@ -576,7 +1178,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/1 */
+    /* import: D1Debate.dc.html:1/1/9/0/1 */
     #g-p-b0 {
       height: 20px;
       left: 66px;
@@ -584,7 +1186,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/2 */
+    /* import: D1Debate.dc.html:1/1/9/0/2 */
     #g-p-b1 {
       height: 20px;
       left: 66px;
@@ -592,7 +1194,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/3 */
+    /* import: D1Debate.dc.html:1/1/9/0/3 */
     #g-p-b2 {
       height: 20px;
       left: 66px;
@@ -600,7 +1202,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/4 */
+    /* import: D1Debate.dc.html:1/1/9/0/4 */
     #g-p-s1 {
       height: 14px;
       left: 0px;
@@ -608,7 +1210,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/5 */
+    /* import: D1Debate.dc.html:1/1/9/0/5 */
     #g-p-s2 {
       height: 14px;
       left: 46px;
@@ -616,7 +1218,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0/6 */
+    /* import: D1Debate.dc.html:1/1/9/0/6 */
     #g-p-s3 {
       height: 14px;
       left: 92px;
@@ -624,7 +1226,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1 */
+    /* import: D1Debate.dc.html:1/1/9/1 */
     #g-g {
       height: 50px;
       left: 8px;
@@ -632,7 +1234,7 @@
       top: 60px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/0 */
+    /* import: D1Debate.dc.html:1/1/9/1/0 */
     #g-g-n {
       height: 20px;
       left: 0px;
@@ -640,7 +1242,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/1 */
+    /* import: D1Debate.dc.html:1/1/9/1/1 */
     #g-g-b0 {
       height: 20px;
       left: 66px;
@@ -648,7 +1250,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/2 */
+    /* import: D1Debate.dc.html:1/1/9/1/2 */
     #g-g-b1 {
       height: 20px;
       left: 66px;
@@ -656,7 +1258,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/3 */
+    /* import: D1Debate.dc.html:1/1/9/1/3 */
     #g-g-b2 {
       height: 20px;
       left: 66px;
@@ -664,7 +1266,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/4 */
+    /* import: D1Debate.dc.html:1/1/9/1/4 */
     #g-g-s1 {
       height: 14px;
       left: 0px;
@@ -672,7 +1274,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/5 */
+    /* import: D1Debate.dc.html:1/1/9/1/5 */
     #g-g-s2 {
       height: 14px;
       left: 46px;
@@ -680,7 +1282,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/1/6 */
+    /* import: D1Debate.dc.html:1/1/9/1/6 */
     #g-g-s3 {
       height: 14px;
       left: 92px;
@@ -688,7 +1290,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2 */
+    /* import: D1Debate.dc.html:1/1/9/2 */
     #g-a {
       height: 50px;
       left: 8px;
@@ -696,7 +1298,7 @@
       top: 114px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/0 */
+    /* import: D1Debate.dc.html:1/1/9/2/0 */
     #g-a-n {
       height: 20px;
       left: 0px;
@@ -704,7 +1306,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/1 */
+    /* import: D1Debate.dc.html:1/1/9/2/1 */
     #g-a-b0 {
       height: 20px;
       left: 66px;
@@ -712,7 +1314,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/2 */
+    /* import: D1Debate.dc.html:1/1/9/2/2 */
     #g-a-b1 {
       height: 20px;
       left: 66px;
@@ -720,7 +1322,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/3 */
+    /* import: D1Debate.dc.html:1/1/9/2/3 */
     #g-a-b2 {
       height: 20px;
       left: 66px;
@@ -728,7 +1330,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/4 */
+    /* import: D1Debate.dc.html:1/1/9/2/4 */
     #g-a-s1 {
       height: 14px;
       left: 0px;
@@ -736,7 +1338,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/5 */
+    /* import: D1Debate.dc.html:1/1/9/2/5 */
     #g-a-s2 {
       height: 14px;
       left: 46px;
@@ -744,7 +1346,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/8/2/6 */
+    /* import: D1Debate.dc.html:1/1/9/2/6 */
     #g-a-s3 {
       height: 14px;
       left: 92px;
@@ -752,7 +1354,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9 */
+    /* import: D1Debate.dc.html:1/1/10 */
     #ochain-box {
       height: 100px;
       left: 12px;
@@ -760,7 +1362,7 @@
       top: 56px;
       width: 800px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0 */
+    /* import: D1Debate.dc.html:1/1/10/0 */
     #ochain-title {
       height: 18px;
       left: 10px;
@@ -768,7 +1370,7 @@
       top: 3px;
       width: 380px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1 */
+    /* import: D1Debate.dc.html:1/1/10/1 */
     #ochain-hint {
       height: 18px;
       left: 400px;
@@ -776,7 +1378,7 @@
       top: 3px;
       width: 390px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2 */
+    /* import: D1Debate.dc.html:1/1/10/2 */
     #ochain-empty {
       height: 20px;
       left: 12px;
@@ -784,7 +1386,7 @@
       top: 44px;
       width: 400px;
     }
-    /* import: D1Debate.dc.html:1/1/9/3 */
+    /* import: D1Debate.dc.html:1/1/10/3 */
     #ochain {
       display: flex;
       flex-direction: row;
@@ -795,14 +1397,14 @@
       top: 24px;
       width: 788px;
     }
-    /* import: D1Debate.dc.html:1/1/9/3/0 */
+    /* import: D1Debate.dc.html:1/1/10/3/0 */
     #oc {
       flex-shrink: 0;
       height: 68px;
       position: relative;
       width: 106px;
     }
-    /* import: D1Debate.dc.html:1/1/9/3/0/0 */
+    /* import: D1Debate.dc.html:1/1/10/3/0/0 */
     #oc-iss {
       height: 16px;
       left: 4px;
@@ -810,7 +1412,7 @@
       top: 4px;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/9/3/0/1 */
+    /* import: D1Debate.dc.html:1/1/10/3/0/1 */
     #oc-t {
       height: 45px;
       left: 6px;
@@ -818,7 +1420,7 @@
       top: 21px;
       width: 96px;
     }
-    /* import: D1Debate.dc.html:1/1/10 */
+    /* import: D1Debate.dc.html:1/1/11 */
     #picker {
       height: 244px;
       left: 12px;
@@ -826,7 +1428,7 @@
       top: 164px;
       width: 536px;
     }
-    /* import: D1Debate.dc.html:1/1/10/0 */
+    /* import: D1Debate.dc.html:1/1/11/0 */
     #pk-ev-k {
       height: 18px;
       left: 10px;
@@ -834,7 +1436,7 @@
       top: 3px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/10/1 */
+    /* import: D1Debate.dc.html:1/1/11/1 */
     #pk-ev-scroll {
       height: 212px;
       left: 8px;
@@ -843,21 +1445,21 @@
       top: 24px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/10/1/0 */
+    /* import: D1Debate.dc.html:1/1/11/1/0 */
     #evs {
       display: flex;
       flex-direction: column;
       gap: 2px;
       width: 184px;
     }
-    /* import: D1Debate.dc.html:1/1/10/1/0/0 */
+    /* import: D1Debate.dc.html:1/1/11/1/0/0 */
     #evc {
       flex-shrink: 0;
       height: 20px;
       position: relative;
       width: 184px;
     }
-    /* import: D1Debate.dc.html:1/1/10/1/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/11/1/0/0/0 */
     #evc-t {
       height: 20px;
       left: 6px;
@@ -865,7 +1467,7 @@
       top: 0px;
       width: 174px;
     }
-    /* import: D1Debate.dc.html:1/1/10/2 */
+    /* import: D1Debate.dc.html:1/1/11/2 */
     #pk-cl-k {
       height: 18px;
       left: 208px;
@@ -873,7 +1475,7 @@
       top: 3px;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3 */
+    /* import: D1Debate.dc.html:1/1/11/3 */
     #pk-cl-scroll {
       height: 212px;
       left: 206px;
@@ -882,27 +1484,27 @@
       top: 24px;
       width: 324px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0 */
     #cls {
       display: flex;
       flex-direction: column;
       gap: 4px;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0 */
     #clm {
       flex-shrink: 0;
       height: 48px;
       position: relative;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0/0 */
     #clm-kind {
       left: 6px;
       position: absolute;
       width: 72px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0/1 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0/1 */
     #clm-t {
       height: 28px;
       left: 84px;
@@ -910,7 +1512,7 @@
       top: 2px;
       width: 226px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0/2 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0/2 */
     #clm-tags {
       display: flex;
       flex-direction: row;
@@ -919,12 +1521,12 @@
       position: absolute;
       width: 304px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0/2/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0/2/0 */
     #clm-iss {
       flex-shrink: 0;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/11 */
+    /* import: D1Debate.dc.html:1/1/12 */
     #hint-wrap {
       height: 272px;
       left: 828px;
@@ -932,7 +1534,7 @@
       top: 276px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/11/0 */
+    /* import: D1Debate.dc.html:1/1/12/0 */
     #hint-box {
       height: 132px;
       left: 0px;
@@ -940,7 +1542,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/11/0/0 */
+    /* import: D1Debate.dc.html:1/1/12/0/0 */
     #hint-who {
       height: 18px;
       left: 8px;
@@ -948,7 +1550,7 @@
       top: 4px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/11/0/1 */
+    /* import: D1Debate.dc.html:1/1/12/0/1 */
     #hint-text {
       height: 102px;
       left: 8px;
@@ -956,7 +1558,7 @@
       top: 24px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1 */
+    /* import: D1Debate.dc.html:1/1/12/1 */
     #hint2-box {
       height: 132px;
       left: 0px;
@@ -964,7 +1566,7 @@
       top: 140px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1/0 */
+    /* import: D1Debate.dc.html:1/1/12/1/0 */
     #hint2-who {
       height: 18px;
       left: 8px;
@@ -972,7 +1574,7 @@
       top: 4px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1/1 */
+    /* import: D1Debate.dc.html:1/1/12/1/1 */
     #hint2-text {
       height: 102px;
       left: 8px;
@@ -980,7 +1582,7 @@
       top: 24px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/12 */
+    /* import: D1Debate.dc.html:1/1/13 */
     #tell {
       height: 244px;
       left: 556px;
@@ -988,7 +1590,7 @@
       top: 164px;
       width: 260px;
     }
-    /* import: D1Debate.dc.html:1/1/12/0 */
+    /* import: D1Debate.dc.html:1/1/13/0 */
     #tell-head {
       height: 18px;
       left: 10px;
@@ -996,7 +1598,7 @@
       top: 3px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/1 */
+    /* import: D1Debate.dc.html:1/1/13/1 */
     #tell-last {
       height: 22px;
       left: 10px;
@@ -1004,7 +1606,7 @@
       top: 2px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/12/1/0 */
+    /* import: D1Debate.dc.html:1/1/13/1/0 */
     #tell-last-t {
       height: 24px;
       left: 2px;
@@ -1012,7 +1614,7 @@
       top: -1px;
       width: 176px;
     }
-    /* import: D1Debate.dc.html:1/1/12/2 */
+    /* import: D1Debate.dc.html:1/1/13/2 */
     #tell-bubble {
       height: 84px;
       left: 10px;
@@ -1020,7 +1622,7 @@
       top: 28px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/2/0 */
+    /* import: D1Debate.dc.html:1/1/13/2/0 */
     #tell-hes {
       height: 16px;
       left: 8px;
@@ -1028,7 +1630,7 @@
       top: 4px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/12/2/1 */
+    /* import: D1Debate.dc.html:1/1/13/2/1 */
     #tell-card {
       height: 62px;
       left: 8px;
@@ -1036,7 +1638,7 @@
       top: 20px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/12/3 */
+    /* import: D1Debate.dc.html:1/1/13/3 */
     #clar-c {
       height: 20px;
       left: 10px;
@@ -1044,7 +1646,7 @@
       top: 116px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/4 */
+    /* import: D1Debate.dc.html:1/1/13/4 */
     #clar-v {
       height: 20px;
       left: 10px;
@@ -1052,7 +1654,7 @@
       top: 116px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5 */
+    /* import: D1Debate.dc.html:1/1/13/5 */
     #tell-cands {
       display: flex;
       flex-direction: row;
@@ -1063,14 +1665,14 @@
       top: 138px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0 */
+    /* import: D1Debate.dc.html:1/1/13/5/0 */
     #cand-a {
       flex-shrink: 0;
       height: 46px;
       position: relative;
       width: 108px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/0 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/0 */
     #cand-a-0 {
       height: 22px;
       left: 4px;
@@ -1078,7 +1680,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/1 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/1 */
     #cand-a-1 {
       height: 22px;
       left: 4px;
@@ -1086,7 +1688,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/2 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/2 */
     #cand-a-2 {
       height: 22px;
       left: 4px;
@@ -1094,7 +1696,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/3 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/3 */
     #cand-a-3 {
       height: 22px;
       left: 4px;
@@ -1102,7 +1704,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/4 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/4 */
     #cand-a-4 {
       height: 22px;
       left: 4px;
@@ -1110,7 +1712,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/0/5 */
+    /* import: D1Debate.dc.html:1/1/13/5/0/5 */
     #cand-a-lk {
       height: 14px;
       left: 4px;
@@ -1118,20 +1720,20 @@
       top: 27px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/1 */
+    /* import: D1Debate.dc.html:1/1/13/5/1 */
     #cand-sep {
       flex-shrink: 0;
       height: 46px;
       width: 20px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2 */
+    /* import: D1Debate.dc.html:1/1/13/5/2 */
     #cand-b {
       flex-shrink: 0;
       height: 46px;
       position: relative;
       width: 108px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/0 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/0 */
     #cand-b-0 {
       height: 22px;
       left: 4px;
@@ -1139,7 +1741,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/1 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/1 */
     #cand-b-1 {
       height: 22px;
       left: 4px;
@@ -1147,7 +1749,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/2 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/2 */
     #cand-b-2 {
       height: 22px;
       left: 4px;
@@ -1155,7 +1757,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/3 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/3 */
     #cand-b-3 {
       height: 22px;
       left: 4px;
@@ -1163,7 +1765,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/4 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/4 */
     #cand-b-4 {
       height: 22px;
       left: 4px;
@@ -1171,7 +1773,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/5/2/5 */
+    /* import: D1Debate.dc.html:1/1/13/5/2/5 */
     #cand-b-lk {
       height: 14px;
       left: 4px;
@@ -1179,7 +1781,7 @@
       top: 27px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/12/6 */
+    /* import: D1Debate.dc.html:1/1/13/6 */
     #tell-pos {
       height: 32px;
       left: 10px;
@@ -1187,7 +1789,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/7 */
+    /* import: D1Debate.dc.html:1/1/13/7 */
     #tell-gesture {
       height: 32px;
       left: 10px;
@@ -1195,7 +1797,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/12/8 */
+    /* import: D1Debate.dc.html:1/1/13/8 */
     #tell-dying {
       height: 40px;
       left: 10px;
@@ -1203,7 +1805,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13 */
+    /* import: D1Debate.dc.html:1/1/14 */
     #me-cred {
       height: 36px;
       left: 12px;
@@ -1211,7 +1813,7 @@
       top: 414px;
       width: 806px;
     }
-    /* import: D1Debate.dc.html:1/1/13/0 */
+    /* import: D1Debate.dc.html:1/1/14/0 */
     #me-cred-l {
       height: 20px;
       left: 10px;
@@ -1219,7 +1821,7 @@
       top: 6px;
       width: 140px;
     }
-    /* import: D1Debate.dc.html:1/1/13/1 */
+    /* import: D1Debate.dc.html:1/1/14/1 */
     #me-track {
       height: 14px;
       left: 154px;
@@ -1227,7 +1829,7 @@
       top: 9px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/13/1/0 */
+    /* import: D1Debate.dc.html:1/1/14/1/0 */
     #me-fill {
       height: 12px;
       left: 0px;
@@ -1235,7 +1837,7 @@
       top: 0px;
       width: 88%;
     }
-    /* import: D1Debate.dc.html:1/1/13/2 */
+    /* import: D1Debate.dc.html:1/1/14/2 */
     #me-cred-n {
       height: 20px;
       left: 356px;
@@ -1243,7 +1845,7 @@
       top: 6px;
       width: 90px;
     }
-    /* import: D1Debate.dc.html:1/1/13/3 */
+    /* import: D1Debate.dc.html:1/1/14/3 */
     #me-combo {
       height: 20px;
       left: 462px;
@@ -1251,7 +1853,7 @@
       top: 6px;
       width: 110px;
     }
-    /* import: D1Debate.dc.html:1/1/13/4 */
+    /* import: D1Debate.dc.html:1/1/14/4 */
     #me-hk {
       display: flex;
       flex-direction: row;
@@ -1262,12 +1864,12 @@
       top: 4px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/13/4/0 */
+    /* import: D1Debate.dc.html:1/1/14/4/0 */
     #me-hk-n {
       flex-shrink: 0;
       height: 24px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5 */
+    /* import: D1Debate.dc.html:1/1/14/5 */
     #me-shisshu {
       height: 30px;
       left: 576px;
@@ -1275,15 +1877,23 @@
       top: 3px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/14 */
-    #float-me {
+    /* import: D1Debate.dc.html:1/1/15 */
+    #hud-fm {
       height: 36px;
       left: 230px;
       position: absolute;
       top: 382px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/15 */
+    /* import: D1Debate.dc.html:1/1/15/0 */
+    #float-me {
+      height: 36px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 180px;
+    }
+    /* import: D1Debate.dc.html:1/1/16 */
     #pchain-box {
       height: 98px;
       left: 12px;
@@ -1291,7 +1901,7 @@
       top: 456px;
       width: 806px;
     }
-    /* import: D1Debate.dc.html:1/1/15/0 */
+    /* import: D1Debate.dc.html:1/1/16/0 */
     #pchain-title {
       height: 18px;
       left: 10px;
@@ -1299,7 +1909,7 @@
       top: 3px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/15/1 */
+    /* import: D1Debate.dc.html:1/1/16/1 */
     #ronpa-ready {
       height: 22px;
       left: 196px;
@@ -1307,7 +1917,7 @@
       top: 1px;
       width: 436px;
     }
-    /* import: D1Debate.dc.html:1/1/15/1/0 */
+    /* import: D1Debate.dc.html:1/1/16/1/0 */
     #ronpa-ready-t {
       height: 24px;
       left: 4px;
@@ -1315,7 +1925,7 @@
       top: -1px;
       width: 428px;
     }
-    /* import: D1Debate.dc.html:1/1/15/2 */
+    /* import: D1Debate.dc.html:1/1/16/2 */
     #ronpa-t {
       height: 18px;
       left: 636px;
@@ -1323,7 +1933,7 @@
       top: 3px;
       width: 160px;
     }
-    /* import: D1Debate.dc.html:1/1/15/3 */
+    /* import: D1Debate.dc.html:1/1/16/3 */
     #pchain-empty {
       height: 20px;
       left: 12px;
@@ -1331,7 +1941,7 @@
       top: 44px;
       width: 400px;
     }
-    /* import: D1Debate.dc.html:1/1/15/4 */
+    /* import: D1Debate.dc.html:1/1/16/4 */
     #pchain {
       display: flex;
       flex-direction: row;
@@ -1342,14 +1952,14 @@
       top: 24px;
       width: 788px;
     }
-    /* import: D1Debate.dc.html:1/1/15/4/0 */
+    /* import: D1Debate.dc.html:1/1/16/4/0 */
     #pc {
       flex-shrink: 0;
       height: 66px;
       position: relative;
       width: 106px;
     }
-    /* import: D1Debate.dc.html:1/1/15/4/0/0 */
+    /* import: D1Debate.dc.html:1/1/16/4/0/0 */
     #pc-iss {
       height: 16px;
       left: 4px;
@@ -1357,7 +1967,7 @@
       top: 4px;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/15/4/0/1 */
+    /* import: D1Debate.dc.html:1/1/16/4/0/1 */
     #pc-crack {
       height: 22px;
       left: 80px;
@@ -1365,7 +1975,7 @@
       top: 2px;
       width: 22px;
     }
-    /* import: D1Debate.dc.html:1/1/15/4/0/2 */
+    /* import: D1Debate.dc.html:1/1/16/4/0/2 */
     #pc-t {
       height: 44px;
       left: 6px;
@@ -1373,7 +1983,7 @@
       top: 21px;
       width: 96px;
     }
-    /* import: D1Debate.dc.html:1/1/16 */
+    /* import: D1Debate.dc.html:1/1/17 */
     #confirm {
       display: flex;
       flex-direction: row;
@@ -1388,41 +1998,41 @@
       top: 560px;
       width: 1256px;
     }
-    /* import: D1Debate.dc.html:1/1/16/0 */
+    /* import: D1Debate.dc.html:1/1/17/0 */
     #sum-claim {
       flex-shrink: 0;
       height: 34px;
       width: 290px;
     }
-    /* import: D1Debate.dc.html:1/1/16/1 */
+    /* import: D1Debate.dc.html:1/1/17/1 */
     #sum-arrow {
       flex-shrink: 0;
       height: 34px;
       width: 20px;
     }
-    /* import: D1Debate.dc.html:1/1/16/2 */
+    /* import: D1Debate.dc.html:1/1/17/2 */
     #sum-target {
       flex-shrink: 0;
       height: 34px;
       width: 330px;
     }
-    /* import: D1Debate.dc.html:1/1/16/3 */
+    /* import: D1Debate.dc.html:1/1/17/3 */
     #sum-pv {
       height: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4 */
+    /* import: D1Debate.dc.html:1/1/17/4 */
     #sum-cc {
       flex-shrink: 1;
       height: 34px;
       width: 560px;
     }
-    /* import: D1Debate.dc.html:1/1/16/5 */
+    /* import: D1Debate.dc.html:1/1/17/5 */
     #sum-armed {
       flex-shrink: 0;
       height: 34px;
       width: 110px;
     }
-    /* import: D1Debate.dc.html:1/1/17 */
+    /* import: D1Debate.dc.html:1/1/18 */
     #desc-line {
       height: 20px;
       left: 560px;
@@ -1430,7 +2040,7 @@
       top: 598px;
       width: 708px;
     }
-    /* import: D1Debate.dc.html:1/1/18 */
+    /* import: D1Debate.dc.html:1/1/19 */
     #acts {
       height: 112px;
       left: 12px;
@@ -1438,7 +2048,7 @@
       top: 600px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0 */
+    /* import: D1Debate.dc.html:1/1/19/0 */
     #acts-0 {
       height: 112px;
       left: 0px;
@@ -1446,7 +2056,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/0 */
     #act-1 {
       height: 84px;
       left: 0px;
@@ -1454,7 +2064,7 @@
       top: 22px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/0/0 */
     #act-1-k {
       height: 14px;
       left: 0px;
@@ -1462,7 +2072,7 @@
       top: 6px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/0/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/0/1 */
     #act-1-t {
       height: 28px;
       left: 6px;
@@ -1470,7 +2080,7 @@
       top: 28px;
       width: 178px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/1 */
     #grp-rebut {
       height: 18px;
       left: 200px;
@@ -1478,7 +2088,7 @@
       top: 0px;
       width: 340px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/2 */
+    /* import: D1Debate.dc.html:1/1/19/0/2 */
     #act-2 {
       height: 84px;
       left: 200px;
@@ -1486,7 +2096,7 @@
       top: 22px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/2/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/2/0 */
     #act-2-k {
       height: 14px;
       left: 0px;
@@ -1494,7 +2104,7 @@
       top: 6px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/2/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/2/1 */
     #act-2-t {
       height: 28px;
       left: 6px;
@@ -1502,7 +2112,7 @@
       top: 28px;
       width: 154px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/3 */
+    /* import: D1Debate.dc.html:1/1/19/0/3 */
     #act-3 {
       height: 84px;
       left: 374px;
@@ -1510,7 +2120,7 @@
       top: 22px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/3/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/3/0 */
     #act-3-k {
       height: 14px;
       left: 0px;
@@ -1518,7 +2128,7 @@
       top: 6px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/3/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/3/1 */
     #act-3-t {
       height: 28px;
       left: 6px;
@@ -1526,7 +2136,7 @@
       top: 28px;
       width: 154px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/4 */
+    /* import: D1Debate.dc.html:1/1/19/0/4 */
     #act-4 {
       height: 84px;
       left: 550px;
@@ -1534,7 +2144,7 @@
       top: 22px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/4/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/4/0 */
     #act-4-k {
       height: 14px;
       left: 0px;
@@ -1542,7 +2152,7 @@
       top: 6px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/4/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/4/1 */
     #act-4-t {
       height: 28px;
       left: 6px;
@@ -1550,7 +2160,7 @@
       top: 28px;
       width: 178px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/5 */
+    /* import: D1Debate.dc.html:1/1/19/0/5 */
     #btn-guard {
       height: 84px;
       left: 760px;
@@ -1558,7 +2168,7 @@
       top: 22px;
       width: 150px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/5/0 */
+    /* import: D1Debate.dc.html:1/1/19/0/5/0 */
     #guard-t {
       height: 22px;
       left: 4px;
@@ -1566,7 +2176,7 @@
       top: 20px;
       width: 142px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/5/1 */
+    /* import: D1Debate.dc.html:1/1/19/0/5/1 */
     #guard-lamp {
       height: 10px;
       left: 70px;
@@ -1574,7 +2184,7 @@
       top: 48px;
       width: 10px;
     }
-    /* import: D1Debate.dc.html:1/1/18/0/5/2 */
+    /* import: D1Debate.dc.html:1/1/19/0/5/2 */
     #guard-n {
       height: 16px;
       left: 4px;
@@ -1582,7 +2192,7 @@
       top: 62px;
       width: 142px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1 */
+    /* import: D1Debate.dc.html:1/1/19/1 */
     #acts-1 {
       height: 112px;
       left: 0px;
@@ -1590,7 +2200,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/0 */
+    /* import: D1Debate.dc.html:1/1/19/1/0 */
     #eg-head {
       height: 18px;
       left: 0px;
@@ -1598,7 +2208,7 @@
       top: 0px;
       width: 120px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/1 */
+    /* import: D1Debate.dc.html:1/1/19/1/1 */
     #eg-prompt {
       height: 66px;
       left: 0px;
@@ -1606,7 +2216,7 @@
       top: 30px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/2 */
+    /* import: D1Debate.dc.html:1/1/19/1/2 */
     #act-5 {
       height: 84px;
       left: 320px;
@@ -1614,7 +2224,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/2/0 */
+    /* import: D1Debate.dc.html:1/1/19/1/2/0 */
     #act-5-t {
       height: 28px;
       left: 6px;
@@ -1622,7 +2232,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/3 */
+    /* import: D1Debate.dc.html:1/1/19/1/3 */
     #act-6 {
       height: 84px;
       left: 530px;
@@ -1630,7 +2240,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/18/1/3/0 */
+    /* import: D1Debate.dc.html:1/1/19/1/3/0 */
     #act-6-t {
       height: 28px;
       left: 6px;
@@ -1638,7 +2248,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2 */
+    /* import: D1Debate.dc.html:1/1/19/2 */
     #acts-2 {
       height: 112px;
       left: 0px;
@@ -1646,7 +2256,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2/0 */
+    /* import: D1Debate.dc.html:1/1/19/2/0 */
     #ls-prompt {
       height: 84px;
       left: 0px;
@@ -1654,7 +2264,7 @@
       top: 22px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2/1 */
+    /* import: D1Debate.dc.html:1/1/19/2/1 */
     #act-7 {
       height: 84px;
       left: 320px;
@@ -1662,7 +2272,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2/1/0 */
+    /* import: D1Debate.dc.html:1/1/19/2/1/0 */
     #act-7-t {
       height: 28px;
       left: 6px;
@@ -1670,7 +2280,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2/2 */
+    /* import: D1Debate.dc.html:1/1/19/2/2 */
     #act-6b {
       height: 84px;
       left: 530px;
@@ -1678,7 +2288,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/18/2/2/0 */
+    /* import: D1Debate.dc.html:1/1/19/2/2/0 */
     #act-6b-t {
       height: 28px;
       left: 6px;
@@ -1686,7 +2296,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/19 */
+    /* import: D1Debate.dc.html:1/1/20 */
     #btn-lock {
       height: 84px;
       left: 1046px;
@@ -1694,7 +2304,7 @@
       top: 622px;
       width: 222px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0 */
+    /* import: D1Debate.dc.html:1/1/20/0 */
     #btn-lock-t {
       height: 40px;
       left: 4px;
@@ -1702,53 +2312,13 @@
       top: 22px;
       width: 214px;
     }
-    /* import: D1Debate.dc.html:1/1/20 */
+    /* import: D1Debate.dc.html:1/1/21 */
     #hit {
       height: 720px;
       left: 0px;
       position: absolute;
       top: 0px;
       width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/21 */
-    #band {
-      height: 158px;
-      left: 0px;
-      position: absolute;
-      top: 250px;
-      width: 1280px;
-    }
-    /* import: D1Debate.dc.html:1/1/21/0 */
-    #band-who {
-      height: 22px;
-      left: 110px;
-      position: absolute;
-      top: 14px;
-      width: 600px;
-    }
-    /* import: D1Debate.dc.html:1/1/21/1 */
-    #band-speech {
-      height: 56px;
-      left: 110px;
-      position: absolute;
-      top: 40px;
-      width: 1060px;
-    }
-    /* import: D1Debate.dc.html:1/1/21/2 */
-    #band-sys {
-      height: 44px;
-      left: 110px;
-      position: absolute;
-      top: 104px;
-      width: 1060px;
-    }
-    /* import: D1Debate.dc.html:1/1/21/3 */
-    #band-more {
-      height: 16px;
-      left: 1180px;
-      position: absolute;
-      top: 132px;
-      width: 80px;
     }
     /* import: D1Debate.dc.html:1/1/22 */
     #record {
@@ -2000,6 +2570,32 @@
       padding-left: 8px;
       overflow: hidden;
     }
+    .st-art {
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 440px;
+      height: 660px;
+    }
+    .zm {
+      transform: scale(1);
+      transform-origin: 50% 28%;
+    }
+    .zm.on {
+      transform: scale(1.12);
+    }
+    .st-dlg.note .st-rule {
+      display: none;
+    }
+    .st-dlg.note .st-line {
+      transform: skewX(-6deg);
+    }
+    .st-sys {
+      padding-top: 0px;
+      padding-right: 14px;
+      padding-bottom: 0px;
+      padding-left: 14px;
+    }
     .sysl {
       padding-left: 10px;
     }
@@ -2023,6 +2619,14 @@
   <style src="d1debate.xts"/>
   <timelines>
     @timeline face-in {
+      #st-face-r {
+        0ms {
+          opacity: 0.4;
+        }
+        380ms ease-out {
+          opacity: 1;
+        }
+      }
       #opp-fig {
         0ms {
           opacity: 0.4;
@@ -2033,6 +2637,16 @@
       }
     }
     @timeline float-me {
+      #st-float-me {
+        0ms {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+        1300ms ease-out {
+          opacity: 0;
+          transform: translateY(-26px);
+        }
+      }
       #float-me {
         0ms {
           opacity: 1;
@@ -2067,31 +2681,41 @@
       }
     }
     @timeline line-in {
-      #band-who {
-        0ms {
-          opacity: 0.3;
-        }
-        260ms ease-out {
-          opacity: 1;
-        }
-      }
-      #band-speech {
-        0ms {
-          opacity: 0.3;
-        }
-        260ms ease-out {
-          opacity: 1;
-        }
-      }
-      #band-sys {
+      #st-sys {
         0ms {
           opacity: 0;
         }
-        200ms {
+        120ms {
           opacity: 0;
         }
-        500ms ease-out {
+        360ms ease-out {
           opacity: 1;
+        }
+      }
+      #st-line {
+        0ms {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        260ms ease-out {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+      }
+    }
+    @timeline opp-push {
+      #st-push-r {
+        0ms {
+          transform: scale(1);
+        }
+        140ms ease-out {
+          transform: scale(1.1);
+        }
+        460ms {
+          transform: scale(1.1);
+        }
+        900ms ease-in-out {
+          transform: scale(1);
         }
       }
     }
@@ -2120,6 +2744,171 @@
         3900ms {
           opacity: 1;
           transform: translateY(0px);
+        }
+      }
+    }
+    @timeline st-flash {
+      #st-flash {
+        0ms {
+          opacity: 0.92;
+        }
+        120ms ease-out {
+          opacity: 0;
+        }
+      }
+    }
+    @timeline st-in-c {
+      #st-ink-c {
+        0ms {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+        200ms ease-out {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+      }
+    }
+    @timeline st-in-l {
+      #st-ink-l {
+        0ms {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+        200ms ease-out {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+      }
+    }
+    @timeline st-in-r {
+      #st-ink-r {
+        0ms {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+        200ms ease-out {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+      }
+    }
+    @timeline st-out-c {
+      #st-out-c {
+        0ms {
+          opacity: 1;
+        }
+        200ms ease-in {
+          opacity: 0;
+        }
+      }
+    }
+    @timeline st-out-l {
+      #st-out-l {
+        0ms {
+          opacity: 1;
+        }
+        200ms ease-in {
+          opacity: 0;
+        }
+      }
+    }
+    @timeline st-out-r {
+      #st-out-r {
+        0ms {
+          opacity: 1;
+        }
+        200ms ease-in {
+          opacity: 0;
+        }
+      }
+    }
+    @timeline st-shake {
+      #st-scene {
+        0ms {
+          transform: translate(0px, 0px);
+        }
+        30ms {
+          transform: translate(-11px, 4px);
+        }
+        60ms {
+          transform: translate(10px, -5px);
+        }
+        90ms {
+          transform: translate(-9px, 3px);
+        }
+        120ms {
+          transform: translate(8px, -4px);
+        }
+        160ms {
+          transform: translate(-6px, 2px);
+        }
+        200ms {
+          transform: translate(5px, -2px);
+        }
+        250ms {
+          transform: translate(-2px, 1px);
+        }
+        300ms {
+          transform: translate(0px, 0px);
+        }
+      }
+    }
+    @timeline st-speed {
+      #st-speed {
+        0ms {
+          opacity: 0;
+          transform: scale(1.06);
+        }
+        40ms {
+          opacity: 1;
+        }
+        380ms {
+          opacity: 0.8;
+        }
+        500ms ease-out {
+          transform: scale(1);
+          opacity: 0;
+        }
+      }
+      #st-speed-a {
+        0ms {
+          opacity: 1;
+        }
+        80ms {
+          opacity: 0.35;
+        }
+        160ms {
+          opacity: 1;
+        }
+        240ms {
+          opacity: 0.35;
+        }
+        320ms {
+          opacity: 1;
+        }
+        400ms {
+          opacity: 0.35;
+        }
+      }
+      #st-speed-b {
+        0ms {
+          opacity: 0.35;
+        }
+        80ms {
+          opacity: 1;
+        }
+        160ms {
+          opacity: 0.35;
+        }
+        240ms {
+          opacity: 1;
+        }
+        320ms {
+          opacity: 0.35;
+        }
+        400ms {
+          opacity: 1;
         }
       }
     }

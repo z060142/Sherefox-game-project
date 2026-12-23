@@ -1,0 +1,4 @@
+key,center,light,fx,note
+CARD_D01_L1_DOWN,,,shake,"example: his alibi (L1) knocked down, he flinches"
+STATE_D01_SHF_BREAK,,spot_l,speed flash,"example: her Break line, the spotlight on her with a speed-lines burst"
+REACT_D01_09A_3,,spot_c cold,,"example: Irene speaks up about her parentage (09A), cold light on her"

@@ -109,6 +109,31 @@
       "id": "K7",
       "type": "constant",
       "params": {
+        "value": "d1show"
+      }
+    },
+    {
+      "id": "is_d1show",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "K8",
+      "type": "constant",
+      "params": {
+        "value": "debate"
+      }
+    },
+    {
+      "id": "m_d1show",
+      "type": "select"
+    },
+    {
+      "id": "K9",
+      "type": "constant",
+      "params": {
         "value": "end"
       }
     },
@@ -124,14 +149,14 @@
       "type": "select"
     },
     {
-      "id": "K8",
+      "id": "K10",
       "type": "constant",
       "params": {
         "value": 1
       }
     },
     {
-      "id": "K9",
+      "id": "K11",
       "type": "constant",
       "params": {
         "value": 0
@@ -153,13 +178,6 @@
       "type": "select"
     },
     {
-      "id": "K10",
-      "type": "constant",
-      "params": {
-        "value": "debate"
-      }
-    },
-    {
       "id": "isDebC",
       "type": "compare",
       "params": {
@@ -171,7 +189,7 @@
       "type": "select"
     },
     {
-      "id": "K11",
+      "id": "K12",
       "type": "constant",
       "params": {
         "value": "warmup"
@@ -189,7 +207,7 @@
       "type": "select"
     },
     {
-      "id": "K12",
+      "id": "K13",
       "type": "constant",
       "params": {
         "value": "d1debate"
@@ -287,14 +305,14 @@
       "type": "select"
     },
     {
-      "id": "K13",
+      "id": "K14",
       "type": "constant",
       "params": {
         "value": ""
       }
     },
     {
-      "id": "K14",
+      "id": "K15",
       "type": "constant",
       "params": {
         "value": "d1warmup"
@@ -308,7 +326,7 @@
       }
     },
     {
-      "id": "K15",
+      "id": "K16",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S04_L001"
@@ -319,7 +337,7 @@
       "type": "select"
     },
     {
-      "id": "K16",
+      "id": "K17",
       "type": "constant",
       "params": {
         "value": "d1investigate"
@@ -333,7 +351,7 @@
       }
     },
     {
-      "id": "K17",
+      "id": "K18",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S05_START"
@@ -344,7 +362,7 @@
       "type": "select"
     },
     {
-      "id": "K18",
+      "id": "K19",
       "type": "constant",
       "params": {
         "value": "d1carry"
@@ -358,7 +376,7 @@
       }
     },
     {
-      "id": "K19",
+      "id": "K20",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S06_L001"
@@ -369,7 +387,7 @@
       "type": "select"
     },
     {
-      "id": "K20",
+      "id": "K21",
       "type": "constant",
       "params": {
         "value": "d1end"
@@ -383,7 +401,7 @@
       }
     },
     {
-      "id": "K21",
+      "id": "K22",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S11_L001"
@@ -440,7 +458,7 @@
       }
     },
     {
-      "id": "K22",
+      "id": "K23",
       "type": "constant",
       "params": {
         "value": 101
@@ -566,7 +584,7 @@
       }
     },
     {
-      "id": "K23",
+      "id": "K24",
       "type": "constant",
       "params": {
         "value": "pre"
@@ -584,7 +602,7 @@
       "type": "select"
     },
     {
-      "id": "K24",
+      "id": "K25",
       "type": "constant",
       "params": {
         "value": "d1result"
@@ -602,7 +620,7 @@
       "type": "select"
     },
     {
-      "id": "K25",
+      "id": "K26",
       "type": "constant",
       "params": {
         "value": "d1notes"
@@ -743,7 +761,7 @@
       "type": "select"
     },
     {
-      "id": "K26",
+      "id": "K27",
       "type": "constant",
       "params": {
         "value": "cut"
@@ -961,10 +979,30 @@
     },
     {
       "from": "world.stepKind",
-      "to": "is_end.a"
+      "to": "is_d1show.a"
     },
     {
       "from": "K7.out",
+      "to": "is_d1show.b"
+    },
+    {
+      "from": "is_d1show.out",
+      "to": "m_d1show.cond"
+    },
+    {
+      "from": "K8.out",
+      "to": "m_d1show.a"
+    },
+    {
+      "from": "m_paper.out",
+      "to": "m_d1show.b"
+    },
+    {
+      "from": "world.stepKind",
+      "to": "is_end.a"
+    },
+    {
+      "from": "K9.out",
       "to": "is_end.b"
     },
     {
@@ -972,11 +1010,11 @@
       "to": "isEndN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isEndN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isEndN.b"
     },
     {
@@ -984,11 +1022,11 @@
       "to": "cardN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "cardN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "cardN.b"
     },
     {
@@ -1004,11 +1042,11 @@
       "to": "m_end.cond"
     },
     {
-      "from": "K7.out",
+      "from": "K9.out",
       "to": "m_end.a"
     },
     {
-      "from": "m_paper.out",
+      "from": "m_d1show.out",
       "to": "m_end.b"
     },
     {
@@ -1016,7 +1054,7 @@
       "to": "isDebC.a"
     },
     {
-      "from": "K10.out",
+      "from": "K8.out",
       "to": "isDebC.b"
     },
     {
@@ -1024,11 +1062,11 @@
       "to": "isDebN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isDebN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isDebN.b"
     },
     {
@@ -1036,7 +1074,7 @@
       "to": "isWarmC.a"
     },
     {
-      "from": "K11.out",
+      "from": "K12.out",
       "to": "isWarmC.b"
     },
     {
@@ -1044,11 +1082,11 @@
       "to": "isWarmN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isWarmN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isWarmN.b"
     },
     {
@@ -1056,7 +1094,7 @@
       "to": "isD1DebC.a"
     },
     {
-      "from": "K12.out",
+      "from": "K13.out",
       "to": "isD1DebC.b"
     },
     {
@@ -1064,11 +1102,11 @@
       "to": "isD1DebN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isD1DebN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isD1DebN.b"
     },
     {
@@ -1156,7 +1194,7 @@
       "to": "isFix_d1warmup.a"
     },
     {
-      "from": "K14.out",
+      "from": "K15.out",
       "to": "isFix_d1warmup.b"
     },
     {
@@ -1164,11 +1202,11 @@
       "to": "cueFix_d1warmup.cond"
     },
     {
-      "from": "K15.out",
+      "from": "K16.out",
       "to": "cueFix_d1warmup.a"
     },
     {
-      "from": "K13.out",
+      "from": "K14.out",
       "to": "cueFix_d1warmup.b"
     },
     {
@@ -1176,7 +1214,7 @@
       "to": "isFix_d1investigate.a"
     },
     {
-      "from": "K16.out",
+      "from": "K17.out",
       "to": "isFix_d1investigate.b"
     },
     {
@@ -1184,7 +1222,7 @@
       "to": "cueFix_d1investigate.cond"
     },
     {
-      "from": "K17.out",
+      "from": "K18.out",
       "to": "cueFix_d1investigate.a"
     },
     {
@@ -1196,7 +1234,7 @@
       "to": "isFix_d1carry.a"
     },
     {
-      "from": "K18.out",
+      "from": "K19.out",
       "to": "isFix_d1carry.b"
     },
     {
@@ -1204,7 +1242,7 @@
       "to": "cueFix_d1carry.cond"
     },
     {
-      "from": "K19.out",
+      "from": "K20.out",
       "to": "cueFix_d1carry.a"
     },
     {
@@ -1216,7 +1254,7 @@
       "to": "isFix_d1end.a"
     },
     {
-      "from": "K20.out",
+      "from": "K21.out",
       "to": "isFix_d1end.b"
     },
     {
@@ -1224,7 +1262,7 @@
       "to": "cueFix_d1end.cond"
     },
     {
-      "from": "K21.out",
+      "from": "K22.out",
       "to": "cueFix_d1end.a"
     },
     {
@@ -1236,7 +1274,7 @@
       "to": "isFixed.a"
     },
     {
-      "from": "K13.out",
+      "from": "K14.out",
       "to": "isFixed.b"
     },
     {
@@ -1244,11 +1282,11 @@
       "to": "fixedN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "fixedN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "fixedN.b"
     },
     {
@@ -1288,7 +1326,7 @@
       "to": "stepSceneIsD1.a"
     },
     {
-      "from": "K22.out",
+      "from": "K23.out",
       "to": "stepSceneIsD1.b"
     },
     {
@@ -1336,11 +1374,11 @@
       "to": "isPaperN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isPaperN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isPaperN.b"
     },
     {
@@ -1348,11 +1386,11 @@
       "to": "isVnN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isVnN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isVnN.b"
     },
     {
@@ -1360,11 +1398,11 @@
       "to": "isResN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isResN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isResN.b"
     },
     {
@@ -1372,11 +1410,11 @@
       "to": "cueHereN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "cueHereN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "cueHereN.b"
     },
     {
@@ -1384,11 +1422,11 @@
       "to": "debOnN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "debOnN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "debOnN.b"
     },
     {
@@ -1412,11 +1450,11 @@
       "to": "d1GoN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "d1GoN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "d1GoN.b"
     },
     {
@@ -1432,7 +1470,7 @@
       "to": "vnPreC.a"
     },
     {
-      "from": "K23.out",
+      "from": "K24.out",
       "to": "vnPreC.b"
     },
     {
@@ -1440,11 +1478,11 @@
       "to": "vnPreN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "vnPreN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "vnPreN.b"
     },
     {
@@ -1452,7 +1490,7 @@
       "to": "isD1ResC.a"
     },
     {
-      "from": "K24.out",
+      "from": "K25.out",
       "to": "isD1ResC.b"
     },
     {
@@ -1460,11 +1498,11 @@
       "to": "isD1ResN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isD1ResN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isD1ResN.b"
     },
     {
@@ -1472,7 +1510,7 @@
       "to": "isD1NoteC.a"
     },
     {
-      "from": "K25.out",
+      "from": "K26.out",
       "to": "isD1NoteC.b"
     },
     {
@@ -1480,11 +1518,11 @@
       "to": "isD1NoteN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "isD1NoteN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "isD1NoteN.b"
     },
     {
@@ -1668,7 +1706,7 @@
       "to": "trkNone.a"
     },
     {
-      "from": "K13.out",
+      "from": "K14.out",
       "to": "trkNone.b"
     },
     {
@@ -1676,11 +1714,11 @@
       "to": "noneN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "noneN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "noneN.b"
     },
     {
@@ -1688,7 +1726,7 @@
       "to": "fadeCut.a"
     },
     {
-      "from": "K26.out",
+      "from": "K27.out",
       "to": "fadeCut.b"
     },
     {
@@ -1696,11 +1734,11 @@
       "to": "cutN.cond"
     },
     {
-      "from": "K8.out",
+      "from": "K10.out",
       "to": "cutN.a"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "cutN.b"
     },
     {
@@ -1780,7 +1818,7 @@
       "to": "bgmCutPlay.cue"
     },
     {
-      "from": "K9.out",
+      "from": "K11.out",
       "to": "bgmCutPlay.fadeIn"
     },
     {

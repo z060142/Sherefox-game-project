@@ -11,11 +11,15 @@
     stamp_n: number in = 1
     stamp_text: string in = "截"
     subtitle: string in = ""
+    card_no: string in = ""
+    card_title: string in = ""
+    card_seq: number in = 0
+    cut_fx_seq: number in = 0
     done: event out
   </ports>
 
   <body>
-    <div id="cutin" on:port(big_seq)="if port(big) eq 'CUT_RONPA' play(ronpa) else play(big)" on:port(stamp_seq)="play(stamp)" on:timeline(big).end="emit(done)" on:timeline(ronpa).end="emit(done)">
+    <div id="cutin" on:port(big_seq)="if port(big) eq 'CUT_RONPA' play(ronpa) else play(big)" on:port(stamp_seq)="play(stamp)" on:port(card_seq)="play(card)" on:port(cut_fx_seq)="play(cutfx)" on:timeline(big).end="emit(done)" on:timeline(ronpa).end="emit(done)">
       <div id="big-grp">
         <div id="veil" class="veil"/>
         <div id="band" class="band">
@@ -34,6 +38,19 @@
           <div id="big-cut-counter" class="big-txt" bind:display="big | eq('CUT_COUNTER')">@CUT_COUNTER</div>
         </div>
         <div id="big-sub" class="big-sub" bind:text="subtitle" bind:display="subtitle | ne('')">BREAK</div>
+      </div>
+      <div id="cutfx-speed">
+        <svg id="cutfx-svg" viewBox="0 0 1280 720">
+          <path id="Rays" d="M1581 448 L1145 410 L1579 458 Z M1560 522 L1052 436 L1554 537 Z M1523 600 L999 460 L1518 608 Z M1477 667 L1091 531 L1465 682 Z M1413 738 L970 524 L1407 744 Z M1346 795 L936 548 L1328 808 Z M1258 854 L974 629 L1251 858 Z M1174 898 L855 583 L1152 908 Z M1069 940 L828 619 L1059 944 Z M969 970 L811 690 L947 975 Z M855 993 L723 612 L841 995 Z M745 1006 L684 661 L725 1007 Z M630 1010 L630 703 L612 1010 Z M514 1004 L588 610 L499 1003 Z M405 990 L520 666 L384 986 Z M292 965 L458 670 L280 962 Z M194 934 L464 579 L171 925 Z M90 890 L359 627 L82 886 Z M7 845 L321 597 L-13 832 Z M-79 785 L361 523 L-86 780 Z M-144 727 L226 548 L-159 712 Z M-206 655 L237 499 L-211 648 Z M-250 587 L289 446 L-258 572 Z M-285 510 L145 437 L-288 500 Z M-304 434 L211 391 L-306 421 Z M-310 356 L255 356 L-310 343 Z M-302 277 L130 312 L-300 266 Z M-281 202 L242 288 L-276 187 Z M-245 124 L268 259 L-241 116 Z M-200 57 L186 191 L-188 42 Z M-137 -14 L319 204 L-131 -20 Z M-71 -71 L331 167 L-53 -85 Z M17 -130 L305 94 L24 -135 Z M100 -175 L429 144 L122 -185 Z M205 -218 L441 92 L215 -221 Z M304 -248 L467 36 L326 -253 Z M417 -272 L556 113 L431 -274 Z M527 -285 L590 48 L547 -287 Z M642 -290 L646 24 L661 -290 Z M758 -285 L688 112 L773 -284 Z M867 -271 L760 44 L889 -267 Z M981 -247 L813 58 L992 -244 Z M1079 -216 L813 140 L1101 -208 Z M1184 -173 L925 84 L1192 -169 Z M1267 -128 L945 129 L1287 -116 Z M1354 -69 L920 193 L1360 -64 Z M1419 -12 L1059 166 L1434 3 Z M1482 59 L1027 224 L1487 66 Z M1527 127 L999 269 L1535 142 Z M1562 205 L1140 278 L1566 214 Z M1583 280 L1052 328 L1585 293 Z M1590 358 L1037 362 L1590 371 Z" fill="#fff6e0" fill-opacity="0.9"/>
+        </svg>
+      </div>
+      <div id="cutfx-flash"/>
+      <div id="card-grp">
+        <div id="card-veil" class="card-veil"/>
+        <div id="card-band" class="card-band"/>
+        <div id="card-no" class="card-no" bind:text="card_no">第一幕</div>
+        <div id="card-rule" class="card-rule"/>
+        <div id="card-title" class="card-title" bind:text="card_title">機會</div>
       </div>
       <div id="stamp-tr">
         <div id="st-stamp-parry" bind:display="stamp | eq('STAMP_PARRY')">
@@ -218,13 +235,73 @@
       width: 1000px;
     }
     /* import: Cutin.dc.html:1/1 */
+    #cutfx-speed {
+      anchor: stretch stretch screen;
+    }
+    /* import: Cutin.dc.html:1/1/0 */
+    #cutfx-svg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: Cutin.dc.html:1/2 */
+    #cutfx-flash {
+      anchor: stretch stretch screen;
+    }
+    /* import: Cutin.dc.html:1/3 */
+    #card-grp {
+      anchor: stretch stretch screen;
+    }
+    /* import: Cutin.dc.html:1/3/0 */
+    #card-veil {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: Cutin.dc.html:1/3/1 */
+    #card-band {
+      height: 248px;
+      left: -20px;
+      position: absolute;
+      top: 236px;
+      width: 1320px;
+    }
+    /* import: Cutin.dc.html:1/3/2 */
+    #card-no {
+      height: 36px;
+      left: 140px;
+      position: absolute;
+      top: 262px;
+      width: 1000px;
+    }
+    /* import: Cutin.dc.html:1/3/3 */
+    #card-rule {
+      height: 3px;
+      left: 520px;
+      position: absolute;
+      top: 310px;
+      width: 240px;
+    }
+    /* import: Cutin.dc.html:1/3/4 */
+    #card-title {
+      height: 120px;
+      left: 40px;
+      position: absolute;
+      top: 328px;
+      width: 1200px;
+    }
+    /* import: Cutin.dc.html:1/4 */
     #stamp-tr {
       anchor: right top;
       offset: 20px 18px;
       size: 168px 168px;
       transform-origin: 100% 0%;
     }
-    /* import: Cutin.dc.html:1/1/0 */
+    /* import: Cutin.dc.html:1/4/0 */
     #st-stamp-parry {
       height: 168px;
       left: 0px;
@@ -232,7 +309,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/1/0/0 */
+    /* import: Cutin.dc.html:1/4/0/0 */
     #st-stamp-parry-img {
       height: 168px;
       left: 0px;
@@ -240,7 +317,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/1/1 */
+    /* import: Cutin.dc.html:1/4/1 */
     #st-stamp-clash {
       height: 168px;
       left: 0px;
@@ -248,7 +325,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/1/1/0 */
+    /* import: Cutin.dc.html:1/4/1/0 */
     #st-stamp-clash-img {
       height: 168px;
       left: 0px;
@@ -256,7 +333,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/1/2 */
+    /* import: Cutin.dc.html:1/4/2 */
     #st-v2-tr {
       height: 132px;
       left: 14px;
@@ -264,7 +341,7 @@
       top: 14px;
       width: 140px;
     }
-    /* import: Cutin.dc.html:1/1/3 */
+    /* import: Cutin.dc.html:1/4/3 */
     #st-stamp-seen {
       height: 168px;
       left: 0px;
@@ -272,7 +349,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/1/3/0 */
+    /* import: Cutin.dc.html:1/4/3/0 */
     #st-stamp-seen-img {
       height: 168px;
       left: 0px;
@@ -280,13 +357,13 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/2 */
+    /* import: Cutin.dc.html:1/5 */
     #stamp-tr-sub {
       anchor: right top;
       offset: 20px 18px;
       size: 168px 200px;
     }
-    /* import: Cutin.dc.html:1/2/0 */
+    /* import: Cutin.dc.html:1/5/0 */
     #sts-stamp-parry {
       height: 22px;
       left: 0px;
@@ -294,7 +371,7 @@
       top: 168px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/2/1 */
+    /* import: Cutin.dc.html:1/5/1 */
     #sts-stamp-clash {
       height: 22px;
       left: 0px;
@@ -302,7 +379,7 @@
       top: 168px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/2/2 */
+    /* import: Cutin.dc.html:1/5/2 */
     #sts-stamp-seen {
       height: 22px;
       left: 0px;
@@ -310,14 +387,14 @@
       top: 168px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3 */
+    /* import: Cutin.dc.html:1/6 */
     #stamp-bl {
       anchor: left bottom;
       offset: 20px 34px;
       size: 168px 168px;
       transform-origin: 0% 100%;
     }
-    /* import: Cutin.dc.html:1/3/0 */
+    /* import: Cutin.dc.html:1/6/0 */
     #st-stamp-trap {
       height: 168px;
       left: 0px;
@@ -325,7 +402,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/0/0 */
+    /* import: Cutin.dc.html:1/6/0/0 */
     #st-stamp-trap-img {
       height: 168px;
       left: 0px;
@@ -333,7 +410,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/1 */
+    /* import: Cutin.dc.html:1/6/1 */
     #st-stamp-whiff {
       height: 168px;
       left: 0px;
@@ -341,7 +418,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/1/0 */
+    /* import: Cutin.dc.html:1/6/1/0 */
     #st-stamp-whiff-img {
       height: 168px;
       left: 0px;
@@ -349,7 +426,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/2 */
+    /* import: Cutin.dc.html:1/6/2 */
     #st-stamp-assist {
       height: 168px;
       left: 0px;
@@ -357,7 +434,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/2/0 */
+    /* import: Cutin.dc.html:1/6/2/0 */
     #st-stamp-assist-img {
       height: 168px;
       left: 0px;
@@ -365,7 +442,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/3 */
+    /* import: Cutin.dc.html:1/6/3 */
     #st-stamp-hachiku-lost {
       height: 168px;
       left: 0px;
@@ -373,7 +450,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/3/0 */
+    /* import: Cutin.dc.html:1/6/3/0 */
     #st-stamp-hachiku-lost-img {
       height: 168px;
       left: 0px;
@@ -381,7 +458,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/4 */
+    /* import: Cutin.dc.html:1/6/4 */
     #st-v2-bl {
       height: 132px;
       left: 14px;
@@ -389,7 +466,7 @@
       top: 14px;
       width: 140px;
     }
-    /* import: Cutin.dc.html:1/3/5 */
+    /* import: Cutin.dc.html:1/6/5 */
     #st-stamp-hachiku {
       height: 168px;
       left: 0px;
@@ -397,7 +474,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: Cutin.dc.html:1/3/5/0 */
+    /* import: Cutin.dc.html:1/6/5/0 */
     #st-hk-seal {
       height: 132px;
       left: 14px;
@@ -405,7 +482,7 @@
       top: 14px;
       width: 140px;
     }
-    /* import: Cutin.dc.html:1/3/5/1 */
+    /* import: Cutin.dc.html:1/6/5/1 */
     #st-hk-n {
       height: 34px;
       left: 60px;
@@ -413,13 +490,13 @@
       top: 128px;
       width: 104px;
     }
-    /* import: Cutin.dc.html:1/4 */
+    /* import: Cutin.dc.html:1/7 */
     #stamp-bl-sub {
       anchor: left bottom;
       offset: 20px 34px;
       size: 380px 168px;
     }
-    /* import: Cutin.dc.html:1/4/0 */
+    /* import: Cutin.dc.html:1/7/0 */
     #sts-stamp-trap {
       height: 22px;
       left: 176px;
@@ -427,7 +504,7 @@
       top: 64px;
       width: 200px;
     }
-    /* import: Cutin.dc.html:1/4/1 */
+    /* import: Cutin.dc.html:1/7/1 */
     #sts-stamp-whiff {
       height: 22px;
       left: 176px;
@@ -435,7 +512,7 @@
       top: 64px;
       width: 200px;
     }
-    /* import: Cutin.dc.html:1/4/2 */
+    /* import: Cutin.dc.html:1/7/2 */
     #sts-stamp-assist {
       height: 22px;
       left: 176px;
@@ -443,7 +520,7 @@
       top: 64px;
       width: 200px;
     }
-    /* import: Cutin.dc.html:1/4/3 */
+    /* import: Cutin.dc.html:1/7/3 */
     #sts-stamp-hachiku-lost {
       height: 22px;
       left: 176px;
@@ -451,7 +528,7 @@
       top: 64px;
       width: 200px;
     }
-    /* import: Cutin.dc.html:1/4/4 */
+    /* import: Cutin.dc.html:1/7/4 */
     #sts-stamp-hachiku {
       height: 22px;
       left: 176px;
@@ -536,6 +613,120 @@
         }
         820ms ease-out {
           opacity: 1;
+        }
+      }
+    }
+    @timeline card {
+      #card-grp {
+        0ms {
+          opacity: 0;
+        }
+        200ms ease-out {
+          opacity: 1;
+        }
+        1500ms {
+          opacity: 1;
+        }
+        1800ms ease-in {
+          opacity: 0;
+        }
+      }
+      #card-band {
+        0ms {
+          transform: scaleY(0.15);
+        }
+        220ms ease-out {
+          transform: scaleY(1);
+        }
+        1500ms {
+          transform: scaleY(1);
+        }
+        1800ms ease-in {
+          transform: scaleY(0.85);
+        }
+      }
+      #card-no {
+        0ms {
+          opacity: 0;
+        }
+        140ms {
+          opacity: 0;
+        }
+        420ms ease-out {
+          opacity: 1;
+        }
+        1500ms {
+          opacity: 1;
+        }
+        1800ms ease-in {
+          opacity: 0;
+        }
+      }
+      #card-rule {
+        0ms {
+          transform: scaleX(0);
+        }
+        160ms {
+          transform: scaleX(0);
+        }
+        460ms ease-out {
+          transform: scaleX(1);
+        }
+        1500ms {
+          transform: scaleX(1);
+        }
+        1800ms ease-in {
+          transform: scaleX(0.6);
+        }
+      }
+      #card-title {
+        0ms {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        200ms {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        520ms ease-out {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+        1500ms {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+        1800ms ease-in {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+      }
+    }
+    @timeline cutfx {
+      #cutfx-speed {
+        0ms {
+          opacity: 0;
+          transform: scale(1.06);
+        }
+        40ms {
+          opacity: 1;
+        }
+        380ms {
+          opacity: 0.8;
+        }
+        500ms ease-out {
+          transform: scale(1);
+        }
+        520ms ease-in {
+          opacity: 0;
+        }
+      }
+      #cutfx-flash {
+        0ms {
+          opacity: 0.85;
+        }
+        120ms ease-out {
+          opacity: 0;
         }
       }
     }

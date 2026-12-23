@@ -654,6 +654,35 @@
     },
     "d1ResScreen": {
       "type": "pulse"
+    },
+    "d1Scene": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1ScenePlay": {
+      "type": "pulse"
+    },
+    "d1SceneDone": {
+      "type": "pulse"
+    },
+    "d1ShowEnd": {
+      "type": "pulse"
+    },
+    "dbgA": {
+      "type": "number",
+      "initial": -9
+    },
+    "dbgB": {
+      "type": "number",
+      "initial": -9
+    },
+    "dbgC": {
+      "type": "string",
+      "initial": "x"
+    },
+    "dbgD": {
+      "type": "number",
+      "initial": -9
     }
   },
   "input": {
@@ -813,6 +842,8 @@
     "papers": "data/papers.json",
     "difficulty": "data/difficulty.json",
     "bgmCues": "data/bgmCues.json",
+    "d1Stage": "data/d1Stage.json",
+    "d1StageLine": "data/d1StageLine.json",
     "debCase": "data/debate/debCase.json",
     "debCard": "data/debate/debCard.json",
     "debNode": "data/debate/debNode.json",
@@ -1365,12 +1396,12 @@
     "u1": {
       "kind": "map",
       "type": "number",
-      "capacity": 96
+      "capacity": 112
     },
     "u1S": {
       "kind": "map",
       "type": "string",
-      "capacity": 24
+      "capacity": 32
     },
     "u1F": {
       "kind": "list",
@@ -1707,6 +1738,11 @@
     },
     "u1ClNote": {
       "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "u1Pl": {
+      "kind": "list",
       "type": "string",
       "capacity": 16
     }

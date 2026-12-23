@@ -209,6 +209,7 @@ CHAP_01_TITLE,The Vanishing Clockwork Caramel Pudding
 CHAP_02_TITLE,The Cuckoo Three Minutes Slow
 CHAP_03_TITLE,The Steam Barge Murder in the Fog on the Thames
 CHAP_D01_TITLE,The Will That Vanished at the Wake
+CHAP_STG_TITLE,Staging Prototype
 CLM_CH01_N1,I slept straight through until morning
 CLM_CH01_N2,The cat ate the pudding
 CLM_CH01_N3,I have nothing whatsoever to do with the pudding
@@ -1627,6 +1628,90 @@ STATE_D01_SHF_HACHIKU_1,One minute.
 STATE_D01_SHF_HACHIKU_2,Two minutes.
 STATE_D01_SHF_HACHIKU_3,"Three minutes, right on time—unstoppable!"
 STATE_D01_SHF_SHAKEN,"The lights are back on, Mr Cedric."
+STG_D01_act0_enter_1,"Right! Is everyone here? The police van will be along any minute, and I am a very busy man!"
+STG_D01_act0_enter_10,(Quietly) A chance to play judge? He'd never pass that up.
+STG_D01_act0_enter_2,Everyone's here! But Miss Fox got it wrong three times running this morning; I really don't see what's left to hear!
+STG_D01_act0_enter_3,"Inspector, I am the one who asked you. Before anyone is taken away, I want to hear the detective out."
+STG_D01_act0_enter_4,"Aunt, why bother? Haven't they already caught the culprit?"
+STG_D01_act0_enter_5,"In that case, a few more words can do no harm."
+STG_D01_act0_enter_6,"...Of course. If you wish to hear it, I'll indulge you."
+STG_D01_act0_enter_7,"Then I shall preside! One point at a time, and no wandering off the subject! First point: when the lights went out, who had the chance to do it!"
+STG_D01_act0_enter_8,(Quietly) A moment ago he said he was very busy.
+STG_D01_act0_enter_9,(Quietly) A moment ago he said there was nothing left to hear.
+STG_D01_act1_02A_2,"I checked that clock. The pendulum wasn't tied, so a bump against the mantelpiece sets it going again."
+STG_D01_act1_02A_3,So someone blundered into the fireplace in the dark? Ha! What a clumsy fellow!
+STG_D01_act1_02A_4,...I rarely go into the study.
+STG_D01_act1_02A_5,Oh? I haven't asked whether it was you yet.
+STG_D01_act1_03A_callback_1,"Mr Cedric, you said you got up to fetch a candle. I've found where that candle went. The study."
+STG_D01_act1_04A_2,"Hold on, so nobody cut the pipe outside the house?"
+STG_D01_act1_04A_3,"Inspector, you already gave up that theory once this morning."
+STG_D01_act1_04A_4,"The basement is where the servants come and go. If you must ask, ask them."
+STG_D01_act1_04A_5,Martha steps back half a pace and hides her hands in her apron.
+STG_D01_act1_04A_6,No hurry. We'll get to them.
+STG_D01_act1_cut_03A_2,What does a drop of wax prove? There are candles all over the parlour.
+STG_D01_act1_cut_03A_3,It doesn't prove who. But who sat in the chair by the corridor last night?
+STG_D01_act1_cut_03A_4,...Cedric. That was your seat.
+STG_D01_act1_cut_03A_6,And that candle: where did it end up?
+STG_D01_act1_cut_03A_7,He opens his mouth and does not answer.
+STG_D01_act1_cut_11_1,"All through the wake last night I kept watch beside my uncle's coffin, and I never once left it—"
+STG_D01_act1_cut_11_10,Every eye turns to the little table. The unfinished brandy is still where it was.
+STG_D01_act1_cut_11_4,Irene. Are you talking about me?
+STG_D01_act1_cut_11_5,"(The cups on her tray rattle softly) I... sir, I..."
+STG_D01_act1_cut_11_6,Let her speak.
+STG_D01_act1_cut_11_7,"I saw it. While the lamps were still lit, the young master's chair was empty."
+STG_D01_act1_cut_11_9,"But your brandy had already been brought to you, sir. It's right there beside your seat, and it's still not finished."
+STG_D01_act1_cut_12A_1,"Ah, the wreath! This family even wraps the door knocker in black crape by the book... and the candles? Mrs Hyde, may a mourner leave the candle at their own seat?"
+STG_D01_act1_cut_12A_2,No. Each keeps their own lamp all night. That is my husband's family custom.
+STG_D01_act1_cut_12A_3,Then that's odd. Why is the one by the corridor empty?
+STG_D01_act1_cut_12A_5,Fetching a candle? Your own lamp is still empty even now.
+STG_D01_act1_cut_12A_6,(Quietly) I take back what I said. That wreath has something to do with the case after all.
+STG_D01_act1_land_03A_2,Anyone could take a wake candle. You're not going to tell me that drop of wax has my name on it?
+STG_D01_act1_land_03A_3,Nothing's written on the wax. But somebody was sitting at the place that lost its candle.
+STG_D01_act1_land_03A_4,Cedric glances at the empty candlestick and quickly looks away.
+STG_D01_act1_land_11_2,Irene? She was busy carrying tea and drinks all night. She probably saw wrong.
+STG_D01_act1_land_11_3,"(Glances at him) ...M-maybe I did see wrong, sir."
+STG_D01_act1_land_11_4,(Quietly) She changed her story after she saw his face.
+STG_D01_act1_land_11_5,"It's all right, Irene. Whenever you remember, you can tell us."
+STG_D01_act1_land_12A_1,"Ah, the wreath! This family even wraps the door knocker in black crape by the book... and the candles? Mrs Hyde, may a mourner leave the candle at their own seat?"
+STG_D01_act1_land_12A_2,No. Each keeps their own lamp all night. That is my husband's family custom.
+STG_D01_act1_land_12A_3,Then that's odd. Why is the one by the corridor empty?
+STG_D01_act1_land_12A_4,"In this day and age, counting candles? If Aunt wants to keep these customs, that's her affair. I'm not obliged to go along."
+STG_D01_act1_land_12A_5,...It was your uncle's custom.
+STG_D01_act1_lose_1,"Are you finished? Then I was here all night after all. No one objects, I trust."
+STG_D01_act1_lose_2,"Didn't I say so from the start! On this point, Mr Cedric is right!"
+STG_D01_act1_lose_3,"Irene glances at Sherefox, then lowers her head again."
+STG_D01_act1_lose_4,(Quietly) She has something to say. We have to give her a chance to say it.
+STG_D01_act1_lose_5,Next point! How was that case opened!
+STG_D01_act1_lose_6,"On the locksmith, I have quite a lot to say."
+STG_D01_act1_open_1_NO,Act One
+STG_D01_act1_open_1_TITLE,Opportunity
+STG_D01_act1_open_2,"(Looks round at everyone) You were all here last night. I sat in that chair keeping my uncle company, when the lights went out and when they came back on."
+STG_D01_act1_open_3,"Quite right! When I arrived he was sitting right there, safe and sound! That is what I call cast-iron proof!"
+STG_D01_act1_open_4,"Inspector, by the time you arrived the lights were long back on, weren't they?"
+STG_D01_act1_open_5,"...W-well, that is cast-iron proof of a sort too!"
+STG_D01_act1_open_6,"Aunt was there as well. You'll put in a word for me, won't you?"
+STG_D01_act1_open_7,I was watching my husband the whole time. Who sat beside me... I did not notice.
+STG_D01_act1_open_8,(His smile falters for a moment) ...Of course. Who would notice such things at a time like that.
+STG_D01_act1_win_cut_1,"Very well, the candle. I got up once to fetch a candle and forgot to mention it. That's all."
+STG_D01_act1_win_cut_2,"First it was the brandy, now it's a candle. Will it be 'I misremembered' next?"
+STG_D01_act1_win_cut_3,"Now hold on, hold on. Didn't you just say you never took a single step away?"
+STG_D01_act1_win_cut_4,"Inspector, leaving my seat to fetch a candle is no crime. The real question is how that case was opened."
+STG_D01_act1_win_cut_5,"Hold on, Mr Cedric. I haven't said we can move to the next point."
+STG_D01_act1_win_cut_6,"(Makes a hard stroke in his notebook) On this point, Miss Fox is right! Now, next point: how was that case opened!"
+STG_D01_act1_win_cut_7,Then it's simple. Only one person here has laid a hand on that lock.
+STG_D01_act1_win_links_1,You haven't answered a single one of the things I've said.
+STG_D01_act1_win_links_2,I am under no obligation to answer for every oddity in this house.
+STG_D01_act1_win_links_3,Cedric. Were you really sitting there the whole night?
+STG_D01_act1_win_links_4,"...I got up once to fetch a candle. That's all, Aunt."
+STG_D01_act1_win_links_5,"The real question is how that case was opened, isn't it?"
+STG_D01_act1_win_links_6,"I decide what we discuss! ...Though on this point, it does sound as if Miss Fox is right. Now, next point! How was that case opened!"
+STG_D01_act2_card_1_NO,Act Two
+STG_D01_act2_card_1_TITLE,Method
+STG_D01_deflect_method_1,Not again! We are discussing how the case was opened. No skipping ahead!
+STG_D01_deflect_method_2,"No need to rush, Miss Fox."
+STG_D01_deflect_opp_1,"Stop! Miss Fox, we are discussing who had the chance to do it! That can wait!"
+STG_D01_deflect_opp_2,"Quite right, Inspector. One point at a time, please."
+STG_D01_recall_1,"Inspector, the matter you said we'd discuss later: may we discuss it now? ""{claim}""."
 SYS_D01_ATTACH,Link attached ({issue}). Argument {formula} = {dmg}.
 SYS_D01_BLOCKED,Blocked. This link did not land.
 SYS_D01_BOTH_REBUT,You are both waiting for the other to speak. Both whiff: −5 each.
@@ -2245,6 +2330,7 @@ UI_STATE_KONJU,Cornered ({n} rounds left)
 UI_STATE_KONJU_TIP,"Cornered: the opponent hits harder and can't Reinforce, but their Tells become clearer."
 UI_STATE_SHISSHU,Breached ({n} rounds left)
 UI_STATE_SHISSHU_TIP,"Position breached: you can't Rebut this round, and Unstoppable resets to zero."
+UI_STG_DEV_CHIP,Dev: staging prototype
 UI_TABLE_COL_ATK,Assert / Onslaught
 UI_TABLE_COL_REINFORCE,Reinforce
 UI_TABLE_COL_TRAP,Set a Trap

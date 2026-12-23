@@ -1,0 +1,13 @@
+version: 1
+id: e5826983-947d-41a0-8bfc-142ff2e4bb8f
+type: image
+title: sto-c-ced-cornered
+status: draft
+source:
+  kind: import:claude-design
+  ref: /_blob/char_cedric_cornered.png
+content: sha256:7988e66333454209ecd401fac7167cd1bba1a2a6c77af712c6353bff638a4c9a
+measured:
+  w: 1024
+  h: 1536
+  alpha: true

@@ -54,6 +54,38 @@
     {
       "code": "import.notice",
       "severity": "info",
+      "message": "D1Debate.dc.html <helmet>: note: transition: filter 220ms ease-out -> effect 220ms ease-out (box-shadow, filter and text-shadow are XTFrame's effect property, 18 §18.4)",
+      "element": "",
+      "source": "",
+      "line": 0,
+      "col": 0,
+      "ui": "",
+      "detail": {},
+      "fix": {
+        "kind": "none",
+        "applicability": "hint"
+      },
+      "accepted": false
+    },
+    {
+      "code": "import.degraded",
+      "severity": "warning",
+      "message": "D1Debate.dc.html <helmet>: filter brightness(0.86): degraded: brightness is additive in XTFrame (18 §18.3)",
+      "element": "",
+      "source": "",
+      "line": 0,
+      "col": 0,
+      "ui": "",
+      "detail": {},
+      "fix": {
+        "kind": "none",
+        "applicability": "hint"
+      },
+      "accepted": false
+    },
+    {
+      "code": "import.notice",
+      "severity": "info",
       "message": "D1Warm.dc.html <helmet>: note: transition: filter 220ms ease-out -> effect 220ms ease-out (box-shadow, filter and text-shadow are XTFrame's effect property, 18 §18.4)",
       "element": "",
       "source": "",
@@ -106,86 +138,14 @@
     {
       "code": "import.compileWarning",
       "severity": "warning",
-      "message": "image asset \"../shared/img/bg-hall.jpg\" not found",
-      "element": "bg-hall",
+      "message": "image asset \"../shared/img/fig-martha.png\" not found",
+      "element": "fig-martha",
       "source": "D1Inv.dc.html",
-      "line": 81,
+      "line": 92,
       "col": 0,
       "ui": "d1inv",
       "detail": {
-        "generated": "d1inv.xt:40:13"
-      },
-      "fix": {
-        "kind": "none",
-        "applicability": "hint"
-      },
-      "accepted": false
-    },
-    {
-      "code": "import.compileWarning",
-      "severity": "warning",
-      "message": "image asset \"../shared/img/cedric-composed.png\" not found",
-      "element": "fig-cedric",
-      "source": "D1Inv.dc.html",
-      "line": 84,
-      "col": 0,
-      "ui": "d1inv",
-      "detail": {
-        "generated": "d1inv.xt:42:15"
-      },
-      "fix": {
-        "kind": "none",
-        "applicability": "hint"
-      },
-      "accepted": false
-    },
-    {
-      "code": "import.compileWarning",
-      "severity": "warning",
-      "message": "image asset \"../shared/img/fig-hyde.png\" not found",
-      "element": "fig-hyde",
-      "source": "D1Inv.dc.html",
-      "line": 85,
-      "col": 0,
-      "ui": "d1inv",
-      "detail": {
-        "generated": "d1inv.xt:43:15"
-      },
-      "fix": {
-        "kind": "none",
-        "applicability": "hint"
-      },
-      "accepted": false
-    },
-    {
-      "code": "import.compileWarning",
-      "severity": "warning",
-      "message": "image asset \"../shared/img/fig-irene.png\" not found",
-      "element": "fig-irene",
-      "source": "D1Inv.dc.html",
-      "line": 86,
-      "col": 0,
-      "ui": "d1inv",
-      "detail": {
-        "generated": "d1inv.xt:44:15"
-      },
-      "fix": {
-        "kind": "none",
-        "applicability": "hint"
-      },
-      "accepted": false
-    },
-    {
-      "code": "import.compileWarning",
-      "severity": "warning",
-      "message": "image asset \"../shared/img/bg-hall.jpg\" not found",
-      "element": "bg",
-      "source": "D1Carry.dc.html",
-      "line": 63,
-      "col": 0,
-      "ui": "d1carry",
-      "detail": {
-        "generated": "d1carry.xt:30:7"
+        "generated": "d1inv.xt:50:15"
       },
       "fix": {
         "kind": "none",
@@ -235,7 +195,7 @@
       "message": "effect added to base style for timeline big: #big-art effect: blur(6px) (18 §18.4)",
       "element": "big-art",
       "source": "Cutin.dc.html",
-      "line": 41,
+      "line": 52,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -666,10 +626,82 @@
     {
       "code": "anchor.rewritten",
       "severity": "info",
+      "message": "anchor: #btn-stage-dev left 560px -> calc(51.28% - 96.41px)",
+      "element": "btn-stage-dev",
+      "source": "Title.dc.html",
+      "line": 145,
+      "col": 0,
+      "ui": "title",
+      "detail": {
+        "property": "left",
+        "from": "560px",
+        "to": "calc(51.28% - 96.41px)"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #btn-stage-dev bottom auto -> calc(1safe-bottom + 38px)",
+      "element": "btn-stage-dev",
+      "source": "Title.dc.html",
+      "line": 145,
+      "col": 0,
+      "ui": "title",
+      "detail": {
+        "property": "bottom",
+        "from": "auto",
+        "to": "calc(1safe-bottom + 38px)"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #btn-stage-dev top 640px -> (removed)",
+      "element": "btn-stage-dev",
+      "source": "Title.dc.html",
+      "line": 145,
+      "col": 0,
+      "ui": "title",
+      "detail": {
+        "property": "top",
+        "from": "640px",
+        "to": "(removed)"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
       "message": "anchor: #rule-column left 792px -> calc(61.92% - 0.62px)",
       "element": "rule-column",
       "source": "Title.dc.html",
-      "line": 145,
+      "line": 148,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -693,7 +725,7 @@
       "message": "anchor: #rule-column bottom auto -> calc(1safe-bottom + 18px)",
       "element": "rule-column",
       "source": "Title.dc.html",
-      "line": 145,
+      "line": 148,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -717,7 +749,7 @@
       "message": "anchor: #rule-column top 300px -> (removed)",
       "element": "rule-column",
       "source": "Title.dc.html",
-      "line": 145,
+      "line": 148,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -741,7 +773,7 @@
       "message": "anchor: #contents right: auto; left: 824px; bottom: auto; top: 300px -> anchor: right bottom; offset: 16px 18px; size: 408px 384px",
       "element": "contents",
       "source": "Title.dc.html",
-      "line": 149,
+      "line": 152,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -765,7 +797,7 @@
       "message": "anchor: #rule-foot left: 48px; bottom: auto; top: 692px -> anchor: left bottom; offset: 16px 9px; size: 1184px 1px",
       "element": "rule-foot",
       "source": "Title.dc.html",
-      "line": 173,
+      "line": 176,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -789,7 +821,7 @@
       "message": "anchor: #end-card right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "end-card",
       "source": "Title.dc.html",
-      "line": 178,
+      "line": 181,
       "col": 0,
       "ui": "title",
       "detail": {
@@ -1077,7 +1109,7 @@
       "message": "anchor: #sheet position: absolute; left: calc(50% - 640px); top: calc(50% - 360px); width: 1280px; height: 720px -> anchor: center center; size: 1280px 720px",
       "element": "sheet",
       "source": "Paper.dc.html",
-      "line": 114,
+      "line": 111,
       "col": 0,
       "ui": "paper",
       "detail": {
@@ -1293,7 +1325,79 @@
       "message": "anchor: #big-grp right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "big-grp",
       "source": "Cutin.dc.html",
-      "line": 35,
+      "line": 46,
+      "col": 0,
+      "ui": "cutin",
+      "detail": {
+        "property": "anchor",
+        "from": "right: auto; width: 1280px; bottom: auto; height: 720px",
+        "to": "anchor: stretch stretch screen"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #cutfx-speed right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
+      "element": "cutfx-speed",
+      "source": "Cutin.dc.html",
+      "line": 70,
+      "col": 0,
+      "ui": "cutin",
+      "detail": {
+        "property": "anchor",
+        "from": "right: auto; width: 1280px; bottom: auto; height: 720px",
+        "to": "anchor: stretch stretch screen"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #cutfx-flash right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
+      "element": "cutfx-flash",
+      "source": "Cutin.dc.html",
+      "line": 74,
+      "col": 0,
+      "ui": "cutin",
+      "detail": {
+        "property": "anchor",
+        "from": "right: auto; width: 1280px; bottom: auto; height: 720px",
+        "to": "anchor: stretch stretch screen"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #card-grp right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
+      "element": "card-grp",
+      "source": "Cutin.dc.html",
+      "line": 78,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -1317,7 +1421,7 @@
       "message": "anchor: #stamp-tr right: auto; left: 1060px; top: 36px -> anchor: right top; offset: 20px 18px; size: 168px 168px",
       "element": "stamp-tr",
       "source": "Cutin.dc.html",
-      "line": 59,
+      "line": 88,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -1341,7 +1445,7 @@
       "message": "anchor: #stamp-tr-sub right: auto; left: 1060px; top: 36px -> anchor: right top; offset: 20px 18px; size: 168px 200px",
       "element": "stamp-tr-sub",
       "source": "Cutin.dc.html",
-      "line": 71,
+      "line": 100,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -1365,7 +1469,7 @@
       "message": "anchor: #stamp-bl left: 52px; bottom: auto; top: 500px -> anchor: left bottom; offset: 20px 34px; size: 168px 168px",
       "element": "stamp-bl",
       "source": "Cutin.dc.html",
-      "line": 76,
+      "line": 105,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -1389,7 +1493,7 @@
       "message": "anchor: #stamp-bl-sub left: 52px; bottom: auto; top: 500px -> anchor: left bottom; offset: 20px 34px; size: 380px 168px",
       "element": "stamp-bl-sub",
       "source": "Cutin.dc.html",
-      "line": 95,
+      "line": 124,
       "col": 0,
       "ui": "cutin",
       "detail": {
@@ -1485,7 +1589,7 @@
       "message": "anchor: #bg-d01-parlour right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "bg-d01-parlour",
       "source": "D1Debate.dc.html",
-      "line": 183,
+      "line": 250,
       "col": 0,
       "ui": "d1debate",
       "detail": {
@@ -2154,15 +2258,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 48 element(s) is written to their <layout> #id rules (#title, #kicker, #lang-toggle, #lang-label, #lang-switch, ...)",
+      "message": "the board's inline geometry of 49 element(s) is written to their <layout> #id rules (#title, #kicker, #lang-toggle, #lang-label, #lang-switch, ...)",
       "element": "",
       "source": "Title.dc.html",
       "line": 64,
       "col": 0,
       "ui": "title",
       "detail": {
-        "elements": "48",
-        "ids": "#title #kicker #lang-toggle #lang-label #lang-switch #rule-top #mast-dock #masthead #masthead-art #mast-tick #rule-mast-thick #rule-mast-thin #paper-name #rule-name #lead #lead-kicker #lead-headline #lead-rule #lead-deck #btn-v2 #btn-v2-k #btn-v2-t #btn-v2-n #btn-v2-dev #rule-column #contents #contents-heading #btn-ch1 #btn-ch1-no #btn-ch1-title #btn-ch2 #btn-ch2-no #btn-ch2-title #btn-ch3 #btn-ch3-no #btn-ch3-title #contents-foot #rule-foot #end-card #end-dock #end-mast #end-mast-art #end-rule-a #end-rule-b #end-text #end-rule-c #end-rule-d #end-name"
+        "elements": "49",
+        "ids": "#title #kicker #lang-toggle #lang-label #lang-switch #rule-top #mast-dock #masthead #masthead-art #mast-tick #rule-mast-thick #rule-mast-thin #paper-name #rule-name #lead #lead-kicker #lead-headline #lead-rule #lead-deck #btn-v2 #btn-v2-k #btn-v2-t #btn-v2-n #btn-v2-dev #btn-stage-dev #rule-column #contents #contents-heading #btn-ch1 #btn-ch1-no #btn-ch1-title #btn-ch2 #btn-ch2-no #btn-ch2-title #btn-ch3 #btn-ch3-no #btn-ch3-title #contents-foot #rule-foot #end-card #end-dock #end-mast #end-mast-art #end-rule-a #end-rule-b #end-text #end-rule-c #end-rule-d #end-name"
       },
       "fix": {
         "kind": "editor",
@@ -2204,15 +2308,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 83 element(s) is written to their <layout> #id rules (#paper, #sheet, #p1, #ear-l, #ear-l-name, ...)",
+      "message": "the board's inline geometry of 80 element(s) is written to their <layout> #id rules (#paper, #sheet, #p1, #ear-l, #ear-l-name, ...)",
       "element": "",
       "source": "Paper.dc.html",
-      "line": 106,
+      "line": 103,
       "col": 0,
       "ui": "paper",
       "detail": {
-        "elements": "83",
-        "ids": "#paper #sheet #p1 #ear-l #ear-l-name #ear-l-extra #ear-r #ear-r-page #ear-r-extra #mast-dock #mast #mast-art #p1-rule-a #p1-rule-b #dateline #p1-rule-c #headline-box #headline #p1-rule-d #lead-pic #pic-frame #pic-rule #pic-deck-box #pic-deck #lead-rule #lead-col-1 #lead-col-1-text #lead-col-rule #lead-col-2 #lead-col-2-text #lead-text #wcols #wcol-1 #wcol-1-text #wcol-rule-1 #wcol-2 #wcol-2-text #wcol-rule-2 #wcol-3 #wcol-3-text #prev-case #prev-label #prev-text #prev-head #prev-sub #p2 #p2-label #p2-mast #p2-date #p2-rule-a #p2-rule-b #p2-article #p2-headline #p2-rule-c #p2-cols #p2-col-1 #p2-col-1-text #p2-col-rule-1 #p2-col-2 #p2-col-2-text #p2-col-rule-2 #p2-col-3 #p2-col-3-text #p2-rule-side #p2-briefs #brief-side #side-head #side-text #side-text-rule #brief-orn #brief-orn-rule #brief-ads #ads-head #ad-box #ad-frame #ad-text #foot-rule #folio #turn-mark #stamp #stamp-inner #stamp-closed #stamp-fix"
+        "elements": "80",
+        "ids": "#paper #sheet #p1 #ear-l #ear-l-name #ear-l-extra #ear-r #ear-r-page #ear-r-extra #mast-dock #mast #mast-art #p1-rule-a #p1-rule-b #dateline #p1-rule-c #headline-box #headline #p1-rule-d #lead-pic #pic-frame #pic-rule #pic-deck-box #pic-deck #lead-rule #lead-col-1 #lead-col-1-text #lead-col-rule #lead-col-2 #lead-col-2-text #lead-text #wcols #wcol-1 #wcol-1-text #wcol-rule-1 #wcol-2 #wcol-2-text #prev-case #prev-label #prev-text #prev-head #prev-sub #p2 #p2-label #p2-mast #p2-date #p2-rule-a #p2-rule-b #p2-article #p2-headline #p2-rule-c #p2-cols #p2-col-1 #p2-col-1-text #p2-col-rule-1 #p2-col-2 #p2-col-2-text #p2-col-rule-2 #p2-col-3 #p2-col-3-text #p2-rule-side #p2-briefs #brief-side #side-head #side-text #side-text-rule #brief-orn #brief-orn-rule #brief-ads #ads-head #ad-box #ad-frame #ad-text #foot-rule #folio #turn-mark #stamp #stamp-inner #stamp-closed #stamp-fix"
       },
       "fix": {
         "kind": "editor",
@@ -2304,15 +2408,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 48 element(s) is written to their <layout> #id rules (#cutin, #big-grp, #veil, #band, #band-r1, ...)",
+      "message": "the board's inline geometry of 57 element(s) is written to their <layout> #id rules (#cutin, #big-grp, #veil, #band, #band-r1, ...)",
       "element": "",
       "source": "Cutin.dc.html",
-      "line": 28,
+      "line": 39,
       "col": 0,
       "ui": "cutin",
       "detail": {
-        "elements": "48",
-        "ids": "#cutin #big-grp #veil #band #band-r1 #band-r2 #big-art #big-cut-ronpa #big-cut-shaken #big-cut-hachiku3 #big-cut-konju #big-cut-shisshu #big-cut-brink #big-cut-reverse #big-cut-double #big-cut-counter #big-sub #stamp-tr #st-stamp-parry #st-stamp-parry-img #st-stamp-clash #st-stamp-clash-img #st-v2-tr #st-stamp-seen #st-stamp-seen-img #stamp-tr-sub #sts-stamp-parry #sts-stamp-clash #sts-stamp-seen #stamp-bl #st-stamp-trap #st-stamp-trap-img #st-stamp-whiff #st-stamp-whiff-img #st-stamp-assist #st-stamp-assist-img #st-stamp-hachiku-lost #st-stamp-hachiku-lost-img #st-v2-bl #st-stamp-hachiku #st-hk-seal #st-hk-n #stamp-bl-sub #sts-stamp-trap #sts-stamp-whiff #sts-stamp-assist #sts-stamp-hachiku-lost #sts-stamp-hachiku"
+        "elements": "57",
+        "ids": "#cutin #big-grp #veil #band #band-r1 #band-r2 #big-art #big-cut-ronpa #big-cut-shaken #big-cut-hachiku3 #big-cut-konju #big-cut-shisshu #big-cut-brink #big-cut-reverse #big-cut-double #big-cut-counter #big-sub #cutfx-speed #cutfx-svg #cutfx-flash #card-grp #card-veil #card-band #card-no #card-rule #card-title #stamp-tr #st-stamp-parry #st-stamp-parry-img #st-stamp-clash #st-stamp-clash-img #st-v2-tr #st-stamp-seen #st-stamp-seen-img #stamp-tr-sub #sts-stamp-parry #sts-stamp-clash #sts-stamp-seen #stamp-bl #st-stamp-trap #st-stamp-trap-img #st-stamp-whiff #st-stamp-whiff-img #st-stamp-assist #st-stamp-assist-img #st-stamp-hachiku-lost #st-stamp-hachiku-lost-img #st-v2-bl #st-stamp-hachiku #st-hk-seal #st-hk-n #stamp-bl-sub #sts-stamp-trap #sts-stamp-whiff #sts-stamp-assist #sts-stamp-hachiku-lost #sts-stamp-hachiku"
       },
       "fix": {
         "kind": "editor",
@@ -2429,15 +2533,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 187 element(s) is written to their <layout> #id rules (#d1debate, #bg-d01-parlour, #sheet, #opp-fig, #cedric-composed, ...)",
+      "message": "the board's inline geometry of 243 element(s) is written to their <layout> #id rules (#d1debate, #bg-d01-parlour, #sheet, #stage, #st-scene, ...)",
       "element": "",
       "source": "D1Debate.dc.html",
-      "line": 176,
+      "line": 243,
       "col": 0,
       "ui": "d1debate",
       "detail": {
-        "elements": "187",
-        "ids": "#d1debate #bg-d01-parlour #sheet #opp-fig #cedric-composed #cedric-uneasy #cedric-cornered #cedric-angry #cedric-guilt #opp-plate #opp-name #mast-bg #mast #mast-name #mast-extra #round #btn-record #btn-record-t #opp-cred #opp-cred-l #opp-cred-n #opp-track #opp-fill #float-opp #guard-down #guard-down-t #psych #g-p #g-p-n #g-p-b0 #g-p-b1 #g-p-b2 #g-p-s1 #g-p-s2 #g-p-s3 #g-g #g-g-n #g-g-b0 #g-g-b1 #g-g-b2 #g-g-s1 #g-g-s2 #g-g-s3 #g-a #g-a-n #g-a-b0 #g-a-b1 #g-a-b2 #g-a-s1 #g-a-s2 #g-a-s3 #ochain-box #ochain-title #ochain-hint #ochain-empty #ochain #oc #oc-iss #oc-t #picker #pk-ev-k #pk-ev-scroll #evs #evc #evc-t #pk-cl-k #pk-cl-scroll #cls #clm #clm-kind #clm-t #clm-tags #clm-iss #clm-crack #clm-stand #clm-extra #hint-wrap #hint-box #hint-who #hint-text #tell #tell-head #tell-last #tell-last-t #tell-bubble #tell-hes #tell-card #clar-c #clar-v #tell-cands #cand-a #cand-a-0 #cand-a-1 #cand-a-2 #cand-a-3 #cand-a-4 #cand-a-lk #cand-sep #cand-b #cand-b-0 #cand-b-1 #cand-b-2 #cand-b-3 #cand-b-4 #cand-b-lk #tell-gesture #tell-dying #me-cred #me-cred-l #me-track #me-fill #me-cred-n #me-combo #me-hk #me-hk-n #me-shisshu #float-me #pchain-box #pchain-title #ronpa-ready #ronpa-ready-t #ronpa-t #pchain-empty #pchain #pc #pc-iss #pc-crack #pc-t #confirm #sum-claim #sum-arrow #sum-target #sum-armed #acts #acts-0 #act-1 #act-1-k #act-1-t #grp-rebut #act-2 #act-2-k #act-2-t #act-3 #act-3-k #act-3-t #act-4 #act-4-k #act-4-t #btn-guard #guard-t #guard-lamp #acts-1 #eg-prompt #act-5 #act-5-t #act-6 #act-6-t #acts-2 #ls-prompt #act-7 #act-7-t #act-6b #act-6b-t #btn-lock #btn-lock-t #hit #band #band-who #band-speech #band-sys #band-more #record #record-panel #rec-title #rec-desc #rec-close #rec-close-t #rec-rule #rec-scroll #recs #rec #rec-n #rec-t #rec-use #rec-soph #rec-crack #rec-state"
+        "elements": "243",
+        "ids": "#d1debate #bg-d01-parlour #sheet #stage #st-scene #st-bg #st-slot-c #st-out-c #sto-c-cedric #st-zoom-c #st-push-c #st-ink-c #st-face-c #stf-c-cedric #st-slot-l #st-out-l #sto-l-cedric #st-zoom-l #st-push-l #st-ink-l #st-face-l #stf-l-cedric #st-slot-r #st-out-r #sto-r-cedric #st-zoom-r #st-push-r #st-ink-r #st-face-r #stf-r-cedric #st-spot-l #st-spot-c #st-spot-r #st-cold #st-warm #st-speed #st-speed-a #st-speed-a-svg #st-speed-b #st-speed-b-svg #st-sys #st-dlg #st-rule #st-who #st-who-rule #st-line #st-more #st-me #st-me-l #st-me-track #st-me-fill #st-me-n #st-float-me #st-flash #hud-of #opp-fig #cedric-composed #cedric-uneasy #cedric-cornered #cedric-angry #cedric-guilt #opp-plate #opp-name #mast-bg #mast #mast-name #mast-extra #round #btn-record #btn-record-t #opp-cred #opp-cred-l #opp-cred-n #opp-track #opp-fill #scn-fo #float-opp #guard-down #guard-down-t #psych #g-p #g-p-n #g-p-b0 #g-p-b1 #g-p-b2 #g-p-s1 #g-p-s2 #g-p-s3 #g-g #g-g-n #g-g-b0 #g-g-b1 #g-g-b2 #g-g-s1 #g-g-s2 #g-g-s3 #g-a #g-a-n #g-a-b0 #g-a-b1 #g-a-b2 #g-a-s1 #g-a-s2 #g-a-s3 #ochain-box #ochain-title #ochain-hint #ochain-empty #ochain #oc #oc-iss #oc-t #picker #pk-ev-k #pk-ev-scroll #evs #evc #evc-t #pk-cl-k #pk-cl-scroll #cls #clm #clm-kind #clm-t #clm-tags #clm-iss #hint-wrap #hint-box #hint-who #hint-text #hint2-box #hint2-who #hint2-text #tell #tell-head #tell-last #tell-last-t #tell-bubble #tell-hes #tell-card #clar-c #clar-v #tell-cands #cand-a #cand-a-0 #cand-a-1 #cand-a-2 #cand-a-3 #cand-a-4 #cand-a-lk #cand-sep #cand-b #cand-b-0 #cand-b-1 #cand-b-2 #cand-b-3 #cand-b-4 #cand-b-lk #tell-pos #tell-gesture #tell-dying #me-cred #me-cred-l #me-track #me-fill #me-cred-n #me-combo #me-hk #me-hk-n #me-shisshu #hud-fm #float-me #pchain-box #pchain-title #ronpa-ready #ronpa-ready-t #ronpa-t #pchain-empty #pchain #pc #pc-iss #pc-crack #pc-t #confirm #sum-claim #sum-arrow #sum-target #sum-pv #sum-cc #sum-armed #desc-line #acts #acts-0 #act-1 #act-1-k #act-1-t #grp-rebut #act-2 #act-2-k #act-2-t #act-3 #act-3-k #act-3-t #act-4 #act-4-k #act-4-t #btn-guard #guard-t #guard-lamp #guard-n #acts-1 #eg-head #eg-prompt #act-5 #act-5-t #act-6 #act-6-t #acts-2 #ls-prompt #act-7 #act-7-t #act-6b #act-6b-t #btn-lock #btn-lock-t #hit #record #record-panel #rec-title #rec-desc #rec-cracks #rec-close #rec-close-t #rec-rule #rec-scroll #recs #rec #rec-n #rec-t #rec-use #rec-soph #rec-crack #rec-state"
       },
       "fix": {
         "kind": "editor",
@@ -2579,15 +2683,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 18 element(s) is written to their <layout> #id rules (#d1end, #sheet, #sil, #sil-mast, #sil-rule, ...)",
+      "message": "the board's inline geometry of 19 element(s) is written to their <layout> #id rules (#d1end, #sheet, #title, #sil, #sil-mast, ...)",
       "element": "",
       "source": "D1End.dc.html",
-      "line": 22,
+      "line": 25,
       "col": 0,
       "ui": "d1end",
       "detail": {
-        "elements": "18",
-        "ids": "#d1end #sheet #sil #sil-mast #sil-rule #sil-head #sil-pic #sil-c1 #sil-c2 #sil-c3 #sil-c4 #sil-c5 #sil-c6 #sil-c7 #sil-c8 #head #sub #btns"
+        "elements": "19",
+        "ids": "#d1end #sheet #title #sil #sil-mast #sil-rule #sil-head #sil-pic #sil-c1 #sil-c2 #sil-c3 #sil-c4 #sil-c5 #sil-c6 #sil-c7 #sil-c8 #head #sub #btns"
       },
       "fix": {
         "kind": "editor",
@@ -2779,7 +2883,7 @@
     {
       "code": "dedup.shared",
       "severity": "info",
-      "message": "shared class .s-66a9df used by 13 node(s)",
+      "message": "shared class .s-66a9df used by 21 node(s)",
       "element": "",
       "source": "",
       "line": 0,
@@ -2787,7 +2891,7 @@
       "ui": "",
       "detail": {
         "class": ".s-66a9df",
-        "nodes": "13"
+        "nodes": "21"
       },
       "fix": {
         "kind": "editor",
@@ -3129,7 +3233,7 @@
     {
       "code": "dedup.shared",
       "severity": "info",
-      "message": "shared class .s-efadb3 used by 2 node(s)",
+      "message": "shared class .s-efadb3 used by 6 node(s)",
       "element": "",
       "source": "",
       "line": 0,
@@ -3137,7 +3241,7 @@
       "ui": "",
       "detail": {
         "class": ".s-efadb3",
-        "nodes": "2"
+        "nodes": "6"
       },
       "fix": {
         "kind": "editor",
