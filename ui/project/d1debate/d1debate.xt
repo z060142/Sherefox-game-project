@@ -277,6 +277,11 @@
             </div>
           </div>
           <div id="st-sys" class="st-sys" bind:text="sys_line" bind:display="sys_line | ne('')">接上一節（手法）。論證 12 × 1 × 1.1 × 1.25 ＝ 16.5。</div>
+          <div id="st-cap-mark" class="s-66a9df" bind:display="sys_line | ne('')">
+            <div id="st-cap-wait" bind:display="st_wait">
+              <div id="st-cap-more" class="st-more" bind:display="speech | eq('')">▶</div>
+            </div>
+          </div>
           <div id="st-dlg" class="st-dlg" bind:display="speech | ne('')" bind:class.note="st_style | eq(1)">
             <div id="st-rule" class="st-rule"/>
             <div id="st-who" class="st-who" bind:text="speech_who" bind:display="speech_who | ne('')">Sherefox</div>
@@ -979,6 +984,30 @@
       width: 1000px;
     }
     /* import: D1Debate.dc.html:1/1/1/3 */
+    #st-cap-mark {
+      height: 16px;
+      left: 1094px;
+      position: absolute;
+      top: 506px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/0 */
+    #st-cap-wait {
+      height: 16px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/3/0/0 */
+    #st-cap-more {
+      height: 16px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/1/4 */
     #st-dlg {
       height: 160px;
       left: 140px;
@@ -986,7 +1015,7 @@
       top: 544px;
       width: 1000px;
     }
-    /* import: D1Debate.dc.html:1/1/1/3/0 */
+    /* import: D1Debate.dc.html:1/1/1/4/0 */
     #st-rule {
       height: 1px;
       left: 0px;
@@ -994,7 +1023,7 @@
       top: 3px;
       width: 1000px;
     }
-    /* import: D1Debate.dc.html:1/1/1/3/1 */
+    /* import: D1Debate.dc.html:1/1/1/4/1 */
     #st-who {
       height: 22px;
       left: 32px;
@@ -1002,7 +1031,7 @@
       top: 14px;
       width: 600px;
     }
-    /* import: D1Debate.dc.html:1/1/1/3/2 */
+    /* import: D1Debate.dc.html:1/1/1/4/2 */
     #st-who-rule {
       height: 1px;
       left: 32px;
@@ -1010,7 +1039,7 @@
       top: 38px;
       width: 48px;
     }
-    /* import: D1Debate.dc.html:1/1/1/3/3 */
+    /* import: D1Debate.dc.html:1/1/1/4/3 */
     #st-line {
       height: 102px;
       left: 32px;
@@ -1018,7 +1047,7 @@
       top: 44px;
       width: 936px;
     }
-    /* import: D1Debate.dc.html:1/1/1/3/4 */
+    /* import: D1Debate.dc.html:1/1/1/4/4 */
     #st-more {
       height: 16px;
       left: 940px;
@@ -1026,7 +1055,7 @@
       top: 136px;
       width: 40px;
     }
-    /* import: D1Debate.dc.html:1/1/1/4 */
+    /* import: D1Debate.dc.html:1/1/1/5 */
     #st-me {
       height: 34px;
       left: 12px;
@@ -1034,7 +1063,7 @@
       top: 56px;
       width: 446px;
     }
-    /* import: D1Debate.dc.html:1/1/1/4/0 */
+    /* import: D1Debate.dc.html:1/1/1/5/0 */
     #st-me-l {
       height: 20px;
       left: 10px;
@@ -1042,7 +1071,7 @@
       top: 6px;
       width: 140px;
     }
-    /* import: D1Debate.dc.html:1/1/1/4/1 */
+    /* import: D1Debate.dc.html:1/1/1/5/1 */
     #st-me-track {
       height: 14px;
       left: 154px;
@@ -1050,7 +1079,7 @@
       top: 9px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/1/4/1/0 */
+    /* import: D1Debate.dc.html:1/1/1/5/1/0 */
     #st-me-fill {
       height: 12px;
       left: 0px;
@@ -1058,7 +1087,7 @@
       top: 0px;
       width: 88%;
     }
-    /* import: D1Debate.dc.html:1/1/1/4/2 */
+    /* import: D1Debate.dc.html:1/1/1/5/2 */
     #st-me-n {
       height: 20px;
       left: 346px;
@@ -1066,7 +1095,7 @@
       top: 6px;
       width: 90px;
     }
-    /* import: D1Debate.dc.html:1/1/1/5 */
+    /* import: D1Debate.dc.html:1/1/1/6 */
     #st-float-me {
       height: 36px;
       left: 220px;
@@ -1074,7 +1103,7 @@
       top: 88px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/1/6 */
+    /* import: D1Debate.dc.html:1/1/1/7 */
     #st-flash {
       height: 720px;
       left: 0px;
@@ -2716,7 +2745,7 @@
     }
     .st-sys {
       padding-top: 0px;
-      padding-right: 14px;
+      padding-right: 44px;
       padding-bottom: 0px;
       padding-left: 14px;
     }

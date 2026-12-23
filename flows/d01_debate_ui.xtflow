@@ -15395,7 +15395,7 @@
       "id": "stWait",
       "type": "atrium.expr",
       "params": {
-        "expr": "(d_ph == 2 && d_pb == 3 && d_wt == 1) || (d_sc == 1 && d_sr >= 0 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0)"
+        "expr": "(d_ph == 2 && d_pb == 3 && d_wt == 1) || (d_sc == 1 && d_sOp == 0 && d_sr >= 0 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0)"
       }
     },
     {
@@ -37978,6 +37978,10 @@
     {
       "from": "d_sc.value",
       "to": "stWait.d_sc"
+    },
+    {
+      "from": "d_sOp.value",
+      "to": "stWait.d_sOp"
     },
     {
       "from": "d_sr.value",

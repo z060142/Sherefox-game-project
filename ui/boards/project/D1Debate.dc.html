@@ -212,7 +212,7 @@
   .st-dlg.note .st-rule { display: none }
   .st-dlg.note .st-line { font-style: italic; color: var(--ink-deep); transform: skewX(-6deg) }
   .st-more { font-family: var(--font-body); font-size: 12px; line-height: 16px; color: var(--copper); text-align: right; white-space: nowrap }
-  .st-sys { background-color: #092e28e6; border-left: 4px solid var(--vermilion); padding: 0px 14px 0px 14px;
+  .st-sys { background-color: #092e28e6; border-left: 4px solid var(--vermilion); padding: 0px 44px 0px 14px;
             font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: 700; color: #f3eedf; line-clamp: 2 }
   :lang(en) .st-sys { font-size: 15px; line-height: 20px }
   .st-me { background-color: #f3eedfeb; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
@@ -444,6 +444,13 @@
     </div>
     <div id="st-sys" class="st-sys" data-xt-bind="text=sys_line; display=sys_line | ne('')" data-xt-timeline="line-in: 0 opacity 0, 120ms opacity 0, 360ms ease-out opacity 1"
          style="position: absolute; left: 140px; top: 492px; width: 1000px; height: 44px;">接上一節（手法）。論證 12 × 1 × 1.1 × 1.25 ＝ 16.5。</div>
+    <!-- the advance mark when the playback waits on a step with only a system line (the dialogue box, with its own
+         mark, is hidden): caption shown, waiting, no spoken line -->
+    <div id="st-cap-mark" data-xt-bind="display=sys_line | ne('')" style="position: absolute; left: 1094px; top: 506px; width: 40px; height: 16px; pointer-events: none;">
+      <div id="st-cap-wait" data-xt-bind="display=st_wait" style="position: absolute; left: 0px; top: 0px; width: 40px; height: 16px;">
+        <div id="st-cap-more" class="st-more" data-xt-bind="display=speech | eq('')" style="position: absolute; left: 0px; top: 0px; width: 40px; height: 16px;">▶</div>
+      </div>
+    </div>
     <div id="st-dlg" class="st-dlg" data-xt-bind="display=speech | ne(''); class.note=st_style | eq(1)"
          style="position: absolute; left: 140px; top: 544px; width: 1000px; height: 160px;">
       <div id="st-rule" class="st-rule" style="position: absolute; left: 0px; top: 3px; width: 1000px; height: 1px;"></div>

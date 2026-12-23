@@ -1296,10 +1296,11 @@ def gen_d01ui() -> Graph:
     g.n("txtSpN", g.cmp("txtSpC", "spLine", g.k(""), "ne"))
     g.n("txtSyN", g.cmp("txtSyC", "syKey", g.k(""), "ne"))
     setn(parse, "wt", g.x("hasText", "txtSpN || txtSyN"))
-    # the advance mark (▶) in the stage's dialogue box: only while the playback, or the scene player on a row, waits
-    # for the player
+    # the advance mark (▶): only while the playback, or the scene player on a row, waits for the player; the board shows
+    # it in the dialogue box, or at the end of the caption band when the step has only a system line. An operation
+    # card has its own mark.
     g.x("stWait", "(d_ph == 2 && d_pb == 3 && d_wt == 1) || "
-                  "(d_sc == 1 && d_sr >= 0 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0)")
+                  "(d_sc == 1 && d_sOp == 0 && d_sr >= 0 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0)")
     g.edge("stWait_t", f"{P}.st_wait")
 
     # ---- the ports

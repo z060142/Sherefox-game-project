@@ -471,6 +471,70 @@ def check_steps(tr, rounds: list, marks: dict, lang, seed: int, end: int) -> lis
 
 # ---- the playback waits for the player on text (docs/flows.md §4.12): one advance click, one text step
 
+def board_marks() -> list[tuple[str, list[str]]]:
+    """Every advance mark (an element whose text is ▶) of the imported d1debate UI (ui/project/d1debate/d1debate.xt)
+    with the bind:display expressions of itself and all its ancestors: it is visible when all of them hold."""
+    src = (ROOT / "ui" / "project" / "d1debate" / "d1debate.xt").read_text(encoding="utf-8")
+    body = src[src.index('<div id="d1debate"'):]
+    stack: list[tuple[str, str]] = []
+    out = []
+    for m in re.finditer(r"<(/?)([\w-]+)((?:[^>\"']|\"[^\"]*\"|'[^']*')*?)(/?)>([^<]*)", body):
+        close, tag, attrs, selfc, text = m.groups()
+        if close:
+            if stack:
+                stack.pop()
+            if not stack:
+                break
+            continue
+        nid = re.search(r'\bid="([^"]*)"', attrs)
+        disp = re.search(r'bind:display="([^"]*)"', attrs)
+        node = (nid.group(1) if nid else tag, disp.group(1) if disp else "")
+        if text.strip() == "▶":
+            out.append((node[0], [d for _, d in stack + [node] if d]))
+        if not selfc:
+            stack.append(node)
+    if not out:
+        raise SystemExit("board_marks: no ▶ in d1debate.xt")
+    return out
+
+
+def bind_holds(expr: str, ports: dict) -> bool:
+    """A bind:display expression of the board on the d1debate ports: `port`, `port | eq(v)`, `ne(v)`, `gt(v)`, `lt(v)`."""
+    m = re.fullmatch(r"\s*(\w+)\s*(?:\|\s*(eq|ne|gt|lt)\((.*)\))?\s*", expr)
+    if not m:
+        raise SystemExit(f"bind_holds: cannot evaluate {expr!r}")
+    port, op, arg = m.groups()
+    v = ports.get(f"d1debate.{port}")
+    if op is None:
+        return bool(v)
+    a = arg.strip()
+    want = a[1:-1] if a[:1] in "'\"" else float(a)
+    if isinstance(want, float) and not isinstance(v, (int, float)):
+        v = 0.0 if v is None else v
+    if isinstance(want, str) and v is None:
+        v = ""
+    return {"eq": v == want, "ne": v != want, "gt": v > want, "lt": v < want}[op]
+
+
+MARKS = board_marks()
+
+
+def marks_shown(ports: dict) -> list[str]:
+    """The ids of the advance marks the board shows for these port values."""
+    return [mid for mid, exprs in MARKS if all(bind_holds(e, ports) for e in exprs)]
+
+
+def check_mark(ports: dict, what: str) -> list[str]:
+    """A step waiting for the player shows exactly one ▶: the dialogue box's when it shows a spoken line, else the
+    caption band's (a step with only a system line)."""
+    shown = marks_shown(ports)
+    box = [m for m, exprs in MARKS if any(e.startswith("speech | ne(") for e in exprs)]
+    if len(shown) != 1:
+        return [f"{what}: advance marks shown {shown} (want exactly one)"]
+    if ports.get("d1debate.speech", "") == "" and ports.get("d1debate.sys_line", "") and shown[0] in box:
+        return [f"{what}: a step with only a system line shows the box's mark {shown[0]} (want the caption's)"]
+    return []
+
 def playback_events(tr, lo: int, hi: int) -> list[tuple[int, str]]:
     """(tick, what) of every playback change in ticks lo..hi-1: 'text' (a step with a line), 'step' (a step without
     one), 'num' (a float without a new step: a record with numbers only), 'phase' (the round shown, the debate over)."""
@@ -502,6 +566,10 @@ def check_advance(tr, rounds: list, marks: dict, end: int) -> tuple[list[str], i
     intro = [t for t, w in playback_events(tr, marks["start"], marks["lock1"]) if w == "text"]
     if len(clicks0) != 1 or len([t for t in intro if t < clicks0[0]]) != 1 or [t for t in intro if t >= clicks0[0]]:
         bad.append(f"opening: text steps at {intro}, click {clicks0}")
+    else:   # S07 L004: a system line alone, the caption's mark
+        ts = [x for x in at_tick if x <= clicks0[0] - 1]
+        bad += check_mark(at_tick[max(ts)], "opening")
+        cap[0] += 1
     for n in range(1, len(rounds) + 1):
         lo, hi = marks[f"lock{n}"], marks.get(f"lock{n + 1}", end)
         cl = marks.get(f"adv{n}", [])
@@ -514,8 +582,16 @@ def check_advance(tr, rounds: list, marks: dict, end: int) -> tuple[list[str], i
         for c in cl:
             if port(c - 1, "d1debate.st_wait") is not True:
                 bad.append(f"R{n}: no advance mark at tick {c - 1}, before the click at {c}")
+            ts = [x for x in at_tick if x <= c - 1]
+            p = at_tick[max(ts)]
+            bad += check_mark(p, f"R{n} tick {c - 1}")
+            if not p.get("d1debate.speech") and p.get("d1debate.sys_line"):
+                cap[0] += 1
         if port(marks[f"chosen{n}"], "d1debate.st_wait") is not False:
             bad.append(f"R{n}: the advance mark is on while choosing")
+        ts = [x for x in at_tick if x <= marks[f"chosen{n}"]]
+        if marks_shown(at_tick[max(ts)]):
+            bad.append(f"R{n}: advance marks {marks_shown(at_tick[max(ts)])} shown while choosing")
         for i, (t, w) in enumerate(ev):
             if w != "num":
                 continue
@@ -546,7 +622,7 @@ def check_wait(tr, rounds: list, marks: dict, lang: str, n: int, ticks: int) -> 
     got = ui_steps(tr, lo, t15 + 1)
     p = [pp for t, pp, v, c in tr.ticks if t <= t15][-1]
     now = (p.get("d1debate.speech_who", ""), p.get("d1debate.speech", ""), p.get("d1debate.sys_line", ""))
-    bad = []
+    bad = check_mark(p, f"R{n} 15 s after the lock")
     if len(got) != 1 or not step_ok(lang, first, got[0][1]) or not step_ok(lang, first, now):
         bad.append(f"R{n}: 15 s after the lock: steps shown {[g for _, g in got]}, on screen {now} (want {show(first)})")
     if p.get("d1debate.st_wait") is not True or p.get("d1debate.phase") != 1.0:
@@ -781,6 +857,7 @@ def expected(rounds: list) -> tuple[int, int, str]:
 
 
 NUMS = [0]   # records with numbers only that went on by themselves, over every recording checked (check_advance)
+cap = [0]    # waiting steps with only a system line checked for the caption's mark (check_advance)
 
 
 def check(label: str, rec: str, game: str, ticks: int, marks: dict, want: tuple[int, int, str], lang: str,
@@ -908,6 +985,11 @@ def main() -> int:
         last = bot.steps[-1][3]
         check(f"seeded AI (seed {gd.BOT_SEED})", "d1_bot", ".", ticks["d1_bot"], ticks["d1_bot_marks"],
               (last.grade, last.round - 1, last.outcome), "zh-TW", fails, rounds=gd.bot_rounds(bot))
+        if cap[0] == 0:
+            fails.append("caption mark")
+            print("FAIL caption mark: no waiting step with only a system line was checked")
+        else:
+            print(f"PASS caption mark: {cap[0]} waiting steps with only a system line show the caption's mark")
         if NUMS[0] == 0:
             fails.append("numbers only")
             print("FAIL numbers only: no record with numbers only was played (check_advance (c) not reached)")
