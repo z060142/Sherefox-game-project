@@ -533,14 +533,17 @@ uv run tests/check_d1_stage.py [--shots DIR]
 ```
 
 `check_d1_stage.py` regenerates `tests/d1_stage.atrec` and `tests/d1_stage_ticks.json` (`tests/gen_d1_stage.py`: the
-title's 開發：演出試作 chip, a click per scene row, none on a title card) and replays it with `--ports` in zh-TW and en:
+title's 開發：演出試作 chip, a click per scene row and per operation card, none on a title card) and replays it with `--ports` in zh-TW and en:
 every row of the showcase's playlist (the d1show step's `steps.arg`, the rows `d1Stage.showcase` keeps) reaches
 `ui#d1debate` on its row (line, name plate, slots, who is lit, Cedric's face, spot, colour grade, zoom, and each
 flash / shake / speed one-shot exactly on its row), two title cards on `ui#cutin` with no line while they play, scene
 mode and phase 1 throughout, the title at the end. Then `tests/d1_bot.atrec` (the game's own AI): every playback line
 shows with phase 1, Sherefox left and Cedric right, the speaker's slot lit, a bystander in the centre; the centre is
-empty when the choice comes back. `--shots DIR` writes one wgpu screenshot per showcase beat (`beats` in the ticks
-file). No temp files are left behind.
+empty when the choice comes back. The operation cards (`d1Ops`): the play list is `PLAY_ORDER`; each of the 9 cards is
+shown exactly once, in order, with its texts on the `ops_*` ports, still shown just before its click, gone after it,
+the next scene starting on that click; the `recall` row names claim 11A instead of `{claim}`. `--shots DIR` writes one
+wgpu screenshot per showcase beat (`beats` in the ticks file), `--ops-shots DIR` the cards and the rows around them
+(`ops_beats`; zh-TW and en). No temp files are left behind.
 
 ## Temp-leak check (D01 checks)
 

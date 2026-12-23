@@ -651,6 +651,11 @@ d1debate（v2 demo M3）：加 `ronpa_ready_text`（string，in：`UI_V2_RONPA_R
 | `stage_scene` | bool | in | 戲段播放（試作）：兩邊的可信度也隱藏 |
 | `opp_push_seq` | number | in | 截斷成功：塞德里克推近再回來 |
 | `st_wait` | bool | in | 播放（或戲段播放器的一列）正在等玩家按下一步：對白框的 ▶ 只在這時顯示 |
+| `ops_on` | bool | in | 試作的操作卡（`#ops`）：客廳背景變暗、沒有立繪，一張奶油色面板，右下 ▶（卡片一定在等玩家） |
+| `ops_stage`、`ops_title` | string | in | 卡片上方的小字（階段）與大字（標題） |
+| `ops_t1`～`ops_t4`、`ops_t_note`、`ops_has_t` | string、bool | in | 「桌上」：各段一個籌碼（空字串不顯示）；整個在括號裡的值是淡色文字 `ops_t_note`；`ops_has_t` false 時整段隱藏 |
+| `ops_b1`～`ops_b4`、`ops_b_note`、`ops_has_b` | string、bool | in | 「包裡」，同上 |
+| `ops_host`、`ops_tell`、`ops_op`、`ops_result` | string | in | 「警督的筆記」、「他的預兆」、「玩家的操作」（最醒目：深綠底、朱紅左線、大字）、「結果」；空字串＝該段隱藏。區段標題 `UI_STG_OPS_*` |
 
 UI 側：`#stage` 在 `#sheet` 最底層，`phase` 1 時淡入（200 ms）；HUD 面板（鏈、說法選擇器、預兆、量表、行動與鎖定、確認列、說明、公開紀錄鈕、塞德里克的頭像）加 `hudp`，`#sheet.stage` 時淡出；報頭與對手可信度留著，我方可信度在舞台上另有一條（報頭下方）。人物進場：滑入 24 px＋200 ms 淡入（`port(st_x)`）。對白框是 vn 的樣子（名牌、台詞、▶），系統台詞是框上方的字幕帶。原本的播放帶 `#band` 拿掉；整個畫面的 `#hit` 照舊（播放中點任何地方＝下一筆）。自訂 shader（v3-op 的 spotlight／speedlines）沒有用：dc 轉換器丟掉 `effect: custom()` 與 effect 參數的關鍵影格，所以聚光是 radial-gradient、集中線是 SVG 三角形。
 

@@ -898,6 +898,70 @@ OBS_D01_01_TEXT,"Mrs Hyde says her husband wove her hair brooch from his own hai
 OBS_D01_W1,The brass tube's lid is shut and locked
 OBS_D01_W2,Briggs was searched on arrest and had no papers on him
 OBS_D01_W3,Every light in the house dimmed together and came back together
+OPS_D01_1_OP,"Pick an observation card to answer him → ""The appendix is still missing, and the search found nothing"""
+OPS_D01_1_RESULT,"Right. No credibility lost; a wrong pick counts once, and after three the inspector runs out of patience (the first stage then has only 2 rounds)"
+OPS_D01_1_STAGE,Getting in
+OPS_D01_1_TABLE_1,"Three observation cards: ""The appendix is still missing, and the search found nothing"" ""Mrs Hyde asked her here herself"" ""The police wagon isn't here yet"""
+OPS_D01_1_TELL,"The inspector's reason: ""We've already got our man, what more is there to say!"""
+OPS_D01_1_TITLE,Win over the inspector (1/3)
+OPS_D01_2_OP,"Pick → ""Mrs Hyde asked her here herself"""
+OPS_D01_2_RESULT,Right
+OPS_D01_2_STAGE,Getting in
+OPS_D01_2_TABLE_1,Three observation cards (as above)
+OPS_D01_2_TELL,"The inspector's reason: ""This is a family matter!"""
+OPS_D01_2_TITLE,Win over the inspector (2/3)
+OPS_D01_3_OP,"Pick → ""The police wagon isn't here yet"""
+OPS_D01_3_RESULT,"Right. All three reasons answered: the inspector agrees to hear her out, and he will preside"
+OPS_D01_3_STAGE,Getting in
+OPS_D01_3_TABLE_1,Three observation cards (as above)
+OPS_D01_3_TELL,"The inspector's reason: ""The police wagon won't wait!"""
+OPS_D01_3_TITLE,Win over the inspector (3/3)
+OPS_D01_4_BAG_1,All 8 items she brought are still in her bag
+OPS_D01_4_HOST,(blank)
+OPS_D01_4_RESULT,"His claim: ""The locksmith tampered with it."" Knock it down, or have two links standing after 3 rounds, and she wins this stage"
+OPS_D01_4_STAGE,Stage one: Reopening the case
+OPS_D01_4_TABLE,(set out on the table after the opening)
+OPS_D01_4_TITLE,This stage is about: how the case was opened
+OPS_D01_5_BAG_1,"Mantel clock, black cloth, gas main, Irene's testimony (not on the table in this stage)"
+OPS_D01_5_HOST,(blank)
+OPS_D01_5_OP,"Argue → no evidence → ""The case was locked again"" (sound)"
+OPS_D01_5_RESULT,Link 1 lands. He sidesteps this round and says nothing
+OPS_D01_5_STAGE,Stage one: Reopening the case · Round 1
+OPS_D01_5_TABLE_1,Brass document case (the inspector's exhibit)
+OPS_D01_5_TABLE_2,Ring of skeleton keys
+OPS_D01_5_TABLE_3,Briggs's work order
+OPS_D01_5_TABLE_4,"Handkerchief; plus one claim needing no evidence, ""The case was locked again"""
+OPS_D01_5_TELL,"Vague: assert / sidestep. If he speaks, he will say ""The locksmith was alone with the case that afternoon"""
+OPS_D01_5_TITLE,The table is set
+OPS_D01_6_BAG_1,"Takes ""Irene's testimony"" out of her bag"
+OPS_D01_6_HOST,"The inspector notes: Irene's testimony, ""the chair was empty"" → kept for the question of who had the chance"
+OPS_D01_6_OP,"Argue → from her bag, ""Irene's testimony"" → ""His chair was empty before the lights went out"""
+OPS_D01_6_RESULT,"Inspector: ""Stop! We are discussing how the case was opened. That can wait!"" Her link does not land and the round is spent; his assertion lands as usual. What she gains is a link at the start of the next stage"
+OPS_D01_6_STAGE,Stage one: Reopening the case · Round 2
+OPS_D01_6_TABLE,(as above)
+OPS_D01_6_TELL,"Clear: assert ""The locksmith was alone with the case that afternoon"""
+OPS_D01_6_TITLE,She raised something not on the table
+OPS_D01_7_BAG,(as above)
+OPS_D01_7_HOST,Irene's testimony (pending)
+OPS_D01_7_OP,"Rebut → cut → ""Briggs's work order"" → ""The lock was mended, no back door left"" (sound)"
+OPS_D01_7_RESULT,The cut lands and his claim is knocked down → the stage ends at once
+OPS_D01_7_STAGE,Stage one: Reopening the case · Round 3
+OPS_D01_7_TABLE,(as above)
+OPS_D01_7_TELL,"Clear: push ""The locksmith tampered with it while mending the lock"" = his claim for this stage"
+OPS_D01_7_TITLE,The last round
+OPS_D01_8_HOST,Irene's testimony (pending)
+OPS_D01_8_RESULT,"She wins 1 stage. He backs down on the spot (""only a possibility"") and cannot raise this claim again. The inspector begins to waver"
+OPS_D01_8_STAGE,Stage one: Reopening the case · Result
+OPS_D01_8_TITLE,This stage: Miss Fox is right
+OPS_D01_9_HOST,"(raised, then struck out)"
+OPS_D01_9_OP,Nothing to do
+OPS_D01_9_RESULT,"Inspector: ""Miss Fox said earlier that his chair was empty before the lights went out."" The link lands without spending a round, counts toward ""two links standing"", and Irene's scene plays. Then 3 rounds as usual"
+OPS_D01_9_STAGE,Stage two: Naming the culprit · Opening
+OPS_D01_9_TABLE_1,Mantel clock
+OPS_D01_9_TABLE_2,Black cloth
+OPS_D01_9_TABLE_3,Gas main
+OPS_D01_9_TABLE_4,Irene's testimony (everything relevant to this stage is on the table)
+OPS_D01_9_TITLE,The inspector opens his notebook
 PN_D01_1_NAME,Charms on his watch chain
 PN_D01_1_TEXT,"Three little charms hang from Mr Cedric's watch chain: a tiny horseshoe, a blue glass eye bead and a St Christopher medal. He told Mrs Hyde the household's wake customs are ""all bumpkin superstition""."
 PN_D01_2_NAME,A bedside lamp by day
@@ -1779,6 +1843,7 @@ STG_D01_method_win_6,How touching. Then did the codicil grow legs and walk off b
 STG_D01_method_win_7,Of course not. Whoever took it was in this house last night.
 STG_D01_method_win_8,"Next point! When the lights went out, who had the chance to do it!"
 STG_D01_recall_1,"(Leafs through his notebook) Wait, Miss Fox said earlier... ""{claim}"", correct? Right, now you may speak!"
+STG_D01_recall_1_SHOW,"(Leafs through his notebook) Wait, Miss Fox said earlier... ""Your chair was empty before dark"", correct? Right, now you may speak!"
 STG_D01_recall_2,"Inspector, you really did write it down."
 STG_D01_timeout_lose_1,"Outside, a carriage draws up, then comes a knock at the door."
 STG_D01_timeout_lose_2,"The van is here, time's up! That's enough!"
@@ -2413,6 +2478,12 @@ UI_STATE_KONJU_TIP,"Cornered: the opponent hits harder and can't Reinforce, but 
 UI_STATE_SHISSHU,Breached ({n} rounds left)
 UI_STATE_SHISSHU_TIP,"Position breached: you can't Rebut this round, and Unstoppable resets to zero."
 UI_STG_DEV_CHIP,Dev: staging prototype
+UI_STG_OPS_BAG,In her bag
+UI_STG_OPS_HOST,The inspector's notes
+UI_STG_OPS_OP,The player's move
+UI_STG_OPS_RESULT,Result
+UI_STG_OPS_TABLE,On the table
+UI_STG_OPS_TELL,His tell
 UI_TABLE_COL_ATK,Assert / Onslaught
 UI_TABLE_COL_REINFORCE,Reinforce
 UI_TABLE_COL_TRAP,Set a Trap

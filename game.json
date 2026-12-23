@@ -844,6 +844,7 @@
     "bgmCues": "data/bgmCues.json",
     "d1Stage": "data/d1Stage.json",
     "d1StageLine": "data/d1StageLine.json",
+    "d1Ops": "data/d1Ops.json",
     "debCase": "data/debate/debCase.json",
     "debCard": "data/debate/debCard.json",
     "debNode": "data/debate/debNode.json",
@@ -1744,7 +1745,7 @@
     "u1Pl": {
       "kind": "list",
       "type": "string",
-      "capacity": 16
+      "capacity": 48
     }
   },
   "audio": {

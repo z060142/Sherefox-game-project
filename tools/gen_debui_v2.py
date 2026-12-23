@@ -50,6 +50,7 @@ STAGE_TITLE = "CHAP_STG_TITLE"   # the stage showcase's name on the masthead
 BYSTANDERS = {"SPK_ARTHUR": "arthur", "SPK_INSPECTOR_BASKERVILLE": "baskerville", "SPK_IRENE": "irene",
               "SPK_MARTHA": "martha", "SPK_MRS_HYDE": "mrs_hyde", "SPK_BRIGGS": "briggs"}
 CARD_SECS = 1.8
+PLAYLIST_MAX = 48   # the scene player's playlist (scenes and operation cards); a longer one would be cut off silently
 SC_START = 0.05  # the scene player: start -> its first row (the playlist list reads back first)  # the stage: an act title card (ui#cutin card timeline: in, hold, out) before the row goes on
 KITCHEN = ("E07", ("06B",))   # ch §12.0 BEAT_D01_REFUTED_1/2: only 06B refuted with the handkerchief
 SH, CE, AR = "SPK_SHEREFOX", "SPK_D01_CEDRIC", "SPK_ARTHUR"
@@ -245,7 +246,7 @@ SIGNALS = {
 COLLECTIONS = {
     "u1": {"kind": "map", "type": "number", "capacity": 112},
     "u1S": {"kind": "map", "type": "string", "capacity": 32},
-    "u1Pl": {"kind": "list", "type": "string", "capacity": 16},         # the stage: the scene playlist
+    "u1Pl": {"kind": "list", "type": "string", "capacity": PLAYLIST_MAX},   # the stage: the scene playlist
     "u1F": {"kind": "list", "type": "string", "capacity": 16},          # the record being played, split at |
     "u1N": {"kind": "list", "type": "number", "capacity": 16},
     "u1G": {"kind": "list", "type": "string", "capacity": 16},          # the next record (lookahead), split at |
@@ -310,6 +311,10 @@ def issues_text(g: Graph, T, pfx: str, coll: str, table: str, kmax: int = 12) ->
 
 
 def gen_d01ui() -> Graph:
+    steps = json.loads((ROOT / "data" / "steps.json").read_text(encoding="utf-8"))
+    for st in steps:
+        if st["kind"] == "d1show" and len(st["arg"].split(",")) > PLAYLIST_MAX:
+            raise SystemExit(f"steps.json {st['id']}: the showcase's playlist has more than {PLAYLIST_MAX} entries")
     g = Graph()
     T = truth(g)
     langEn = g.put("langEn", g.cmp("langEnC", "world.language", g.k("en")))
@@ -320,7 +325,7 @@ def gen_d01ui() -> Graph:
     for k in ("ph", "act", "armed", "stAt", "rsAt", "lockAt", "r2", "ref", "pb", "pbAt", "ev", "hpM", "hpO", "pat",
               "endAt", "soph", "intBlk", "rmN", "patD", "tail", "sub", "intro", "crk", "p1f", "p1u", "clsh", "clsP",
               "cutOk", "m8", "m9", "m10", "hush", "hkA", "hkP", "shk", "shkP", "psn", "gsv", "nb", "nbP", "co", "coK",
-              "sc", "sr", "sci", "sFrom", "sNx", "sShow", "sAt", "sGo", "wt"):
+              "sc", "sr", "sci", "sFrom", "sNx", "sShow", "sAt", "sGo", "wt", "sOp", "sOr"):
         g.mget("d_" + k, "u1", g.k(k))
     for k in ("ev", "claim", "target", "hintK", "hintW", "hint2K", "hint2W", "cen"):
         g.mget("s_" + k, "u1S", g.k(k))
@@ -432,18 +437,30 @@ def gen_d01ui() -> Graph:
     setn(scRowP, "sFrom", g.x("scFromN", "scRowF + 1"))
     setn(scRowP, "sNx", g.k(0))
     setn(scRowP, "sShow", g.k(1))
-    scNext = g.when("scNextG", scStep, T("scNextOk", "scRowF < 0 && d_sci + 1 < plN"))
+    # the showcase's operation cards (d1Ops, docs/data-schema.md §3.2): a playlist entry ops_<step> has no scene rows;
+    # it shows its card (u1 sOp 1, sOr its d1Ops row) until an advance input, then the playlist goes on (sOp back to 0)
+    g.tfind("opsRowF", "d1Ops", "id", "plCur")
+    g.x("opsDue", "opsRowF >= 0 && d_sOp == 0")
+    opsP = g.when("scOpsG", scStep, T("scOpsOk", "scRowF < 0 && opsDue"))
+    setn(opsP, "sOp", g.k(1))
+    setn(opsP, "sOr", "opsRowF")
+    setn(opsP, "sNx", g.k(0))
+    scNext = g.when("scNextG", scStep, T("scNextOk", "scRowF < 0 && !opsDue && d_sci + 1 < plN"))
     setn(scNext, "sci", g.x("sciN", "d_sci + 1"))
     setn(scNext, "sFrom", g.k(0))
-    scDone = g.when("scDoneG", scStep, T("scDoneOk", "scRowF < 0 && d_sci + 1 >= plN"))
+    setn(scNext, "sOp", g.k(0))
+    scDone = g.when("scDoneG", scStep, T("scDoneOk", "scRowF < 0 && !opsDue && d_sci + 1 >= plN"))
     setn(scDone, "sc", g.k(0))
     setn(scDone, "sNx", g.k(0))
+    setn(scDone, "sOp", g.k(0))
     g.edge(scDone, "world.d1SceneDone")
     g.edge(g.when("scShowEndG", scDone, "isShowK"), "world.d1ShowEnd")    # main: back to the title
     sr = g.p("d_sr")
     sw = {}
-    for col in ("who", "text", "slot_l", "slot_c", "slot_r", "cardNo", "cardTitle"):
+    for col in ("who", "text", "textShow", "slot_l", "slot_c", "slot_r", "cardNo", "cardTitle"):
         sw[col] = g.tget("sw_" + col, "d1Stage", col, sr)
+    # the showcase's own text of a row (d1Stage.textShow: {claim} filled for it); other callers play the plain text
+    sw["text"] = g.sel("sw_textSel", "isShowK", sw.pop("textShow"), sw["text"])
     for col in ("face", "focus", "style", "spot", "grade", "zoom", "flash", "shake", "speed", "card"):
         sw[col] = g.tget("sw_" + col, "d1Stage", col, sr, "number")
     scShow = stage("scShowG", "d_sShow == 1", "sShow")
@@ -456,6 +473,21 @@ def gen_d01ui() -> Graph:
     setn(g.when("scCardOnG", scCardOut, T("scCardOnOk", "!swHasText")), "sNx", g.k(1))
     setn(g.when("scSkipG", f"{P}.skip", T("scSkipOk", "d_sc == 1 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0")),
          "sNx", g.k(1))
+    # the operation card on ui#d1debate (ui-contracts d1debate stage): its texts by d1Ops row; the table / bag chips
+    g.x("opsOn", "d_sc == 1 && d_sOp == 1")
+    g.edge("opsOn_t", f"{P}.ops_on")
+    opsR = g.x("opsRow", "d_sOp == 1 ? d_sOr : -1")      # no card: every text empty
+    opk = {}
+    for col in ("stage", "title", "t1", "t2", "t3", "t4", "tNote", "b1", "b2", "b3", "b4", "bNote", "host", "tell", "op",
+                "result"):
+        opk[col] = g.tget(f"ops_{col}K", "d1Ops", col, opsR)
+        port = {"tNote": "t_note", "bNote": "b_note"}.get(col, col)
+        g.edge(g.text(f"ops_{col}T", opk[col]), f"{P}.ops_{port}")
+    for f in ("t", "b"):
+        g.n(f"ops{f}1N", g.cmp(f"ops{f}1C", opk[f"{f}1"], g.k(""), "ne"))
+        g.n(f"ops{f}nN", g.cmp(f"ops{f}nC", opk[f"{f}Note"], g.k(""), "ne"))
+        g.x(f"opsHas{f}", f"ops{f}1N || ops{f}nN")
+        g.edge(f"opsHas{f}_t", f"{P}.ops_has_{f}")
 
     # ---- a round is shown: latch the engine, reset the choice, rebuild the lists on the next beat
     rs = g.merge("rs", rsT)

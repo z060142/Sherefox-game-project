@@ -45,7 +45,7 @@
 }
 
 /* import */
-/* shared by 21 nodes */
+/* shared by 22 nodes */
 .s-66a9df {
   pointer-events: none;
 }
@@ -163,6 +163,12 @@
   letter-spacing: 5px;
   line-height: 30px;
   text-align: center;
+}
+
+/* import */
+/* shared by 2 nodes */
+.s-765f94 {
+  object-fit: cover;
 }
 
 /* import */

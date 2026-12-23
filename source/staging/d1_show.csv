@@ -9,6 +9,10 @@ entry_answer_3,
 entry_win,
 method_open,
 method_land_W1A,
-method_land_05A,
+method_noted_E11,
+deflect_method,
 method_cut_06A,
 method_win,2
+END,
+recall,
+act1_land_11,1

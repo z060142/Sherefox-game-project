@@ -355,6 +355,10 @@ def fresh_ports(lang: str) -> dict:
         "st_grade": 0.0, "st_zoom": 0.0, "stage_scene": False,
         # nothing waits for the player yet (S07 L004 is shown a few ticks later): no advance mark
         "st_wait": False,
+        # the showcase's operation card (not in a debate): off, every text empty
+        "ops_on": False, "ops_has_t": False, "ops_has_b": False,
+        **{f"ops_{k}": "" for k in ("stage", "title", "t1", "t2", "t3", "t4", "t_note", "b1", "b2", "b3", "b4", "b_note",
+                                    "host", "tell", "op", "result")},
     }
     want.update({k: [] for k in FIRST_TICK_LISTS})
     return want

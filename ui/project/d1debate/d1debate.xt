@@ -92,6 +92,25 @@
     stage_scene: bool in = false
     opp_push_seq: number in = 0
     st_wait: bool in = false
+    ops_on: bool in = false
+    ops_stage: string in = ""
+    ops_title: string in = ""
+    ops_t1: string in = ""
+    ops_t2: string in = ""
+    ops_t3: string in = ""
+    ops_t4: string in = ""
+    ops_t_note: string in = ""
+    ops_has_t: bool in = false
+    ops_b1: string in = ""
+    ops_b2: string in = ""
+    ops_b3: string in = ""
+    ops_b4: string in = ""
+    ops_b_note: string in = ""
+    ops_has_b: bool in = false
+    ops_host: string in = ""
+    ops_tell: string in = ""
+    ops_op: string in = ""
+    ops_result: string in = ""
     hover: string out = ""
     pick_act: number out = 0
     pick_ev: string out = ""
@@ -118,7 +137,7 @@
         </div>
         <div id="stage" class="s-66a9df" bind:class.on="phase | eq(1)">
           <div id="st-scene">
-            <img id="st-bg" src="../shared/img/bg-d01-parlour.jpg"/>
+            <img id="st-bg" class="s-765f94" src="../shared/img/bg-d01-parlour.jpg"/>
             <div id="st-slot-c" class="sfig" bind:class.dim="st_focus | ne(2)" bind:class.narr="st_focus | eq(0)">
               <div id="st-out-c" class="s-efadb3">
                 <img id="sto-c-sherefox" class="st-art" src="../shared/img/ch-c-sherefox.png" bind:display="st_c_out | eq('sherefox')"/>
@@ -274,6 +293,54 @@
           </div>
           <div id="st-float-me" class="float scnh s-66a9df" bind:text="float_me"/>
           <div id="st-flash"/>
+        </div>
+        <div id="ops" class="s-66a9df" bind:display="ops_on">
+          <img id="ops-bg" class="s-765f94" src="../shared/img/bg-d01-parlour.jpg"/>
+          <div id="ops-dim"/>
+          <div id="ops-card" class="ops-card">
+            <div id="ops-body">
+              <div id="ops-stage" class="ops-stage" bind:text="ops_stage">第一段 翻案・第 2 回合</div>
+              <div id="ops-title" class="ops-title" bind:text="ops_title">提了桌上沒有的東西</div>
+              <div id="ops-rule" class="ops-rule"/>
+              <div id="ops-s-table" class="ops-sec" bind:display="ops_has_t">
+                <div id="ops-l-table" class="ops-lab">@UI_STG_OPS_TABLE</div>
+                <div id="ops-chips-t" class="ops-chips">
+                  <div id="ops-t1" class="ops-chip" bind:text="ops_t1" bind:display="ops_t1 | ne('')">黃銅文件筒（警督擺的物證）</div>
+                  <div id="ops-t2" class="ops-chip" bind:text="ops_t2" bind:display="ops_t2 | ne('')">萬用鑰匙圈</div>
+                  <div id="ops-t3" class="ops-chip" bind:text="ops_t3" bind:display="ops_t3 | ne('')">布里格斯的工作單</div>
+                  <div id="ops-t4" class="ops-chip" bind:text="ops_t4" bind:display="ops_t4 | ne('')">手帕</div>
+                  <div id="ops-tn" class="ops-muted" bind:text="ops_t_note" bind:display="ops_t_note | ne('')">（同上）</div>
+                </div>
+              </div>
+              <div id="ops-s-bag" class="ops-sec" bind:display="ops_has_b">
+                <div id="ops-l-bag" class="ops-lab">@UI_STG_OPS_BAG</div>
+                <div id="ops-chips-b" class="ops-chips">
+                  <div id="ops-b1" class="ops-chip" bind:text="ops_b1" bind:display="ops_b1 | ne('')">從包裡拿出「艾琳的證詞」</div>
+                  <div id="ops-b2" class="ops-chip" bind:text="ops_b2" bind:display="ops_b2 | ne('')"/>
+                  <div id="ops-b3" class="ops-chip" bind:text="ops_b3" bind:display="ops_b3 | ne('')"/>
+                  <div id="ops-b4" class="ops-chip" bind:text="ops_b4" bind:display="ops_b4 | ne('')"/>
+                  <div id="ops-bn" class="ops-muted" bind:text="ops_b_note" bind:display="ops_b_note | ne('')"/>
+                </div>
+              </div>
+              <div id="ops-s-host" class="ops-sec" bind:display="ops_host | ne('')">
+                <div id="ops-l-host" class="ops-lab">@UI_STG_OPS_HOST</div>
+                <div id="ops-host" class="ops-val" bind:text="ops_host">警督記下：艾琳的證詞「椅子是空的」→ 留到「誰有機會下手」那一件</div>
+              </div>
+              <div id="ops-s-tell" class="ops-sec" bind:display="ops_tell | ne('')">
+                <div id="ops-l-tell" class="ops-lab">@UI_STG_OPS_TELL</div>
+                <div id="ops-tell" class="ops-val" bind:text="ops_tell">明示：立論「鎖匠下午單獨碰過筒子」</div>
+              </div>
+              <div id="ops-s-op" class="ops-sec ops-op" bind:display="ops_op | ne('')">
+                <div id="ops-l-op" class="ops-lab">@UI_STG_OPS_OP</div>
+                <div id="ops-op" class="ops-val" bind:text="ops_op">議論 → 包裡的「艾琳的證詞」→ 「燈滅前他的椅子就空了」</div>
+              </div>
+              <div id="ops-s-result" class="ops-sec" bind:display="ops_result | ne('')">
+                <div id="ops-l-result" class="ops-lab">@UI_STG_OPS_RESULT</div>
+                <div id="ops-result" class="ops-val" bind:text="ops_result">警督：「停！現在談的是筒子怎麼打開的，那個等一下再說！」這一節沒有接上，這回合空過；他的立論照常接上。換來的是下一段開場的一節</div>
+              </div>
+            </div>
+            <div id="ops-more" class="ops-more">▶</div>
+          </div>
         </div>
         <div id="opp-plate" class="hudp name-plate">
           <div id="opp-name" class="opp-name" bind:text="opp_name">塞德里克</div>
@@ -1016,6 +1083,62 @@
       width: 1280px;
     }
     /* import: D1Debate.dc.html:1/1/2 */
+    #ops {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/0 */
+    #ops-bg {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/1 */
+    #ops-dim {
+      height: 720px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 1280px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/2 */
+    #ops-card {
+      height: 650px;
+      left: 100px;
+      position: absolute;
+      top: 58px;
+      width: 1080px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/2/0 */
+    #ops-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 600px;
+      left: 36px;
+      position: absolute;
+      top: 18px;
+      width: 1008px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/2/0/2 */
+    #ops-rule {
+      height: 1px;
+      width: 1008px;
+    }
+    /* import: D1Debate.dc.html:1/1/2/2/1 */
+    #ops-more {
+      height: 18px;
+      left: 1020px;
+      position: absolute;
+      top: 624px;
+      width: 40px;
+    }
+    /* import: D1Debate.dc.html:1/1/3 */
     #opp-plate {
       height: 34px;
       left: 1000px;
@@ -1023,7 +1146,7 @@
       top: 512px;
       width: 250px;
     }
-    /* import: D1Debate.dc.html:1/1/2/0 */
+    /* import: D1Debate.dc.html:1/1/3/0 */
     #opp-name {
       height: 34px;
       left: 0px;
@@ -1031,7 +1154,7 @@
       top: 0px;
       width: 250px;
     }
-    /* import: D1Debate.dc.html:1/1/3 */
+    /* import: D1Debate.dc.html:1/1/4 */
     #mast-bg {
       height: 44px;
       left: 12px;
@@ -1039,7 +1162,7 @@
       top: 6px;
       width: 600px;
     }
-    /* import: D1Debate.dc.html:1/1/4 */
+    /* import: D1Debate.dc.html:1/1/5 */
     #mast {
       align-items: center;
       display: flex;
@@ -1051,23 +1174,23 @@
       top: 13px;
       width: 584px;
     }
-    /* import: D1Debate.dc.html:1/1/4/0 */
+    /* import: D1Debate.dc.html:1/1/5/0 */
     #mast-name {
       flex-shrink: 0;
       height: 30px;
     }
-    /* import: D1Debate.dc.html:1/1/4/1 */
+    /* import: D1Debate.dc.html:1/1/5/1 */
     #mast-extra {
       flex-shrink: 0;
       height: 26px;
       width: 64px;
     }
-    /* import: D1Debate.dc.html:1/1/4/2 */
+    /* import: D1Debate.dc.html:1/1/5/2 */
     #round {
       flex-shrink: 0;
       height: 30px;
     }
-    /* import: D1Debate.dc.html:1/1/5 */
+    /* import: D1Debate.dc.html:1/1/6 */
     #btn-record {
       height: 34px;
       left: 624px;
@@ -1075,7 +1198,7 @@
       top: 10px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/5/0 */
+    /* import: D1Debate.dc.html:1/1/6/0 */
     #btn-record-t {
       height: 30px;
       left: 4px;
@@ -1083,7 +1206,7 @@
       top: 2px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/6 */
+    /* import: D1Debate.dc.html:1/1/7 */
     #opp-cred {
       height: 50px;
       left: 824px;
@@ -1091,7 +1214,7 @@
       top: 6px;
       width: 444px;
     }
-    /* import: D1Debate.dc.html:1/1/6/0 */
+    /* import: D1Debate.dc.html:1/1/7/0 */
     #opp-cred-l {
       height: 20px;
       left: 10px;
@@ -1099,7 +1222,7 @@
       top: 3px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/6/1 */
+    /* import: D1Debate.dc.html:1/1/7/1 */
     #opp-cred-n {
       height: 20px;
       left: 310px;
@@ -1107,7 +1230,7 @@
       top: 3px;
       width: 124px;
     }
-    /* import: D1Debate.dc.html:1/1/6/2 */
+    /* import: D1Debate.dc.html:1/1/7/2 */
     #opp-track {
       height: 14px;
       left: 10px;
@@ -1115,7 +1238,7 @@
       top: 27px;
       width: 424px;
     }
-    /* import: D1Debate.dc.html:1/1/6/2/0 */
+    /* import: D1Debate.dc.html:1/1/7/2/0 */
     #opp-fill {
       height: 12px;
       left: 0px;
@@ -1123,7 +1246,7 @@
       top: 0px;
       width: 78%;
     }
-    /* import: D1Debate.dc.html:1/1/7 */
+    /* import: D1Debate.dc.html:1/1/8 */
     #scn-fo {
       height: 36px;
       left: 1080px;
@@ -1131,7 +1254,7 @@
       top: 56px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/7/0 */
+    /* import: D1Debate.dc.html:1/1/8/0 */
     #float-opp {
       height: 36px;
       left: 0px;
@@ -1139,7 +1262,7 @@
       top: 0px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/8 */
+    /* import: D1Debate.dc.html:1/1/9 */
     #guard-down {
       height: 26px;
       left: 836px;
@@ -1147,7 +1270,7 @@
       top: 64px;
       width: 126px;
     }
-    /* import: D1Debate.dc.html:1/1/8/0 */
+    /* import: D1Debate.dc.html:1/1/9/0 */
     #guard-down-t {
       height: 24px;
       left: 4px;
@@ -1155,7 +1278,7 @@
       top: 1px;
       width: 118px;
     }
-    /* import: D1Debate.dc.html:1/1/9 */
+    /* import: D1Debate.dc.html:1/1/10 */
     #psych {
       height: 172px;
       left: 824px;
@@ -1163,7 +1286,7 @@
       top: 96px;
       width: 150px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0 */
+    /* import: D1Debate.dc.html:1/1/10/0 */
     #g-p {
       height: 50px;
       left: 8px;
@@ -1171,7 +1294,7 @@
       top: 6px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/0 */
+    /* import: D1Debate.dc.html:1/1/10/0/0 */
     #g-p-n {
       height: 20px;
       left: 0px;
@@ -1179,7 +1302,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/1 */
+    /* import: D1Debate.dc.html:1/1/10/0/1 */
     #g-p-b0 {
       height: 20px;
       left: 66px;
@@ -1187,7 +1310,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/2 */
+    /* import: D1Debate.dc.html:1/1/10/0/2 */
     #g-p-b1 {
       height: 20px;
       left: 66px;
@@ -1195,7 +1318,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/3 */
+    /* import: D1Debate.dc.html:1/1/10/0/3 */
     #g-p-b2 {
       height: 20px;
       left: 66px;
@@ -1203,7 +1326,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/4 */
+    /* import: D1Debate.dc.html:1/1/10/0/4 */
     #g-p-s1 {
       height: 14px;
       left: 0px;
@@ -1211,7 +1334,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/5 */
+    /* import: D1Debate.dc.html:1/1/10/0/5 */
     #g-p-s2 {
       height: 14px;
       left: 46px;
@@ -1219,7 +1342,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/0/6 */
+    /* import: D1Debate.dc.html:1/1/10/0/6 */
     #g-p-s3 {
       height: 14px;
       left: 92px;
@@ -1227,7 +1350,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1 */
+    /* import: D1Debate.dc.html:1/1/10/1 */
     #g-g {
       height: 50px;
       left: 8px;
@@ -1235,7 +1358,7 @@
       top: 60px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/0 */
+    /* import: D1Debate.dc.html:1/1/10/1/0 */
     #g-g-n {
       height: 20px;
       left: 0px;
@@ -1243,7 +1366,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/1 */
+    /* import: D1Debate.dc.html:1/1/10/1/1 */
     #g-g-b0 {
       height: 20px;
       left: 66px;
@@ -1251,7 +1374,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/2 */
+    /* import: D1Debate.dc.html:1/1/10/1/2 */
     #g-g-b1 {
       height: 20px;
       left: 66px;
@@ -1259,7 +1382,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/3 */
+    /* import: D1Debate.dc.html:1/1/10/1/3 */
     #g-g-b2 {
       height: 20px;
       left: 66px;
@@ -1267,7 +1390,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/4 */
+    /* import: D1Debate.dc.html:1/1/10/1/4 */
     #g-g-s1 {
       height: 14px;
       left: 0px;
@@ -1275,7 +1398,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/5 */
+    /* import: D1Debate.dc.html:1/1/10/1/5 */
     #g-g-s2 {
       height: 14px;
       left: 46px;
@@ -1283,7 +1406,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/1/6 */
+    /* import: D1Debate.dc.html:1/1/10/1/6 */
     #g-g-s3 {
       height: 14px;
       left: 92px;
@@ -1291,7 +1414,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2 */
+    /* import: D1Debate.dc.html:1/1/10/2 */
     #g-a {
       height: 50px;
       left: 8px;
@@ -1299,7 +1422,7 @@
       top: 114px;
       width: 134px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/0 */
+    /* import: D1Debate.dc.html:1/1/10/2/0 */
     #g-a-n {
       height: 20px;
       left: 0px;
@@ -1307,7 +1430,7 @@
       top: 0px;
       width: 70px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/1 */
+    /* import: D1Debate.dc.html:1/1/10/2/1 */
     #g-a-b0 {
       height: 20px;
       left: 66px;
@@ -1315,7 +1438,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/2 */
+    /* import: D1Debate.dc.html:1/1/10/2/2 */
     #g-a-b1 {
       height: 20px;
       left: 66px;
@@ -1323,7 +1446,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/3 */
+    /* import: D1Debate.dc.html:1/1/10/2/3 */
     #g-a-b2 {
       height: 20px;
       left: 66px;
@@ -1331,7 +1454,7 @@
       top: 0px;
       width: 68px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/4 */
+    /* import: D1Debate.dc.html:1/1/10/2/4 */
     #g-a-s1 {
       height: 14px;
       left: 0px;
@@ -1339,7 +1462,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/5 */
+    /* import: D1Debate.dc.html:1/1/10/2/5 */
     #g-a-s2 {
       height: 14px;
       left: 46px;
@@ -1347,7 +1470,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/9/2/6 */
+    /* import: D1Debate.dc.html:1/1/10/2/6 */
     #g-a-s3 {
       height: 14px;
       left: 92px;
@@ -1355,7 +1478,7 @@
       top: 24px;
       width: 42px;
     }
-    /* import: D1Debate.dc.html:1/1/10 */
+    /* import: D1Debate.dc.html:1/1/11 */
     #ochain-box {
       height: 100px;
       left: 12px;
@@ -1363,7 +1486,7 @@
       top: 56px;
       width: 800px;
     }
-    /* import: D1Debate.dc.html:1/1/10/0 */
+    /* import: D1Debate.dc.html:1/1/11/0 */
     #ochain-title {
       height: 18px;
       left: 10px;
@@ -1371,7 +1494,7 @@
       top: 3px;
       width: 380px;
     }
-    /* import: D1Debate.dc.html:1/1/10/1 */
+    /* import: D1Debate.dc.html:1/1/11/1 */
     #ochain-hint {
       height: 18px;
       left: 400px;
@@ -1379,7 +1502,7 @@
       top: 3px;
       width: 390px;
     }
-    /* import: D1Debate.dc.html:1/1/10/2 */
+    /* import: D1Debate.dc.html:1/1/11/2 */
     #ochain-empty {
       height: 20px;
       left: 12px;
@@ -1387,7 +1510,7 @@
       top: 44px;
       width: 400px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3 */
+    /* import: D1Debate.dc.html:1/1/11/3 */
     #ochain {
       display: flex;
       flex-direction: row;
@@ -1398,14 +1521,14 @@
       top: 24px;
       width: 788px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0 */
     #oc {
       flex-shrink: 0;
       height: 68px;
       position: relative;
       width: 106px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/0 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/0 */
     #oc-iss {
       height: 16px;
       left: 4px;
@@ -1413,7 +1536,7 @@
       top: 4px;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/10/3/0/1 */
+    /* import: D1Debate.dc.html:1/1/11/3/0/1 */
     #oc-t {
       height: 45px;
       left: 6px;
@@ -1421,7 +1544,7 @@
       top: 21px;
       width: 96px;
     }
-    /* import: D1Debate.dc.html:1/1/11 */
+    /* import: D1Debate.dc.html:1/1/12 */
     #picker {
       height: 244px;
       left: 12px;
@@ -1429,7 +1552,7 @@
       top: 164px;
       width: 536px;
     }
-    /* import: D1Debate.dc.html:1/1/11/0 */
+    /* import: D1Debate.dc.html:1/1/12/0 */
     #pk-ev-k {
       height: 18px;
       left: 10px;
@@ -1437,7 +1560,7 @@
       top: 3px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1 */
+    /* import: D1Debate.dc.html:1/1/12/1 */
     #pk-ev-scroll {
       height: 212px;
       left: 8px;
@@ -1446,21 +1569,21 @@
       top: 24px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1/0 */
+    /* import: D1Debate.dc.html:1/1/12/1/0 */
     #evs {
       display: flex;
       flex-direction: column;
       gap: 2px;
       width: 184px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1/0/0 */
+    /* import: D1Debate.dc.html:1/1/12/1/0/0 */
     #evc {
       flex-shrink: 0;
       height: 20px;
       position: relative;
       width: 184px;
     }
-    /* import: D1Debate.dc.html:1/1/11/1/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/12/1/0/0/0 */
     #evc-t {
       height: 20px;
       left: 6px;
@@ -1468,7 +1591,7 @@
       top: 0px;
       width: 174px;
     }
-    /* import: D1Debate.dc.html:1/1/11/2 */
+    /* import: D1Debate.dc.html:1/1/12/2 */
     #pk-cl-k {
       height: 18px;
       left: 208px;
@@ -1476,7 +1599,7 @@
       top: 3px;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3 */
+    /* import: D1Debate.dc.html:1/1/12/3 */
     #pk-cl-scroll {
       height: 212px;
       left: 206px;
@@ -1485,27 +1608,27 @@
       top: 24px;
       width: 324px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0 */
+    /* import: D1Debate.dc.html:1/1/12/3/0 */
     #cls {
       display: flex;
       flex-direction: column;
       gap: 4px;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0/0 */
+    /* import: D1Debate.dc.html:1/1/12/3/0/0 */
     #clm {
       flex-shrink: 0;
       height: 48px;
       position: relative;
       width: 318px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/12/3/0/0/0 */
     #clm-kind {
       left: 6px;
       position: absolute;
       width: 72px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0/0/1 */
+    /* import: D1Debate.dc.html:1/1/12/3/0/0/1 */
     #clm-t {
       height: 28px;
       left: 84px;
@@ -1513,7 +1636,7 @@
       top: 2px;
       width: 226px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0/0/2 */
+    /* import: D1Debate.dc.html:1/1/12/3/0/0/2 */
     #clm-tags {
       display: flex;
       flex-direction: row;
@@ -1522,12 +1645,12 @@
       position: absolute;
       width: 304px;
     }
-    /* import: D1Debate.dc.html:1/1/11/3/0/0/2/0 */
+    /* import: D1Debate.dc.html:1/1/12/3/0/0/2/0 */
     #clm-iss {
       flex-shrink: 0;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/12 */
+    /* import: D1Debate.dc.html:1/1/13 */
     #hint-wrap {
       height: 272px;
       left: 828px;
@@ -1535,7 +1658,7 @@
       top: 276px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/12/0 */
+    /* import: D1Debate.dc.html:1/1/13/0 */
     #hint-box {
       height: 132px;
       left: 0px;
@@ -1543,7 +1666,7 @@
       top: 0px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/12/0/0 */
+    /* import: D1Debate.dc.html:1/1/13/0/0 */
     #hint-who {
       height: 18px;
       left: 8px;
@@ -1551,7 +1674,7 @@
       top: 4px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/12/0/1 */
+    /* import: D1Debate.dc.html:1/1/13/0/1 */
     #hint-text {
       height: 102px;
       left: 8px;
@@ -1559,7 +1682,7 @@
       top: 24px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/12/1 */
+    /* import: D1Debate.dc.html:1/1/13/1 */
     #hint2-box {
       height: 132px;
       left: 0px;
@@ -1567,7 +1690,7 @@
       top: 140px;
       width: 168px;
     }
-    /* import: D1Debate.dc.html:1/1/12/1/0 */
+    /* import: D1Debate.dc.html:1/1/13/1/0 */
     #hint2-who {
       height: 18px;
       left: 8px;
@@ -1575,7 +1698,7 @@
       top: 4px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/12/1/1 */
+    /* import: D1Debate.dc.html:1/1/13/1/1 */
     #hint2-text {
       height: 102px;
       left: 8px;
@@ -1583,7 +1706,7 @@
       top: 24px;
       width: 152px;
     }
-    /* import: D1Debate.dc.html:1/1/13 */
+    /* import: D1Debate.dc.html:1/1/14 */
     #tell {
       height: 244px;
       left: 556px;
@@ -1591,7 +1714,7 @@
       top: 164px;
       width: 260px;
     }
-    /* import: D1Debate.dc.html:1/1/13/0 */
+    /* import: D1Debate.dc.html:1/1/14/0 */
     #tell-head {
       height: 18px;
       left: 10px;
@@ -1599,7 +1722,7 @@
       top: 3px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/1 */
+    /* import: D1Debate.dc.html:1/1/14/1 */
     #tell-last {
       height: 22px;
       left: 10px;
@@ -1607,7 +1730,7 @@
       top: 2px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/13/1/0 */
+    /* import: D1Debate.dc.html:1/1/14/1/0 */
     #tell-last-t {
       height: 24px;
       left: 2px;
@@ -1615,7 +1738,7 @@
       top: -1px;
       width: 176px;
     }
-    /* import: D1Debate.dc.html:1/1/13/2 */
+    /* import: D1Debate.dc.html:1/1/14/2 */
     #tell-bubble {
       height: 84px;
       left: 10px;
@@ -1623,7 +1746,7 @@
       top: 28px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/2/0 */
+    /* import: D1Debate.dc.html:1/1/14/2/0 */
     #tell-hes {
       height: 16px;
       left: 8px;
@@ -1631,7 +1754,7 @@
       top: 4px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/13/2/1 */
+    /* import: D1Debate.dc.html:1/1/14/2/1 */
     #tell-card {
       height: 62px;
       left: 8px;
@@ -1639,7 +1762,7 @@
       top: 20px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/13/3 */
+    /* import: D1Debate.dc.html:1/1/14/3 */
     #clar-c {
       height: 20px;
       left: 10px;
@@ -1647,7 +1770,7 @@
       top: 116px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/4 */
+    /* import: D1Debate.dc.html:1/1/14/4 */
     #clar-v {
       height: 20px;
       left: 10px;
@@ -1655,7 +1778,7 @@
       top: 116px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5 */
+    /* import: D1Debate.dc.html:1/1/14/5 */
     #tell-cands {
       display: flex;
       flex-direction: row;
@@ -1666,14 +1789,14 @@
       top: 138px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0 */
+    /* import: D1Debate.dc.html:1/1/14/5/0 */
     #cand-a {
       flex-shrink: 0;
       height: 46px;
       position: relative;
       width: 108px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/0 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/0 */
     #cand-a-0 {
       height: 22px;
       left: 4px;
@@ -1681,7 +1804,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/1 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/1 */
     #cand-a-1 {
       height: 22px;
       left: 4px;
@@ -1689,7 +1812,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/2 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/2 */
     #cand-a-2 {
       height: 22px;
       left: 4px;
@@ -1697,7 +1820,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/3 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/3 */
     #cand-a-3 {
       height: 22px;
       left: 4px;
@@ -1705,7 +1828,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/4 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/4 */
     #cand-a-4 {
       height: 22px;
       left: 4px;
@@ -1713,7 +1836,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/0/5 */
+    /* import: D1Debate.dc.html:1/1/14/5/0/5 */
     #cand-a-lk {
       height: 14px;
       left: 4px;
@@ -1721,20 +1844,20 @@
       top: 27px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/1 */
+    /* import: D1Debate.dc.html:1/1/14/5/1 */
     #cand-sep {
       flex-shrink: 0;
       height: 46px;
       width: 20px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2 */
+    /* import: D1Debate.dc.html:1/1/14/5/2 */
     #cand-b {
       flex-shrink: 0;
       height: 46px;
       position: relative;
       width: 108px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/0 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/0 */
     #cand-b-0 {
       height: 22px;
       left: 4px;
@@ -1742,7 +1865,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/1 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/1 */
     #cand-b-1 {
       height: 22px;
       left: 4px;
@@ -1750,7 +1873,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/2 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/2 */
     #cand-b-2 {
       height: 22px;
       left: 4px;
@@ -1758,7 +1881,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/3 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/3 */
     #cand-b-3 {
       height: 22px;
       left: 4px;
@@ -1766,7 +1889,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/4 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/4 */
     #cand-b-4 {
       height: 22px;
       left: 4px;
@@ -1774,7 +1897,7 @@
       top: 4px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/5/2/5 */
+    /* import: D1Debate.dc.html:1/1/14/5/2/5 */
     #cand-b-lk {
       height: 14px;
       left: 4px;
@@ -1782,7 +1905,7 @@
       top: 27px;
       width: 100px;
     }
-    /* import: D1Debate.dc.html:1/1/13/6 */
+    /* import: D1Debate.dc.html:1/1/14/6 */
     #tell-pos {
       height: 32px;
       left: 10px;
@@ -1790,7 +1913,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/7 */
+    /* import: D1Debate.dc.html:1/1/14/7 */
     #tell-gesture {
       height: 32px;
       left: 10px;
@@ -1798,7 +1921,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/13/8 */
+    /* import: D1Debate.dc.html:1/1/14/8 */
     #tell-dying {
       height: 40px;
       left: 10px;
@@ -1806,7 +1929,7 @@
       top: 192px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/14 */
+    /* import: D1Debate.dc.html:1/1/15 */
     #me-cred {
       height: 36px;
       left: 12px;
@@ -1814,7 +1937,7 @@
       top: 414px;
       width: 806px;
     }
-    /* import: D1Debate.dc.html:1/1/14/0 */
+    /* import: D1Debate.dc.html:1/1/15/0 */
     #me-cred-l {
       height: 20px;
       left: 10px;
@@ -1822,7 +1945,7 @@
       top: 6px;
       width: 140px;
     }
-    /* import: D1Debate.dc.html:1/1/14/1 */
+    /* import: D1Debate.dc.html:1/1/15/1 */
     #me-track {
       height: 14px;
       left: 154px;
@@ -1830,7 +1953,7 @@
       top: 9px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/14/1/0 */
+    /* import: D1Debate.dc.html:1/1/15/1/0 */
     #me-fill {
       height: 12px;
       left: 0px;
@@ -1838,7 +1961,7 @@
       top: 0px;
       width: 88%;
     }
-    /* import: D1Debate.dc.html:1/1/14/2 */
+    /* import: D1Debate.dc.html:1/1/15/2 */
     #me-cred-n {
       height: 20px;
       left: 356px;
@@ -1846,7 +1969,7 @@
       top: 6px;
       width: 90px;
     }
-    /* import: D1Debate.dc.html:1/1/14/3 */
+    /* import: D1Debate.dc.html:1/1/15/3 */
     #me-combo {
       height: 20px;
       left: 462px;
@@ -1854,7 +1977,7 @@
       top: 6px;
       width: 110px;
     }
-    /* import: D1Debate.dc.html:1/1/14/4 */
+    /* import: D1Debate.dc.html:1/1/15/4 */
     #me-hk {
       display: flex;
       flex-direction: row;
@@ -1865,12 +1988,12 @@
       top: 4px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/14/4/0 */
+    /* import: D1Debate.dc.html:1/1/15/4/0 */
     #me-hk-n {
       flex-shrink: 0;
       height: 24px;
     }
-    /* import: D1Debate.dc.html:1/1/14/5 */
+    /* import: D1Debate.dc.html:1/1/15/5 */
     #me-shisshu {
       height: 30px;
       left: 576px;
@@ -1878,7 +2001,7 @@
       top: 3px;
       width: 224px;
     }
-    /* import: D1Debate.dc.html:1/1/15 */
+    /* import: D1Debate.dc.html:1/1/16 */
     #hud-fm {
       height: 36px;
       left: 230px;
@@ -1886,7 +2009,7 @@
       top: 382px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/15/0 */
+    /* import: D1Debate.dc.html:1/1/16/0 */
     #float-me {
       height: 36px;
       left: 0px;
@@ -1894,7 +2017,7 @@
       top: 0px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/16 */
+    /* import: D1Debate.dc.html:1/1/17 */
     #pchain-box {
       height: 98px;
       left: 12px;
@@ -1902,7 +2025,7 @@
       top: 456px;
       width: 806px;
     }
-    /* import: D1Debate.dc.html:1/1/16/0 */
+    /* import: D1Debate.dc.html:1/1/17/0 */
     #pchain-title {
       height: 18px;
       left: 10px;
@@ -1910,7 +2033,7 @@
       top: 3px;
       width: 180px;
     }
-    /* import: D1Debate.dc.html:1/1/16/1 */
+    /* import: D1Debate.dc.html:1/1/17/1 */
     #ronpa-ready {
       height: 22px;
       left: 196px;
@@ -1918,7 +2041,7 @@
       top: 1px;
       width: 436px;
     }
-    /* import: D1Debate.dc.html:1/1/16/1/0 */
+    /* import: D1Debate.dc.html:1/1/17/1/0 */
     #ronpa-ready-t {
       height: 24px;
       left: 4px;
@@ -1926,7 +2049,7 @@
       top: -1px;
       width: 428px;
     }
-    /* import: D1Debate.dc.html:1/1/16/2 */
+    /* import: D1Debate.dc.html:1/1/17/2 */
     #ronpa-t {
       height: 18px;
       left: 636px;
@@ -1934,7 +2057,7 @@
       top: 3px;
       width: 160px;
     }
-    /* import: D1Debate.dc.html:1/1/16/3 */
+    /* import: D1Debate.dc.html:1/1/17/3 */
     #pchain-empty {
       height: 20px;
       left: 12px;
@@ -1942,7 +2065,7 @@
       top: 44px;
       width: 400px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4 */
+    /* import: D1Debate.dc.html:1/1/17/4 */
     #pchain {
       display: flex;
       flex-direction: row;
@@ -1953,14 +2076,14 @@
       top: 24px;
       width: 788px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4/0 */
+    /* import: D1Debate.dc.html:1/1/17/4/0 */
     #pc {
       flex-shrink: 0;
       height: 66px;
       position: relative;
       width: 106px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4/0/0 */
+    /* import: D1Debate.dc.html:1/1/17/4/0/0 */
     #pc-iss {
       height: 16px;
       left: 4px;
@@ -1968,7 +2091,7 @@
       top: 4px;
       width: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4/0/1 */
+    /* import: D1Debate.dc.html:1/1/17/4/0/1 */
     #pc-crack {
       height: 22px;
       left: 80px;
@@ -1976,7 +2099,7 @@
       top: 2px;
       width: 22px;
     }
-    /* import: D1Debate.dc.html:1/1/16/4/0/2 */
+    /* import: D1Debate.dc.html:1/1/17/4/0/2 */
     #pc-t {
       height: 44px;
       left: 6px;
@@ -1984,7 +2107,7 @@
       top: 21px;
       width: 96px;
     }
-    /* import: D1Debate.dc.html:1/1/17 */
+    /* import: D1Debate.dc.html:1/1/18 */
     #confirm {
       display: flex;
       flex-direction: row;
@@ -1999,41 +2122,41 @@
       top: 560px;
       width: 1256px;
     }
-    /* import: D1Debate.dc.html:1/1/17/0 */
+    /* import: D1Debate.dc.html:1/1/18/0 */
     #sum-claim {
       flex-shrink: 0;
       height: 34px;
       width: 290px;
     }
-    /* import: D1Debate.dc.html:1/1/17/1 */
+    /* import: D1Debate.dc.html:1/1/18/1 */
     #sum-arrow {
       flex-shrink: 0;
       height: 34px;
       width: 20px;
     }
-    /* import: D1Debate.dc.html:1/1/17/2 */
+    /* import: D1Debate.dc.html:1/1/18/2 */
     #sum-target {
       flex-shrink: 0;
       height: 34px;
       width: 330px;
     }
-    /* import: D1Debate.dc.html:1/1/17/3 */
+    /* import: D1Debate.dc.html:1/1/18/3 */
     #sum-pv {
       height: 34px;
     }
-    /* import: D1Debate.dc.html:1/1/17/4 */
+    /* import: D1Debate.dc.html:1/1/18/4 */
     #sum-cc {
       flex-shrink: 1;
       height: 34px;
       width: 560px;
     }
-    /* import: D1Debate.dc.html:1/1/17/5 */
+    /* import: D1Debate.dc.html:1/1/18/5 */
     #sum-armed {
       flex-shrink: 0;
       height: 34px;
       width: 110px;
     }
-    /* import: D1Debate.dc.html:1/1/18 */
+    /* import: D1Debate.dc.html:1/1/19 */
     #desc-line {
       height: 20px;
       left: 560px;
@@ -2041,7 +2164,7 @@
       top: 598px;
       width: 708px;
     }
-    /* import: D1Debate.dc.html:1/1/19 */
+    /* import: D1Debate.dc.html:1/1/20 */
     #acts {
       height: 112px;
       left: 12px;
@@ -2049,7 +2172,7 @@
       top: 600px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0 */
+    /* import: D1Debate.dc.html:1/1/20/0 */
     #acts-0 {
       height: 112px;
       left: 0px;
@@ -2057,7 +2180,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/0 */
     #act-1 {
       height: 84px;
       left: 0px;
@@ -2065,7 +2188,7 @@
       top: 22px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/0/0 */
     #act-1-k {
       height: 14px;
       left: 0px;
@@ -2073,7 +2196,7 @@
       top: 6px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/0/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/0/1 */
     #act-1-t {
       height: 28px;
       left: 6px;
@@ -2081,7 +2204,7 @@
       top: 28px;
       width: 178px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/1 */
     #grp-rebut {
       height: 18px;
       left: 200px;
@@ -2089,7 +2212,7 @@
       top: 0px;
       width: 340px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/2 */
+    /* import: D1Debate.dc.html:1/1/20/0/2 */
     #act-2 {
       height: 84px;
       left: 200px;
@@ -2097,7 +2220,7 @@
       top: 22px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/2/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/2/0 */
     #act-2-k {
       height: 14px;
       left: 0px;
@@ -2105,7 +2228,7 @@
       top: 6px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/2/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/2/1 */
     #act-2-t {
       height: 28px;
       left: 6px;
@@ -2113,7 +2236,7 @@
       top: 28px;
       width: 154px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/3 */
+    /* import: D1Debate.dc.html:1/1/20/0/3 */
     #act-3 {
       height: 84px;
       left: 374px;
@@ -2121,7 +2244,7 @@
       top: 22px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/3/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/3/0 */
     #act-3-k {
       height: 14px;
       left: 0px;
@@ -2129,7 +2252,7 @@
       top: 6px;
       width: 166px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/3/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/3/1 */
     #act-3-t {
       height: 28px;
       left: 6px;
@@ -2137,7 +2260,7 @@
       top: 28px;
       width: 154px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/4 */
+    /* import: D1Debate.dc.html:1/1/20/0/4 */
     #act-4 {
       height: 84px;
       left: 550px;
@@ -2145,7 +2268,7 @@
       top: 22px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/4/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/4/0 */
     #act-4-k {
       height: 14px;
       left: 0px;
@@ -2153,7 +2276,7 @@
       top: 6px;
       width: 190px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/4/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/4/1 */
     #act-4-t {
       height: 28px;
       left: 6px;
@@ -2161,7 +2284,7 @@
       top: 28px;
       width: 178px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/5 */
+    /* import: D1Debate.dc.html:1/1/20/0/5 */
     #btn-guard {
       height: 84px;
       left: 760px;
@@ -2169,7 +2292,7 @@
       top: 22px;
       width: 150px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/5/0 */
+    /* import: D1Debate.dc.html:1/1/20/0/5/0 */
     #guard-t {
       height: 22px;
       left: 4px;
@@ -2177,7 +2300,7 @@
       top: 20px;
       width: 142px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/5/1 */
+    /* import: D1Debate.dc.html:1/1/20/0/5/1 */
     #guard-lamp {
       height: 10px;
       left: 70px;
@@ -2185,7 +2308,7 @@
       top: 48px;
       width: 10px;
     }
-    /* import: D1Debate.dc.html:1/1/19/0/5/2 */
+    /* import: D1Debate.dc.html:1/1/20/0/5/2 */
     #guard-n {
       height: 16px;
       left: 4px;
@@ -2193,7 +2316,7 @@
       top: 62px;
       width: 142px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1 */
+    /* import: D1Debate.dc.html:1/1/20/1 */
     #acts-1 {
       height: 112px;
       left: 0px;
@@ -2201,7 +2324,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/0 */
+    /* import: D1Debate.dc.html:1/1/20/1/0 */
     #eg-head {
       height: 18px;
       left: 0px;
@@ -2209,7 +2332,7 @@
       top: 0px;
       width: 120px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/1 */
+    /* import: D1Debate.dc.html:1/1/20/1/1 */
     #eg-prompt {
       height: 66px;
       left: 0px;
@@ -2217,7 +2340,7 @@
       top: 30px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/2 */
+    /* import: D1Debate.dc.html:1/1/20/1/2 */
     #act-5 {
       height: 84px;
       left: 320px;
@@ -2225,7 +2348,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/2/0 */
+    /* import: D1Debate.dc.html:1/1/20/1/2/0 */
     #act-5-t {
       height: 28px;
       left: 6px;
@@ -2233,7 +2356,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/3 */
+    /* import: D1Debate.dc.html:1/1/20/1/3 */
     #act-6 {
       height: 84px;
       left: 530px;
@@ -2241,7 +2364,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/19/1/3/0 */
+    /* import: D1Debate.dc.html:1/1/20/1/3/0 */
     #act-6-t {
       height: 28px;
       left: 6px;
@@ -2249,7 +2372,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2 */
+    /* import: D1Debate.dc.html:1/1/20/2 */
     #acts-2 {
       height: 112px;
       left: 0px;
@@ -2257,7 +2380,7 @@
       top: 0px;
       width: 1016px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2/0 */
+    /* import: D1Debate.dc.html:1/1/20/2/0 */
     #ls-prompt {
       height: 84px;
       left: 0px;
@@ -2265,7 +2388,7 @@
       top: 22px;
       width: 300px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2/1 */
+    /* import: D1Debate.dc.html:1/1/20/2/1 */
     #act-7 {
       height: 84px;
       left: 320px;
@@ -2273,7 +2396,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2/1/0 */
+    /* import: D1Debate.dc.html:1/1/20/2/1/0 */
     #act-7-t {
       height: 28px;
       left: 6px;
@@ -2281,7 +2404,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2/2 */
+    /* import: D1Debate.dc.html:1/1/20/2/2 */
     #act-6b {
       height: 84px;
       left: 530px;
@@ -2289,7 +2412,7 @@
       top: 22px;
       width: 200px;
     }
-    /* import: D1Debate.dc.html:1/1/19/2/2/0 */
+    /* import: D1Debate.dc.html:1/1/20/2/2/0 */
     #act-6b-t {
       height: 28px;
       left: 6px;
@@ -2297,7 +2420,7 @@
       top: 28px;
       width: 188px;
     }
-    /* import: D1Debate.dc.html:1/1/20 */
+    /* import: D1Debate.dc.html:1/1/21 */
     #btn-lock {
       height: 84px;
       left: 1046px;
@@ -2305,7 +2428,7 @@
       top: 622px;
       width: 222px;
     }
-    /* import: D1Debate.dc.html:1/1/20/0 */
+    /* import: D1Debate.dc.html:1/1/21/0 */
     #btn-lock-t {
       height: 40px;
       left: 4px;
@@ -2313,7 +2436,7 @@
       top: 22px;
       width: 214px;
     }
-    /* import: D1Debate.dc.html:1/1/21 */
+    /* import: D1Debate.dc.html:1/1/22 */
     #hit {
       height: 720px;
       left: 0px;
@@ -2321,7 +2444,7 @@
       top: 0px;
       width: 1280px;
     }
-    /* import: D1Debate.dc.html:1/1/22 */
+    /* import: D1Debate.dc.html:1/1/23 */
     #record {
       height: 540px;
       left: 200px;
@@ -2329,7 +2452,7 @@
       top: 60px;
       width: 880px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0 */
+    /* import: D1Debate.dc.html:1/1/23/0 */
     #record-panel {
       height: 540px;
       left: 0px;
@@ -2337,7 +2460,7 @@
       top: 0px;
       width: 880px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/0 */
+    /* import: D1Debate.dc.html:1/1/23/0/0 */
     #rec-title {
       height: 32px;
       left: 20px;
@@ -2345,7 +2468,7 @@
       top: 12px;
       width: 450px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/1 */
+    /* import: D1Debate.dc.html:1/1/23/0/1 */
     #rec-desc {
       height: 18px;
       left: 20px;
@@ -2353,7 +2476,7 @@
       top: 46px;
       width: 700px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/2 */
+    /* import: D1Debate.dc.html:1/1/23/0/2 */
     #rec-cracks {
       height: 32px;
       left: 480px;
@@ -2361,7 +2484,7 @@
       top: 12px;
       width: 240px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/3 */
+    /* import: D1Debate.dc.html:1/1/23/0/3 */
     #rec-close {
       height: 32px;
       left: 740px;
@@ -2369,7 +2492,7 @@
       top: 14px;
       width: 120px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/3/0 */
+    /* import: D1Debate.dc.html:1/1/23/0/3/0 */
     #rec-close-t {
       height: 30px;
       left: 4px;
@@ -2377,7 +2500,7 @@
       top: 1px;
       width: 112px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/4 */
+    /* import: D1Debate.dc.html:1/1/23/0/4 */
     #rec-rule {
       height: 3px;
       left: 20px;
@@ -2385,7 +2508,7 @@
       top: 70px;
       width: 840px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5 */
+    /* import: D1Debate.dc.html:1/1/23/0/5 */
     #rec-scroll {
       height: 444px;
       left: 20px;
@@ -2394,14 +2517,14 @@
       top: 80px;
       width: 840px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0 */
     #recs {
       display: flex;
       flex-direction: column;
       gap: 0px;
       width: 834px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0 */
     #rec {
       display: flex;
       flex-direction: row;
@@ -2416,30 +2539,30 @@
       position: relative;
       width: 834px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/0 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/0 */
     #rec-n {
       height: 26px;
       width: 84px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/1 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/1 */
     #rec-t {
       flex-shrink: 0;
       height: 26px;
       width: 282px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/2 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/2 */
     #rec-use {
       height: 26px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/3 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/3 */
     #rec-soph {
       height: 26px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/4 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/4 */
     #rec-crack {
       height: 26px;
     }
-    /* import: D1Debate.dc.html:1/1/22/0/5/0/0/5 */
+    /* import: D1Debate.dc.html:1/1/23/0/5/0/0/5 */
     #rec-state {
       height: 26px;
     }
@@ -2614,6 +2737,56 @@
     }
     .desc {
       overflow: hidden;
+    }
+    .ops-sec {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+    }
+    .ops-lab {
+      width: 132px;
+      flex-shrink: 0;
+    }
+    .ops-val {
+      width: 848px;
+    }
+    .ops-chips {
+      width: 848px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ops-chip {
+      max-width: 826px;
+      padding-top: 0px;
+      padding-right: 10px;
+      padding-bottom: 0px;
+      padding-left: 10px;
+    }
+    .ops-op {
+      padding-top: 10px;
+      padding-right: 14px;
+      padding-bottom: 10px;
+      padding-left: 8px;
+    }
+    .ops-op .ops-val {
+      width: 834px;
+    }
+    :lang(en) .ops-lab {
+      width: 176px;
+    }
+    :lang(en) .ops-val {
+      width: 820px;
+    }
+    :lang(en) .ops-chips {
+      width: 820px;
+    }
+    :lang(en) .ops-chip {
+      max-width: 798px;
+    }
+    :lang(en) .ops-op .ops-val {
+      width: 806px;
     }
   </layout>
   <style src="../shared/base.xts"/>

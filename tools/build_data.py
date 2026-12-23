@@ -402,6 +402,21 @@ D1_SCENES_DIR = STAGE_DIR / "d1_scenes"                 # design repo v2/demo/*_
 # (every other file must build completely)
 D1_SCENES_LENIENT = {"act3_scenes.csv", "ending_scenes.csv"}
 D1_SHOW_FILE = STAGE_DIR / "d1_show.csv"                # scene,skip_lines: the showcase's play list
+# game-side scenes the designers have not written (same columns as their files, which stay unchanged copies)
+D1_SCENES_LOCAL = STAGE_DIR / "d1_scenes_local.csv"
+# the showcase's operation cards (design repo v2/demo/trial_ops.csv, an unchanged copy): one card before the scene it
+# names (show_before_scene), END ones where d1_show.csv has its END row; table d1Ops, strings OPS_D01_<step>_<field>
+D1_OPS_FILE = STAGE_DIR / "d1_trial_ops.csv"
+D1_OPS_COLUMNS = ["step", "show_before_scene", "stage", "title", "table", "bag", "host_note", "tell", "player_op", "result"]
+D1_OPS_END = "END"
+D1_OPS_CHIPS = 4          # table / bag parts (split at 「／」) the card has room for
+# rows 1-3 name the warm-up's observation cards by summaries; the card shows the official texts (design repo
+# v2/demo/debate_data_acts.json acts.entry.cards, an unchanged copy): summary -> card id, in table and player_op
+D1_ACTS_FILE = STAGE_DIR / "d1_debate_data_acts.json"
+D1_OPS_ENTRY = {"搜身沒找到附錄": "ENT1", "海德太太親自來接": "ENT2", "囚車還沒到": "ENT3"}
+D1_OPS_ENTRY_ROWS = ("1", "2", "3")
+# the showcase's {claim} (the recall scene: the inspector reads back the claim he noted) is the label of this claim
+STAGE_SHOW_CLAIM = "CLM_D01_11A"
 D1_DEBATE_STAGING = STAGE_DIR / "d1_debate_staging.csv"  # key,center,light,fx,note: overrides by line key
 STAGE_PLACEHOLDERS = LOC / "stage_placeholders.csv"
 STAGE_SCENE_COLUMNS = ["scene", "condition", "line", "speaker", "zh-TW", "existing_id", "left", "center", "right",
@@ -421,8 +436,112 @@ STAGE_GRADES = {"cold": 1, "warm": 2}
 STAGE_FX = ("flash", "shake", "speed", "zoom_l", "zoom_c", "zoom_r", "card")
 
 
+def stage_ops_rows() -> list[dict]:
+    """The operation cards (d1_trial_ops.csv), as the file has them."""
+    if not D1_OPS_FILE.exists():
+        err(f"{D1_OPS_FILE.name} is missing")
+        return []
+    rows = read_csv(D1_OPS_FILE)
+    if rows and list(rows[0].keys()) != D1_OPS_COLUMNS:
+        err(f"{D1_OPS_FILE.name}: columns {list(rows[0].keys())} != {D1_OPS_COLUMNS}")
+        return []
+    return rows
+
+
+def stage_playlist() -> list[str]:
+    """The d1show step's arg: d1_show.csv's scenes, each operation card (`ops_<step>`) right before the scene it names,
+    the END cards at the END row, in step order."""
+    ops = stage_ops_rows()
+    out = []
+    for scene, _ in stage_show():
+        key = D1_OPS_END if scene == D1_OPS_END else scene
+        out += [f"ops_{r['step']}" for r in ops if r["show_before_scene"] == key]
+        if scene != D1_OPS_END:
+            out.append(scene)
+    return out
+
+
+def build_ops(strings: dict, en: dict, used: set) -> list[dict]:
+    """d1Ops: one row per operation card (string keys of its texts; table / bag split into chips at 「／」, a value
+    wholly in full-width parentheses is a note shown as muted text); adds the OPS_D01_* strings (zh-TW from the file,
+    English from stage_placeholders.csv, where the zh-TW must equal it)."""
+    rows = stage_ops_rows()
+    cards = {}
+    if D1_ACTS_FILE.exists():
+        cards = json.loads(read_text(D1_ACTS_FILE)).get("acts", {}).get("entry", {}).get("cards", {})
+    else:
+        err(f"{D1_ACTS_FILE.name} is missing")
+    replaced = set()
+
+    def entry(step: str, text: str) -> str:
+        if step not in D1_OPS_ENTRY_ROWS:
+            return text
+        for summary, cid in D1_OPS_ENTRY.items():
+            if f"「{summary}」" in text:
+                if cid not in cards:
+                    err(f"{D1_ACTS_FILE.name}: acts.entry.cards has no {cid}")
+                    continue
+                text = text.replace(f"「{summary}」", f"「{cards[cid]}」")
+                replaced.add(summary)
+        return text
+
+    def key(k: str, zh: str, where: str) -> str:
+        used.add(k)
+        r = en.get(k)
+        if r is None or not r["en"]:
+            err(f"{where}: no English for {k} in {STAGE_PLACEHOLDERS.name}")
+            return k
+        if r["zh-TW"] != zh:
+            err(f"{where}: {k} zh-TW in {STAGE_PLACEHOLDERS.name} differs from {D1_OPS_FILE.name} ({zh!r})")
+        strings[k] = {"zh-TW": zh, "en": r["en"]}
+        return k
+
+    out, steps = [], set()
+    for r in rows:
+        step = r["step"]
+        where = f"{D1_OPS_FILE.name} step {step}"
+        if not step.isdigit() or step in steps:
+            err(f"{where}: the step must be a number, once")
+            continue
+        steps.add(step)
+        pre = f"OPS_D01_{step}"
+        row = {"id": f"ops_{step}", "step": int(step), "before": r["show_before_scene"]}
+        for field, col, name in (("stage", "stage", "STAGE"), ("title", "title", "TITLE"), ("host", "host_note", "HOST"),
+                                 ("tell", "tell", "TELL"), ("op", "player_op", "OP"), ("result", "result", "RESULT")):
+            v = entry(step, r[col]) if col == "player_op" else r[col]
+            row[field] = key(f"{pre}_{name}", v, where) if v else ""
+        for field, col in (("t", "table"), ("b", "bag")):
+            v = entry(step, r[col]) if col == "table" else r[col]
+            name = col.upper()
+            row[f"{field}Note"] = ""
+            for i in range(1, D1_OPS_CHIPS + 1):
+                row[f"{field}{i}"] = ""
+            if not v:
+                continue
+            if v.startswith("（") and v.endswith("）") and "（" not in v[1:-1]:
+                row[f"{field}Note"] = key(f"{pre}_{name}", v, where)
+                continue
+            parts = v.split("／")
+            if len(parts) > D1_OPS_CHIPS:
+                err(f"{where}: {col} has {len(parts)} parts (the card shows {D1_OPS_CHIPS})")
+            for i, part in enumerate(parts[:D1_OPS_CHIPS], start=1):
+                row[f"{field}{i}"] = key(f"{pre}_{name}_{i}", part, where)
+        out.append(row)
+    for summary in D1_OPS_ENTRY:
+        if summary not in replaced:
+            err(f"{D1_OPS_FILE.name}: the summary 「{summary}」 is not in rows {', '.join(D1_OPS_ENTRY_ROWS)}")
+    scenes = [sc for sc, _ in stage_show()]
+    for row in out:
+        if row["before"] != D1_OPS_END and row["before"] not in scenes:
+            err(f"{D1_OPS_FILE.name} step {row['step']}: show_before_scene {row['before']!r} is not in {D1_SHOW_FILE.name}")
+        if row["before"] == D1_OPS_END and D1_OPS_END not in scenes:
+            err(f"{D1_OPS_FILE.name} step {row['step']}: END card, but {D1_SHOW_FILE.name} has no END row")
+    return out
+
+
 def stage_show() -> list[tuple[str, set[int]]]:
-    """The showcase's play list (d1_show.csv): (scene, the line numbers it does not play)."""
+    """The showcase's play list (d1_show.csv): (scene, the line numbers it does not play); the row END is where the
+    END operation cards go (no scene)."""
     if not D1_SHOW_FILE.exists():
         err(f"{D1_SHOW_FILE.name} is missing")
         return []
@@ -466,12 +585,12 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
     """d1Stage (one row per scene line) and d1StageLine (the debate playback's overrides); adds the STG_D01_* keys."""
     en = {r["ID"]: r for r in read_csv(STAGE_PLACEHOLDERS)} if STAGE_PLACEHOLDERS.exists() else {}
     for k, r in en.items():
-        if not k.startswith("STG_D01_"):
+        if not k.startswith(("STG_D01_", "OPS_D01_")):
             if not r["zh-TW"] or not r["en"]:
                 err(f"{STAGE_PLACEHOLDERS.name}: {k} needs zh-TW and en")
             strings[k] = {"zh-TW": r["zh-TW"], "en": r["en"]}
     used_stg = set()
-    show = dict(stage_show())
+    show = {sc: sk for sc, sk in stage_show() if sc != D1_OPS_END}
 
     def stg(key: str, zh: str, where: str, bad) -> str:
         used_stg.add(key)
@@ -488,6 +607,8 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
     files = sorted(D1_SCENES_DIR.glob("*.csv"))
     if not files:
         err(f"{D1_SCENES_DIR.relative_to(ROOT)}: no scene files")
+    if D1_SCENES_LOCAL.exists():
+        files.append(D1_SCENES_LOCAL)
     for path in files:
         src = read_csv(path)
         if src and list(src[0].keys()) != STAGE_SCENE_COLUMNS:
@@ -535,6 +656,12 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                         bad(f"{where}: existing_id {text} is not a string key")
                 else:
                     text = stg(key, r["zh-TW"], where, bad)
+                # the showcase's own text: {claim} filled with the label of STAGE_SHOW_CLAIM (a showcase-only string)
+                text_show = text
+                if text.startswith("STG_D01_") and "{claim}" in strings[text]["zh-TW"]:
+                    text_show = text + "_SHOW"
+                    strings[text_show] = {lg: strings[text][lg].replace("{claim}", strings[STAGE_SHOW_CLAIM][lg])
+                                          for lg in ("zh-TW", "en")}
                 # who is lit: the speaker's slot (a bystander only when the row puts them in the centre)
                 focus = 0
                 if fig:
@@ -542,6 +669,7 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                     if not focus:
                         warn(f"{where}: {spk} speaks but stands in no slot (name only)")
                 built.append({"id": rid, "scene": scene, "seq": leading_int(r["line"]), "who": who, "text": text,
+                              "textShow": text_show,
                               "style": 1 if spk == STAGE_NARRATOR else 0, "slot_l": figs["left"],
                               "slot_c": figs["center"], "slot_r": figs["right"],
                               "face": STAGE_FACES.get(r["cedric_face"], 0), "focus": focus, "light": r["light"],
@@ -552,9 +680,10 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                 warn(f"{path.name}: scene {scene} skipped: " + "; ".join(problems))
                 continue
             rows += built
+    ops = build_ops(strings, en, used_stg)
     for k in en:
-        if k.startswith("STG_D01_") and k not in used_stg:
-            err(f"{STAGE_PLACEHOLDERS.name}: {k} names no scene line")
+        if k.startswith(("STG_D01_", "OPS_D01_")) and k not in used_stg:
+            err(f"{STAGE_PLACEHOLDERS.name}: {k} names no scene line or operation card text")
     scenes = {r["scene"] for r in rows}
     for scene, skips in show.items():
         if scene not in scenes:
@@ -572,7 +701,7 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
             if w.pop("card"):
                 err(f"{where}: card is not allowed in the debate (it would change the playback's waits)")
             lines.append({"key": r["key"], "center": r["center"], **w})
-    return rows, lines
+    return rows, lines, ops
 
 
 def load_localization() -> dict:
@@ -1601,7 +1730,7 @@ def main() -> int:
         steps.append({"id": f"D01_{i:02d}", "chapter": D01_CHAPTER, "idx": i, "kind": k, "sub": "", "scene": scene,
                       "arg": arg})
     steps.append({"id": "STG_00", "chapter": STAGE_CHAPTER, "idx": 0, "kind": STAGE_KIND, "sub": "", "scene": "",
-                  "arg": ",".join(sc for sc, _ in stage_show())})
+                  "arg": ",".join(stage_playlist())})
 
     # ---- chapter titles: CHAP_0n_TITLE from the localization package; fallback: the closing-notes line
     # 「案件名稱：…。」 / "Case name: …."
@@ -1685,12 +1814,13 @@ def main() -> int:
                            "lineKey": line})
 
     # ---- the debate stage (docs/data-schema.md §3.2)
-    d1_stage, d1_stage_line = build_stage(strings)
+    d1_stage, d1_stage_line, d1_ops = build_stage(strings)
 
     tables = {"chapters": chapters, "steps": steps, "script": script, "evidence": evidence, "tags": tag_table,
               "hotspots": hotspots,
               "nodes": nodes, "opponents": opponents, "tells": tells, "papers": papers, "difficulty": difficulty,
-              "debScript": deb_script, "bgmCues": bgm_cues, "d1Stage": d1_stage, "d1StageLine": d1_stage_line}
+              "debScript": deb_script, "bgmCues": bgm_cues, "d1Stage": d1_stage, "d1StageLine": d1_stage_line,
+              "d1Ops": d1_ops}
 
     validate_templates(strings)
     validate(tables, strings, systems, base)
@@ -1726,7 +1856,9 @@ KEY_COLUMNS = {
     "tells": ["text", "speaker", "gesture"], "papers": ["mastKey", "datelineKey", "headlineKey", "subKey", "bodyKey", "page2HeadKey", "page2BodyKey", "sideKey", "adKey",
                "sideWinKey", "sideWinSubKey", "sideNotoKey", "sideNotoSubKey", "sideLoseKey", "sideLoseSubKey"],
     "difficulty": ["nameKey", "descKey"], "tags": ["nameKey"], "hotspots": ["nameKey", "noteKey", "hintKey"],
-    "d1Stage": ["who", "text", "cardNo", "cardTitle"], "d1StageLine": ["key"],
+    "d1Stage": ["who", "text", "textShow", "cardNo", "cardTitle"], "d1StageLine": ["key"],
+    "d1Ops": ["stage", "title", "t1", "t2", "t3", "t4", "tNote", "b1", "b2", "b3", "b4", "bNote", "host", "tell", "op",
+              "result"],
 }
 # Engravings the paper board knows (ui#paper.picture; docs/ui-contracts.md paper). "" = no picture.
 PAPER_PICTURES = {"", "ch01", "ch02", "ch03", "ch04", "d01_wake"}   # d01_wake: the D01 opening paper (4.4)
