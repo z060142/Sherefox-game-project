@@ -29,6 +29,7 @@
     auto: event out
     skip: event out
     log: event out
+    quick_off: bool in = false
     settings: event out
   </ports>
 
@@ -46,6 +47,8 @@
           <img id="bg-debate" class="bg-art" src="../shared/img/bg-debate.jpg" bind:display="bg | eq('debate')"/>
           <img id="bg-d01-hall" class="bg-art" src="../shared/img/bg-d01-hall.jpg" bind:display="bg | eq('d01_hall')"/>
           <img id="bg-d01-parlour" class="bg-art" src="../shared/img/bg-d01-parlour.jpg" bind:display="bg | eq('d01_parlour')"/>
+          <img id="bg-d01-study" class="bg-art" src="../shared/img/bg-d01-study.jpg" bind:display="bg | eq('d01_study')"/>
+          <img id="bg-d01-basement" class="bg-art" src="../shared/img/bg-d01-basement.jpg" bind:display="bg | eq('d01_basement')"/>
         </div>
       </div>
       <div id="slot-c" class="fig" bind:class.dim="focus | ne(2)" bind:class.narr="focus | eq(0)">
@@ -62,6 +65,8 @@
           <img id="ch-c-irene" class="ch-art" src="../shared/img/ch-c-irene.png" bind:display="slot_c | eq('irene')"/>
           <img id="ch-c-briggs" class="ch-art" src="../shared/img/ch-c-briggs.png" bind:display="slot_c | eq('briggs')"/>
           <img id="ch-c-cedric-composed" class="ch-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="slot_c | eq('cedric_composed')"/>
+          <img id="ch-c-cedric-uneasy" class="ch-art" src="../shared/img/ch-c-cedric-uneasy.png" bind:display="slot_c | eq('cedric_uneasy')"/>
+          <img id="ch-c-martha" class="ch-art" src="../shared/img/ch-c-martha.png" bind:display="slot_c | eq('martha')"/>
         </div>
       </div>
       <div id="slot-l" class="fig" bind:class.dim="focus | ne(1)" bind:class.narr="focus | eq(0)">
@@ -78,6 +83,8 @@
           <img id="ch-l-irene" class="ch-art" src="../shared/img/ch-c-irene.png" bind:display="slot_l | eq('irene')"/>
           <img id="ch-l-briggs" class="ch-art" src="../shared/img/ch-c-briggs.png" bind:display="slot_l | eq('briggs')"/>
           <img id="ch-l-cedric-composed" class="ch-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="slot_l | eq('cedric_composed')"/>
+          <img id="ch-l-cedric-uneasy" class="ch-art" src="../shared/img/ch-c-cedric-uneasy.png" bind:display="slot_l | eq('cedric_uneasy')"/>
+          <img id="ch-l-martha" class="ch-art" src="../shared/img/ch-c-martha.png" bind:display="slot_l | eq('martha')"/>
         </div>
       </div>
       <div id="slot-r" class="fig" bind:class.dim="focus | ne(3)" bind:class.narr="focus | eq(0)">
@@ -94,6 +101,8 @@
           <img id="ch-r-irene" class="ch-art" src="../shared/img/ch-c-irene.png" bind:display="slot_r | eq('irene')"/>
           <img id="ch-r-briggs" class="ch-art" src="../shared/img/ch-c-briggs.png" bind:display="slot_r | eq('briggs')"/>
           <img id="ch-r-cedric-composed" class="ch-art" src="../shared/img/ch-c-cedric-composed.png" bind:display="slot_r | eq('cedric_composed')"/>
+          <img id="ch-r-cedric-uneasy" class="ch-art" src="../shared/img/ch-c-cedric-uneasy.png" bind:display="slot_r | eq('cedric_uneasy')"/>
+          <img id="ch-r-martha" class="ch-art" src="../shared/img/ch-c-martha.png" bind:display="slot_r | eq('martha')"/>
         </div>
       </div>
       <div id="shade" bind:display="bg | ne('')"/>
@@ -155,7 +164,7 @@
               <polygon id="Tri" points="0,0 14,0 7,10" fill="#a65432"/>
             </svg>
           </div>
-          <div id="quickbar">
+          <div id="quickbar" bind:display="quick_off | not">
             <div id="qb-auto" class="qb" on:click(left)="emit(auto)">@BTN_AUTO</div>
             <div id="qb-skip" class="qb" on:click(left)="emit(skip)">@BTN_FAST</div>
             <div id="qb-log" class="qb" on:click(left)="emit(log)">@BTN_LOG</div>

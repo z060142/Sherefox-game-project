@@ -739,7 +739,7 @@
       "message": "anchor: #dlg-dock bottom: 20px -> anchor: center bottom; offset: 0 2px; size: 1000px 200px",
       "element": "dlg-dock",
       "source": "Vn.dc.html",
-      "line": 164,
+      "line": 172,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -787,7 +787,7 @@
       "message": "anchor: #slot-c left: 420px; bottom: auto; top: 70px -> anchor: center bottom; offset: 0 -28px; size: 440px 660px",
       "element": "slot-c",
       "source": "Vn.dc.html",
-      "line": 77,
+      "line": 79,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -811,7 +811,7 @@
       "message": "anchor: #slot-l left: 40px; bottom: auto; top: 70px -> anchor: left bottom; offset: 8px -28px; size: 440px 660px",
       "element": "slot-l",
       "source": "Vn.dc.html",
-      "line": 96,
+      "line": 100,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -835,7 +835,7 @@
       "message": "anchor: #slot-r right: auto; left: 800px; bottom: auto; top: 70px -> anchor: right bottom; offset: 8px -28px; size: 440px 660px",
       "element": "slot-r",
       "source": "Vn.dc.html",
-      "line": 115,
+      "line": 121,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -859,7 +859,7 @@
       "message": "anchor: #shade right auto -> 0",
       "element": "shade",
       "source": "Vn.dc.html",
-      "line": 136,
+      "line": 144,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -883,7 +883,7 @@
       "message": "anchor: #shade width 1280px -> (removed)",
       "element": "shade",
       "source": "Vn.dc.html",
-      "line": 136,
+      "line": 144,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -907,7 +907,7 @@
       "message": "anchor: #shade bottom auto -> calc(1safe-bottom - 18px)",
       "element": "shade",
       "source": "Vn.dc.html",
-      "line": 136,
+      "line": 144,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -931,7 +931,7 @@
       "message": "anchor: #shade top 400px -> (removed)",
       "element": "shade",
       "source": "Vn.dc.html",
-      "line": 136,
+      "line": 144,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -955,7 +955,7 @@
       "message": "anchor: #hit right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "hit",
       "source": "Vn.dc.html",
-      "line": 140,
+      "line": 148,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -979,7 +979,7 @@
       "message": "anchor: #hud-tr right: 40px; top: 24px -> anchor: right top; offset: 8px 6px; size: 600px 76px",
       "element": "hud-tr",
       "source": "Vn.dc.html",
-      "line": 144,
+      "line": 152,
       "col": 0,
       "ui": "vn",
       "detail": {
@@ -1507,7 +1507,7 @@
       "message": "anchor: #actions right: 16px; bottom: 16px -> anchor: right bottom; offset: -16px -2px; size: 560px 52px",
       "element": "actions",
       "source": "D1Inv.dc.html",
-      "line": 140,
+      "line": 143,
       "col": 0,
       "ui": "d1inv",
       "detail": {
@@ -1531,7 +1531,7 @@
       "message": "anchor: #hud left: 16px; top: 10px -> anchor: left top; offset: -16px -8px; size: 200px 56px",
       "element": "hud",
       "source": "D1Inv.dc.html",
-      "line": 123,
+      "line": 126,
       "col": 0,
       "ui": "d1inv",
       "detail": {
@@ -1555,7 +1555,7 @@
       "message": "anchor: #locs right: auto; left: 232px; top: 10px -> anchor: right top; offset: -16px -8px; size: 1032px 56px",
       "element": "locs",
       "source": "D1Inv.dc.html",
-      "line": 130,
+      "line": 133,
       "col": 0,
       "ui": "d1inv",
       "detail": {
@@ -1579,7 +1579,7 @@
       "message": "anchor: #pop right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "pop",
       "source": "D1Inv.dc.html",
-      "line": 152,
+      "line": 155,
       "col": 0,
       "ui": "d1inv",
       "detail": {
@@ -1603,7 +1603,7 @@
       "message": "anchor: #veil right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "veil",
       "source": "D1Book.dc.html",
-      "line": 74,
+      "line": 80,
       "col": 0,
       "ui": "d1book",
       "detail": {
@@ -2476,15 +2476,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 45 element(s) is written to their <layout> #id rules (#d1inv, #scene, #bg, #bg-art, #figs-parlour, ...)",
+      "message": "the board's inline geometry of 48 element(s) is written to their <layout> #id rules (#d1inv, #scene, #bg, #bg-art, #figs-parlour, ...)",
       "element": "",
       "source": "D1Inv.dc.html",
-      "line": 66,
+      "line": 69,
       "col": 0,
       "ui": "d1inv",
       "detail": {
-        "elements": "45",
-        "ids": "#d1inv #scene #bg #bg-art #figs-parlour #fig-cedric #fig-hyde #fig-irene #figs-study #fig-irene-door #figs-basement #fig-martha #figs-hall #fig-briggs #shade-top #spots-layer #spots-list #spot #spot-ring #spot-chip #hud #hud-title #hud-appr #locs #loc #loc-t #loc-done #actions #btn-book #book-dot #btn-notes #btn-end #pop #pop-shade #pop-card #pop-kicker #pop-title #pop-rule #pop-body #pop-line #pop-spk #pop-line-text #pop-got #pop-note #pop-close"
+        "elements": "48",
+        "ids": "#d1inv #scene #bg #bg-art #figs-parlour #fig-cedric #fig-hyde #fig-irene #figs-study #fig-irene-door #figs-basement #fig-martha #figs-hall #fig-briggs #shade-top #spots-layer #spots-list #spot #spot-ring #spot-chip #hud #hud-title #hud-appr #locs #loc #loc-t #loc-done #actions #btn-book #book-dot #btn-notes #btn-end #pop #pop-shade #pop-card #pop-kicker #pop-title #pop-rule #pop-body #pop-line #pop-spk #pop-line-text #pop-line2 #pop-spk2 #pop-line2-text #pop-got #pop-note #pop-close"
       },
       "fix": {
         "kind": "editor",
@@ -2501,15 +2501,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 41 element(s) is written to their <layout> #id rules (#d1book, #veil, #book, #tab-ev, #tab-ev-t, ...)",
+      "message": "the board's inline geometry of 47 element(s) is written to their <layout> #id rules (#d1book, #veil, #book, #tab-ev, #tab-ev-t, ...)",
       "element": "",
       "source": "D1Book.dc.html",
-      "line": 69,
+      "line": 75,
       "col": 0,
       "ui": "d1book",
       "detail": {
-        "elements": "41",
-        "ids": "#d1book #veil #book #tab-ev #tab-ev-t #tab-pn #tab-pn-t #x-btn #x-t #tab-rule #page-ev #cards #card #card-t #card-m #card-new #detail #d-kind #d-name #d-desc #appr-row #appr-btn #appr-btn-t #appr-left #res #res-k #res-t #remark #remark-spk #remark-t #pv-k #opts #opt #opt-t #page-pn #pn-desc #pnotes #pnote #pnote-k #pnote-n #pnote-t"
+        "elements": "47",
+        "ids": "#d1book #veil #book #tab-ev #tab-ev-t #tab-pn #tab-pn-t #x-btn #x-t #tab-rule #page-ev #cards #card #card-t #card-m #card-new #detail #d-kind #d-name #d-desc #appr-row #appr-btn #appr-btn-t #appr-left #res #res-k #res-t #remark #remark-spk #remark-t #remark-more #thoughts #th-spk #th-1 #th-2 #th-3 #pv-k #opts #opt #opt-t #page-pn #pn-desc #pnotes #pnote #pnote-k #pnote-n #pnote-t"
       },
       "fix": {
         "kind": "editor",

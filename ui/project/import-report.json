@@ -12,6 +12,8 @@
     "shared/img/bg-debate.jpg",
     "shared/img/bg-d01-hall.jpg",
     "shared/img/bg-d01-parlour.jpg",
+    "shared/img/bg-d01-study.jpg",
+    "shared/img/bg-d01-basement.jpg",
     "shared/img/ch-c-sherefox.png",
     "shared/img/ch-c-arthur.png",
     "shared/img/ch-c-baskerville.png",
@@ -24,6 +26,8 @@
     "shared/img/ch-c-irene.png",
     "shared/img/ch-c-briggs.png",
     "shared/img/ch-c-cedric-composed.png",
+    "shared/img/ch-c-cedric-uneasy.png",
+    "shared/img/ch-c-martha.png",
     "shared/img/pic-ch01.jpg",
     "shared/img/pic-ch02.jpg",
     "shared/img/pic-ch03.jpg",
@@ -52,13 +56,9 @@
     "shared/img/st-stamp-whiff-img.png",
     "shared/img/st-stamp-assist-img.png",
     "shared/img/st-stamp-hachiku-lost-img.png",
-    "shared/img/cedric-uneasy.png",
     "shared/img/cedric-cornered.png",
     "shared/img/cedric-angry.png",
     "shared/img/cedric-guilt.png",
-    "shared/img/fig-martha.png",
-    "shared/img/bg-study.jpg",
-    "shared/img/bg-basement.jpg",
     "shared/img/bg-attic.jpg",
     "shared/img/bg-bedroom.jpg",
     "shared/img/fig-briggs.png"
@@ -1866,6 +1866,46 @@
     },
     {
       "base": {
+        "attrs": {
+          "bind:display": "bg | eq('d01_study')",
+          "class": "bg-art",
+          "src": "../shared/img/bg-d01-study.jpg"
+        },
+        "decls": {}
+      },
+      "contentHash": "954c7c8a5f6ce349",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 72,
+      "outId": "bg-d01-study",
+      "selfHash": "c518c11fb8cfe29a",
+      "sourceId": "Vn.dc.html:1/0/0/10",
+      "sourceName": "bg-d01-study",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "bg | eq('d01_basement')",
+          "class": "bg-art",
+          "src": "../shared/img/bg-d01-basement.jpg"
+        },
+        "decls": {}
+      },
+      "contentHash": "99ff24e615cb5b34",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 73,
+      "outId": "bg-d01-basement",
+      "selfHash": "03e0684b6ecab2b6",
+      "sourceId": "Vn.dc.html:1/0/0/11",
+      "sourceName": "bg-d01-basement",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
         "attrs": {},
         "decls": {
           "height": "100%",
@@ -1875,7 +1915,7 @@
           "width": "100%"
         }
       },
-      "contentHash": "40181ac31249b231",
+      "contentHash": "a043aef697fe9f70",
       "fidelity": "High",
       "file": "Vn.dc.html",
       "line": 60,
@@ -1896,7 +1936,7 @@
           "background-color": "var(--paper)"
         }
       },
-      "contentHash": "aa57377cf34bac72",
+      "contentHash": "73d4b1675b50f3ac",
       "fidelity": "High",
       "file": "Vn.dc.html",
       "line": 58,
@@ -1919,7 +1959,7 @@
       "contentHash": "c7928960a85662dd",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 82,
+      "line": 84,
       "outId": "ch-c-sherefox",
       "selfHash": "da4323d9d856d542",
       "sourceId": "Vn.dc.html:1/1/0/0",
@@ -1939,7 +1979,7 @@
       "contentHash": "fc6dc3fa309b11e2",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 83,
+      "line": 85,
       "outId": "ch-c-arthur",
       "selfHash": "c5db85bb190777a2",
       "sourceId": "Vn.dc.html:1/1/0/1",
@@ -1959,7 +1999,7 @@
       "contentHash": "3907c24298a6c509",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 84,
+      "line": 86,
       "outId": "ch-c-baskerville",
       "selfHash": "6d609f096dda396a",
       "sourceId": "Vn.dc.html:1/1/0/2",
@@ -1979,7 +2019,7 @@
       "contentHash": "17d1be1ca2f417cf",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 85,
+      "line": 87,
       "outId": "ch-c-victor",
       "selfHash": "36467c7b9b55f09d",
       "sourceId": "Vn.dc.html:1/1/0/3",
@@ -1999,7 +2039,7 @@
       "contentHash": "f8d149f5344e6c99",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 86,
+      "line": 88,
       "outId": "ch-c-wolfhart",
       "selfHash": "b2b5ed5bf341bd83",
       "sourceId": "Vn.dc.html:1/1/0/4",
@@ -2019,7 +2059,7 @@
       "contentHash": "1965cedb0afd28f8",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 87,
+      "line": 89,
       "outId": "ch-c-valet",
       "selfHash": "7d6b2d8d16fa9838",
       "sourceId": "Vn.dc.html:1/1/0/5",
@@ -2039,7 +2079,7 @@
       "contentHash": "acee3654d6d5ec26",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 88,
+      "line": 90,
       "outId": "ch-c-partner",
       "selfHash": "51ecec05984a838c",
       "sourceId": "Vn.dc.html:1/1/0/6",
@@ -2059,7 +2099,7 @@
       "contentHash": "bcba8b95944c1a8c",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 89,
+      "line": 91,
       "outId": "ch-c-landlady",
       "selfHash": "3fb968b782ce7ec7",
       "sourceId": "Vn.dc.html:1/1/0/7",
@@ -2079,7 +2119,7 @@
       "contentHash": "7abab4b9cf9fe845",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 90,
+      "line": 92,
       "outId": "ch-c-mrs-hyde",
       "selfHash": "810c046e1e0f5f97",
       "sourceId": "Vn.dc.html:1/1/0/8",
@@ -2099,7 +2139,7 @@
       "contentHash": "cbead33e683660dd",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 91,
+      "line": 93,
       "outId": "ch-c-irene",
       "selfHash": "95bd1e8637a3ef83",
       "sourceId": "Vn.dc.html:1/1/0/9",
@@ -2119,7 +2159,7 @@
       "contentHash": "6dc60d265e33b403",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 92,
+      "line": 94,
       "outId": "ch-c-briggs",
       "selfHash": "e5380e432232aab8",
       "sourceId": "Vn.dc.html:1/1/0/10",
@@ -2139,11 +2179,51 @@
       "contentHash": "5ea158049a536188",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 93,
+      "line": 95,
       "outId": "ch-c-cedric-composed",
       "selfHash": "054b557b6ab25c4b",
       "sourceId": "Vn.dc.html:1/1/0/11",
       "sourceName": "ch-c-cedric-composed",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_c | eq('cedric_uneasy')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "bbd34b3ee47bd3ce",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 96,
+      "outId": "ch-c-cedric-uneasy",
+      "selfHash": "16173fa28063956c",
+      "sourceId": "Vn.dc.html:1/1/0/12",
+      "sourceName": "ch-c-cedric-uneasy",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_c | eq('martha')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-martha.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "877929e3f253003c",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 97,
+      "outId": "ch-c-martha",
+      "selfHash": "a4324b649b5ecd45",
+      "sourceId": "Vn.dc.html:1/1/0/13",
+      "sourceName": "ch-c-martha",
       "ui": "vn",
       "warnings": []
     },
@@ -2160,10 +2240,10 @@
           "width": "440px"
         }
       },
-      "contentHash": "9000bf43f3d425e1",
+      "contentHash": "7894cf635399d02d",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 79,
+      "line": 81,
       "outId": "ink-c",
       "selfHash": "d573796bc88fb065",
       "sourceId": "Vn.dc.html:1/1/0",
@@ -2184,10 +2264,10 @@
           "size": "440px 660px"
         }
       },
-      "contentHash": "d7c4f196785bfd09",
+      "contentHash": "05a0b5bad167a0a9",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 77,
+      "line": 79,
       "outId": "slot-c",
       "selfHash": "6cd1a0e475e2673e",
       "sourceId": "Vn.dc.html:1/1",
@@ -2207,7 +2287,7 @@
       "contentHash": "16dbb356bf3a242a",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 101,
+      "line": 105,
       "outId": "ch-l-sherefox",
       "selfHash": "1bc3b578f19d4e0e",
       "sourceId": "Vn.dc.html:1/2/0/0",
@@ -2227,7 +2307,7 @@
       "contentHash": "64e6648f6cb8ab2a",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 102,
+      "line": 106,
       "outId": "ch-l-arthur",
       "selfHash": "106afda72b051bbe",
       "sourceId": "Vn.dc.html:1/2/0/1",
@@ -2247,7 +2327,7 @@
       "contentHash": "a19fad6fd1451472",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 103,
+      "line": 107,
       "outId": "ch-l-baskerville",
       "selfHash": "147e4a3242bbf94e",
       "sourceId": "Vn.dc.html:1/2/0/2",
@@ -2267,7 +2347,7 @@
       "contentHash": "147a1f5049a79a42",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 104,
+      "line": 108,
       "outId": "ch-l-victor",
       "selfHash": "3a4b554d63f38f61",
       "sourceId": "Vn.dc.html:1/2/0/3",
@@ -2287,7 +2367,7 @@
       "contentHash": "db6a310b47917606",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 105,
+      "line": 109,
       "outId": "ch-l-wolfhart",
       "selfHash": "8342cdd4ebbe11f7",
       "sourceId": "Vn.dc.html:1/2/0/4",
@@ -2307,7 +2387,7 @@
       "contentHash": "8348eaee3ed5a18a",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 106,
+      "line": 110,
       "outId": "ch-l-valet",
       "selfHash": "138c9ae2d522283c",
       "sourceId": "Vn.dc.html:1/2/0/5",
@@ -2327,7 +2407,7 @@
       "contentHash": "20c682b00bf932ad",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 107,
+      "line": 111,
       "outId": "ch-l-partner",
       "selfHash": "243ce19cead249e8",
       "sourceId": "Vn.dc.html:1/2/0/6",
@@ -2347,7 +2427,7 @@
       "contentHash": "3ec3ef0dc7751502",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 108,
+      "line": 112,
       "outId": "ch-l-landlady",
       "selfHash": "c869c9108cc626e7",
       "sourceId": "Vn.dc.html:1/2/0/7",
@@ -2367,7 +2447,7 @@
       "contentHash": "47210c12bace9751",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 109,
+      "line": 113,
       "outId": "ch-l-mrs-hyde",
       "selfHash": "bfb89bf3723a45e3",
       "sourceId": "Vn.dc.html:1/2/0/8",
@@ -2387,7 +2467,7 @@
       "contentHash": "b61a7c62c14b73cd",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 110,
+      "line": 114,
       "outId": "ch-l-irene",
       "selfHash": "54e1ae8ab0f36b1f",
       "sourceId": "Vn.dc.html:1/2/0/9",
@@ -2407,7 +2487,7 @@
       "contentHash": "a9a74919cb521bf9",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 111,
+      "line": 115,
       "outId": "ch-l-briggs",
       "selfHash": "218788a2d16ae7a8",
       "sourceId": "Vn.dc.html:1/2/0/10",
@@ -2427,11 +2507,51 @@
       "contentHash": "e48bd33f9357d72c",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 112,
+      "line": 116,
       "outId": "ch-l-cedric-composed",
       "selfHash": "c729b0d9843ef87f",
       "sourceId": "Vn.dc.html:1/2/0/11",
       "sourceName": "ch-l-cedric-composed",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_l | eq('cedric_uneasy')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "1b5fa897446066dd",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 117,
+      "outId": "ch-l-cedric-uneasy",
+      "selfHash": "18c387dfb6efbeb8",
+      "sourceId": "Vn.dc.html:1/2/0/12",
+      "sourceName": "ch-l-cedric-uneasy",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_l | eq('martha')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-martha.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "af30ea023595a5e7",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 118,
+      "outId": "ch-l-martha",
+      "selfHash": "f934eb14a0912add",
+      "sourceId": "Vn.dc.html:1/2/0/13",
+      "sourceName": "ch-l-martha",
       "ui": "vn",
       "warnings": []
     },
@@ -2448,10 +2568,10 @@
           "width": "440px"
         }
       },
-      "contentHash": "bae250d638a7764d",
+      "contentHash": "c123d42d60fd0372",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 98,
+      "line": 102,
       "outId": "ink-l",
       "selfHash": "d4ffab36e69caf4a",
       "sourceId": "Vn.dc.html:1/2/0",
@@ -2472,10 +2592,10 @@
           "size": "440px 660px"
         }
       },
-      "contentHash": "eb9f543f4d7facc2",
+      "contentHash": "eb6d6c3f5811df10",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 96,
+      "line": 100,
       "outId": "slot-l",
       "selfHash": "d4f936d010f7463a",
       "sourceId": "Vn.dc.html:1/2",
@@ -2495,7 +2615,7 @@
       "contentHash": "4f149a9031f19939",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 120,
+      "line": 126,
       "outId": "ch-r-sherefox",
       "selfHash": "4d752c691d0dbdfe",
       "sourceId": "Vn.dc.html:1/3/0/0",
@@ -2515,7 +2635,7 @@
       "contentHash": "e5008881a1d0669a",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 121,
+      "line": 127,
       "outId": "ch-r-arthur",
       "selfHash": "3618423d4baefa0e",
       "sourceId": "Vn.dc.html:1/3/0/1",
@@ -2535,7 +2655,7 @@
       "contentHash": "0565f157f54390cf",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 122,
+      "line": 128,
       "outId": "ch-r-baskerville",
       "selfHash": "c29d3424abc7373e",
       "sourceId": "Vn.dc.html:1/3/0/2",
@@ -2555,7 +2675,7 @@
       "contentHash": "48aa736538b50bd9",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 123,
+      "line": 129,
       "outId": "ch-r-victor",
       "selfHash": "9e9b1d877e6cc425",
       "sourceId": "Vn.dc.html:1/3/0/3",
@@ -2575,7 +2695,7 @@
       "contentHash": "0de77f17217a28dd",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 124,
+      "line": 130,
       "outId": "ch-r-wolfhart",
       "selfHash": "45bed3533bad79eb",
       "sourceId": "Vn.dc.html:1/3/0/4",
@@ -2595,7 +2715,7 @@
       "contentHash": "8342f4fe1b422145",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 125,
+      "line": 131,
       "outId": "ch-r-valet",
       "selfHash": "bddd11dd9bab4bf4",
       "sourceId": "Vn.dc.html:1/3/0/5",
@@ -2615,7 +2735,7 @@
       "contentHash": "82ebf1645b9c87e7",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 126,
+      "line": 132,
       "outId": "ch-r-partner",
       "selfHash": "49ac6d2e05420d38",
       "sourceId": "Vn.dc.html:1/3/0/6",
@@ -2635,7 +2755,7 @@
       "contentHash": "809367950378fcd7",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 127,
+      "line": 133,
       "outId": "ch-r-landlady",
       "selfHash": "b24c249344dcbfbb",
       "sourceId": "Vn.dc.html:1/3/0/7",
@@ -2655,7 +2775,7 @@
       "contentHash": "dcb725d7584dbb5f",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 128,
+      "line": 134,
       "outId": "ch-r-mrs-hyde",
       "selfHash": "4b363dfce2fa5ecf",
       "sourceId": "Vn.dc.html:1/3/0/8",
@@ -2675,7 +2795,7 @@
       "contentHash": "67c28eb74a676712",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 129,
+      "line": 135,
       "outId": "ch-r-irene",
       "selfHash": "5817877151fed42f",
       "sourceId": "Vn.dc.html:1/3/0/9",
@@ -2695,7 +2815,7 @@
       "contentHash": "c62551d7d43f4b49",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 130,
+      "line": 136,
       "outId": "ch-r-briggs",
       "selfHash": "949b9db88dc9c5e8",
       "sourceId": "Vn.dc.html:1/3/0/10",
@@ -2715,11 +2835,51 @@
       "contentHash": "854386ad2eeef9d1",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 131,
+      "line": 137,
       "outId": "ch-r-cedric-composed",
       "selfHash": "b5f80e931e6567bf",
       "sourceId": "Vn.dc.html:1/3/0/11",
       "sourceName": "ch-r-cedric-composed",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_r | eq('cedric_uneasy')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "28525bbf48261667",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 138,
+      "outId": "ch-r-cedric-uneasy",
+      "selfHash": "644283693dd386f8",
+      "sourceId": "Vn.dc.html:1/3/0/12",
+      "sourceName": "ch-r-cedric-uneasy",
+      "ui": "vn",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "slot_r | eq('martha')",
+          "class": "ch-art",
+          "src": "../shared/img/ch-c-martha.png"
+        },
+        "decls": {}
+      },
+      "contentHash": "8ae4074d84cacf5f",
+      "fidelity": "High",
+      "file": "Vn.dc.html",
+      "line": 139,
+      "outId": "ch-r-martha",
+      "selfHash": "c39fbc6e29e62379",
+      "sourceId": "Vn.dc.html:1/3/0/13",
+      "sourceName": "ch-r-martha",
       "ui": "vn",
       "warnings": []
     },
@@ -2736,10 +2896,10 @@
           "width": "440px"
         }
       },
-      "contentHash": "51b323ad6276d94b",
+      "contentHash": "3e356e0492d18394",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 117,
+      "line": 123,
       "outId": "ink-r",
       "selfHash": "e6a408e2c818176c",
       "sourceId": "Vn.dc.html:1/3/0",
@@ -2760,10 +2920,10 @@
           "size": "440px 660px"
         }
       },
-      "contentHash": "6ec2cf4a55fb92f6",
+      "contentHash": "731477daa37f0db0",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 115,
+      "line": 121,
       "outId": "slot-r",
       "selfHash": "16b57b3a3d9a3f09",
       "sourceId": "Vn.dc.html:1/3",
@@ -2788,7 +2948,7 @@
       "contentHash": "2f8e6940028ebec4",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 136,
+      "line": 144,
       "outId": "shade",
       "selfHash": "71bf93bc2d450166",
       "sourceId": "Vn.dc.html:1/4",
@@ -2808,7 +2968,7 @@
       "contentHash": "c23acb1ba2d779f8",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 140,
+      "line": 148,
       "outId": "hit",
       "selfHash": "a036a9137d17f04f",
       "sourceId": "Vn.dc.html:1/5",
@@ -2847,7 +3007,7 @@
       "contentHash": "8b957117e9deb0c4",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 146,
+      "line": 154,
       "outId": "chapter-tag",
       "selfHash": "bba2ead7d0bf2016",
       "sourceId": "Vn.dc.html:1/6/0",
@@ -2866,7 +3026,7 @@
       "contentHash": "c74be37407a1106e",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 153,
+      "line": 161,
       "outId": "badge-1",
       "selfHash": "18d35db77998cf8c",
       "sourceId": "Vn.dc.html:1/6/1/0",
@@ -2885,7 +3045,7 @@
       "contentHash": "72350bfe09734935",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 154,
+      "line": 162,
       "outId": "badge-2",
       "selfHash": "6116925d42dbf05a",
       "sourceId": "Vn.dc.html:1/6/1/1",
@@ -2904,7 +3064,7 @@
       "contentHash": "26c1ff20d81cb178",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 155,
+      "line": 163,
       "outId": "badge-3",
       "selfHash": "fe5ea44212c896f8",
       "sourceId": "Vn.dc.html:1/6/1/2",
@@ -2923,7 +3083,7 @@
       "contentHash": "ecf529202b0b7ced",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 156,
+      "line": 164,
       "outId": "badge-4",
       "selfHash": "4ea0432bf96789aa",
       "sourceId": "Vn.dc.html:1/6/1/3",
@@ -2942,7 +3102,7 @@
       "contentHash": "c03143d6a83389b9",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 157,
+      "line": 165,
       "outId": "badge-5",
       "selfHash": "3b534600ea41c234",
       "sourceId": "Vn.dc.html:1/6/1/4",
@@ -2972,7 +3132,7 @@
       "contentHash": "7e8ec0311d3f1325",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 150,
+      "line": 158,
       "outId": "trust",
       "selfHash": "0fdf48057b05ff0a",
       "sourceId": "Vn.dc.html:1/6/1",
@@ -2996,7 +3156,7 @@
       "contentHash": "105af22470e17566",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 144,
+      "line": 152,
       "outId": "hud-tr",
       "selfHash": "95bc165edc6a64e3",
       "sourceId": "Vn.dc.html:1/6",
@@ -3018,7 +3178,7 @@
       "contentHash": "9b4b1f0095e5163c",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 169,
+      "line": 177,
       "outId": "dlg-rule",
       "selfHash": "ab195ee2e38a6e34",
       "sourceId": "Vn.dc.html:1/7/0/0",
@@ -3042,7 +3202,7 @@
       "contentHash": "cba28e2bc10d4378",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 175,
+      "line": 183,
       "outId": "speaker",
       "selfHash": "754cc062cf5b9f37",
       "sourceId": "Vn.dc.html:1/7/0/1/0/0",
@@ -3063,7 +3223,7 @@
       "contentHash": "d51d38be2c9c528b",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 177,
+      "line": 185,
       "outId": "speaker-rule",
       "selfHash": "7dac9a6c04b3d364",
       "sourceId": "Vn.dc.html:1/7/0/1/0/1",
@@ -3089,7 +3249,7 @@
       "contentHash": "e1a1abd23af1766e",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 173,
+      "line": 181,
       "outId": "nameplate",
       "selfHash": "9f534a633c181d05",
       "sourceId": "Vn.dc.html:1/7/0/1/0",
@@ -3114,7 +3274,7 @@
       "contentHash": "e7879d44ec060c3e",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 179,
+      "line": 187,
       "outId": "line",
       "selfHash": "d9973db984d375e2",
       "sourceId": "Vn.dc.html:1/7/0/1/1",
@@ -3133,7 +3293,7 @@
       "contentHash": "f7e7a89165a671b8",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 186,
+      "line": 194,
       "outId": "choice-1-num",
       "selfHash": "0330f8f4787851c6",
       "sourceId": "Vn.dc.html:1/7/0/1/2/0/0",
@@ -3153,7 +3313,7 @@
       "contentHash": "40f51f23b2fb9b56",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 187,
+      "line": 195,
       "outId": "choice-1-key",
       "selfHash": "6555338ed8bbc038",
       "sourceId": "Vn.dc.html:1/7/0/1/2/0/1",
@@ -3173,7 +3333,7 @@
       "contentHash": "cadd3bdc2b8fabff",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 191,
+      "line": 199,
       "outId": "choice-1-text",
       "selfHash": "71623b54ac927a72",
       "sourceId": "Vn.dc.html:1/7/0/1/2/0/2",
@@ -3194,7 +3354,7 @@
       "contentHash": "2f59d16a2c34a243",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 184,
+      "line": 192,
       "outId": "choice-1",
       "selfHash": "911a0baa95c140d8",
       "sourceId": "Vn.dc.html:1/7/0/1/2/0",
@@ -3213,7 +3373,7 @@
       "contentHash": "cba1e25e22a7cc58",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 195,
+      "line": 203,
       "outId": "choice-2-num",
       "selfHash": "08a94afc370aa00a",
       "sourceId": "Vn.dc.html:1/7/0/1/2/1/0",
@@ -3233,7 +3393,7 @@
       "contentHash": "61fe5b3e880509cc",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 196,
+      "line": 204,
       "outId": "choice-2-key",
       "selfHash": "2d1eb7dec6b93346",
       "sourceId": "Vn.dc.html:1/7/0/1/2/1/1",
@@ -3253,7 +3413,7 @@
       "contentHash": "4e12d6a90f75c569",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 200,
+      "line": 208,
       "outId": "choice-2-text",
       "selfHash": "abcf29038fe21662",
       "sourceId": "Vn.dc.html:1/7/0/1/2/1/2",
@@ -3274,7 +3434,7 @@
       "contentHash": "836317b54960c7af",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 193,
+      "line": 201,
       "outId": "choice-2",
       "selfHash": "b2846eb7cbacf74c",
       "sourceId": "Vn.dc.html:1/7/0/1/2/1",
@@ -3293,7 +3453,7 @@
       "contentHash": "1787d345958a4d89",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 204,
+      "line": 212,
       "outId": "choice-3-num",
       "selfHash": "b5662367697714a2",
       "sourceId": "Vn.dc.html:1/7/0/1/2/2/0",
@@ -3313,7 +3473,7 @@
       "contentHash": "9f00c0b468e3086d",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 205,
+      "line": 213,
       "outId": "choice-3-key",
       "selfHash": "84092539c4290164",
       "sourceId": "Vn.dc.html:1/7/0/1/2/2/1",
@@ -3333,7 +3493,7 @@
       "contentHash": "f27de7ef2e7a1a91",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 209,
+      "line": 217,
       "outId": "choice-3-text",
       "selfHash": "50862ebbb8951e88",
       "sourceId": "Vn.dc.html:1/7/0/1/2/2/2",
@@ -3354,7 +3514,7 @@
       "contentHash": "4f08198cf165335a",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 202,
+      "line": 210,
       "outId": "choice-3",
       "selfHash": "6ce6361c2fb1f2e8",
       "sourceId": "Vn.dc.html:1/7/0/1/2/2",
@@ -3373,7 +3533,7 @@
       "contentHash": "d99368a1eca6738c",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 213,
+      "line": 221,
       "outId": "choice-4-num",
       "selfHash": "1b1ff2f02a2ed44e",
       "sourceId": "Vn.dc.html:1/7/0/1/2/3/0",
@@ -3393,7 +3553,7 @@
       "contentHash": "f692046d0a34bb19",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 214,
+      "line": 222,
       "outId": "choice-4-key",
       "selfHash": "27aef2ddccadae6e",
       "sourceId": "Vn.dc.html:1/7/0/1/2/3/1",
@@ -3413,7 +3573,7 @@
       "contentHash": "75b214467b1c8658",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 218,
+      "line": 226,
       "outId": "choice-4-text",
       "selfHash": "b29134d387e6f5a5",
       "sourceId": "Vn.dc.html:1/7/0/1/2/3/2",
@@ -3434,7 +3594,7 @@
       "contentHash": "6e503a0233aa031b",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 211,
+      "line": 219,
       "outId": "choice-4",
       "selfHash": "ef3ba694b7b48cbc",
       "sourceId": "Vn.dc.html:1/7/0/1/2/3",
@@ -3462,7 +3622,7 @@
       "contentHash": "d47b725af319474b",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 182,
+      "line": 190,
       "outId": "choices",
       "selfHash": "b2d6d53bd10103a6",
       "sourceId": "Vn.dc.html:1/7/0/1/2",
@@ -3487,7 +3647,7 @@
       "contentHash": "71ad8a9640d44c5b",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 222,
+      "line": 230,
       "outId": "more",
       "selfHash": "429fe1da08dd253f",
       "sourceId": "Vn.dc.html:1/7/0/1/3",
@@ -3516,7 +3676,7 @@
       "contentHash": "6583e00157b38427",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 170,
+      "line": 178,
       "outId": "dlg-body",
       "selfHash": "7973cabd3b6a2e49",
       "sourceId": "Vn.dc.html:1/7/0/1",
@@ -3536,7 +3696,7 @@
       "contentHash": "43909e8c3013fa55",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 232,
+      "line": 241,
       "outId": "qb-auto",
       "selfHash": "600a1d82e57814f0",
       "sourceId": "Vn.dc.html:1/7/0/2/0",
@@ -3556,7 +3716,7 @@
       "contentHash": "07572fd932054423",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 233,
+      "line": 242,
       "outId": "qb-skip",
       "selfHash": "9c086199d5484873",
       "sourceId": "Vn.dc.html:1/7/0/2/1",
@@ -3576,7 +3736,7 @@
       "contentHash": "65f60d98a860162e",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 234,
+      "line": 243,
       "outId": "qb-log",
       "selfHash": "6aa15e16b42d16a9",
       "sourceId": "Vn.dc.html:1/7/0/2/2",
@@ -3586,7 +3746,9 @@
     },
     {
       "base": {
-        "attrs": {},
+        "attrs": {
+          "bind:display": "quick_off | not"
+        },
         "decls": {
           "display": "flex",
           "flex-direction": "row",
@@ -3599,12 +3761,12 @@
           "width": "240px"
         }
       },
-      "contentHash": "ecd763ad2c649617",
+      "contentHash": "2ae3d80deb89999b",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 230,
+      "line": 239,
       "outId": "quickbar",
-      "selfHash": "1d9c1bcdc79a818c",
+      "selfHash": "c169c1c5b5595602",
       "sourceId": "Vn.dc.html:1/7/0/2",
       "sourceName": "quickbar",
       "ui": "vn",
@@ -3630,10 +3792,10 @@
           "width": "1000px"
         }
       },
-      "contentHash": "8d15439f95fd53ac",
+      "contentHash": "54c0c24d9eaa1b55",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 166,
+      "line": 174,
       "outId": "dlg",
       "selfHash": "e24fbd704e3dda99",
       "sourceId": "Vn.dc.html:1/7/0",
@@ -3651,10 +3813,10 @@
           "size": "1000px 200px"
         }
       },
-      "contentHash": "60a83b70fcb6d36b",
+      "contentHash": "2d289df3f8752ec9",
       "fidelity": "High",
       "file": "Vn.dc.html",
-      "line": 164,
+      "line": 172,
       "outId": "dlg-dock",
       "selfHash": "521642fd4d115a06",
       "sourceId": "Vn.dc.html:1/7",
@@ -3692,7 +3854,7 @@
           "width": "100vw"
         }
       },
-      "contentHash": "1498e4391413a76c",
+      "contentHash": "6e4f9b6e53984f44",
       "fidelity": "High",
       "file": "Vn.dc.html",
       "line": 51,
@@ -27681,7 +27843,7 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "s-b00406",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {
           "height": "465px",
@@ -27691,12 +27853,12 @@
           "width": "310px"
         }
       },
-      "contentHash": "aa5fe851af7a0da6",
+      "contentHash": "b3a0eb08f11418f8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 286,
       "outId": "cedric-uneasy",
-      "selfHash": "c2eeadadd9750f6a",
+      "selfHash": "d47d60d6b38b97a2",
       "sourceId": "D1Debate.dc.html:1/1/0/0/1",
       "sourceName": "cedric-uneasy",
       "ui": "d1debate",
@@ -27791,7 +27953,7 @@
           "width": "310px"
         }
       },
-      "contentHash": "6fc9f3b9773eb09c",
+      "contentHash": "fc8926497507f200",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 283,
@@ -27815,7 +27977,7 @@
           "width": "310px"
         }
       },
-      "contentHash": "a09da377e601ce7f",
+      "contentHash": "ecd207a0f74348a7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 282,
@@ -27936,16 +28098,16 @@
         "attrs": {
           "bind:display": "st_c_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "0fb66bd1b54ce58f",
+      "contentHash": "4c3183881091e93b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 309,
       "outId": "fig-martha",
-      "selfHash": "e825aa0937538cbb",
+      "selfHash": "31d70edaa7110cac",
       "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/4",
       "sourceName": "fig-martha",
       "ui": "d1debate",
@@ -28016,16 +28178,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "eed19f3d4c3762e8",
+      "contentHash": "8d175922e342b810",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 314,
       "outId": "sto-c-ced-uneasy",
-      "selfHash": "adef8d520a80adfd",
+      "selfHash": "dacd9978aad71e1d",
       "sourceId": "D1Debate.dc.html:1/1/1/0/1/0/7/1",
       "sourceName": "sto-c-ced-uneasy",
       "ui": "d1debate",
@@ -28104,7 +28266,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "1656c66c2abbeba5",
+      "contentHash": "88b38c17d0b60f9d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 312,
@@ -28128,7 +28290,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "82204c4cd20742e0",
+      "contentHash": "6c58347b936acb5e",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 303,
@@ -28224,16 +28386,16 @@
         "attrs": {
           "bind:display": "st_c | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "c8a673c2f895109a",
+      "contentHash": "125d02fcdd6bf9b7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 329,
       "outId": "stf-c-martha",
-      "selfHash": "6470cf5e13182e47",
+      "selfHash": "6f1c9be01efe2a42",
       "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/4",
       "sourceName": "stf-c-martha",
       "ui": "d1debate",
@@ -28304,16 +28466,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "87b287aa0ba5a94a",
+      "contentHash": "9d73789fea9be742",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 334,
       "outId": "stf-c-ced-uneasy",
-      "selfHash": "2abc9fa414f9cdac",
+      "selfHash": "548d9d201b5c8a76",
       "sourceId": "D1Debate.dc.html:1/1/1/0/1/1/0/0/0/7/1",
       "sourceName": "stf-c-ced-uneasy",
       "ui": "d1debate",
@@ -28392,7 +28554,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "671dda9c0c36e673",
+      "contentHash": "ffdfef9ddd9f77e4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 332,
@@ -28414,7 +28576,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "29911b5a8d0a459d",
+      "contentHash": "9de5e3d8f13ad408",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 324,
@@ -28436,7 +28598,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "d40654c90aac326f",
+      "contentHash": "24ee6bcff254052a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 322,
@@ -28458,7 +28620,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "72c176d14675011c",
+      "contentHash": "e2ecdce18540cdd7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 321,
@@ -28483,7 +28645,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ec3aa99c991f616d",
+      "contentHash": "8d0739b38a41e686",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 320,
@@ -28509,7 +28671,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "3b3fc085cb66ffd7",
+      "contentHash": "8415cb6d2370deda",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 301,
@@ -28605,16 +28767,16 @@
         "attrs": {
           "bind:display": "st_l_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "f850ddc9676a5ab5",
+      "contentHash": "2da55f9cfb5aa8b4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 352,
       "outId": "sto-l-martha",
-      "selfHash": "2418771de3ff6e07",
+      "selfHash": "3d941520939a716e",
       "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/4",
       "sourceName": "sto-l-martha",
       "ui": "d1debate",
@@ -28685,16 +28847,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "82153201ac915be0",
+      "contentHash": "bf89227a61b35d87",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 357,
       "outId": "sto-l-ced-uneasy",
-      "selfHash": "98bd20dae5dad74a",
+      "selfHash": "2c1f1fa810feed10",
       "sourceId": "D1Debate.dc.html:1/1/1/0/2/0/7/1",
       "sourceName": "sto-l-ced-uneasy",
       "ui": "d1debate",
@@ -28773,7 +28935,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "00aa9ccdf0bf0ee5",
+      "contentHash": "97a7974dc44bd9a6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 355,
@@ -28797,7 +28959,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "2ff3bdaeab287aa8",
+      "contentHash": "8c342f66a2c3bbe7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 346,
@@ -28893,16 +29055,16 @@
         "attrs": {
           "bind:display": "st_l | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "abbe1c12a92e4773",
+      "contentHash": "63b0f7a4664870d6",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 372,
       "outId": "stf-l-martha",
-      "selfHash": "4e618b66767d18b9",
+      "selfHash": "c525295f123c0656",
       "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/4",
       "sourceName": "stf-l-martha",
       "ui": "d1debate",
@@ -28973,16 +29135,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "19c8e5b524ffd376",
+      "contentHash": "9142d5d1997ee5a8",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 377,
       "outId": "stf-l-ced-uneasy",
-      "selfHash": "49659ae1cfe5b86b",
+      "selfHash": "96ad97f7ec5b3f77",
       "sourceId": "D1Debate.dc.html:1/1/1/0/2/1/0/0/0/7/1",
       "sourceName": "stf-l-ced-uneasy",
       "ui": "d1debate",
@@ -29061,7 +29223,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "e9ff0376210300e9",
+      "contentHash": "af7b280d1a521c84",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 375,
@@ -29083,7 +29245,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "c355b44d3c5c7aca",
+      "contentHash": "c5ea0185adf53d8c",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 367,
@@ -29105,7 +29267,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "934b514636f968c9",
+      "contentHash": "efc6ff92c02efa9d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 365,
@@ -29127,7 +29289,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "57b49cf881dfe7ea",
+      "contentHash": "c96c6b1a34749c4d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 364,
@@ -29152,7 +29314,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "658c5b3c1852eab3",
+      "contentHash": "7faecef5957f6015",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 363,
@@ -29178,7 +29340,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "d1d808eb73a93877",
+      "contentHash": "37d6ca6e3ee31ca0",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 344,
@@ -29274,16 +29436,16 @@
         "attrs": {
           "bind:display": "st_r_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "94d1a26909acc1e0",
+      "contentHash": "e2bd1b1a9282f17b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 395,
       "outId": "sto-r-martha",
-      "selfHash": "0ecb36b917fa5e6f",
+      "selfHash": "64dad711cba46a76",
       "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/4",
       "sourceName": "sto-r-martha",
       "ui": "d1debate",
@@ -29354,16 +29516,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "f6148ca246927776",
+      "contentHash": "1f23767ef20b6d79",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 400,
       "outId": "sto-r-ced-uneasy",
-      "selfHash": "dfdd8ad4a3214218",
+      "selfHash": "1bae091b14c9043a",
       "sourceId": "D1Debate.dc.html:1/1/1/0/3/0/7/1",
       "sourceName": "sto-r-ced-uneasy",
       "ui": "d1debate",
@@ -29442,7 +29604,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "9d59f096c7835e0c",
+      "contentHash": "b0644342fa4bb520",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 398,
@@ -29466,7 +29628,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "95799c4aefdacc95",
+      "contentHash": "4384e525cf91a8b7",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 389,
@@ -29562,16 +29724,16 @@
         "attrs": {
           "bind:display": "st_r | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "fcfba6b4fdd93e8f",
+      "contentHash": "6044949f01ca260d",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 415,
       "outId": "stf-r-martha",
-      "selfHash": "cc5803b1b7aa163d",
+      "selfHash": "187aed418c2641be",
       "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/4",
       "sourceName": "stf-r-martha",
       "ui": "d1debate",
@@ -29642,16 +29804,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "2d90f59c9e5424dd",
+      "contentHash": "24389c572d715572",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 420,
       "outId": "stf-r-ced-uneasy",
-      "selfHash": "628d31ad3e5f6ed1",
+      "selfHash": "393984d9f14822f9",
       "sourceId": "D1Debate.dc.html:1/1/1/0/3/1/0/0/0/7/1",
       "sourceName": "stf-r-ced-uneasy",
       "ui": "d1debate",
@@ -29730,7 +29892,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "f3c7fd138177a591",
+      "contentHash": "175d308051ebd0ce",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 418,
@@ -29752,7 +29914,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "8234581d037630d8",
+      "contentHash": "7b1c67e8d0ee4133",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 410,
@@ -29774,7 +29936,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "3cd245663e70c842",
+      "contentHash": "a9e5369e40aad668",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 408,
@@ -29796,7 +29958,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ed7bf57c102d346b",
+      "contentHash": "98175851e6b96f37",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 407,
@@ -29821,7 +29983,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "547a945fbe4b6586",
+      "contentHash": "e8cba694945b401f",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 406,
@@ -29847,7 +30009,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ab486f1ec1b370e8",
+      "contentHash": "ac1ba585bf448cfa",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 387,
@@ -29994,7 +30156,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "209f4039c9178934",
+      "contentHash": "57580ae169b3975a",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 298,
@@ -30568,7 +30730,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "fa6626a5d171ddf9",
+      "contentHash": "10743b700eecd0f4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 297,
@@ -36022,7 +36184,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "800e4eb4725196e0",
+      "contentHash": "6d93538cecf4883b",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 277,
@@ -36078,7 +36240,7 @@
           "width": "100vw"
         }
       },
-      "contentHash": "8cab9f854daed29b",
+      "contentHash": "fc6e9af35ca0f5e4",
       "fidelity": "High",
       "file": "D1Debate.dc.html",
       "line": 267,
@@ -36101,7 +36263,7 @@
       "contentHash": "c82e1121dfa4cd2e",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 76,
+      "line": 79,
       "outId": "bg-parlour",
       "selfHash": "a0b36d1adf405fd8",
       "sourceId": "D1Inv.dc.html:1/0/0/0/0",
@@ -36114,16 +36276,16 @@
         "attrs": {
           "bind:display": "bg | eq('study')",
           "class": "bg-art",
-          "src": "../shared/img/bg-study.jpg"
+          "src": "../shared/img/bg-d01-study.jpg"
         },
         "decls": {}
       },
-      "contentHash": "9ceb5ec3865a62e1",
+      "contentHash": "4876557640521ed7",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 77,
+      "line": 80,
       "outId": "bg-study",
-      "selfHash": "c4d38c0736163f6a",
+      "selfHash": "1dbbf1c7b1e356cc",
       "sourceId": "D1Inv.dc.html:1/0/0/0/1",
       "sourceName": "bg-study",
       "ui": "d1inv",
@@ -36134,16 +36296,16 @@
         "attrs": {
           "bind:display": "bg | eq('basement')",
           "class": "bg-art",
-          "src": "../shared/img/bg-basement.jpg"
+          "src": "../shared/img/bg-d01-basement.jpg"
         },
         "decls": {}
       },
-      "contentHash": "7f7a538406d8d872",
+      "contentHash": "dc677ea2c91865f5",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 78,
+      "line": 81,
       "outId": "bg-basement",
-      "selfHash": "0955b3e01e582fe6",
+      "selfHash": "b543f408c7a34228",
       "sourceId": "D1Inv.dc.html:1/0/0/0/2",
       "sourceName": "bg-basement",
       "ui": "d1inv",
@@ -36161,7 +36323,7 @@
       "contentHash": "788da510030e812c",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 79,
+      "line": 82,
       "outId": "bg-attic",
       "selfHash": "a8c7070acced41d4",
       "sourceId": "D1Inv.dc.html:1/0/0/0/3",
@@ -36181,7 +36343,7 @@
       "contentHash": "8f4ccb13eac9e2f2",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 80,
+      "line": 83,
       "outId": "bg-bedroom",
       "selfHash": "453c543c389bd681",
       "sourceId": "D1Inv.dc.html:1/0/0/0/4",
@@ -36201,7 +36363,7 @@
       "contentHash": "5268a69400ea7237",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 81,
+      "line": 84,
       "outId": "bg-hall",
       "selfHash": "e3005514c4e3b83a",
       "sourceId": "D1Inv.dc.html:1/0/0/0/5",
@@ -36225,7 +36387,7 @@
       "contentHash": "3a142934a6d778c0",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 84,
+      "line": 87,
       "outId": "fig-cedric",
       "selfHash": "328e91f8efc21974",
       "sourceId": "D1Inv.dc.html:1/0/0/0/6/0",
@@ -36249,7 +36411,7 @@
       "contentHash": "75c6a3a027adb4d2",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 85,
+      "line": 88,
       "outId": "fig-hyde",
       "selfHash": "9837013613102ad2",
       "sourceId": "D1Inv.dc.html:1/0/0/0/6/1",
@@ -36273,7 +36435,7 @@
       "contentHash": "65b30b51c8b4c26f",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 86,
+      "line": 89,
       "outId": "fig-irene",
       "selfHash": "b6385043c1d80a9e",
       "sourceId": "D1Inv.dc.html:1/0/0/0/6/2",
@@ -36297,7 +36459,7 @@
       "contentHash": "c074d1ad733ea222",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 83,
+      "line": 86,
       "outId": "figs-parlour",
       "selfHash": "3f6bc6c9e1fc9846",
       "sourceId": "D1Inv.dc.html:1/0/0/0/6",
@@ -36321,7 +36483,7 @@
       "contentHash": "83510dc1ab7fd8d1",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 89,
+      "line": 92,
       "outId": "fig-irene-door",
       "selfHash": "106466907929eae8",
       "sourceId": "D1Inv.dc.html:1/0/0/0/7/0",
@@ -36345,7 +36507,7 @@
       "contentHash": "d51708a7a099311c",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 88,
+      "line": 91,
       "outId": "figs-study",
       "selfHash": "e85903a3619515b6",
       "sourceId": "D1Inv.dc.html:1/0/0/0/7",
@@ -36357,7 +36519,7 @@
       "base": {
         "attrs": {
           "class": "fig",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {
           "height": "381px",
@@ -36366,12 +36528,12 @@
           "width": "254px"
         }
       },
-      "contentHash": "25f05693bd6ed33e",
+      "contentHash": "fc6e95a98adee415",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 92,
+      "line": 95,
       "outId": "fig-martha",
-      "selfHash": "95619ed8f1cd370b",
+      "selfHash": "52171683fc30fa84",
       "sourceId": "D1Inv.dc.html:1/0/0/0/8/0",
       "sourceName": "fig-martha",
       "ui": "d1inv",
@@ -36390,10 +36552,10 @@
           "width": "1280px"
         }
       },
-      "contentHash": "0b4475a2861f89f3",
+      "contentHash": "f962318f9a226198",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 91,
+      "line": 94,
       "outId": "figs-basement",
       "selfHash": "7c57518dbe007a54",
       "sourceId": "D1Inv.dc.html:1/0/0/0/8",
@@ -36417,7 +36579,7 @@
       "contentHash": "a228a4908605c606",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 95,
+      "line": 98,
       "outId": "fig-briggs",
       "selfHash": "efd205e9310bf2b5",
       "sourceId": "D1Inv.dc.html:1/0/0/0/9/0",
@@ -36441,7 +36603,7 @@
       "contentHash": "e3991089f2e29099",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 94,
+      "line": 97,
       "outId": "figs-hall",
       "selfHash": "3580544491f903ec",
       "sourceId": "D1Inv.dc.html:1/0/0/0/9",
@@ -36460,10 +36622,10 @@
           "width": "100%"
         }
       },
-      "contentHash": "7c2764d4f18a0578",
+      "contentHash": "db3789ed55a81368",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 75,
+      "line": 78,
       "outId": "bg-art",
       "selfHash": "a1cf03eeb3ecafa9",
       "sourceId": "D1Inv.dc.html:1/0/0/0",
@@ -36485,10 +36647,10 @@
           "width": "1280px"
         }
       },
-      "contentHash": "990f0d802c209ab5",
+      "contentHash": "9ecefe61256bef3b",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 74,
+      "line": 77,
       "outId": "bg",
       "selfHash": "c5f9968aa73a6309",
       "sourceId": "D1Inv.dc.html:1/0/0",
@@ -36511,7 +36673,7 @@
       "contentHash": "05c94127ce843951",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 99,
+      "line": 102,
       "outId": "shade-top",
       "selfHash": "24de22fabdcf0eb2",
       "sourceId": "D1Inv.dc.html:1/0/1",
@@ -36535,7 +36697,7 @@
       "contentHash": "1b4db82ceef7ee1c",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 109,
+      "line": 112,
       "outId": "spot-ring",
       "selfHash": "025e292374f0b43a",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/0",
@@ -36555,7 +36717,7 @@
       "contentHash": "0c6ae8751a746dbf",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 111,
+      "line": 114,
       "outId": "ico-look",
       "selfHash": "b07e3c45f56d834a",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/1/0",
@@ -36575,7 +36737,7 @@
       "contentHash": "2287b225ddeace2f",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 112,
+      "line": 115,
       "outId": "ico-item",
       "selfHash": "33ef5a2bda897d99",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/1/1",
@@ -36595,7 +36757,7 @@
       "contentHash": "96ff28484468b380",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 113,
+      "line": 116,
       "outId": "ico-talk",
       "selfHash": "d1e7650ed6ed6e9e",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/1/2",
@@ -36614,7 +36776,7 @@
       "contentHash": "d1566d3b19abbb9a",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 114,
+      "line": 117,
       "outId": "ico-done",
       "selfHash": "473804dbd6fab23e",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/1/3",
@@ -36634,7 +36796,7 @@
       "contentHash": "10cc395382a6328c",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 110,
+      "line": 113,
       "outId": "spot-chip",
       "selfHash": "54b70fe1f9878290",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/1",
@@ -36654,7 +36816,7 @@
       "contentHash": "a3650424239f012d",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 116,
+      "line": 119,
       "outId": "spot-name",
       "selfHash": "39330d1e4d4abf96",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0/2",
@@ -36689,7 +36851,7 @@
       "contentHash": "f05da6e4354e076c",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 104,
+      "line": 107,
       "outId": "spot",
       "selfHash": "be85c57dd002e56a",
       "sourceId": "D1Inv.dc.html:1/0/2/0/0",
@@ -36713,7 +36875,7 @@
       "contentHash": "faf5d0f72778ca33",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 103,
+      "line": 106,
       "outId": "spots-list",
       "selfHash": "a2deb0c6d69fd24f",
       "sourceId": "D1Inv.dc.html:1/0/2/0",
@@ -36735,7 +36897,7 @@
       "contentHash": "97e9994678e5292b",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 102,
+      "line": 105,
       "outId": "spots-layer",
       "selfHash": "0b71f51fe3ab1b9f",
       "sourceId": "D1Inv.dc.html:1/0/2",
@@ -36755,10 +36917,10 @@
           "width": "1280px"
         }
       },
-      "contentHash": "ab8f438beadc09d4",
+      "contentHash": "7b90c761bb4dc92f",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 73,
+      "line": 76,
       "outId": "scene",
       "selfHash": "9778c6310b212908",
       "sourceId": "D1Inv.dc.html:1/0",
@@ -36784,7 +36946,7 @@
       "contentHash": "a68be0c1bca10a12",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 124,
+      "line": 127,
       "outId": "hud-title",
       "selfHash": "ee73de593c20cc26",
       "sourceId": "D1Inv.dc.html:1/1/0",
@@ -36815,7 +36977,7 @@
       "contentHash": "d5f6d8e9e4613388",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 125,
+      "line": 128,
       "outId": "hud-appr",
       "selfHash": "9be6356421d441f1",
       "sourceId": "D1Inv.dc.html:1/1/1",
@@ -36841,7 +37003,7 @@
       "contentHash": "b190bed16c45e560",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 123,
+      "line": 126,
       "outId": "hud",
       "selfHash": "95e0f5bd2fd0e341",
       "sourceId": "D1Inv.dc.html:1/1",
@@ -36867,7 +37029,7 @@
       "contentHash": "6cb3b165f894324d",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 134,
+      "line": 137,
       "outId": "loc-t",
       "selfHash": "e5ab0939194710a3",
       "sourceId": "D1Inv.dc.html:1/2/0/0",
@@ -36891,7 +37053,7 @@
       "contentHash": "f1961f91d2d38b24",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 135,
+      "line": 138,
       "outId": "loc-done",
       "selfHash": "0ab3e2d8b09ba1e0",
       "sourceId": "D1Inv.dc.html:1/2/0/1",
@@ -36917,7 +37079,7 @@
       "contentHash": "cc377f1ee7a3e2fb",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 131,
+      "line": 134,
       "outId": "loc",
       "selfHash": "a4b5e84de6e82c97",
       "sourceId": "D1Inv.dc.html:1/2/0",
@@ -36942,7 +37104,7 @@
       "contentHash": "af278e9b3e788ad1",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 130,
+      "line": 133,
       "outId": "locs",
       "selfHash": "0bf434f778b4bab2",
       "sourceId": "D1Inv.dc.html:1/2",
@@ -36967,7 +37129,7 @@
       "contentHash": "09bfa627da5afe55",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 141,
+      "line": 144,
       "outId": "btn-book",
       "selfHash": "ec27cc43c73b7d8d",
       "sourceId": "D1Inv.dc.html:1/3/0",
@@ -36994,7 +37156,7 @@
       "contentHash": "88f28bc2944b9b19",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 143,
+      "line": 146,
       "outId": "book-dot",
       "selfHash": "dd3d96b8b2cd9475",
       "sourceId": "D1Inv.dc.html:1/3/1",
@@ -37019,7 +37181,7 @@
       "contentHash": "3c2aefe59dd6d3c7",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 145,
+      "line": 148,
       "outId": "btn-notes",
       "selfHash": "011d5bb5e807e54d",
       "sourceId": "D1Inv.dc.html:1/3/2",
@@ -37044,7 +37206,7 @@
       "contentHash": "e958da1b8ba82037",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 147,
+      "line": 150,
       "outId": "btn-end",
       "selfHash": "cc5861b511965083",
       "sourceId": "D1Inv.dc.html:1/3/3",
@@ -37064,7 +37226,7 @@
       "contentHash": "de9fcdebf7b87303",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 140,
+      "line": 143,
       "outId": "actions",
       "selfHash": "c96f8c20e1ef50d1",
       "sourceId": "D1Inv.dc.html:1/3",
@@ -37089,7 +37251,7 @@
       "contentHash": "e88e2c0fcdc63e69",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 153,
+      "line": 156,
       "outId": "pop-shade",
       "selfHash": "0e07d2bfa731c7a1",
       "sourceId": "D1Inv.dc.html:1/4/0",
@@ -37113,7 +37275,7 @@
       "contentHash": "fb83a9b680340237",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 159,
+      "line": 162,
       "outId": "pop-kicker",
       "selfHash": "2a626f2b069dad4c",
       "sourceId": "D1Inv.dc.html:1/4/1/0",
@@ -37136,7 +37298,7 @@
       "contentHash": "6298bac55f34056d",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 160,
+      "line": 163,
       "outId": "pop-title",
       "selfHash": "b7219fed5ab6784c",
       "sourceId": "D1Inv.dc.html:1/4/1/1",
@@ -37158,7 +37320,7 @@
       "contentHash": "3bb7a658ac3e5e37",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 161,
+      "line": 164,
       "outId": "pop-rule",
       "selfHash": "660bf654ed3c25d9",
       "sourceId": "D1Inv.dc.html:1/4/1/2",
@@ -37169,6 +37331,7 @@
     {
       "base": {
         "attrs": {
+          "bind:display": "popup_body | ne('')",
           "bind:text": "popup_body",
           "class": "pop-body"
         },
@@ -37178,12 +37341,12 @@
         },
         "text": "警督把布里格斯的東西收在一個木箱裡：一圈萬用鑰匙，每一把都油亮亮的；一張工作單，字跡工整。"
       },
-      "contentHash": "2c9592405bd39664",
+      "contentHash": "eecdcd0effacb115",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 162,
+      "line": 165,
       "outId": "pop-body",
-      "selfHash": "d8b21ac4161ae31d",
+      "selfHash": "3cdb905563dc3ce6",
       "sourceId": "D1Inv.dc.html:1/4/1/3",
       "sourceName": "pop-body",
       "ui": "d1inv",
@@ -37204,7 +37367,7 @@
       "contentHash": "4f8495b15935e4b4",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 165,
+      "line": 168,
       "outId": "pop-spk",
       "selfHash": "dbd2a71f327f9001",
       "sourceId": "D1Inv.dc.html:1/4/1/4/0",
@@ -37227,7 +37390,7 @@
       "contentHash": "7081edffb5044314",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 166,
+      "line": 169,
       "outId": "pop-line-text",
       "selfHash": "5f31d9cd52ab8727",
       "sourceId": "D1Inv.dc.html:1/4/1/4/1",
@@ -37256,11 +37419,86 @@
       "contentHash": "d32c82599452dfc2",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 163,
+      "line": 166,
       "outId": "pop-line",
       "selfHash": "a9d81a8cf440a256",
       "sourceId": "D1Inv.dc.html:1/4/1/4",
       "sourceName": "pop-line",
+      "ui": "d1inv",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "pop-spk2"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "width": "540px"
+        },
+        "text": "@SPK_SHEREFOX"
+      },
+      "contentHash": "efe7093deb2fbac6",
+      "fidelity": "High",
+      "file": "D1Inv.dc.html",
+      "line": 175,
+      "outId": "pop-spk2",
+      "selfHash": "c939041ab12d3d54",
+      "sourceId": "D1Inv.dc.html:1/4/1/5/0",
+      "sourceName": "pop-spk2",
+      "ui": "d1inv",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:text": "popup_line2",
+          "class": "pop-line-text"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "width": "540px"
+        },
+        "text": "守靈的蠟燭，應該都在靈堂才對吧？怎麼會滴到書房來呢。"
+      },
+      "contentHash": "66f5a73238524578",
+      "fidelity": "High",
+      "file": "D1Inv.dc.html",
+      "line": 176,
+      "outId": "pop-line2-text",
+      "selfHash": "3de1618ee67f6d11",
+      "sourceId": "D1Inv.dc.html:1/4/1/5/1",
+      "sourceName": "pop-line2-text",
+      "ui": "d1inv",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "popup_line2 | ne('')",
+          "class": "pop-line2",
+          "on:port(popup_line2)": "play(l2-in)"
+        },
+        "decls": {
+          "display": "flex",
+          "flex-direction": "column",
+          "flex-shrink": "0",
+          "gap": "2px",
+          "padding-bottom": "8px",
+          "padding-left": "12px",
+          "padding-right": "12px",
+          "padding-top": "8px",
+          "width": "564px"
+        }
+      },
+      "contentHash": "4b66ac544d74d82d",
+      "fidelity": "High",
+      "file": "D1Inv.dc.html",
+      "line": 172,
+      "outId": "pop-line2",
+      "selfHash": "8613aee8bbc92276",
+      "sourceId": "D1Inv.dc.html:1/4/1/5",
+      "sourceName": "pop-line2",
       "ui": "d1inv",
       "warnings": []
     },
@@ -37280,10 +37518,10 @@
       "contentHash": "a80d0c948844f797",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 168,
+      "line": 178,
       "outId": "pop-got",
       "selfHash": "eb318cbe2073d9f4",
-      "sourceId": "D1Inv.dc.html:1/4/1/5",
+      "sourceId": "D1Inv.dc.html:1/4/1/6",
       "sourceName": "pop-got",
       "ui": "d1inv",
       "warnings": []
@@ -37304,10 +37542,10 @@
       "contentHash": "1aa6b7e67d6a666d",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 169,
+      "line": 179,
       "outId": "pop-note",
       "selfHash": "499196005138ed7c",
-      "sourceId": "D1Inv.dc.html:1/4/1/6",
+      "sourceId": "D1Inv.dc.html:1/4/1/7",
       "sourceName": "pop-note",
       "ui": "d1inv",
       "warnings": []
@@ -37327,10 +37565,10 @@
       "contentHash": "b8b29b2f6efeaac7",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 170,
+      "line": 180,
       "outId": "pop-close",
       "selfHash": "2e7305261baf637f",
-      "sourceId": "D1Inv.dc.html:1/4/1/7",
+      "sourceId": "D1Inv.dc.html:1/4/1/8",
       "sourceName": "pop-close",
       "ui": "d1inv",
       "warnings": []
@@ -37355,10 +37593,10 @@
           "width": "620px"
         }
       },
-      "contentHash": "84396cb7b146fabd",
+      "contentHash": "e71d6565ff21b690",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 155,
+      "line": 158,
       "outId": "pop-card",
       "selfHash": "a8fa1d2e51516359",
       "sourceId": "D1Inv.dc.html:1/4/1",
@@ -37375,10 +37613,10 @@
           "anchor": "stretch stretch screen"
         }
       },
-      "contentHash": "be9421b64e610d02",
+      "contentHash": "03c49fef685bad07",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 152,
+      "line": 155,
       "outId": "pop",
       "selfHash": "cde9114b978c902d",
       "sourceId": "D1Inv.dc.html:1/4",
@@ -37412,10 +37650,10 @@
           "width": "100vw"
         }
       },
-      "contentHash": "62cc61b323cdddf2",
+      "contentHash": "acd626f830f6d7c1",
       "fidelity": "High",
       "file": "D1Inv.dc.html",
-      "line": 66,
+      "line": 69,
       "outId": "d1inv",
       "selfHash": "cebcc2b612b748b1",
       "sourceId": "D1Inv.dc.html:1",
@@ -37436,7 +37674,7 @@
       "contentHash": "d694ff3d529b002f",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 74,
+      "line": 80,
       "outId": "veil",
       "selfHash": "99cbe2a359511179",
       "sourceId": "D1Book.dc.html:1/0",
@@ -37461,7 +37699,7 @@
       "contentHash": "8795c034da5dd2a2",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 81,
+      "line": 87,
       "outId": "tab-ev-t",
       "selfHash": "5fb724e35d918936",
       "sourceId": "D1Book.dc.html:1/1/0/0",
@@ -37487,7 +37725,7 @@
       "contentHash": "b332a3baba474e0d",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 79,
+      "line": 85,
       "outId": "tab-ev",
       "selfHash": "2306b61e2715a28c",
       "sourceId": "D1Book.dc.html:1/1/0",
@@ -37512,7 +37750,7 @@
       "contentHash": "e93da79fb5c3ad93",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 85,
+      "line": 91,
       "outId": "tab-pn-t",
       "selfHash": "75b6348268062aa5",
       "sourceId": "D1Book.dc.html:1/1/1/0",
@@ -37538,7 +37776,7 @@
       "contentHash": "94aca8af3ef498db",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 83,
+      "line": 89,
       "outId": "tab-pn",
       "selfHash": "25c3e541aaa4a172",
       "sourceId": "D1Book.dc.html:1/1/1",
@@ -37565,7 +37803,7 @@
       "contentHash": "675287502b5f2655",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 88,
+      "line": 94,
       "outId": "x-t",
       "selfHash": "79a1aae52a5e06da",
       "sourceId": "D1Book.dc.html:1/1/2/0",
@@ -37590,7 +37828,7 @@
       "contentHash": "27ea6b48498ab794",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 87,
+      "line": 93,
       "outId": "x-btn",
       "selfHash": "f7f08ec1dc30266b",
       "sourceId": "D1Book.dc.html:1/1/2",
@@ -37614,7 +37852,7 @@
       "contentHash": "18b54815d2325578",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 90,
+      "line": 96,
       "outId": "tab-rule",
       "selfHash": "a86b926e8a4e4d86",
       "sourceId": "D1Book.dc.html:1/1/3",
@@ -37640,7 +37878,7 @@
       "contentHash": "e2e7fb9cfcdfe9b3",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 97,
+      "line": 103,
       "outId": "card-t",
       "selfHash": "f31ee8a1b117acad",
       "sourceId": "D1Book.dc.html:1/1/4/0/0/0",
@@ -37666,7 +37904,7 @@
       "contentHash": "eed0c4646e67545c",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 98,
+      "line": 104,
       "outId": "card-m",
       "selfHash": "764051d523d00239",
       "sourceId": "D1Book.dc.html:1/1/4/0/0/1",
@@ -37691,7 +37929,7 @@
       "contentHash": "876b32faf841e8bc",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 99,
+      "line": 105,
       "outId": "card-new",
       "selfHash": "58774ce3df3b93ec",
       "sourceId": "D1Book.dc.html:1/1/4/0/0/2",
@@ -37717,7 +37955,7 @@
       "contentHash": "79a2c93b5851d924",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 95,
+      "line": 101,
       "outId": "card",
       "selfHash": "ce24a946ea27f6cd",
       "sourceId": "D1Book.dc.html:1/1/4/0/0",
@@ -37744,7 +37982,7 @@
       "contentHash": "dbff0c53dc78a490",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 94,
+      "line": 100,
       "outId": "cards",
       "selfHash": "b8ba319b07588e8b",
       "sourceId": "D1Book.dc.html:1/1/4/0",
@@ -37770,7 +38008,7 @@
       "contentHash": "630dd3cad7b89cf0",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 104,
+      "line": 110,
       "outId": "d-kind",
       "selfHash": "00ce2f0d8882a0f0",
       "sourceId": "D1Book.dc.html:1/1/4/1/0",
@@ -37797,7 +38035,7 @@
       "contentHash": "2f4069a6fdf221d6",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 106,
+      "line": 112,
       "outId": "d-name",
       "selfHash": "da74bed2c3adba9e",
       "sourceId": "D1Book.dc.html:1/1/4/1/1",
@@ -37823,7 +38061,7 @@
       "contentHash": "26ad133b859e8630",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 107,
+      "line": 113,
       "outId": "d-desc",
       "selfHash": "d3f057608a475b6a",
       "sourceId": "D1Book.dc.html:1/1/4/1/2",
@@ -37848,7 +38086,7 @@
       "contentHash": "6a6dec6a3add3ef0",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 112,
+      "line": 118,
       "outId": "appr-btn-t",
       "selfHash": "700c4a4c0a524704",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/0/0",
@@ -37875,7 +38113,7 @@
       "contentHash": "aa7cb12614de7b23",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 110,
+      "line": 116,
       "outId": "appr-btn",
       "selfHash": "9a559572270e485d",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/0",
@@ -37902,7 +38140,7 @@
       "contentHash": "e3dc549446217875",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 114,
+      "line": 120,
       "outId": "appr-left",
       "selfHash": "4b7930c963fcd65f",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/1",
@@ -37927,7 +38165,7 @@
       "contentHash": "7f8bf0198574ccf0",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 116,
+      "line": 122,
       "outId": "res-k",
       "selfHash": "9999ee80a5e46792",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/2/0",
@@ -37954,7 +38192,7 @@
       "contentHash": "73e60b8d52903e8f",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 117,
+      "line": 123,
       "outId": "res-t",
       "selfHash": "66e182d026b2e31a",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/2/1",
@@ -37979,7 +38217,7 @@
       "contentHash": "ba05e8470aea53fe",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 115,
+      "line": 121,
       "outId": "res",
       "selfHash": "cb6d7720c0cf66a9",
       "sourceId": "D1Book.dc.html:1/1/4/1/3/2",
@@ -38003,7 +38241,7 @@
       "contentHash": "4d20aa6a194b6a79",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 109,
+      "line": 115,
       "outId": "appr-row",
       "selfHash": "f7ea3d98d998dcee",
       "sourceId": "D1Book.dc.html:1/1/4/1/3",
@@ -38029,7 +38267,7 @@
       "contentHash": "bc5ffdeab52cffe9",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 123,
+      "line": 129,
       "outId": "remark-spk",
       "selfHash": "09aab4d398bc0479",
       "sourceId": "D1Book.dc.html:1/1/4/1/4/0",
@@ -38055,7 +38293,7 @@
       "contentHash": "7ad4c75d2c5257ec",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 124,
+      "line": 130,
       "outId": "remark-t",
       "selfHash": "eb85ef49cc3b4c9b",
       "sourceId": "D1Book.dc.html:1/1/4/1/4/1",
@@ -38066,26 +38304,177 @@
     {
       "base": {
         "attrs": {
+          "bind:display": "remark_more",
+          "viewBox": "0 0 14 10"
+        },
+        "decls": {
+          "bottom": "8px",
+          "height": "10px",
+          "position": "absolute",
+          "right": "12px",
+          "width": "14px"
+        }
+      },
+      "contentHash": "a9cc72f62800be81",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 132,
+      "outId": "remark-more",
+      "selfHash": "85546655b32f70ae",
+      "sourceId": "D1Book.dc.html:1/1/4/1/4/2",
+      "sourceName": "remark-more",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
           "bind:display": "remark | ne('')",
           "class": "remark",
+          "on:click(left)": "if port(remark_more) eq true emit(remark_next)",
           "on:port(remark_seq)": "play(rm-in)"
         },
         "decls": {
-          "height": "120px",
           "left": "0px",
           "position": "absolute",
           "top": "224px",
           "width": "716px"
         }
       },
-      "contentHash": "e479c843c0fc857a",
+      "contentHash": "a23ea7359999748f",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 120,
+      "line": 126,
       "outId": "remark",
-      "selfHash": "bff72f7cacec62e8",
+      "selfHash": "a00acf03a315b7fc",
       "sourceId": "D1Book.dc.html:1/1/4/1/4",
       "sourceName": "remark",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "spk2"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "height": "18px",
+          "width": "692px"
+        },
+        "text": "@SPK_SHEREFOX"
+      },
+      "contentHash": "29fb2195aaab295d",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 143,
+      "outId": "th-spk",
+      "selfHash": "72042e0695353cf8",
+      "sourceId": "D1Book.dc.html:1/1/4/1/5/0",
+      "sourceName": "th-spk",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "thought1 | ne('')",
+          "bind:text": "thought1",
+          "class": "thought-t"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "width": "692px"
+        },
+        "text": "咦？裡面空了，卻還好好地鎖回去？是鎖被動過手腳嗎……還是，布里格斯根本沒有東西打得開它？"
+      },
+      "contentHash": "1b6af25d8113c9e8",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 144,
+      "outId": "th-1",
+      "selfHash": "c929983d27bb6cb0",
+      "sourceId": "D1Book.dc.html:1/1/4/1/5/1",
+      "sourceName": "th-1",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "thought2 | ne('')",
+          "bind:text": "thought2",
+          "class": "thought-t"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "width": "692px"
+        },
+        "text": "真鑰匙打開的，裡面連一滴油都沒有。那麼，萬用鑰匙就……"
+      },
+      "contentHash": "8e9e4be6afaeda99",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 145,
+      "outId": "th-2",
+      "selfHash": "6f75a02f2259506d",
+      "sourceId": "D1Book.dc.html:1/1/4/1/5/2",
+      "sourceName": "th-2",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "thought3 | ne('')",
+          "bind:text": "thought3",
+          "class": "thought-t"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "width": "692px"
+        }
+      },
+      "contentHash": "80a8eb0fad337724",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 146,
+      "outId": "th-3",
+      "selfHash": "87dc1a36fb9a4978",
+      "sourceId": "D1Book.dc.html:1/1/4/1/5/3",
+      "sourceName": "th-3",
+      "ui": "d1book",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "thoughts_on",
+          "bind:translate-y": "thoughts_dy",
+          "class": "thoughts"
+        },
+        "decls": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "2px",
+          "left": "0px",
+          "padding-bottom": "6px",
+          "padding-left": "12px",
+          "padding-right": "12px",
+          "padding-top": "6px",
+          "position": "absolute",
+          "top": "224px",
+          "width": "716px"
+        }
+      },
+      "contentHash": "50b3ba20833f0c6c",
+      "fidelity": "High",
+      "file": "D1Book.dc.html",
+      "line": 140,
+      "outId": "thoughts",
+      "selfHash": "74d5c723275e72ad",
+      "sourceId": "D1Book.dc.html:1/1/4/1/5",
+      "sourceName": "thoughts",
       "ui": "d1book",
       "warnings": []
     },
@@ -38106,10 +38495,10 @@
       "contentHash": "476ba0e7a2d83faa",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 126,
+      "line": 148,
       "outId": "pv-k",
       "selfHash": "fa8861d8baeb3f35",
-      "sourceId": "D1Book.dc.html:1/1/4/1/5",
+      "sourceId": "D1Book.dc.html:1/1/4/1/6",
       "sourceName": "pv-k",
       "ui": "d1book",
       "warnings": []
@@ -38132,10 +38521,10 @@
       "contentHash": "259c9d15ee03ae66",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 130,
+      "line": 152,
       "outId": "opt-t",
       "selfHash": "f3a6e94bc9dd6267",
-      "sourceId": "D1Book.dc.html:1/1/4/1/6/0/0",
+      "sourceId": "D1Book.dc.html:1/1/4/1/7/0/0",
       "sourceName": "opt-t",
       "ui": "d1book",
       "warnings": []
@@ -38157,10 +38546,10 @@
       "contentHash": "d7ab51e10bb905dc",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 128,
+      "line": 150,
       "outId": "opt",
       "selfHash": "288bbe2b8f98e296",
-      "sourceId": "D1Book.dc.html:1/1/4/1/6/0",
+      "sourceId": "D1Book.dc.html:1/1/4/1/7/0",
       "sourceName": "opt",
       "ui": "d1book",
       "warnings": []
@@ -38184,10 +38573,10 @@
       "contentHash": "041de1204a266856",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 127,
+      "line": 149,
       "outId": "opts",
       "selfHash": "143aad2d69f0bb29",
-      "sourceId": "D1Book.dc.html:1/1/4/1/6",
+      "sourceId": "D1Book.dc.html:1/1/4/1/7",
       "sourceName": "opts",
       "ui": "d1book",
       "warnings": []
@@ -38205,10 +38594,10 @@
           "width": "716px"
         }
       },
-      "contentHash": "cdef717eda259cf6",
+      "contentHash": "1178b531f8fc2dff",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 103,
+      "line": 109,
       "outId": "detail",
       "selfHash": "f7b7b10eca47ea87",
       "sourceId": "D1Book.dc.html:1/1/4/1",
@@ -38229,10 +38618,10 @@
           "width": "1120px"
         }
       },
-      "contentHash": "e0c27d9f615835e6",
+      "contentHash": "0e9c753d42d4c2f7",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 93,
+      "line": 99,
       "outId": "page-ev",
       "selfHash": "6d4c16dd04375f2a",
       "sourceId": "D1Book.dc.html:1/1/4",
@@ -38257,7 +38646,7 @@
       "contentHash": "ce27ce0bfe42b26e",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 138,
+      "line": 160,
       "outId": "pn-desc",
       "selfHash": "b6d1d4540d92c058",
       "sourceId": "D1Book.dc.html:1/1/5/0",
@@ -38281,7 +38670,7 @@
       "contentHash": "d1070a50ac10305d",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 141,
+      "line": 163,
       "outId": "pnote-k",
       "selfHash": "0cfa4313b5f79a6a",
       "sourceId": "D1Book.dc.html:1/1/5/1/0/0",
@@ -38304,7 +38693,7 @@
       "contentHash": "8a0ddc1f0b938ef9",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 142,
+      "line": 164,
       "outId": "pnote-n",
       "selfHash": "3892f726ae3170f4",
       "sourceId": "D1Book.dc.html:1/1/5/1/0/1",
@@ -38327,7 +38716,7 @@
       "contentHash": "5b61aa752c5ccf99",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 143,
+      "line": 165,
       "outId": "pnote-t",
       "selfHash": "9a2d42abed058f0c",
       "sourceId": "D1Book.dc.html:1/1/5/1/0/2",
@@ -38355,7 +38744,7 @@
       "contentHash": "021687dc9f54d36f",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 140,
+      "line": 162,
       "outId": "pnote",
       "selfHash": "038d62d1c15493c4",
       "sourceId": "D1Book.dc.html:1/1/5/1/0",
@@ -38382,7 +38771,7 @@
       "contentHash": "35ed5f05c154d9a6",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 139,
+      "line": 161,
       "outId": "pnotes",
       "selfHash": "3722a8ac7c8dbb48",
       "sourceId": "D1Book.dc.html:1/1/5/1",
@@ -38406,7 +38795,7 @@
       "contentHash": "eedaded9f82b5636",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 137,
+      "line": 159,
       "outId": "page-pn",
       "selfHash": "51171d2e55746050",
       "sourceId": "D1Book.dc.html:1/1/5",
@@ -38427,10 +38816,10 @@
           "width": "1120px"
         }
       },
-      "contentHash": "923c56cd089c97b8",
+      "contentHash": "9bd0a7fa312fffcb",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 76,
+      "line": 82,
       "outId": "book",
       "selfHash": "16047ac91e8fdca7",
       "sourceId": "D1Book.dc.html:1/1",
@@ -38460,10 +38849,10 @@
           "width": "100vw"
         }
       },
-      "contentHash": "deebb34f075f17b5",
+      "contentHash": "b40df0509c47f9ed",
       "fidelity": "High",
       "file": "D1Book.dc.html",
-      "line": 69,
+      "line": 75,
       "outId": "d1book",
       "selfHash": "061bdea04ce18b6e",
       "sourceId": "D1Book.dc.html:1",
@@ -41484,7 +41873,7 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "s-b00406",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {
           "height": "429px",
@@ -41494,12 +41883,12 @@
           "width": "286px"
         }
       },
-      "contentHash": "c9072b5da77f61ba",
+      "contentHash": "36f3e6d4b885826e",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 352,
       "outId": "cedric-uneasy",
-      "selfHash": "70f74466c72c247e",
+      "selfHash": "8fdb34b8247036d6",
       "sourceId": "D1sDebate.dc.html:1/1/0/0/1",
       "sourceName": "cedric-uneasy",
       "ui": "d1sdebate",
@@ -41594,7 +41983,7 @@
           "width": "286px"
         }
       },
-      "contentHash": "00ca66823be1ec78",
+      "contentHash": "b2ce9e8d98ef91e6",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 349,
@@ -41619,7 +42008,7 @@
           "width": "286px"
         }
       },
-      "contentHash": "00e3f50227673697",
+      "contentHash": "5a9d7b7958792c94",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 348,
@@ -41740,16 +42129,16 @@
         "attrs": {
           "bind:display": "st_c_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "0fb66bd1b54ce58f",
+      "contentHash": "4c3183881091e93b",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 375,
       "outId": "fig-martha",
-      "selfHash": "e825aa0937538cbb",
+      "selfHash": "31d70edaa7110cac",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/1/0/4",
       "sourceName": "fig-martha",
       "ui": "d1sdebate",
@@ -41820,16 +42209,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "eed19f3d4c3762e8",
+      "contentHash": "8d175922e342b810",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 380,
       "outId": "sto-c-ced-uneasy",
-      "selfHash": "adef8d520a80adfd",
+      "selfHash": "dacd9978aad71e1d",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/1/0/7/1",
       "sourceName": "sto-c-ced-uneasy",
       "ui": "d1sdebate",
@@ -41908,7 +42297,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "1656c66c2abbeba5",
+      "contentHash": "88b38c17d0b60f9d",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 378,
@@ -41932,7 +42321,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "82204c4cd20742e0",
+      "contentHash": "6c58347b936acb5e",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 369,
@@ -42028,16 +42417,16 @@
         "attrs": {
           "bind:display": "st_c | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "c8a673c2f895109a",
+      "contentHash": "125d02fcdd6bf9b7",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 395,
       "outId": "stf-c-martha",
-      "selfHash": "6470cf5e13182e47",
+      "selfHash": "6f1c9be01efe2a42",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/1/1/0/0/0/4",
       "sourceName": "stf-c-martha",
       "ui": "d1sdebate",
@@ -42108,16 +42497,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "87b287aa0ba5a94a",
+      "contentHash": "9d73789fea9be742",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 400,
       "outId": "stf-c-ced-uneasy",
-      "selfHash": "2abc9fa414f9cdac",
+      "selfHash": "548d9d201b5c8a76",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/1/1/0/0/0/7/1",
       "sourceName": "stf-c-ced-uneasy",
       "ui": "d1sdebate",
@@ -42196,7 +42585,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "671dda9c0c36e673",
+      "contentHash": "ffdfef9ddd9f77e4",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 398,
@@ -42218,7 +42607,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "29911b5a8d0a459d",
+      "contentHash": "9de5e3d8f13ad408",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 390,
@@ -42240,7 +42629,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "d40654c90aac326f",
+      "contentHash": "24ee6bcff254052a",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 388,
@@ -42262,7 +42651,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "72c176d14675011c",
+      "contentHash": "e2ecdce18540cdd7",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 387,
@@ -42287,7 +42676,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ec3aa99c991f616d",
+      "contentHash": "8d0739b38a41e686",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 386,
@@ -42313,7 +42702,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "3b3fc085cb66ffd7",
+      "contentHash": "8415cb6d2370deda",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 367,
@@ -42409,16 +42798,16 @@
         "attrs": {
           "bind:display": "st_l_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "f850ddc9676a5ab5",
+      "contentHash": "2da55f9cfb5aa8b4",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 418,
       "outId": "sto-l-martha",
-      "selfHash": "2418771de3ff6e07",
+      "selfHash": "3d941520939a716e",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/2/0/4",
       "sourceName": "sto-l-martha",
       "ui": "d1sdebate",
@@ -42489,16 +42878,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "82153201ac915be0",
+      "contentHash": "bf89227a61b35d87",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 423,
       "outId": "sto-l-ced-uneasy",
-      "selfHash": "98bd20dae5dad74a",
+      "selfHash": "2c1f1fa810feed10",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/2/0/7/1",
       "sourceName": "sto-l-ced-uneasy",
       "ui": "d1sdebate",
@@ -42577,7 +42966,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "00aa9ccdf0bf0ee5",
+      "contentHash": "97a7974dc44bd9a6",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 421,
@@ -42601,7 +42990,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "2ff3bdaeab287aa8",
+      "contentHash": "8c342f66a2c3bbe7",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 412,
@@ -42697,16 +43086,16 @@
         "attrs": {
           "bind:display": "st_l | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "abbe1c12a92e4773",
+      "contentHash": "63b0f7a4664870d6",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 438,
       "outId": "stf-l-martha",
-      "selfHash": "4e618b66767d18b9",
+      "selfHash": "c525295f123c0656",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/2/1/0/0/0/4",
       "sourceName": "stf-l-martha",
       "ui": "d1sdebate",
@@ -42777,16 +43166,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "19c8e5b524ffd376",
+      "contentHash": "9142d5d1997ee5a8",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 443,
       "outId": "stf-l-ced-uneasy",
-      "selfHash": "49659ae1cfe5b86b",
+      "selfHash": "96ad97f7ec5b3f77",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/2/1/0/0/0/7/1",
       "sourceName": "stf-l-ced-uneasy",
       "ui": "d1sdebate",
@@ -42865,7 +43254,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "e9ff0376210300e9",
+      "contentHash": "af7b280d1a521c84",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 441,
@@ -42887,7 +43276,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "c355b44d3c5c7aca",
+      "contentHash": "c5ea0185adf53d8c",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 433,
@@ -42909,7 +43298,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "934b514636f968c9",
+      "contentHash": "efc6ff92c02efa9d",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 431,
@@ -42931,7 +43320,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "57b49cf881dfe7ea",
+      "contentHash": "c96c6b1a34749c4d",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 430,
@@ -42956,7 +43345,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "658c5b3c1852eab3",
+      "contentHash": "7faecef5957f6015",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 429,
@@ -42982,7 +43371,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "d1d808eb73a93877",
+      "contentHash": "37d6ca6e3ee31ca0",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 410,
@@ -43078,16 +43467,16 @@
         "attrs": {
           "bind:display": "st_r_out | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "94d1a26909acc1e0",
+      "contentHash": "e2bd1b1a9282f17b",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 461,
       "outId": "sto-r-martha",
-      "selfHash": "0ecb36b917fa5e6f",
+      "selfHash": "64dad711cba46a76",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/3/0/4",
       "sourceName": "sto-r-martha",
       "ui": "d1sdebate",
@@ -43158,16 +43547,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "f6148ca246927776",
+      "contentHash": "1f23767ef20b6d79",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 466,
       "outId": "sto-r-ced-uneasy",
-      "selfHash": "dfdd8ad4a3214218",
+      "selfHash": "1bae091b14c9043a",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/3/0/7/1",
       "sourceName": "sto-r-ced-uneasy",
       "ui": "d1sdebate",
@@ -43246,7 +43635,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "9d59f096c7835e0c",
+      "contentHash": "b0644342fa4bb520",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 464,
@@ -43270,7 +43659,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "95799c4aefdacc95",
+      "contentHash": "4384e525cf91a8b7",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 455,
@@ -43366,16 +43755,16 @@
         "attrs": {
           "bind:display": "st_r | eq('martha')",
           "class": "st-art",
-          "src": "../shared/img/fig-martha.png"
+          "src": "../shared/img/ch-c-martha.png"
         },
         "decls": {}
       },
-      "contentHash": "fcfba6b4fdd93e8f",
+      "contentHash": "6044949f01ca260d",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 481,
       "outId": "stf-r-martha",
-      "selfHash": "cc5803b1b7aa163d",
+      "selfHash": "187aed418c2641be",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/3/1/0/0/0/4",
       "sourceName": "stf-r-martha",
       "ui": "d1sdebate",
@@ -43446,16 +43835,16 @@
         "attrs": {
           "bind:display": "face | eq(1)",
           "class": "st-art",
-          "src": "../shared/img/cedric-uneasy.png"
+          "src": "../shared/img/ch-c-cedric-uneasy.png"
         },
         "decls": {}
       },
-      "contentHash": "2d90f59c9e5424dd",
+      "contentHash": "24389c572d715572",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 486,
       "outId": "stf-r-ced-uneasy",
-      "selfHash": "628d31ad3e5f6ed1",
+      "selfHash": "393984d9f14822f9",
       "sourceId": "D1sDebate.dc.html:1/1/1/0/3/1/0/0/0/7/1",
       "sourceName": "stf-r-ced-uneasy",
       "ui": "d1sdebate",
@@ -43534,7 +43923,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "f3c7fd138177a591",
+      "contentHash": "175d308051ebd0ce",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 484,
@@ -43556,7 +43945,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "8234581d037630d8",
+      "contentHash": "7b1c67e8d0ee4133",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 476,
@@ -43578,7 +43967,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "3cd245663e70c842",
+      "contentHash": "a9e5369e40aad668",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 474,
@@ -43600,7 +43989,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ed7bf57c102d346b",
+      "contentHash": "98175851e6b96f37",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 473,
@@ -43625,7 +44014,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "547a945fbe4b6586",
+      "contentHash": "e8cba694945b401f",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 472,
@@ -43651,7 +44040,7 @@
           "width": "440px"
         }
       },
-      "contentHash": "ab486f1ec1b370e8",
+      "contentHash": "ac1ba585bf448cfa",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 453,
@@ -43798,7 +44187,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "209f4039c9178934",
+      "contentHash": "57580ae169b3975a",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 364,
@@ -44420,7 +44809,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "1c82a98ea213bb89",
+      "contentHash": "00512672b4f29b14",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 363,
@@ -50330,7 +50719,7 @@
       "contentHash": "fb2964bde1344f17",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 942,
+      "line": 943,
       "outId": "res-bg",
       "selfHash": "31f0fbf33898370e",
       "sourceId": "D1sDebate.dc.html:1/1/31/0",
@@ -50354,7 +50743,7 @@
       "contentHash": "4d157a4be6eb9eaf",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 943,
+      "line": 944,
       "outId": "res-dim",
       "selfHash": "7d2645017d4d35b0",
       "sourceId": "D1sDebate.dc.html:1/1/31/1",
@@ -50380,7 +50769,7 @@
       "contentHash": "1eaa87a9fa40d9e3",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 945,
+      "line": 946,
       "outId": "res-title",
       "selfHash": "49249b67bffa561d",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/0",
@@ -50404,7 +50793,7 @@
       "contentHash": "bd3029bffc1e83e4",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 946,
+      "line": 947,
       "outId": "res-rule",
       "selfHash": "f56a5c00893f1118",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/1",
@@ -50430,7 +50819,7 @@
       "contentHash": "96c8fdd2442cce09",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 947,
+      "line": 948,
       "outId": "res-grade",
       "selfHash": "4a4892b9f8cd7171",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/2",
@@ -50456,7 +50845,7 @@
       "contentHash": "57d445961813d86a",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 948,
+      "line": 949,
       "outId": "res-rounds",
       "selfHash": "ce496e29245fa3fa",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/3",
@@ -50483,7 +50872,7 @@
       "contentHash": "5c717aaa9ad0546c",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 949,
+      "line": 950,
       "outId": "res-s1",
       "selfHash": "50e392e33c62b44e",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/4",
@@ -50510,7 +50899,7 @@
       "contentHash": "3b7eefae6de71605",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 950,
+      "line": 951,
       "outId": "res-s2",
       "selfHash": "8c2d396ec717d5fc",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/5",
@@ -50536,7 +50925,7 @@
       "contentHash": "eeaf3bd54d009b40",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 951,
+      "line": 952,
       "outId": "res-score",
       "selfHash": "24ad297b1c4ee628",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/6",
@@ -50547,6 +50936,7 @@
     {
       "base": {
         "attrs": {
+          "bind:text": "res_back_text",
           "class": "bbtn-t res-btn-t"
         },
         "decls": {
@@ -50556,14 +50946,14 @@
           "top": "0px",
           "width": "232px"
         },
-        "text": "@UI_V2_BACK_TITLE"
+        "text": "回到標題"
       },
-      "contentHash": "8062b7049758013c",
+      "contentHash": "b47b1f2cb92bf63e",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 953,
+      "line": 954,
       "outId": "res-back-t",
-      "selfHash": "80c131b2e8aba4b8",
+      "selfHash": "bc08bc442c4c7019",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/7/0",
       "sourceName": "res-back-t",
       "ui": "d1sdebate",
@@ -50583,10 +50973,10 @@
           "width": "240px"
         }
       },
-      "contentHash": "8b4e19a54e6fc449",
+      "contentHash": "c34c0459e77802ec",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 952,
+      "line": 953,
       "outId": "res-back",
       "selfHash": "578f5abdc46a61f0",
       "sourceId": "D1sDebate.dc.html:1/1/31/2/7",
@@ -50607,10 +50997,10 @@
           "width": "840px"
         }
       },
-      "contentHash": "cde1a71addc6359e",
+      "contentHash": "09885a89419cf9a4",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 944,
+      "line": 945,
       "outId": "res-card",
       "selfHash": "b8752b211ddad321",
       "sourceId": "D1sDebate.dc.html:1/1/31/2",
@@ -50631,10 +51021,10 @@
           "width": "1280px"
         }
       },
-      "contentHash": "3ef327dd10e6c0d2",
+      "contentHash": "ca744d5c2b0da397",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
-      "line": 941,
+      "line": 942,
       "outId": "res",
       "selfHash": "3a7e126b17652462",
       "sourceId": "D1sDebate.dc.html:1/1/31",
@@ -50656,7 +51046,7 @@
           "width": "1280px"
         }
       },
-      "contentHash": "90ca9bae55346683",
+      "contentHash": "d3057d1eaf808500",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 342,
@@ -50712,7 +51102,7 @@
           "width": "100vw"
         }
       },
-      "contentHash": "bb1fbf7df42bb86a",
+      "contentHash": "967b17e99f8cd981",
       "fidelity": "High",
       "file": "D1sDebate.dc.html",
       "line": 332,
@@ -51132,7 +51522,16 @@
       "ui": "title"
     },
     {
-      "added": [],
+      "added": [
+        "bg-d01-study",
+        "bg-d01-basement",
+        "ch-c-cedric-uneasy",
+        "ch-c-martha",
+        "ch-l-cedric-uneasy",
+        "ch-l-martha",
+        "ch-r-cedric-uneasy",
+        "ch-r-martha"
+      ],
       "conflicts": 0,
       "failureRatio": 0.0,
       "fallback": "",
@@ -51638,13 +52037,13 @@
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.9944021701812744,
           "newId": "Bow",
           "oldId": "Bow"
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.9946820735931396,
           "newId": "Bit",
           "oldId": "Bit"
         },
@@ -51674,13 +52073,13 @@
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.996081531047821,
           "newId": "Bow",
           "oldId": "Bow"
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.9963614344596863,
           "newId": "Bit",
           "oldId": "Bit"
         },
@@ -51710,13 +52109,13 @@
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.9977608919143677,
           "newId": "Bow",
           "oldId": "Bow"
         },
         {
           "by": "signals",
-          "confidence": 1.0,
+          "confidence": 0.9980407357215881,
           "newId": "Bit",
           "oldId": "Bit"
         },
@@ -60590,7 +60989,11 @@
       "ui": "d1debate"
     },
     {
-      "added": [],
+      "added": [
+        "pop-line2",
+        "pop-spk2",
+        "pop-line2-text"
+      ],
       "conflicts": 0,
       "failureRatio": 0.0,
       "fallback": "",
@@ -60936,7 +61339,15 @@
       "ui": "d1inv"
     },
     {
-      "added": [],
+      "added": [
+        "remark-more",
+        "Tri",
+        "thoughts",
+        "th-spk",
+        "th-1",
+        "th-2",
+        "th-3"
+      ],
       "conflicts": 0,
       "failureRatio": 0.0,
       "fallback": "",
@@ -61950,6 +62361,2344 @@
         }
       ],
       "ui": "d1end"
+    },
+    {
+      "added": [],
+      "conflicts": 0,
+      "failureRatio": 0.0,
+      "fallback": "",
+      "missing": [],
+      "pairs": [
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "d1sdebate",
+          "oldId": "d1sdebate"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "bg-d01-parlour",
+          "oldId": "bg-d01-parlour"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sheet",
+          "oldId": "sheet"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hud-of",
+          "oldId": "hud-of"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-fig",
+          "oldId": "opp-fig"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-composed",
+          "oldId": "cedric-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-uneasy",
+          "oldId": "cedric-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-cornered",
+          "oldId": "cedric-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-angry",
+          "oldId": "cedric-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-guilt",
+          "oldId": "cedric-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stage",
+          "oldId": "stage"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-scene",
+          "oldId": "st-scene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-bg",
+          "oldId": "st-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-c",
+          "oldId": "st-slot-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-c",
+          "oldId": "st-out-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-sherefox",
+          "oldId": "sto-c-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-arthur",
+          "oldId": "sto-c-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-baskerville",
+          "oldId": "sto-c-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-irene",
+          "oldId": "sto-c-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "fig-martha",
+          "oldId": "fig-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-mrs-hyde",
+          "oldId": "sto-c-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-briggs",
+          "oldId": "sto-c-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-cedric",
+          "oldId": "sto-c-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-composed",
+          "oldId": "sto-c-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-uneasy",
+          "oldId": "sto-c-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-cornered",
+          "oldId": "sto-c-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-angry",
+          "oldId": "sto-c-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-guilt",
+          "oldId": "sto-c-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-c",
+          "oldId": "st-zoom-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-c",
+          "oldId": "st-push-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-c",
+          "oldId": "st-ink-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-c",
+          "oldId": "st-face-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-sherefox",
+          "oldId": "stf-c-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-arthur",
+          "oldId": "stf-c-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-baskerville",
+          "oldId": "stf-c-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-irene",
+          "oldId": "stf-c-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-martha",
+          "oldId": "stf-c-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-mrs-hyde",
+          "oldId": "stf-c-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-briggs",
+          "oldId": "stf-c-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-cedric",
+          "oldId": "stf-c-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-composed",
+          "oldId": "stf-c-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-uneasy",
+          "oldId": "stf-c-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-cornered",
+          "oldId": "stf-c-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-angry",
+          "oldId": "stf-c-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-guilt",
+          "oldId": "stf-c-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-l",
+          "oldId": "st-slot-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-l",
+          "oldId": "st-out-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-sherefox",
+          "oldId": "sto-l-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-arthur",
+          "oldId": "sto-l-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-baskerville",
+          "oldId": "sto-l-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-irene",
+          "oldId": "sto-l-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-martha",
+          "oldId": "sto-l-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-mrs-hyde",
+          "oldId": "sto-l-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-briggs",
+          "oldId": "sto-l-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-cedric",
+          "oldId": "sto-l-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-composed",
+          "oldId": "sto-l-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-uneasy",
+          "oldId": "sto-l-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-cornered",
+          "oldId": "sto-l-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-angry",
+          "oldId": "sto-l-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-guilt",
+          "oldId": "sto-l-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-l",
+          "oldId": "st-zoom-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-l",
+          "oldId": "st-push-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-l",
+          "oldId": "st-ink-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-l",
+          "oldId": "st-face-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-sherefox",
+          "oldId": "stf-l-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-arthur",
+          "oldId": "stf-l-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-baskerville",
+          "oldId": "stf-l-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-irene",
+          "oldId": "stf-l-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-martha",
+          "oldId": "stf-l-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-mrs-hyde",
+          "oldId": "stf-l-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-briggs",
+          "oldId": "stf-l-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-cedric",
+          "oldId": "stf-l-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-composed",
+          "oldId": "stf-l-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-uneasy",
+          "oldId": "stf-l-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-cornered",
+          "oldId": "stf-l-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-angry",
+          "oldId": "stf-l-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-guilt",
+          "oldId": "stf-l-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-r",
+          "oldId": "st-slot-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-r",
+          "oldId": "st-out-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-sherefox",
+          "oldId": "sto-r-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-arthur",
+          "oldId": "sto-r-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-baskerville",
+          "oldId": "sto-r-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-irene",
+          "oldId": "sto-r-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-martha",
+          "oldId": "sto-r-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-mrs-hyde",
+          "oldId": "sto-r-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-briggs",
+          "oldId": "sto-r-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-cedric",
+          "oldId": "sto-r-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-composed",
+          "oldId": "sto-r-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-uneasy",
+          "oldId": "sto-r-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-cornered",
+          "oldId": "sto-r-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-angry",
+          "oldId": "sto-r-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-guilt",
+          "oldId": "sto-r-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-r",
+          "oldId": "st-zoom-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-r",
+          "oldId": "st-push-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-r",
+          "oldId": "st-ink-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-r",
+          "oldId": "st-face-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-sherefox",
+          "oldId": "stf-r-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-arthur",
+          "oldId": "stf-r-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-baskerville",
+          "oldId": "stf-r-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-irene",
+          "oldId": "stf-r-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-martha",
+          "oldId": "stf-r-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-mrs-hyde",
+          "oldId": "stf-r-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-briggs",
+          "oldId": "stf-r-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-cedric",
+          "oldId": "stf-r-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-composed",
+          "oldId": "stf-r-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-uneasy",
+          "oldId": "stf-r-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-cornered",
+          "oldId": "stf-r-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-angry",
+          "oldId": "stf-r-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-guilt",
+          "oldId": "stf-r-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-l",
+          "oldId": "st-spot-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-c",
+          "oldId": "st-spot-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-r",
+          "oldId": "st-spot-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cold",
+          "oldId": "st-cold"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-warm",
+          "oldId": "st-warm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed",
+          "oldId": "st-speed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-a",
+          "oldId": "st-speed-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-a-svg",
+          "oldId": "st-speed-a-svg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Rays",
+          "oldId": "Rays"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-b",
+          "oldId": "st-speed-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-b-svg",
+          "oldId": "st-speed-b-svg"
+        },
+        {
+          "by": "signals",
+          "confidence": 1.0,
+          "newId": "Rays",
+          "oldId": "Rays"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-sys",
+          "oldId": "st-sys"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-ent",
+          "oldId": "st-cap-ent"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-mark",
+          "oldId": "st-cap-mark"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-wait",
+          "oldId": "st-cap-wait"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-more",
+          "oldId": "st-cap-more"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-dlg",
+          "oldId": "st-dlg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-rule",
+          "oldId": "st-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-who",
+          "oldId": "st-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-who-rule",
+          "oldId": "st-who-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-line",
+          "oldId": "st-line"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-more-ent",
+          "oldId": "st-more-ent"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-more",
+          "oldId": "st-more"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me",
+          "oldId": "st-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-l",
+          "oldId": "st-me-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-track",
+          "oldId": "st-me-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-fill",
+          "oldId": "st-me-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-n",
+          "oldId": "st-me-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-float-me",
+          "oldId": "st-float-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-flash",
+          "oldId": "st-flash"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-plate",
+          "oldId": "opp-plate"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-name",
+          "oldId": "opp-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-bg",
+          "oldId": "mast-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast",
+          "oldId": "mast"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-top",
+          "oldId": "mast-top"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-name",
+          "oldId": "mast-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-extra",
+          "oldId": "mast-extra"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "round",
+          "oldId": "round"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-rule",
+          "oldId": "mast-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-head",
+          "oldId": "seg-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-title",
+          "oldId": "seg-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-topic",
+          "oldId": "seg-topic"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-side",
+          "oldId": "seg-side"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-res",
+          "oldId": "seg-res"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-r1",
+          "oldId": "seg-r1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-r2",
+          "oldId": "seg-r2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-score",
+          "oldId": "seg-score"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "seg-round",
+          "oldId": "seg-round"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-head",
+          "oldId": "ent-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-k",
+          "oldId": "ent-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-prompt",
+          "oldId": "ent-prompt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-wrong",
+          "oldId": "ent-wrong"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred",
+          "oldId": "opp-cred"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred-l",
+          "oldId": "opp-cred-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred-n",
+          "oldId": "opp-cred-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-track",
+          "oldId": "opp-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-fill",
+          "oldId": "opp-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "scn-fo",
+          "oldId": "scn-fo"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "float-opp",
+          "oldId": "float-opp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-down",
+          "oldId": "guard-down"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-down-t",
+          "oldId": "guard-down-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "psych",
+          "oldId": "psych"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p",
+          "oldId": "g-p"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-n",
+          "oldId": "g-p-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b0",
+          "oldId": "g-p-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b1",
+          "oldId": "g-p-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b2",
+          "oldId": "g-p-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s1",
+          "oldId": "g-p-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s2",
+          "oldId": "g-p-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s3",
+          "oldId": "g-p-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g",
+          "oldId": "g-g"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-n",
+          "oldId": "g-g-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b0",
+          "oldId": "g-g-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b1",
+          "oldId": "g-g-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b2",
+          "oldId": "g-g-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s1",
+          "oldId": "g-g-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s2",
+          "oldId": "g-g-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s3",
+          "oldId": "g-g-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a",
+          "oldId": "g-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-n",
+          "oldId": "g-a-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b0",
+          "oldId": "g-a-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b1",
+          "oldId": "g-a-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b2",
+          "oldId": "g-a-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s1",
+          "oldId": "g-a-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s2",
+          "oldId": "g-a-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s3",
+          "oldId": "g-a-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-record",
+          "oldId": "btn-record"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-record-t",
+          "oldId": "btn-record-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-box",
+          "oldId": "ochain-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-title",
+          "oldId": "ochain-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-hint",
+          "oldId": "ochain-hint"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-empty",
+          "oldId": "ochain-empty"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain",
+          "oldId": "ochain"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc",
+          "oldId": "oc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc-iss",
+          "oldId": "oc-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc-t",
+          "oldId": "oc-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "picker",
+          "oldId": "picker"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-ev-k",
+          "oldId": "pk-ev-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-ev-scroll",
+          "oldId": "pk-ev-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ev-h-table",
+          "oldId": "ev-h-table"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evt",
+          "oldId": "evt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evt-r",
+          "oldId": "evt-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evt-t",
+          "oldId": "evt-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evt-x",
+          "oldId": "evt-x"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ev-e-table",
+          "oldId": "ev-e-table"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ev-h-bag",
+          "oldId": "ev-h-bag"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evb",
+          "oldId": "evb"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evb-r",
+          "oldId": "evb-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evb-t",
+          "oldId": "evb-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ev-e-bag",
+          "oldId": "ev-e-bag"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-cl-k",
+          "oldId": "pk-cl-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-cl-scroll",
+          "oldId": "pk-cl-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cls",
+          "oldId": "cls"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm",
+          "oldId": "clm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-kind",
+          "oldId": "clm-kind"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-t",
+          "oldId": "clm-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-tags",
+          "oldId": "clm-tags"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-iss",
+          "oldId": "clm-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-crack",
+          "oldId": "clm-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-stand",
+          "oldId": "clm-stand"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-note",
+          "oldId": "clm-note"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-extra",
+          "oldId": "clm-extra"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-wrap",
+          "oldId": "hint-wrap"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-box",
+          "oldId": "hint-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-who",
+          "oldId": "hint-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-text",
+          "oldId": "hint-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-box",
+          "oldId": "hint2-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-who",
+          "oldId": "hint2-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-text",
+          "oldId": "hint2-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "thesis",
+          "oldId": "thesis"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-k",
+          "oldId": "th-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-chip",
+          "oldId": "th-chip"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-unsaid",
+          "oldId": "th-unsaid"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-on",
+          "oldId": "th-on"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-down",
+          "oldId": "th-down"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-label",
+          "oldId": "th-label"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-goal",
+          "oldId": "th-goal"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "th-links",
+          "oldId": "th-links"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "notebook",
+          "oldId": "notebook"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "nb-k",
+          "oldId": "nb-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "nb-text",
+          "oldId": "nb-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell",
+          "oldId": "tell"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-head",
+          "oldId": "tell-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-last",
+          "oldId": "tell-last"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-last-t",
+          "oldId": "tell-last-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-bubble",
+          "oldId": "tell-bubble"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-hes",
+          "oldId": "tell-hes"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-card",
+          "oldId": "tell-card"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clar-c",
+          "oldId": "clar-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clar-v",
+          "oldId": "clar-v"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-cands",
+          "oldId": "tell-cands"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a",
+          "oldId": "cand-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-0",
+          "oldId": "cand-a-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-1",
+          "oldId": "cand-a-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-2",
+          "oldId": "cand-a-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-3",
+          "oldId": "cand-a-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-4",
+          "oldId": "cand-a-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-lk",
+          "oldId": "cand-a-lk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-sep",
+          "oldId": "cand-sep"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b",
+          "oldId": "cand-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-0",
+          "oldId": "cand-b-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-1",
+          "oldId": "cand-b-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-2",
+          "oldId": "cand-b-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-3",
+          "oldId": "cand-b-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-4",
+          "oldId": "cand-b-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-lk",
+          "oldId": "cand-b-lk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-pos",
+          "oldId": "tell-pos"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-gesture",
+          "oldId": "tell-gesture"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-dying",
+          "oldId": "tell-dying"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred",
+          "oldId": "me-cred"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred-l",
+          "oldId": "me-cred-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-track",
+          "oldId": "me-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-fill",
+          "oldId": "me-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred-n",
+          "oldId": "me-cred-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-combo",
+          "oldId": "me-combo"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-hk",
+          "oldId": "me-hk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-hk-n",
+          "oldId": "me-hk-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-shisshu",
+          "oldId": "me-shisshu"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hud-fm",
+          "oldId": "hud-fm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "float-me",
+          "oldId": "float-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-box",
+          "oldId": "pchain-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-title",
+          "oldId": "pchain-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-ready",
+          "oldId": "ronpa-ready"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-ready-t",
+          "oldId": "ronpa-ready-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-t",
+          "oldId": "ronpa-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-empty",
+          "oldId": "pchain-empty"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain",
+          "oldId": "pchain"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc",
+          "oldId": "pc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-iss",
+          "oldId": "pc-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-crack",
+          "oldId": "pc-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Crack",
+          "oldId": "Crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-t",
+          "oldId": "pc-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "confirm",
+          "oldId": "confirm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-claim",
+          "oldId": "sum-claim"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-arrow",
+          "oldId": "sum-arrow"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-target",
+          "oldId": "sum-target"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-pv",
+          "oldId": "sum-pv"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-cc",
+          "oldId": "sum-cc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-armed",
+          "oldId": "sum-armed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "desc-line",
+          "oldId": "desc-line"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts",
+          "oldId": "acts"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-0",
+          "oldId": "acts-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1",
+          "oldId": "act-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1-k",
+          "oldId": "act-1-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1-t",
+          "oldId": "act-1-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "grp-rebut",
+          "oldId": "grp-rebut"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2",
+          "oldId": "act-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2-k",
+          "oldId": "act-2-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2-t",
+          "oldId": "act-2-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3",
+          "oldId": "act-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3-k",
+          "oldId": "act-3-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3-t",
+          "oldId": "act-3-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4",
+          "oldId": "act-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4-k",
+          "oldId": "act-4-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4-t",
+          "oldId": "act-4-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-guard",
+          "oldId": "btn-guard"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-t",
+          "oldId": "guard-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-lamp",
+          "oldId": "guard-lamp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-n",
+          "oldId": "guard-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-1",
+          "oldId": "acts-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "eg-head",
+          "oldId": "eg-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "eg-prompt",
+          "oldId": "eg-prompt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-5",
+          "oldId": "act-5"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-5-t",
+          "oldId": "act-5-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6",
+          "oldId": "act-6"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6-t",
+          "oldId": "act-6-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-2",
+          "oldId": "acts-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ls-prompt",
+          "oldId": "ls-prompt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-7",
+          "oldId": "act-7"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-7-t",
+          "oldId": "act-7-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6b",
+          "oldId": "act-6b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6b-t",
+          "oldId": "act-6b-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "warn",
+          "oldId": "warn"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "warn-mark",
+          "oldId": "warn-mark"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "warn-text",
+          "oldId": "warn-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-lock",
+          "oldId": "btn-lock"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-lock-t",
+          "oldId": "btn-lock-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hit",
+          "oldId": "hit"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-cards",
+          "oldId": "ent-cards"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-1",
+          "oldId": "ent-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-1-k",
+          "oldId": "ent-1-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-1-t",
+          "oldId": "ent-1-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-2",
+          "oldId": "ent-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-2-k",
+          "oldId": "ent-2-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-2-t",
+          "oldId": "ent-2-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-3",
+          "oldId": "ent-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-3-k",
+          "oldId": "ent-3-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ent-3-t",
+          "oldId": "ent-3-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "record",
+          "oldId": "record"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "record-panel",
+          "oldId": "record-panel"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-title",
+          "oldId": "rec-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-desc",
+          "oldId": "rec-desc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-cracks",
+          "oldId": "rec-cracks"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-close",
+          "oldId": "rec-close"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-close-t",
+          "oldId": "rec-close-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-rule",
+          "oldId": "rec-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-scroll",
+          "oldId": "rec-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "recs",
+          "oldId": "recs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec",
+          "oldId": "rec"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-n",
+          "oldId": "rec-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-t",
+          "oldId": "rec-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-use",
+          "oldId": "rec-use"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-soph",
+          "oldId": "rec-soph"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-crack",
+          "oldId": "rec-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-state",
+          "oldId": "rec-state"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res",
+          "oldId": "res"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-bg",
+          "oldId": "res-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-dim",
+          "oldId": "res-dim"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-card",
+          "oldId": "res-card"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-title",
+          "oldId": "res-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-rule",
+          "oldId": "res-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-grade",
+          "oldId": "res-grade"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-rounds",
+          "oldId": "res-rounds"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-s1",
+          "oldId": "res-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-s2",
+          "oldId": "res-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-score",
+          "oldId": "res-score"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-back",
+          "oldId": "res-back"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "res-back-t",
+          "oldId": "res-back-t"
+        }
+      ],
+      "ui": "d1sdebate"
     }
   ],
   "skipped": [],
@@ -61957,11 +64706,11 @@
   "totals": {
     "assets": 62,
     "dropped": 0,
-    "high": 2085,
-    "inlineSvg": 64,
+    "high": 2102,
+    "inlineSvg": 65,
     "low": 0,
     "medium": 0,
-    "nodes": 2085,
+    "nodes": 2102,
     "rasterized": 0,
     "vectors": 0
   },

@@ -61,10 +61,13 @@
   .pop-line { background-color: var(--paper-old); border-left: 3px solid var(--copper) }
   .pop-spk { font-family: var(--font-body); font-size: 13px; line-height: 18px; letter-spacing: 2px; font-weight: 700; color: var(--copper) }
   .pop-line-text { font-family: var(--font-body); font-size: 16px; line-height: 25px; color: var(--ink-deep) }
+  /* Chapter 103: Sherefox's thought after Arthur's line (her own box, vermilion rule). */
+  .pop-line2 { background-color: #fbf3e6; border-left: 3px solid var(--vermilion) }
+  .pop-spk2 { font-family: var(--font-body); font-size: 13px; line-height: 18px; letter-spacing: 2px; font-weight: 700; color: var(--vermilion) }
   .got { font-family: var(--font-display); font-size: 15px; line-height: 22px; font-weight: 700; color: var(--vermilion) }
 </style></helmet>
 <div id="d1inv" data-xt-uiscale="fit" tabindex="0" autofocus key-activation="none"
-     data-xt-port='bg:string in = ""; hud_title:string in = ""; appr_text:string in = ""; locs:list&lt;struct{id: string, name: string, sel: bool, done: bool}&gt; in = []; spots:list&lt;struct{id: string, name: string, x: number, y: number, w: number, h: number, type: number, state: number}&gt; in = []; book_new:number in = 0; popup_on:bool in = false; popup_seq:number in = 0; popup_title:string in = ""; popup_body:string in = ""; popup_speaker:string in = ""; popup_line:string in = ""; popup_got:string in = ""; popup_note:string in = ""; spot:string out = ""; pick_loc:string out = ""; dismiss:event out; book:event out; notes:event out; end:event out; settings:event out'
+     data-xt-port='bg:string in = ""; hud_title:string in = ""; appr_text:string in = ""; locs:list&lt;struct{id: string, name: string, sel: bool, done: bool}&gt; in = []; spots:list&lt;struct{id: string, name: string, x: number, y: number, w: number, h: number, type: number, state: number}&gt; in = []; book_new:number in = 0; popup_on:bool in = false; popup_seq:number in = 0; popup_title:string in = ""; popup_body:string in = ""; popup_speaker:string in = ""; popup_line:string in = ""; popup_got:string in = ""; popup_note:string in = ""; popup_line2:string in = ""; spot:string out = ""; pick_loc:string out = ""; dismiss:event out; book:event out; notes:event out; end:event out; settings:event out'
      data-xt-trigger="key(Escape):if port(popup_on) eq true emit(dismiss) else emit(settings); key(Enter):if port(popup_on) eq true emit(dismiss); key(Space):if port(popup_on) eq true emit(dismiss); key(Tab):emit(book); key(N):emit(notes); key(F1):emit(settings)"
      style="position: relative; width: 1280px; height: 720px; overflow: hidden;
             background-color: #092e28; font-family: var(--font-body); color: #123a31;">
@@ -159,11 +162,18 @@
       <div id="pop-kicker" class="kicker" data-xt-bind="text=hud_title" style="width: 564px; height: 20px; flex-shrink: 0;">蒐證</div>
       <div id="pop-title" class="pop-title" data-xt-bind="text=popup_title" style="width: 564px; flex-shrink: 0;">警督保管的箱子</div>
       <div id="pop-rule" style="width: 564px; height: 1px; flex-shrink: 0; background-color: #123a31;"></div>
-      <div id="pop-body" class="pop-body" data-xt-bind="text=popup_body" style="width: 564px; flex-shrink: 0;">警督把布里格斯的東西收在一個木箱裡：一圈萬用鑰匙，每一把都油亮亮的；一張工作單，字跡工整。</div>
+      <div id="pop-body" class="pop-body" data-xt-bind="text=popup_body; display=popup_body | ne('')" style="width: 564px; flex-shrink: 0;">警督把布里格斯的東西收在一個木箱裡：一圈萬用鑰匙，每一把都油亮亮的；一張工作單，字跡工整。</div>
       <div id="pop-line" class="pop-line" data-xt-bind="display=popup_line | ne('')"
            style="width: 564px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 8px 12px;">
         <div id="pop-spk" class="pop-spk" data-xt-bind="text=popup_speaker" style="width: 540px; flex-shrink: 0;">亞瑟</div>
         <div id="pop-line-text" class="pop-line-text" data-xt-bind="text=popup_line" style="width: 540px; flex-shrink: 0;">鑰匙全上了油。鎖匠的習慣。</div>
+      </div>
+      <!-- Chapter 103 (docs/flows.md §4.18): her thought, one click after the description and Arthur's line. -->
+      <div id="pop-line2" class="pop-line2" data-xt-bind="display=popup_line2 | ne('')" data-xt-trigger="port(popup_line2):play(l2-in)"
+           data-xt-timeline="l2-in: 0 opacity 0, 0 transform translate(0px, 8px), 220ms ease-out opacity 1, 220ms ease-out transform translate(0px, 0px)"
+           style="width: 564px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 8px 12px;">
+        <div id="pop-spk2" class="pop-spk2" data-xt-key="SPK_SHEREFOX" style="width: 540px; flex-shrink: 0;">Sherefox</div>
+        <div id="pop-line2-text" class="pop-line-text" data-xt-bind="text=popup_line2" style="width: 540px; flex-shrink: 0;">守靈的蠟燭，應該都在靈堂才對吧？怎麼會滴到書房來呢。</div>
       </div>
       <div id="pop-got" class="got" data-xt-bind="text=popup_got; display=popup_got | ne('')" style="width: 564px; flex-shrink: 0;">取得：萬用鑰匙圈、布里格斯的工作單</div>
       <div id="pop-note" class="got" data-xt-bind="text=popup_note; display=popup_note | ne('')" style="width: 564px; flex-shrink: 0;">記下了一條人物筆記。</div>

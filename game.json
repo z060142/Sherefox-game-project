@@ -1077,6 +1077,19 @@
     "d1Staged": {
       "type": "bool",
       "initial": false
+    },
+    "d1TalkKey": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1TalkGo": {
+      "type": "pulse"
+    },
+    "d1TalkEnd": {
+      "type": "pulse"
+    },
+    "d1TalkBack": {
+      "type": "pulse"
     }
   },
   "input": {
@@ -1317,6 +1330,7 @@
     "d1suiExcl": "data/flow/d1suiExcl.json",
     "d1suiCont": "data/flow/d1suiCont.json",
     "d1suiSwap": "data/flow/d1suiSwap.json",
+    "d1iThought": "data/flow/d1iThought.json",
     "flowCard": "data/flow/flowCard.json",
     "flowSpot": "data/flow/flowSpot.json",
     "flowScene": "data/flow/flowScene.json",
@@ -2507,6 +2521,23 @@
       "capacity": 24
     },
     "i1NPg": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
+    },
+    "i1Th": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 40,
+      "unique": true
+    },
+    "i1Pend": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16,
+      "unique": true
+    },
+    "i1ThNote": {
       "kind": "list",
       "type": "string",
       "capacity": 8

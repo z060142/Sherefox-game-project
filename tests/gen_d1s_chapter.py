@@ -45,6 +45,7 @@ import gen_d1_full as gf  # noqa: E402
 import gen_d1_m3 as gm  # noqa: E402
 import gen_d1_play as gd  # noqa: E402
 import gen_d1_story as gs  # noqa: E402
+import gen_d1s_inv as GI  # noqa: E402
 import gen_d1s_play as GS  # noqa: E402
 from sherefox_ref.v2 import routes as RT  # noqa: E402
 from sherefox_ref.v2 import routes_acts as RA  # noqa: E402
@@ -70,8 +71,8 @@ SECOND_APPR = ("A01",)
 APPR_EV = {"A01": "E01", "A02": "E02", "A04": "E04"}
 
 
-class Rec(GS.Rec, gm.Rec):
-    """The staged recorder (gen_d1s_play: steps, staged_round) with the D01 screens' helpers (see, mark)."""
+class Rec(GS.Rec, GI.Rec):
+    """The staged recorder (gen_d1s_play: steps, staged_round) with the D01 screens' helpers (see, mark, expect)."""
 
 
 def carry_list() -> list[str]:
@@ -106,16 +107,15 @@ def story(r: Rec) -> None:
 
 
 def investigate(r: Rec, spots: list[dict], apprs, third: bool) -> None:
-    for i, scene in enumerate(gm.SCENES):
-        if i:
-            r.click("d1inv", gm.loc_xy(i), 10)
-        r.t += 20
-        for s in [s for s in spots if s["scene"] == scene]:
-            r.click("d1inv", gm.spot_xy(s), 10)
-            r.t += 10
-            r.click("d1inv", gm.SHADE, 8)
-        r.t += 20
-    found = [i for i in gm.ITEMS if any(i in s["ev"].split(",") for s in spots)]
+    """Every hotspot of `spots` in place order as chapter 103 shows it (tests/gen_d1s_inv.py Inv: the note's second
+    step with her thought, the talks on the vn, the one-line notes after them and the waiting thoughts; docs/flows.md
+    §4.18), then the evidence list: the appraisals `apprs` (a click on the remark shows her line), (third) a third one
+    refused, the notes page."""
+    inv = GI.Inv(r)
+    for s in spots:
+        inv.visit(s["id"])
+    r.t += 20
+    found = inv.found()
     r.click("d1inv", gm.BOOK_BTN, 10)
     r.mark("book", 20)
     r.t += 20
@@ -123,6 +123,8 @@ def investigate(r: Rec, spots: list[dict], apprs, third: bool) -> None:
         r.click("d1book", gm.card_xy(found.index(APPR_EV[a])), 12)
         r.click("d1book", gm.APPRAISE, 10)
         r.mark(f"appr_{a}", 10)
+        r.t += 10
+        r.click("d1book", GI.REMARK_XY, 10)     # her line after Arthur's (chapter 103)
         r.t += 10
     if third:     # a third appraisal: refused (fixed 2 in chapter 103)
         r.click("d1book", gm.card_xy(found.index(THIRD)), 12)

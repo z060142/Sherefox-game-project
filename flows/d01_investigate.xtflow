@@ -226,6 +226,188 @@
       }
     },
     {
+      "id": "K16",
+      "type": "constant",
+      "params": {
+        "value": "pst"
+      }
+    },
+    {
+      "id": "d_pst",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K17",
+      "type": "constant",
+      "params": {
+        "value": "talk"
+      }
+    },
+    {
+      "id": "d_talk",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K18",
+      "type": "constant",
+      "params": {
+        "value": "bko"
+      }
+    },
+    {
+      "id": "d_bko",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K19",
+      "type": "constant",
+      "params": {
+        "value": "pg"
+      }
+    },
+    {
+      "id": "d_pg",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K20",
+      "type": "constant",
+      "params": {
+        "value": "pgw"
+      }
+    },
+    {
+      "id": "d_pgw",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K21",
+      "type": "constant",
+      "params": {
+        "value": "ev"
+      }
+    },
+    {
+      "id": "d_ev",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K22",
+      "type": "constant",
+      "params": {
+        "value": "rmMore"
+      }
+    },
+    {
+      "id": "d_rmMore",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K23",
+      "type": "constant",
+      "params": {
+        "value": "rmS"
+      }
+    },
+    {
+      "id": "d_rmS",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K24",
+      "type": "constant",
+      "params": {
+        "value": "tback"
+      }
+    },
+    {
+      "id": "d_tback",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "K25",
+      "type": "constant",
+      "params": {
+        "value": "ptk"
+      }
+    },
+    {
+      "id": "s_ptk",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "K26",
+      "type": "constant",
+      "params": {
+        "value": "plk"
+      }
+    },
+    {
+      "id": "s_plk",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "K27",
+      "type": "constant",
+      "params": {
+        "value": "psk"
+      }
+    },
+    {
+      "id": "s_psk",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "K28",
+      "type": "constant",
+      "params": {
+        "value": "rmTh"
+      }
+    },
+    {
+      "id": "s_rmTh",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
       "id": "clock",
       "type": "clock"
     },
@@ -411,6 +593,20 @@
       }
     },
     {
+      "id": "clr_i1Th",
+      "type": "atrium.coll.clear",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "clr_i1Pend",
+      "type": "atrium.coll.clear",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
       "id": "clr_i1Locs",
       "type": "atrium.coll.clear",
       "params": {
@@ -418,7 +614,7 @@
       }
     },
     {
-      "id": "K16",
+      "id": "K29",
       "type": "constant",
       "params": {
         "value": "PARLOR,STUDY,BASEMENT,ATTIC,BEDROOM,HALL"
@@ -440,7 +636,7 @@
       }
     },
     {
-      "id": "K17",
+      "id": "K30",
       "type": "constant",
       "params": {
         "value": "E01,E02,E03,E04,E05,E06,E07,E08,E09,E10,E11,E12,P1"
@@ -462,7 +658,7 @@
       }
     },
     {
-      "id": "K18",
+      "id": "K31",
       "type": "constant",
       "params": {
         "value": "PN1,PN2,PN3,PN4,OBS01"
@@ -484,7 +680,7 @@
       }
     },
     {
-      "id": "K19",
+      "id": "K32",
       "type": "constant",
       "params": {
         "value": "A01,A02,A04"
@@ -506,7 +702,7 @@
       }
     },
     {
-      "id": "K20",
+      "id": "K33",
       "type": "constant",
       "params": {
         "value": "P1"
@@ -528,7 +724,7 @@
       }
     },
     {
-      "id": "K21",
+      "id": "K34",
       "type": "constant",
       "params": {
         "value": "-,01A,01B,01C,01D,02A,02B,02C,03A,03B,04A,04B,04C,05A,05B,06A,06B,06C,07A,07B,08A,08B,09A,09B,10A,10B,11A,11B,12A,P1A,P1B,~"
@@ -543,14 +739,36 @@
       }
     },
     {
-      "id": "K22",
+      "id": "clr_i1ThNote",
+      "type": "atrium.coll.clear",
+      "params": {
+        "name": "i1ThNote"
+      }
+    },
+    {
+      "id": "K35",
+      "type": "constant",
+      "params": {
+        "value": "E02_PN3,E03_PN4,E09_OBS01,E10_PN4"
+      }
+    },
+    {
+      "id": "add_i1ThNote",
+      "type": "atrium.coll.addAll",
+      "params": {
+        "name": "i1ThNote",
+        "separator": ","
+      }
+    },
+    {
+      "id": "K36",
       "type": "constant",
       "params": {
         "value": "PARLOR"
       }
     },
     {
-      "id": "K23",
+      "id": "K37",
       "type": "constant",
       "params": {
         "value": 7
@@ -564,7 +782,7 @@
       }
     },
     {
-      "id": "K24",
+      "id": "K38",
       "type": "constant",
       "params": {
         "value": "STUDY"
@@ -578,14 +796,14 @@
       }
     },
     {
-      "id": "K25",
+      "id": "K39",
       "type": "constant",
       "params": {
         "value": "BASEMENT"
       }
     },
     {
-      "id": "K26",
+      "id": "K40",
       "type": "constant",
       "params": {
         "value": 4
@@ -599,14 +817,14 @@
       }
     },
     {
-      "id": "K27",
+      "id": "K41",
       "type": "constant",
       "params": {
         "value": "ATTIC"
       }
     },
     {
-      "id": "K28",
+      "id": "K42",
       "type": "constant",
       "params": {
         "value": 3
@@ -620,7 +838,7 @@
       }
     },
     {
-      "id": "K29",
+      "id": "K43",
       "type": "constant",
       "params": {
         "value": "BEDROOM"
@@ -634,14 +852,14 @@
       }
     },
     {
-      "id": "K30",
+      "id": "K44",
       "type": "constant",
       "params": {
         "value": "HALL"
       }
     },
     {
-      "id": "K31",
+      "id": "K45",
       "type": "constant",
       "params": {
         "value": 2
@@ -662,7 +880,7 @@
       }
     },
     {
-      "id": "K32",
+      "id": "K46",
       "type": "constant",
       "params": {
         "value": "pass"
@@ -676,7 +894,7 @@
       }
     },
     {
-      "id": "K33",
+      "id": "K47",
       "type": "constant",
       "params": {
         "value": "d1investigate"
@@ -713,7 +931,7 @@
       }
     },
     {
-      "id": "K34",
+      "id": "K48",
       "type": "constant",
       "params": {
         "value": 1
@@ -734,7 +952,7 @@
       }
     },
     {
-      "id": "K35",
+      "id": "K49",
       "type": "constant",
       "params": {
         "value": 0
@@ -742,6 +960,27 @@
     },
     {
       "id": "i1_pop_3",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pst_4",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_talk_5",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_bko_6",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -775,7 +1014,7 @@
       }
     },
     {
-      "id": "K36",
+      "id": "K50",
       "type": "constant",
       "params": {
         "value": "W1,W2,W3"
@@ -801,7 +1040,7 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1_rb_4",
+      "id": "i1_rb_7",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -941,7 +1180,7 @@
       }
     },
     {
-      "id": "i1_rb_5",
+      "id": "i1_rb_8",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1001,6 +1240,51 @@
       }
     },
     {
+      "id": "sp_talk",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "talk",
+        "type": "string"
+      }
+    },
+    {
+      "id": "sp_rep",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "rep",
+        "type": "string"
+      }
+    },
+    {
+      "id": "sp_repSpk",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "repSpk",
+        "type": "string"
+      }
+    },
+    {
+      "id": "sp_name",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "name",
+        "type": "string"
+      }
+    },
+    {
+      "id": "sp_tth",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "tth",
+        "type": "string"
+      }
+    },
+    {
       "id": "seenC",
       "type": "atrium.coll.contains",
       "params": {
@@ -1023,7 +1307,7 @@
       "type": "select"
     },
     {
-      "id": "K37",
+      "id": "K51",
       "type": "constant",
       "params": {
         "value": ""
@@ -1063,6 +1347,17 @@
       "type": "select"
     },
     {
+      "id": "hasTalkC",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "hasTalkN",
+      "type": "select"
+    },
+    {
       "id": "spLeft",
       "type": "atrium.map.get",
       "params": {
@@ -1081,6 +1376,71 @@
       "type": "atrium.gate"
     },
     {
+      "id": "i1S_sp_3",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "plainOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "!(stgN && hasTalkN)"
+      }
+    },
+    {
+      "id": "plainG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "talkOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && hasTalkN && !seenN"
+      }
+    },
+    {
+      "id": "talkG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "repOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && hasTalkN && seenN"
+      }
+    },
+    {
+      "id": "repG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "talkKeyL",
+      "type": "filter",
+      "params": {
+        "op": "sample"
+      }
+    },
+    {
+      "id": "i1_talk_9",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "talkEndOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && d_talk > 0"
+      }
+    },
+    {
+      "id": "talkEndG",
+      "type": "atrium.gate"
+    },
+    {
       "id": "firstOk",
       "type": "atrium.expr",
       "params": {
@@ -1090,6 +1450,10 @@
     {
       "id": "firstG",
       "type": "atrium.gate"
+    },
+    {
+      "id": "firstM",
+      "type": "merge"
     },
     {
       "id": "seenAdd",
@@ -1183,14 +1547,21 @@
       }
     },
     {
-      "id": "i1S_sp_3",
+      "id": "i1_ev_10",
       "type": "atrium.map.set",
       "params": {
-        "name": "i1S"
+        "name": "i1"
       }
     },
     {
-      "id": "i1_pop_6",
+      "id": "i1_pop_11",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pst_12",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1204,28 +1575,28 @@
       }
     },
     {
-      "id": "K38",
+      "id": "K52",
       "type": "constant",
       "params": {
         "value": "pnote"
       }
     },
     {
-      "id": "i1_pnote_7",
+      "id": "i1_pnote_13",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
       }
     },
     {
-      "id": "i1_rb_8",
+      "id": "i1_rb_14",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
       }
     },
     {
-      "id": "i1_bk_9",
+      "id": "i1_bk_15",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1239,14 +1610,102 @@
       }
     },
     {
-      "id": "dismissM",
-      "type": "merge"
-    },
-    {
-      "id": "i1_pop_10",
+      "id": "i1_talk_16",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
+      }
+    },
+    {
+      "id": "i1_tback_17",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pnote_18",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "gotV",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "hasEvN || pnoteV"
+      }
+    },
+    {
+      "id": "i1_pgw_19",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rb_20",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_bk_21",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "tthAdd",
+      "type": "atrium.coll.addAll",
+      "params": {
+        "name": "i1Pend",
+        "separator": ","
+      }
+    },
+    {
+      "id": "i1_pop_22",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pst_23",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pg_24",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1S_ptk_4",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "i1S_plk_5",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "i1S_psk_6",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
       }
     },
     {
@@ -1303,11 +1762,447 @@
       }
     },
     {
+      "id": "v_th",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "th",
+        "type": "string"
+      }
+    },
+    {
+      "id": "v_thKey",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iSpot",
+        "column": "thKey",
+        "type": "string"
+      }
+    },
+    {
+      "id": "vHasThC",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "vHasThN",
+      "type": "select"
+    },
+    {
+      "id": "dismissM",
+      "type": "merge"
+    },
+    {
+      "id": "toStep2",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && d_pst == 1 && vHasThN"
+      }
+    },
+    {
+      "id": "step2G",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "i1_pst_25",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "thShown",
+      "type": "atrium.coll.add",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "shutOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "!toStep2"
+      }
+    },
+    {
+      "id": "shutG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "i1_pop_26",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pst_27",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "evChkGGo",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_ev > 0"
+      }
+    },
+    {
+      "id": "evChkG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "i1_ev_28",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "tnEach",
+      "type": "atrium.coll.forEach",
+      "params": {
+        "name": "i1ThNote"
+      }
+    },
+    {
+      "id": "evChkStg",
+      "type": "state",
+      "params": {
+        "states": [
+          "a",
+          "b"
+        ],
+        "initial": "a",
+        "transitions": [
+          {
+            "from": "a",
+            "on": "go",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "on": "go",
+            "to": "a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tnRow",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "d1sInvThought",
+        "column": "id"
+      }
+    },
+    {
+      "id": "tnEv",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1sInvThought",
+        "column": "ev",
+        "type": "string"
+      }
+    },
+    {
+      "id": "tnHaveC",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Have"
+      }
+    },
+    {
+      "id": "tnHaveN",
+      "type": "select"
+    },
+    {
+      "id": "tnNeed",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1sInvThought",
+        "column": "need",
+        "type": "string"
+      }
+    },
+    {
+      "id": "tnNoteC",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Notes"
+      }
+    },
+    {
+      "id": "tnNoteN",
+      "type": "select"
+    },
+    {
+      "id": "tnShownC",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "tnShownN",
+      "type": "select"
+    },
+    {
+      "id": "tnPendC",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "tnPendN",
+      "type": "select"
+    },
+    {
+      "id": "tnOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "tnHaveN && tnNoteN && !tnShownN && !tnPendN"
+      }
+    },
+    {
+      "id": "tnG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "tnAdd",
+      "type": "atrium.coll.add",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "isInvN",
+      "type": "select"
+    },
+    {
+      "id": "pendN",
+      "type": "atrium.coll.count",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "pend0",
+      "type": "atrium.coll.get",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "pendRow",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "d1iThought",
+        "column": "id"
+      }
+    },
+    {
+      "id": "pendText",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iThought",
+        "column": "text",
+        "type": "string"
+      }
+    },
+    {
+      "id": "pendTitle",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iThought",
+        "column": "title",
+        "type": "string"
+      }
+    },
+    {
+      "id": "idleOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && isInvN && d_pop == 0 && d_talk == 0 && d_bko == 0 && d_ev == 0 && (pendN > 0 || d_pgw > 0)"
+      }
+    },
+    {
+      "id": "idleG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "hasPend",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "pendN > 0"
+      }
+    },
+    {
+      "id": "pgwB",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "idleTitle",
+      "type": "select"
+    },
+    {
+      "id": "i1S_ptk_7",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "idleLine",
+      "type": "select"
+    },
+    {
+      "id": "i1S_plk_8",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "K53",
+      "type": "constant",
+      "params": {
+        "value": "SPK_SHEREFOX"
+      }
+    },
+    {
+      "id": "idleSpk",
+      "type": "select"
+    },
+    {
+      "id": "i1S_psk_9",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "i1_pg_29",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pgw_30",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pop_31",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_pst_32",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "idlePendG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "pendShown",
+      "type": "atrium.coll.add",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "pendDone",
+      "type": "atrium.coll.remove",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "tbGGo",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_tback > 0 && d_ev == 0 && (d_pop == 1 || (pendN == 0 && d_pgw == 0))"
+      }
+    },
+    {
+      "id": "tbG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "i1_tback_33",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "pm3",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_pst == 3"
+      }
+    },
+    {
+      "id": "pm2",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_pst == 2"
+      }
+    },
+    {
+      "id": "d_pg2",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "gotHide",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "pm3 && !d_pg2"
+      }
+    },
+    {
+      "id": "vPtk",
+      "type": "atrium.text"
+    },
+    {
       "id": "vName",
       "type": "atrium.text"
     },
     {
+      "id": "vTitle",
+      "type": "select"
+    },
+    {
       "id": "vDesc",
+      "type": "atrium.text"
+    },
+    {
+      "id": "vBody",
+      "type": "select"
+    },
+    {
+      "id": "vPlk",
       "type": "atrium.text"
     },
     {
@@ -1315,7 +2210,11 @@
       "type": "atrium.text"
     },
     {
-      "id": "K39",
+      "id": "vLine",
+      "type": "select"
+    },
+    {
+      "id": "K54",
       "type": "constant",
       "params": {
         "value": "SPK_ARTHUR"
@@ -1324,6 +2223,22 @@
     {
       "id": "vSpk",
       "type": "atrium.text"
+    },
+    {
+      "id": "vPsk",
+      "type": "atrium.text"
+    },
+    {
+      "id": "vSpkM",
+      "type": "select"
+    },
+    {
+      "id": "vTh",
+      "type": "atrium.text"
+    },
+    {
+      "id": "vLine2",
+      "type": "select"
     },
     {
       "id": "vEvR0",
@@ -1368,7 +2283,7 @@
       "type": "atrium.text"
     },
     {
-      "id": "K40",
+      "id": "K55",
       "type": "constant",
       "params": {
         "value": "UI_TAG_SEP"
@@ -1429,6 +2344,10 @@
       "type": "select"
     },
     {
+      "id": "vGotM",
+      "type": "select"
+    },
+    {
       "id": "d_pnote",
       "type": "atrium.map.get",
       "params": {
@@ -1443,7 +2362,7 @@
       }
     },
     {
-      "id": "K41",
+      "id": "K56",
       "type": "constant",
       "params": {
         "value": "UI_V2_GOT_NOTE"
@@ -1458,6 +2377,10 @@
       "type": "select"
     },
     {
+      "id": "vNoteM",
+      "type": "select"
+    },
+    {
       "id": "popOn",
       "type": "compare",
       "params": {
@@ -1465,7 +2388,7 @@
       }
     },
     {
-      "id": "K42",
+      "id": "K57",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S05_TITLE"
@@ -1483,7 +2406,7 @@
       }
     },
     {
-      "id": "K43",
+      "id": "K58",
       "type": "constant",
       "params": {
         "value": "fail"
@@ -1525,7 +2448,7 @@
       }
     },
     {
-      "id": "K44",
+      "id": "K59",
       "type": "constant",
       "params": {
         "value": "UI_V2_APPRAISE_NONE"
@@ -1562,7 +2485,7 @@
       "type": "merge"
     },
     {
-      "id": "i1_tab_11",
+      "id": "i1_tab_34",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1573,7 +2496,7 @@
       "type": "merge"
     },
     {
-      "id": "i1_tab_12",
+      "id": "i1_tab_35",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1602,21 +2525,21 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1S_card_4",
+      "id": "i1S_card_10",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_rm_5",
+      "id": "i1S_rm_11",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1_bk_13",
+      "id": "i1_bk_36",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1634,11 +2557,25 @@
       }
     },
     {
+      "id": "i1_bko_37",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_bko_38",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
       "id": "tabM",
       "type": "merge"
     },
     {
-      "id": "i1_tab_14",
+      "id": "i1_tab_39",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1649,21 +2586,21 @@
       "type": "merge"
     },
     {
-      "id": "i1S_card_6",
+      "id": "i1S_card_12",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_rm_7",
+      "id": "i1S_rm_13",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1_bk_15",
+      "id": "i1_bk_40",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1732,6 +2669,24 @@
       }
     },
     {
+      "id": "c_aprTh",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "aprTh",
+        "type": "string"
+      }
+    },
+    {
+      "id": "c_aprThKey",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "aprThKey",
+        "type": "string"
+      }
+    },
+    {
       "id": "cApprC",
       "type": "compare",
       "params": {
@@ -1772,14 +2727,14 @@
       }
     },
     {
-      "id": "i1S_rm_8",
+      "id": "i1S_rm_14",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1_bk_16",
+      "id": "i1_bk_41",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1790,6 +2745,298 @@
       "type": "counter",
       "params": {
         "initial": 0
+      }
+    },
+    {
+      "id": "rmFlushM",
+      "type": "merge"
+    },
+    {
+      "id": "rmFlushOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_rmMore > 0"
+      }
+    },
+    {
+      "id": "rmFlushG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "rmPend",
+      "type": "atrium.coll.add",
+      "params": {
+        "name": "i1Pend"
+      }
+    },
+    {
+      "id": "i1_rmMore_42",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmS_43",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmMore_44",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmS_45",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmMore_46",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmS_47",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "cAprThC",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "cAprThN",
+      "type": "select"
+    },
+    {
+      "id": "rmMoreV",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stgN && cAprThN"
+      }
+    },
+    {
+      "id": "i1_rmMore_48",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmS_49",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1S_rmTh_15",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "rmNextOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "d_rmMore > 0"
+      }
+    },
+    {
+      "id": "rmNextG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "i1S_rm_16",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1S"
+      }
+    },
+    {
+      "id": "i1_rmS_50",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_rmMore_51",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "i1_bk_52",
+      "type": "atrium.map.set",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "rmShown",
+      "type": "atrium.coll.add",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "rmMoreB",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "c_th1",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "th1",
+        "type": "string"
+      }
+    },
+    {
+      "id": "c_thKey1",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "thKey1",
+        "type": "string"
+      }
+    },
+    {
+      "id": "cTh1C",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "cTh1N",
+      "type": "select"
+    },
+    {
+      "id": "cThK1",
+      "type": "atrium.text"
+    },
+    {
+      "id": "cThT1",
+      "type": "select"
+    },
+    {
+      "id": "c_th2",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "th2",
+        "type": "string"
+      }
+    },
+    {
+      "id": "c_thKey2",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "thKey2",
+        "type": "string"
+      }
+    },
+    {
+      "id": "cTh2C",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "cTh2N",
+      "type": "select"
+    },
+    {
+      "id": "cThK2",
+      "type": "atrium.text"
+    },
+    {
+      "id": "cThT2",
+      "type": "select"
+    },
+    {
+      "id": "c_th3",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "th3",
+        "type": "string"
+      }
+    },
+    {
+      "id": "c_thKey3",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "d1iItem",
+        "column": "thKey3",
+        "type": "string"
+      }
+    },
+    {
+      "id": "cTh3C",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "i1Th"
+      }
+    },
+    {
+      "id": "cTh3N",
+      "type": "select"
+    },
+    {
+      "id": "cThK3",
+      "type": "atrium.text"
+    },
+    {
+      "id": "cThT3",
+      "type": "select"
+    },
+    {
+      "id": "rmEmptyC",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "rmEmptyN",
+      "type": "select"
+    },
+    {
+      "id": "thOn",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "hasCardN && rmEmptyN && (cTh1N || cTh2N || cTh3N)"
+      }
+    },
+    {
+      "id": "thDy",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "cApprN ? 0 : -58"
       }
     },
     {
@@ -1831,6 +3078,28 @@
       "type": "atrium.text"
     },
     {
+      "id": "d_rmS2",
+      "type": "atrium.map.get",
+      "params": {
+        "name": "i1"
+      }
+    },
+    {
+      "id": "rmSB",
+      "type": "compare",
+      "params": {
+        "op": "ne"
+      }
+    },
+    {
+      "id": "rmSheT",
+      "type": "atrium.text"
+    },
+    {
+      "id": "rmSpk",
+      "type": "select"
+    },
+    {
       "id": "optG",
       "type": "state",
       "params": {
@@ -1854,7 +3123,7 @@
       }
     },
     {
-      "id": "K45",
+      "id": "K60",
       "type": "constant",
       "params": {
         "value": "-"
@@ -1883,7 +3152,7 @@
       }
     },
     {
-      "id": "i1_bk_17",
+      "id": "i1_bk_53",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -1901,7 +3170,7 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1_bk_18",
+      "id": "i1_bk_54",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -2034,7 +3303,7 @@
       }
     },
     {
-      "id": "K46",
+      "id": "K61",
       "type": "constant",
       "params": {
         "value": "UI_V2_APPRAISED"
@@ -2239,12 +3508,58 @@
       }
     },
     {
+      "id": "optOld",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "!stgN"
+      }
+    },
+    {
+      "id": "optOldG",
+      "type": "atrium.gate"
+    },
+    {
       "id": "optList",
       "type": "atrium.ui.list",
       "params": {
         "port": "ui.d1book.opts",
         "source": "i1Opt",
         "fields": "{\"id\": \"item\", \"label\": \"table:d1iClaim[id].label\", \"sel\": \"map:i1OptSel\"}",
+        "localize": [
+          "label"
+        ]
+      }
+    },
+    {
+      "id": "optStgG",
+      "type": "state",
+      "params": {
+        "states": [
+          "a",
+          "b"
+        ],
+        "initial": "a",
+        "transitions": [
+          {
+            "from": "a",
+            "on": "go",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "on": "go",
+            "to": "a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "optListS",
+      "type": "atrium.ui.list",
+      "params": {
+        "port": "ui.d1book.opts",
+        "source": "i1Opt",
+        "fields": "{\"id\": \"item\", \"label\": \"table:d1iClaim[id].labelS\", \"sel\": \"map:i1OptSel\"}",
         "localize": [
           "label"
         ]
@@ -2339,7 +3654,7 @@
       }
     },
     {
-      "id": "K47",
+      "id": "K62",
       "type": "constant",
       "params": {
         "value": "d1carry"
@@ -2383,35 +3698,35 @@
       }
     },
     {
-      "id": "i1S_w1_9",
+      "id": "i1S_w1_17",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_s1_10",
+      "id": "i1S_s1_18",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_w2_11",
+      "id": "i1S_w2_19",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_s2_12",
+      "id": "i1S_s2_20",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1_cph_19",
+      "id": "i1_cph_55",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -2425,14 +3740,14 @@
       }
     },
     {
-      "id": "i1_cv_20",
+      "id": "i1_cv_56",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
       }
     },
     {
-      "id": "i1_cr_21",
+      "id": "i1_cr_57",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -2461,7 +3776,7 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1_cr_22",
+      "id": "i1_cr_58",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -2497,7 +3812,7 @@
       "type": "select"
     },
     {
-      "id": "K48",
+      "id": "K63",
       "type": "constant",
       "params": {
         "value": "E01"
@@ -2586,7 +3901,7 @@
       }
     },
     {
-      "id": "K49",
+      "id": "K64",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S06_L001"
@@ -2670,56 +3985,56 @@
       "type": "atrium.gate"
     },
     {
-      "id": "K50",
+      "id": "K65",
       "type": "constant",
       "params": {
         "value": "SPK_SYSTEM"
       }
     },
     {
-      "id": "i1S_w1_13",
+      "id": "i1S_w1_21",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "K51",
+      "id": "K66",
       "type": "constant",
       "params": {
         "value": "UI_V2_CARRY_FULL"
       }
     },
     {
-      "id": "i1S_s1_14",
+      "id": "i1S_s1_22",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_w2_15",
+      "id": "i1S_w2_23",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_s2_16",
+      "id": "i1S_s2_24",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1_cr_23",
+      "id": "i1_cr_59",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
       }
     },
     {
-      "id": "K52",
+      "id": "K67",
       "type": "constant",
       "params": {
         "value": "E05"
@@ -2737,7 +4052,7 @@
       "type": "select"
     },
     {
-      "id": "K53",
+      "id": "K68",
       "type": "constant",
       "params": {
         "value": "E03"
@@ -2755,7 +4070,7 @@
       "type": "select"
     },
     {
-      "id": "K54",
+      "id": "K69",
       "type": "constant",
       "params": {
         "value": "E09"
@@ -2773,7 +4088,7 @@
       "type": "select"
     },
     {
-      "id": "K55",
+      "id": "K70",
       "type": "constant",
       "params": {
         "value": "E12"
@@ -2813,7 +4128,7 @@
       "type": "select"
     },
     {
-      "id": "K56",
+      "id": "K71",
       "type": "constant",
       "params": {
         "value": "L008"
@@ -2831,7 +4146,7 @@
       "type": "select"
     },
     {
-      "id": "K57",
+      "id": "K72",
       "type": "constant",
       "params": {
         "value": "L004"
@@ -2849,7 +4164,7 @@
       "type": "select"
     },
     {
-      "id": "K58",
+      "id": "K73",
       "type": "constant",
       "params": {
         "value": "L003"
@@ -2867,7 +4182,7 @@
       "type": "select"
     },
     {
-      "id": "K59",
+      "id": "K74",
       "type": "constant",
       "params": {
         "value": "L006"
@@ -2885,7 +4200,7 @@
       "type": "select"
     },
     {
-      "id": "K60",
+      "id": "K75",
       "type": "constant",
       "params": {
         "value": "L007"
@@ -2903,7 +4218,7 @@
       "type": "select"
     },
     {
-      "id": "K61",
+      "id": "K76",
       "type": "constant",
       "params": {
         "value": "L011"
@@ -2969,14 +4284,14 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1S_w1_17",
+      "id": "i1S_w1_25",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_s1_18",
+      "id": "i1S_s1_26",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
@@ -2990,25 +4305,18 @@
       }
     },
     {
-      "id": "K62",
-      "type": "constant",
-      "params": {
-        "value": "SPK_SHEREFOX"
-      }
-    },
-    {
       "id": "askW2",
       "type": "select"
     },
     {
-      "id": "i1S_w2_19",
+      "id": "i1S_w2_27",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "K63",
+      "id": "K77",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S06_L005"
@@ -3019,7 +4327,7 @@
       "type": "select"
     },
     {
-      "id": "i1S_s2_20",
+      "id": "i1S_s2_28",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
@@ -3100,7 +4408,7 @@
       }
     },
     {
-      "id": "K64",
+      "id": "K78",
       "type": "constant",
       "params": {
         "value": "E_D01_01_NAME"
@@ -3137,7 +4445,7 @@
       "type": "select"
     },
     {
-      "id": "K65",
+      "id": "K79",
       "type": "constant",
       "params": {
         "value": "E02"
@@ -3173,7 +4481,7 @@
       }
     },
     {
-      "id": "K66",
+      "id": "K80",
       "type": "constant",
       "params": {
         "value": "E_D01_02_NAME"
@@ -3239,7 +4547,7 @@
       }
     },
     {
-      "id": "K67",
+      "id": "K81",
       "type": "constant",
       "params": {
         "value": "E_D01_03_NAME"
@@ -3276,7 +4584,7 @@
       "type": "select"
     },
     {
-      "id": "K68",
+      "id": "K82",
       "type": "constant",
       "params": {
         "value": "E04"
@@ -3312,7 +4620,7 @@
       }
     },
     {
-      "id": "K69",
+      "id": "K83",
       "type": "constant",
       "params": {
         "value": "E_D01_04_NAME"
@@ -3378,7 +4686,7 @@
       }
     },
     {
-      "id": "K70",
+      "id": "K84",
       "type": "constant",
       "params": {
         "value": "E_D01_05_NAME"
@@ -3415,7 +4723,7 @@
       "type": "select"
     },
     {
-      "id": "K71",
+      "id": "K85",
       "type": "constant",
       "params": {
         "value": "E06"
@@ -3451,7 +4759,7 @@
       }
     },
     {
-      "id": "K72",
+      "id": "K86",
       "type": "constant",
       "params": {
         "value": "E_D01_06_NAME"
@@ -3488,7 +4796,7 @@
       "type": "select"
     },
     {
-      "id": "K73",
+      "id": "K87",
       "type": "constant",
       "params": {
         "value": "E07"
@@ -3524,7 +4832,7 @@
       }
     },
     {
-      "id": "K74",
+      "id": "K88",
       "type": "constant",
       "params": {
         "value": "E_D01_07_NAME"
@@ -3561,7 +4869,7 @@
       "type": "select"
     },
     {
-      "id": "K75",
+      "id": "K89",
       "type": "constant",
       "params": {
         "value": "E08"
@@ -3597,7 +4905,7 @@
       }
     },
     {
-      "id": "K76",
+      "id": "K90",
       "type": "constant",
       "params": {
         "value": "E_D01_08_NAME"
@@ -3663,7 +4971,7 @@
       }
     },
     {
-      "id": "K77",
+      "id": "K91",
       "type": "constant",
       "params": {
         "value": "E_D01_09_NAME"
@@ -3700,7 +5008,7 @@
       "type": "select"
     },
     {
-      "id": "K78",
+      "id": "K92",
       "type": "constant",
       "params": {
         "value": "E10"
@@ -3736,7 +5044,7 @@
       }
     },
     {
-      "id": "K79",
+      "id": "K93",
       "type": "constant",
       "params": {
         "value": "E_D01_10_NAME"
@@ -3773,7 +5081,7 @@
       "type": "select"
     },
     {
-      "id": "K80",
+      "id": "K94",
       "type": "constant",
       "params": {
         "value": "E11"
@@ -3809,7 +5117,7 @@
       }
     },
     {
-      "id": "K81",
+      "id": "K95",
       "type": "constant",
       "params": {
         "value": "E_D01_11_NAME"
@@ -3875,7 +5183,7 @@
       }
     },
     {
-      "id": "K82",
+      "id": "K96",
       "type": "constant",
       "params": {
         "value": "E_D01_12_NAME"
@@ -3941,7 +5249,7 @@
       }
     },
     {
-      "id": "K83",
+      "id": "K97",
       "type": "constant",
       "params": {
         "value": "C_D01_P1_NAME"
@@ -4024,7 +5332,7 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1_cph_24",
+      "id": "i1_cph_60",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -4057,7 +5365,7 @@
       "type": "merge"
     },
     {
-      "id": "i1_cph_25",
+      "id": "i1_cph_61",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -4090,42 +5398,42 @@
       "type": "atrium.gate"
     },
     {
-      "id": "i1_cph_26",
+      "id": "i1_cph_62",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
       }
     },
     {
-      "id": "i1S_w1_21",
+      "id": "i1S_w1_29",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "K84",
+      "id": "K98",
       "type": "constant",
       "params": {
         "value": "SCR_D01_S06_L010"
       }
     },
     {
-      "id": "i1S_s1_22",
+      "id": "i1S_s1_30",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_w2_23",
+      "id": "i1S_w2_31",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
       }
     },
     {
-      "id": "i1S_s2_24",
+      "id": "i1S_s2_32",
       "type": "atrium.map.set",
       "params": {
         "name": "i1S"
@@ -4158,7 +5466,7 @@
       "type": "merge"
     },
     {
-      "id": "i1_cph_27",
+      "id": "i1_cph_63",
       "type": "atrium.map.set",
       "params": {
         "name": "i1"
@@ -4598,6 +5906,58 @@
       "to": "s_s2.key"
     },
     {
+      "from": "K16.out",
+      "to": "d_pst.key"
+    },
+    {
+      "from": "K17.out",
+      "to": "d_talk.key"
+    },
+    {
+      "from": "K18.out",
+      "to": "d_bko.key"
+    },
+    {
+      "from": "K19.out",
+      "to": "d_pg.key"
+    },
+    {
+      "from": "K20.out",
+      "to": "d_pgw.key"
+    },
+    {
+      "from": "K21.out",
+      "to": "d_ev.key"
+    },
+    {
+      "from": "K22.out",
+      "to": "d_rmMore.key"
+    },
+    {
+      "from": "K23.out",
+      "to": "d_rmS.key"
+    },
+    {
+      "from": "K24.out",
+      "to": "d_tback.key"
+    },
+    {
+      "from": "K25.out",
+      "to": "s_ptk.key"
+    },
+    {
+      "from": "K26.out",
+      "to": "s_plk.key"
+    },
+    {
+      "from": "K27.out",
+      "to": "s_psk.key"
+    },
+    {
+      "from": "K28.out",
+      "to": "s_rmTh.key"
+    },
+    {
       "from": "clock.seconds",
       "to": "beat.in"
     },
@@ -4719,10 +6079,18 @@
     },
     {
       "from": "startAny.out",
+      "to": "clr_i1Th.trigger"
+    },
+    {
+      "from": "startAny.out",
+      "to": "clr_i1Pend.trigger"
+    },
+    {
+      "from": "startAny.out",
       "to": "clr_i1Locs.trigger"
     },
     {
-      "from": "K16.out",
+      "from": "K29.out",
       "to": "add_i1Locs.text"
     },
     {
@@ -4734,7 +6102,7 @@
       "to": "clr_i1All.trigger"
     },
     {
-      "from": "K17.out",
+      "from": "K30.out",
       "to": "add_i1All.text"
     },
     {
@@ -4746,7 +6114,7 @@
       "to": "clr_i1NAll.trigger"
     },
     {
-      "from": "K18.out",
+      "from": "K31.out",
       "to": "add_i1NAll.text"
     },
     {
@@ -4758,7 +6126,7 @@
       "to": "clr_i1AAll.trigger"
     },
     {
-      "from": "K19.out",
+      "from": "K32.out",
       "to": "add_i1AAll.text"
     },
     {
@@ -4770,7 +6138,7 @@
       "to": "clr_i1PsyAll.trigger"
     },
     {
-      "from": "K20.out",
+      "from": "K33.out",
       "to": "add_i1PsyAll.text"
     },
     {
@@ -4782,7 +6150,7 @@
       "to": "clr_i1ClAll.trigger"
     },
     {
-      "from": "K21.out",
+      "from": "K34.out",
       "to": "add_i1ClAll.text"
     },
     {
@@ -4790,11 +6158,23 @@
       "to": "add_i1ClAll.trigger"
     },
     {
-      "from": "K22.out",
+      "from": "startAny.out",
+      "to": "clr_i1ThNote.trigger"
+    },
+    {
+      "from": "K35.out",
+      "to": "add_i1ThNote.text"
+    },
+    {
+      "from": "startAny.out",
+      "to": "add_i1ThNote.trigger"
+    },
+    {
+      "from": "K36.out",
       "to": "left_PARLOR.key"
     },
     {
-      "from": "K23.out",
+      "from": "K37.out",
       "to": "left_PARLOR.value"
     },
     {
@@ -4802,11 +6182,11 @@
       "to": "left_PARLOR.trigger"
     },
     {
-      "from": "K24.out",
+      "from": "K38.out",
       "to": "left_STUDY.key"
     },
     {
-      "from": "K23.out",
+      "from": "K37.out",
       "to": "left_STUDY.value"
     },
     {
@@ -4814,11 +6194,11 @@
       "to": "left_STUDY.trigger"
     },
     {
-      "from": "K25.out",
+      "from": "K39.out",
       "to": "left_BASEMENT.key"
     },
     {
-      "from": "K26.out",
+      "from": "K40.out",
       "to": "left_BASEMENT.value"
     },
     {
@@ -4826,11 +6206,11 @@
       "to": "left_BASEMENT.trigger"
     },
     {
-      "from": "K27.out",
+      "from": "K41.out",
       "to": "left_ATTIC.key"
     },
     {
-      "from": "K28.out",
+      "from": "K42.out",
       "to": "left_ATTIC.value"
     },
     {
@@ -4838,11 +6218,11 @@
       "to": "left_ATTIC.trigger"
     },
     {
-      "from": "K29.out",
+      "from": "K43.out",
       "to": "left_BEDROOM.key"
     },
     {
-      "from": "K28.out",
+      "from": "K42.out",
       "to": "left_BEDROOM.value"
     },
     {
@@ -4850,11 +6230,11 @@
       "to": "left_BEDROOM.trigger"
     },
     {
-      "from": "K30.out",
+      "from": "K44.out",
       "to": "left_HALL.key"
     },
     {
-      "from": "K31.out",
+      "from": "K45.out",
       "to": "left_HALL.value"
     },
     {
@@ -4866,7 +6246,7 @@
       "to": "i1S_loc_1.key"
     },
     {
-      "from": "K22.out",
+      "from": "K36.out",
       "to": "i1S_loc_1.value"
     },
     {
@@ -4874,7 +6254,7 @@
       "to": "i1S_loc_1.trigger"
     },
     {
-      "from": "K32.out",
+      "from": "K46.out",
       "to": "wuDef.in"
     },
     {
@@ -4890,7 +6270,7 @@
       "to": "isInvK.a"
     },
     {
-      "from": "K33.out",
+      "from": "K47.out",
       "to": "isInvK.b"
     },
     {
@@ -4906,7 +6286,7 @@
       "to": "i1_rb_1.key"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "i1_rb_1.value"
     },
     {
@@ -4918,7 +6298,7 @@
       "to": "i1_bk_2.key"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "i1_bk_2.value"
     },
     {
@@ -4930,7 +6310,7 @@
       "to": "i1_pop_3.key"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "i1_pop_3.value"
     },
     {
@@ -4938,15 +6318,51 @@
       "to": "i1_pop_3.trigger"
     },
     {
+      "from": "K16.out",
+      "to": "i1_pst_4.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_pst_4.value"
+    },
+    {
+      "from": "invB.changed",
+      "to": "i1_pst_4.trigger"
+    },
+    {
+      "from": "K17.out",
+      "to": "i1_talk_5.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_talk_5.value"
+    },
+    {
+      "from": "invB.changed",
+      "to": "i1_talk_5.trigger"
+    },
+    {
+      "from": "K18.out",
+      "to": "i1_bko_6.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_bko_6.value"
+    },
+    {
+      "from": "invB.changed",
+      "to": "i1_bko_6.trigger"
+    },
+    {
       "from": "world.d1Staged",
       "to": "stgN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "stgN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "stgN.b"
     },
     {
@@ -4958,7 +6374,7 @@
       "to": "obsW.go"
     },
     {
-      "from": "K36.out",
+      "from": "K50.out",
       "to": "obsWAdd.text"
     },
     {
@@ -4979,15 +6395,15 @@
     },
     {
       "from": "K3.out",
-      "to": "i1_rb_4.key"
+      "to": "i1_rb_7.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_rb_4.value"
+      "from": "K49.out",
+      "to": "i1_rb_7.value"
     },
     {
       "from": "rbG.pass",
-      "to": "i1_rb_4.trigger"
+      "to": "i1_rb_7.trigger"
     },
     {
       "from": "langEnC.true",
@@ -5066,7 +6482,7 @@
       "to": "liDone.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "liDone.b"
     },
     {
@@ -5115,15 +6531,15 @@
     },
     {
       "from": "K3.out",
-      "to": "i1_rb_5.key"
+      "to": "i1_rb_8.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_rb_5.value"
+      "from": "K48.out",
+      "to": "i1_rb_8.value"
     },
     {
       "from": "locG.pass",
-      "to": "i1_rb_5.trigger"
+      "to": "i1_rb_8.trigger"
     },
     {
       "from": "ui#d1inv.spot",
@@ -5150,6 +6566,26 @@
       "to": "sp_pairNote.row"
     },
     {
+      "from": "spRow.row",
+      "to": "sp_talk.row"
+    },
+    {
+      "from": "spRow.row",
+      "to": "sp_rep.row"
+    },
+    {
+      "from": "spRow.row",
+      "to": "sp_repSpk.row"
+    },
+    {
+      "from": "spRow.row",
+      "to": "sp_name.row"
+    },
+    {
+      "from": "spRow.row",
+      "to": "sp_tth.row"
+    },
+    {
       "from": "ui#d1inv.spot",
       "to": "seenC.value"
     },
@@ -5158,11 +6594,11 @@
       "to": "seenN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "seenN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "seenN.b"
     },
     {
@@ -5174,11 +6610,11 @@
       "to": "pairSeenN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "pairSeenN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "pairSeenN.b"
     },
     {
@@ -5186,7 +6622,7 @@
       "to": "hasEvC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "hasEvC.b"
     },
     {
@@ -5194,11 +6630,11 @@
       "to": "hasEvN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "hasEvN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "hasEvN.b"
     },
     {
@@ -5206,7 +6642,7 @@
       "to": "hasNoteC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "hasNoteC.b"
     },
     {
@@ -5214,11 +6650,11 @@
       "to": "hasNoteN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "hasNoteN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "hasNoteN.b"
     },
     {
@@ -5226,7 +6662,7 @@
       "to": "hasPairC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "hasPairC.b"
     },
     {
@@ -5234,12 +6670,32 @@
       "to": "hasPairN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "hasPairN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "hasPairN.b"
+    },
+    {
+      "from": "sp_talk.value",
+      "to": "hasTalkC.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "hasTalkC.b"
+    },
+    {
+      "from": "hasTalkC.out",
+      "to": "hasTalkN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "hasTalkN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "hasTalkN.b"
     },
     {
       "from": "sp_scene.value",
@@ -5258,6 +6714,118 @@
       "to": "spotG.trigger"
     },
     {
+      "from": "K9.out",
+      "to": "i1S_sp_3.key"
+    },
+    {
+      "from": "ui#d1inv.spot",
+      "to": "i1S_sp_3.value"
+    },
+    {
+      "from": "spotG.pass",
+      "to": "i1S_sp_3.trigger"
+    },
+    {
+      "from": "stgN.out",
+      "to": "plainOk.stgN"
+    },
+    {
+      "from": "hasTalkN.out",
+      "to": "plainOk.hasTalkN"
+    },
+    {
+      "from": "plainOk.value",
+      "to": "plainG.cond"
+    },
+    {
+      "from": "spotG.pass",
+      "to": "plainG.trigger"
+    },
+    {
+      "from": "stgN.out",
+      "to": "talkOk.stgN"
+    },
+    {
+      "from": "hasTalkN.out",
+      "to": "talkOk.hasTalkN"
+    },
+    {
+      "from": "seenN.out",
+      "to": "talkOk.seenN"
+    },
+    {
+      "from": "talkOk.value",
+      "to": "talkG.cond"
+    },
+    {
+      "from": "spotG.pass",
+      "to": "talkG.trigger"
+    },
+    {
+      "from": "stgN.out",
+      "to": "repOk.stgN"
+    },
+    {
+      "from": "hasTalkN.out",
+      "to": "repOk.hasTalkN"
+    },
+    {
+      "from": "seenN.out",
+      "to": "repOk.seenN"
+    },
+    {
+      "from": "repOk.value",
+      "to": "repG.cond"
+    },
+    {
+      "from": "spotG.pass",
+      "to": "repG.trigger"
+    },
+    {
+      "from": "sp_talk.value",
+      "to": "talkKeyL.in"
+    },
+    {
+      "from": "talkG.pass",
+      "to": "talkKeyL.trigger"
+    },
+    {
+      "from": "talkKeyL.out",
+      "to": "world.d1TalkKey"
+    },
+    {
+      "from": "talkG.pass",
+      "to": "world.d1TalkGo"
+    },
+    {
+      "from": "K17.out",
+      "to": "i1_talk_9.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_talk_9.value"
+    },
+    {
+      "from": "talkG.pass",
+      "to": "i1_talk_9.trigger"
+    },
+    {
+      "from": "stgN.out",
+      "to": "talkEndOk.stgN"
+    },
+    {
+      "from": "d_talk.value",
+      "to": "talkEndOk.d_talk"
+    },
+    {
+      "from": "talkEndOk.value",
+      "to": "talkEndG.cond"
+    },
+    {
+      "from": "world.d1TalkEnd",
+      "to": "talkEndG.trigger"
+    },
+    {
       "from": "seenN.out",
       "to": "firstOk.seenN"
     },
@@ -5266,15 +6834,23 @@
       "to": "firstG.cond"
     },
     {
-      "from": "spotG.pass",
+      "from": "plainG.pass",
       "to": "firstG.trigger"
+    },
+    {
+      "from": "firstG.pass",
+      "to": "firstM.in"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "firstM.in"
     },
     {
       "from": "ui#d1inv.spot",
       "to": "seenAdd.value"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "seenAdd.trigger"
     },
     {
@@ -5282,11 +6858,11 @@
       "to": "spSt.key"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "spSt.value"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "spSt.trigger"
     },
     {
@@ -5302,7 +6878,7 @@
       "to": "leftDec.value"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "leftDec.trigger"
     },
     {
@@ -5314,7 +6890,7 @@
       "to": "evG.cond"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "evG.trigger"
     },
     {
@@ -5342,7 +6918,7 @@
       "to": "ntG.cond"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "ntG.trigger"
     },
     {
@@ -5366,7 +6942,7 @@
       "to": "prG.cond"
     },
     {
-      "from": "firstG.pass",
+      "from": "firstM.out",
       "to": "prG.trigger"
     },
     {
@@ -5378,28 +6954,40 @@
       "to": "pairAdd.trigger"
     },
     {
-      "from": "K9.out",
-      "to": "i1S_sp_3.key"
+      "from": "K21.out",
+      "to": "i1_ev_10.key"
     },
     {
-      "from": "ui#d1inv.spot",
-      "to": "i1S_sp_3.value"
+      "from": "K48.out",
+      "to": "i1_ev_10.value"
     },
     {
-      "from": "spotG.pass",
-      "to": "i1S_sp_3.trigger"
+      "from": "firstM.out",
+      "to": "i1_ev_10.trigger"
     },
     {
       "from": "K1.out",
-      "to": "i1_pop_6.key"
+      "to": "i1_pop_11.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_pop_6.value"
+      "from": "K48.out",
+      "to": "i1_pop_11.value"
     },
     {
-      "from": "spotG.pass",
-      "to": "i1_pop_6.trigger"
+      "from": "plainG.pass",
+      "to": "i1_pop_11.trigger"
+    },
+    {
+      "from": "K16.out",
+      "to": "i1_pst_12.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_pst_12.value"
+    },
+    {
+      "from": "plainG.pass",
+      "to": "i1_pst_12.trigger"
     },
     {
       "from": "hasNoteN.out",
@@ -5414,43 +7002,43 @@
       "to": "pnoteV.pairSeenN"
     },
     {
-      "from": "K38.out",
-      "to": "i1_pnote_7.key"
+      "from": "K52.out",
+      "to": "i1_pnote_13.key"
     },
     {
       "from": "pnoteV.value",
-      "to": "i1_pnote_7.value"
+      "to": "i1_pnote_13.value"
     },
     {
-      "from": "spotG.pass",
-      "to": "i1_pnote_7.trigger"
+      "from": "plainG.pass",
+      "to": "i1_pnote_13.trigger"
     },
     {
       "from": "K3.out",
-      "to": "i1_rb_8.key"
+      "to": "i1_rb_14.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_rb_8.value"
+      "from": "K48.out",
+      "to": "i1_rb_14.value"
     },
     {
       "from": "spotG.pass",
-      "to": "i1_rb_8.trigger"
+      "to": "i1_rb_14.trigger"
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_9.key"
+      "to": "i1_bk_15.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_bk_9.value"
-    },
-    {
-      "from": "spotG.pass",
-      "to": "i1_bk_9.trigger"
+      "from": "K48.out",
+      "to": "i1_bk_15.value"
     },
     {
       "from": "spotG.pass",
+      "to": "i1_bk_15.trigger"
+    },
+    {
+      "from": "plainG.pass",
       "to": "popSeq.increment"
     },
     {
@@ -5458,20 +7046,168 @@
       "to": "ui#d1inv.popup_seq"
     },
     {
-      "from": "ui#d1inv.dismiss",
-      "to": "dismissM.in"
+      "from": "K17.out",
+      "to": "i1_talk_16.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_talk_16.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_talk_16.trigger"
+    },
+    {
+      "from": "K24.out",
+      "to": "i1_tback_17.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_tback_17.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_tback_17.trigger"
+    },
+    {
+      "from": "K52.out",
+      "to": "i1_pnote_18.key"
+    },
+    {
+      "from": "pnoteV.value",
+      "to": "i1_pnote_18.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_pnote_18.trigger"
+    },
+    {
+      "from": "hasEvN.out",
+      "to": "gotV.hasEvN"
+    },
+    {
+      "from": "pnoteV.value",
+      "to": "gotV.pnoteV"
+    },
+    {
+      "from": "K20.out",
+      "to": "i1_pgw_19.key"
+    },
+    {
+      "from": "gotV.value",
+      "to": "i1_pgw_19.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_pgw_19.trigger"
+    },
+    {
+      "from": "K3.out",
+      "to": "i1_rb_20.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_rb_20.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_rb_20.trigger"
+    },
+    {
+      "from": "K4.out",
+      "to": "i1_bk_21.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_bk_21.value"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "i1_bk_21.trigger"
+    },
+    {
+      "from": "sp_tth.value",
+      "to": "tthAdd.text"
+    },
+    {
+      "from": "talkEndG.pass",
+      "to": "tthAdd.trigger"
     },
     {
       "from": "K1.out",
-      "to": "i1_pop_10.key"
+      "to": "i1_pop_22.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_pop_10.value"
+      "from": "K48.out",
+      "to": "i1_pop_22.value"
     },
     {
-      "from": "dismissM.out",
-      "to": "i1_pop_10.trigger"
+      "from": "repG.pass",
+      "to": "i1_pop_22.trigger"
+    },
+    {
+      "from": "K16.out",
+      "to": "i1_pst_23.key"
+    },
+    {
+      "from": "K42.out",
+      "to": "i1_pst_23.value"
+    },
+    {
+      "from": "repG.pass",
+      "to": "i1_pst_23.trigger"
+    },
+    {
+      "from": "K19.out",
+      "to": "i1_pg_24.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_pg_24.value"
+    },
+    {
+      "from": "repG.pass",
+      "to": "i1_pg_24.trigger"
+    },
+    {
+      "from": "K25.out",
+      "to": "i1S_ptk_4.key"
+    },
+    {
+      "from": "sp_name.value",
+      "to": "i1S_ptk_4.value"
+    },
+    {
+      "from": "repG.pass",
+      "to": "i1S_ptk_4.trigger"
+    },
+    {
+      "from": "K26.out",
+      "to": "i1S_plk_5.key"
+    },
+    {
+      "from": "sp_rep.value",
+      "to": "i1S_plk_5.value"
+    },
+    {
+      "from": "repG.pass",
+      "to": "i1S_plk_5.trigger"
+    },
+    {
+      "from": "K27.out",
+      "to": "i1S_psk_6.key"
+    },
+    {
+      "from": "sp_repSpk.value",
+      "to": "i1S_psk_6.value"
+    },
+    {
+      "from": "repG.pass",
+      "to": "i1S_psk_6.trigger"
+    },
+    {
+      "from": "repG.pass",
+      "to": "popSeq.increment"
     },
     {
       "from": "s_sp.value",
@@ -5498,11 +7234,571 @@
       "to": "v_ev1.row"
     },
     {
+      "from": "vRow.row",
+      "to": "v_th.row"
+    },
+    {
+      "from": "vRow.row",
+      "to": "v_thKey.row"
+    },
+    {
+      "from": "v_th.value",
+      "to": "vHasThC.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "vHasThC.b"
+    },
+    {
+      "from": "vHasThC.out",
+      "to": "vHasThN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "vHasThN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "vHasThN.b"
+    },
+    {
+      "from": "ui#d1inv.dismiss",
+      "to": "dismissM.in"
+    },
+    {
+      "from": "stgN.out",
+      "to": "toStep2.stgN"
+    },
+    {
+      "from": "d_pst.value",
+      "to": "toStep2.d_pst"
+    },
+    {
+      "from": "vHasThN.out",
+      "to": "toStep2.vHasThN"
+    },
+    {
+      "from": "toStep2.value",
+      "to": "step2G.cond"
+    },
+    {
+      "from": "dismissM.out",
+      "to": "step2G.trigger"
+    },
+    {
+      "from": "K16.out",
+      "to": "i1_pst_25.key"
+    },
+    {
+      "from": "K45.out",
+      "to": "i1_pst_25.value"
+    },
+    {
+      "from": "step2G.pass",
+      "to": "i1_pst_25.trigger"
+    },
+    {
+      "from": "v_th.value",
+      "to": "thShown.value"
+    },
+    {
+      "from": "step2G.pass",
+      "to": "thShown.trigger"
+    },
+    {
+      "from": "toStep2.value",
+      "to": "shutOk.toStep2"
+    },
+    {
+      "from": "shutOk.value",
+      "to": "shutG.cond"
+    },
+    {
+      "from": "dismissM.out",
+      "to": "shutG.trigger"
+    },
+    {
+      "from": "K1.out",
+      "to": "i1_pop_26.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_pop_26.value"
+    },
+    {
+      "from": "shutG.pass",
+      "to": "i1_pop_26.trigger"
+    },
+    {
+      "from": "K16.out",
+      "to": "i1_pst_27.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_pst_27.value"
+    },
+    {
+      "from": "shutG.pass",
+      "to": "i1_pst_27.trigger"
+    },
+    {
+      "from": "d_ev.value",
+      "to": "evChkGGo.d_ev"
+    },
+    {
+      "from": "evChkGGo.value",
+      "to": "evChkG.cond"
+    },
+    {
+      "from": "beat.passed",
+      "to": "evChkG.trigger"
+    },
+    {
+      "from": "K21.out",
+      "to": "i1_ev_28.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_ev_28.value"
+    },
+    {
+      "from": "evChkG.pass",
+      "to": "i1_ev_28.trigger"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "evChkStg.guard"
+    },
+    {
+      "from": "evChkG.pass",
+      "to": "evChkStg.go"
+    },
+    {
+      "from": "evChkStg.changed",
+      "to": "tnEach.trigger"
+    },
+    {
+      "from": "tnEach.item",
+      "to": "tnRow.value"
+    },
+    {
+      "from": "tnRow.row",
+      "to": "tnEv.row"
+    },
+    {
+      "from": "tnEv.value",
+      "to": "tnHaveC.value"
+    },
+    {
+      "from": "tnHaveC.has",
+      "to": "tnHaveN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "tnHaveN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "tnHaveN.b"
+    },
+    {
+      "from": "tnRow.row",
+      "to": "tnNeed.row"
+    },
+    {
+      "from": "tnNeed.value",
+      "to": "tnNoteC.value"
+    },
+    {
+      "from": "tnNoteC.has",
+      "to": "tnNoteN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "tnNoteN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "tnNoteN.b"
+    },
+    {
+      "from": "tnEach.item",
+      "to": "tnShownC.value"
+    },
+    {
+      "from": "tnShownC.has",
+      "to": "tnShownN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "tnShownN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "tnShownN.b"
+    },
+    {
+      "from": "tnEach.item",
+      "to": "tnPendC.value"
+    },
+    {
+      "from": "tnPendC.has",
+      "to": "tnPendN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "tnPendN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "tnPendN.b"
+    },
+    {
+      "from": "tnHaveN.out",
+      "to": "tnOk.tnHaveN"
+    },
+    {
+      "from": "tnNoteN.out",
+      "to": "tnOk.tnNoteN"
+    },
+    {
+      "from": "tnShownN.out",
+      "to": "tnOk.tnShownN"
+    },
+    {
+      "from": "tnPendN.out",
+      "to": "tnOk.tnPendN"
+    },
+    {
+      "from": "tnOk.value",
+      "to": "tnG.cond"
+    },
+    {
+      "from": "tnEach.each",
+      "to": "tnG.trigger"
+    },
+    {
+      "from": "tnEach.item",
+      "to": "tnAdd.value"
+    },
+    {
+      "from": "tnG.pass",
+      "to": "tnAdd.trigger"
+    },
+    {
+      "from": "isInvK.out",
+      "to": "isInvN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "isInvN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "isInvN.b"
+    },
+    {
+      "from": "K49.out",
+      "to": "pend0.index"
+    },
+    {
+      "from": "pend0.value",
+      "to": "pendRow.value"
+    },
+    {
+      "from": "pendRow.row",
+      "to": "pendText.row"
+    },
+    {
+      "from": "pendRow.row",
+      "to": "pendTitle.row"
+    },
+    {
+      "from": "stgN.out",
+      "to": "idleOk.stgN"
+    },
+    {
+      "from": "isInvN.out",
+      "to": "idleOk.isInvN"
+    },
+    {
+      "from": "d_pop.value",
+      "to": "idleOk.d_pop"
+    },
+    {
+      "from": "d_talk.value",
+      "to": "idleOk.d_talk"
+    },
+    {
+      "from": "d_bko.value",
+      "to": "idleOk.d_bko"
+    },
+    {
+      "from": "d_ev.value",
+      "to": "idleOk.d_ev"
+    },
+    {
+      "from": "pendN.count",
+      "to": "idleOk.pendN"
+    },
+    {
+      "from": "d_pgw.value",
+      "to": "idleOk.d_pgw"
+    },
+    {
+      "from": "idleOk.value",
+      "to": "idleG.cond"
+    },
+    {
+      "from": "beat.passed",
+      "to": "idleG.trigger"
+    },
+    {
+      "from": "pendN.count",
+      "to": "hasPend.pendN"
+    },
+    {
+      "from": "d_pgw.value",
+      "to": "pgwB.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "pgwB.b"
+    },
+    {
+      "from": "pgwB.out",
+      "to": "idleTitle.cond"
+    },
+    {
+      "from": "v_name.value",
+      "to": "idleTitle.a"
+    },
+    {
+      "from": "pendTitle.value",
+      "to": "idleTitle.b"
+    },
+    {
+      "from": "K25.out",
+      "to": "i1S_ptk_7.key"
+    },
+    {
+      "from": "idleTitle.out",
+      "to": "i1S_ptk_7.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1S_ptk_7.trigger"
+    },
+    {
+      "from": "hasPend.truth",
+      "to": "idleLine.cond"
+    },
+    {
+      "from": "pendText.value",
+      "to": "idleLine.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "idleLine.b"
+    },
+    {
+      "from": "K26.out",
+      "to": "i1S_plk_8.key"
+    },
+    {
+      "from": "idleLine.out",
+      "to": "i1S_plk_8.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1S_plk_8.trigger"
+    },
+    {
+      "from": "hasPend.truth",
+      "to": "idleSpk.cond"
+    },
+    {
+      "from": "K53.out",
+      "to": "idleSpk.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "idleSpk.b"
+    },
+    {
+      "from": "K27.out",
+      "to": "i1S_psk_9.key"
+    },
+    {
+      "from": "idleSpk.out",
+      "to": "i1S_psk_9.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1S_psk_9.trigger"
+    },
+    {
+      "from": "K19.out",
+      "to": "i1_pg_29.key"
+    },
+    {
+      "from": "d_pgw.value",
+      "to": "i1_pg_29.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1_pg_29.trigger"
+    },
+    {
+      "from": "K20.out",
+      "to": "i1_pgw_30.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_pgw_30.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1_pgw_30.trigger"
+    },
+    {
+      "from": "K1.out",
+      "to": "i1_pop_31.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_pop_31.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1_pop_31.trigger"
+    },
+    {
+      "from": "K16.out",
+      "to": "i1_pst_32.key"
+    },
+    {
+      "from": "K42.out",
+      "to": "i1_pst_32.value"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "i1_pst_32.trigger"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "popSeq.increment"
+    },
+    {
+      "from": "hasPend.value",
+      "to": "idlePendG.cond"
+    },
+    {
+      "from": "idleG.pass",
+      "to": "idlePendG.trigger"
+    },
+    {
+      "from": "pend0.value",
+      "to": "pendShown.value"
+    },
+    {
+      "from": "idlePendG.pass",
+      "to": "pendShown.trigger"
+    },
+    {
+      "from": "pend0.value",
+      "to": "pendDone.value"
+    },
+    {
+      "from": "idlePendG.pass",
+      "to": "pendDone.trigger"
+    },
+    {
+      "from": "d_tback.value",
+      "to": "tbGGo.d_tback"
+    },
+    {
+      "from": "d_ev.value",
+      "to": "tbGGo.d_ev"
+    },
+    {
+      "from": "d_pop.value",
+      "to": "tbGGo.d_pop"
+    },
+    {
+      "from": "pendN.count",
+      "to": "tbGGo.pendN"
+    },
+    {
+      "from": "d_pgw.value",
+      "to": "tbGGo.d_pgw"
+    },
+    {
+      "from": "tbGGo.value",
+      "to": "tbG.cond"
+    },
+    {
+      "from": "beat.passed",
+      "to": "tbG.trigger"
+    },
+    {
+      "from": "K24.out",
+      "to": "i1_tback_33.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_tback_33.value"
+    },
+    {
+      "from": "tbG.pass",
+      "to": "i1_tback_33.trigger"
+    },
+    {
+      "from": "tbG.pass",
+      "to": "world.d1TalkBack"
+    },
+    {
+      "from": "d_pst.value",
+      "to": "pm3.d_pst"
+    },
+    {
+      "from": "d_pst.value",
+      "to": "pm2.d_pst"
+    },
+    {
+      "from": "K19.out",
+      "to": "d_pg2.key"
+    },
+    {
+      "from": "pm3.value",
+      "to": "gotHide.pm3"
+    },
+    {
+      "from": "d_pg2.value",
+      "to": "gotHide.d_pg2"
+    },
+    {
+      "from": "s_ptk.value",
+      "to": "vPtk.key"
+    },
+    {
       "from": "v_name.value",
       "to": "vName.key"
     },
     {
+      "from": "pm3.truth",
+      "to": "vTitle.cond"
+    },
+    {
+      "from": "vPtk.text",
+      "to": "vTitle.a"
+    },
+    {
       "from": "vName.text",
+      "to": "vTitle.b"
+    },
+    {
+      "from": "vTitle.out",
       "to": "ui#d1inv.popup_title"
     },
     {
@@ -5510,24 +7806,88 @@
       "to": "vDesc.key"
     },
     {
+      "from": "pm3.truth",
+      "to": "vBody.cond"
+    },
+    {
+      "from": "K51.out",
+      "to": "vBody.a"
+    },
+    {
       "from": "vDesc.text",
+      "to": "vBody.b"
+    },
+    {
+      "from": "vBody.out",
       "to": "ui#d1inv.popup_body"
+    },
+    {
+      "from": "s_plk.value",
+      "to": "vPlk.key"
     },
     {
       "from": "v_art.value",
       "to": "vArt.key"
     },
     {
+      "from": "pm3.truth",
+      "to": "vLine.cond"
+    },
+    {
+      "from": "vPlk.text",
+      "to": "vLine.a"
+    },
+    {
       "from": "vArt.text",
+      "to": "vLine.b"
+    },
+    {
+      "from": "vLine.out",
       "to": "ui#d1inv.popup_line"
     },
     {
-      "from": "K39.out",
+      "from": "K54.out",
       "to": "vSpk.key"
     },
     {
+      "from": "s_psk.value",
+      "to": "vPsk.key"
+    },
+    {
+      "from": "pm3.truth",
+      "to": "vSpkM.cond"
+    },
+    {
+      "from": "vPsk.text",
+      "to": "vSpkM.a"
+    },
+    {
       "from": "vSpk.text",
+      "to": "vSpkM.b"
+    },
+    {
+      "from": "vSpkM.out",
       "to": "ui#d1inv.popup_speaker"
+    },
+    {
+      "from": "v_thKey.value",
+      "to": "vTh.key"
+    },
+    {
+      "from": "pm2.truth",
+      "to": "vLine2.cond"
+    },
+    {
+      "from": "vTh.text",
+      "to": "vLine2.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "vLine2.b"
+    },
+    {
+      "from": "vLine2.out",
+      "to": "ui#d1inv.popup_line2"
     },
     {
       "from": "v_ev0.value",
@@ -5554,7 +7914,7 @@
       "to": "vEvN1.key"
     },
     {
-      "from": "K40.out",
+      "from": "K55.out",
       "to": "sepT.key"
     },
     {
@@ -5562,7 +7922,7 @@
       "to": "ev1C.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "ev1C.b"
     },
     {
@@ -5570,11 +7930,11 @@
       "to": "ev1N.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "ev1N.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "ev1N.b"
     },
     {
@@ -5582,7 +7942,7 @@
       "to": "ev1B.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "ev1B.b"
     },
     {
@@ -5618,7 +7978,7 @@
       "to": "ev0C.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "ev0C.b"
     },
     {
@@ -5630,15 +7990,27 @@
       "to": "vGot.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "vGot.b"
     },
     {
+      "from": "gotHide.truth",
+      "to": "vGotM.cond"
+    },
+    {
+      "from": "K51.out",
+      "to": "vGotM.a"
+    },
+    {
       "from": "vGot.out",
+      "to": "vGotM.b"
+    },
+    {
+      "from": "vGotM.out",
       "to": "ui#d1inv.popup_got"
     },
     {
-      "from": "K38.out",
+      "from": "K52.out",
       "to": "d_pnote.key"
     },
     {
@@ -5646,11 +8018,11 @@
       "to": "pnoteB.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "pnoteB.b"
     },
     {
-      "from": "K41.out",
+      "from": "K56.out",
       "to": "gotNoteT.key"
     },
     {
@@ -5662,11 +8034,23 @@
       "to": "vNote.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "vNote.b"
     },
     {
+      "from": "gotHide.truth",
+      "to": "vNoteM.cond"
+    },
+    {
+      "from": "K51.out",
+      "to": "vNoteM.a"
+    },
+    {
       "from": "vNote.out",
+      "to": "vNoteM.b"
+    },
+    {
+      "from": "vNoteM.out",
       "to": "ui#d1inv.popup_note"
     },
     {
@@ -5674,7 +8058,7 @@
       "to": "popOn.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "popOn.b"
     },
     {
@@ -5682,7 +8066,7 @@
       "to": "ui#d1inv.popup_on"
     },
     {
-      "from": "K42.out",
+      "from": "K57.out",
       "to": "hudT.key"
     },
     {
@@ -5694,7 +8078,7 @@
       "to": "wuFailC.a"
     },
     {
-      "from": "K43.out",
+      "from": "K58.out",
       "to": "wuFailC.b"
     },
     {
@@ -5702,11 +8086,11 @@
       "to": "wuFail.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "wuFail.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "wuFail.b"
     },
     {
@@ -5730,7 +8114,7 @@
       "to": "aLeftF.n"
     },
     {
-      "from": "K44.out",
+      "from": "K59.out",
       "to": "aNoneT.key"
     },
     {
@@ -5754,7 +8138,7 @@
       "to": "ui#d1inv.book_new"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "book0.index"
     },
     {
@@ -5771,15 +8155,15 @@
     },
     {
       "from": "K2.out",
-      "to": "i1_tab_11.key"
+      "to": "i1_tab_34.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_tab_11.value"
+      "from": "K49.out",
+      "to": "i1_tab_34.value"
     },
     {
       "from": "bookEv.out",
-      "to": "i1_tab_11.trigger"
+      "to": "i1_tab_34.trigger"
     },
     {
       "from": "ui#d1inv.notes",
@@ -5787,22 +8171,22 @@
     },
     {
       "from": "K2.out",
-      "to": "i1_tab_12.key"
+      "to": "i1_tab_35.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_tab_12.value"
+      "from": "K48.out",
+      "to": "i1_tab_35.value"
     },
     {
       "from": "bookPn.out",
-      "to": "i1_tab_12.trigger"
+      "to": "i1_tab_35.trigger"
     },
     {
       "from": "s_card.value",
       "to": "hasCardC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "hasCardC.b"
     },
     {
@@ -5810,11 +8194,11 @@
       "to": "hasCardN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "hasCardN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "hasCardN.b"
     },
     {
@@ -5831,39 +8215,39 @@
     },
     {
       "from": "K10.out",
-      "to": "i1S_card_4.key"
+      "to": "i1S_card_10.key"
     },
     {
       "from": "book0.value",
-      "to": "i1S_card_4.value"
+      "to": "i1S_card_10.value"
     },
     {
       "from": "card0G.pass",
-      "to": "i1S_card_4.trigger"
+      "to": "i1S_card_10.trigger"
     },
     {
       "from": "K11.out",
-      "to": "i1S_rm_5.key"
+      "to": "i1S_rm_11.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_rm_5.value"
+      "from": "K51.out",
+      "to": "i1S_rm_11.value"
     },
     {
       "from": "bookOpen.out",
-      "to": "i1S_rm_5.trigger"
+      "to": "i1S_rm_11.trigger"
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_13.key"
+      "to": "i1_bk_36.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_bk_13.value"
+      "from": "K48.out",
+      "to": "i1_bk_36.value"
     },
     {
       "from": "bookOpen.out",
-      "to": "i1_bk_13.trigger"
+      "to": "i1_bk_36.trigger"
     },
     {
       "from": "ui#d1book.close",
@@ -5872,6 +8256,30 @@
     {
       "from": "bookClose.out",
       "to": "clr_new.trigger"
+    },
+    {
+      "from": "K18.out",
+      "to": "i1_bko_37.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_bko_37.value"
+    },
+    {
+      "from": "bookOpen.out",
+      "to": "i1_bko_37.trigger"
+    },
+    {
+      "from": "K18.out",
+      "to": "i1_bko_38.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_bko_38.value"
+    },
+    {
+      "from": "bookClose.out",
+      "to": "i1_bko_38.trigger"
     },
     {
       "from": "d_tab.value",
@@ -5883,15 +8291,15 @@
     },
     {
       "from": "K2.out",
-      "to": "i1_tab_14.key"
+      "to": "i1_tab_39.key"
     },
     {
       "from": "ui#d1book.pick_tab",
-      "to": "i1_tab_14.value"
+      "to": "i1_tab_39.value"
     },
     {
       "from": "tabM.out",
-      "to": "i1_tab_14.trigger"
+      "to": "i1_tab_39.trigger"
     },
     {
       "from": "ui#d1book.pick_card.emitted",
@@ -5899,39 +8307,39 @@
     },
     {
       "from": "K10.out",
-      "to": "i1S_card_6.key"
+      "to": "i1S_card_12.key"
     },
     {
       "from": "ui#d1book.pick_card",
-      "to": "i1S_card_6.value"
+      "to": "i1S_card_12.value"
     },
     {
       "from": "cardM.out",
-      "to": "i1S_card_6.trigger"
+      "to": "i1S_card_12.trigger"
     },
     {
       "from": "K11.out",
-      "to": "i1S_rm_7.key"
+      "to": "i1S_rm_13.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_rm_7.value"
+      "from": "K51.out",
+      "to": "i1S_rm_13.value"
     },
     {
       "from": "cardM.out",
-      "to": "i1S_rm_7.trigger"
+      "to": "i1S_rm_13.trigger"
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_15.key"
+      "to": "i1_bk_40.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_bk_15.value"
+      "from": "K48.out",
+      "to": "i1_bk_40.value"
     },
     {
       "from": "cardM.out",
-      "to": "i1_bk_15.trigger"
+      "to": "i1_bk_40.trigger"
     },
     {
       "from": "s_card.value",
@@ -5962,11 +8370,19 @@
       "to": "c_aprResult.row"
     },
     {
+      "from": "cRow.row",
+      "to": "c_aprTh.row"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_aprThKey.row"
+    },
+    {
       "from": "c_appr.value",
       "to": "cApprC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "cApprC.b"
     },
     {
@@ -5974,11 +8390,11 @@
       "to": "cApprN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "cApprN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "cApprN.b"
     },
     {
@@ -5990,11 +8406,11 @@
       "to": "cDoneN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "cDoneN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "cDoneN.b"
     },
     {
@@ -6031,27 +8447,27 @@
     },
     {
       "from": "K11.out",
-      "to": "i1S_rm_8.key"
+      "to": "i1S_rm_14.key"
     },
     {
       "from": "c_aprLine.value",
-      "to": "i1S_rm_8.value"
+      "to": "i1S_rm_14.value"
     },
     {
       "from": "apprG.pass",
-      "to": "i1S_rm_8.trigger"
+      "to": "i1S_rm_14.trigger"
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_16.key"
+      "to": "i1_bk_41.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_bk_16.value"
+      "from": "K48.out",
+      "to": "i1_bk_41.value"
     },
     {
       "from": "apprG.pass",
-      "to": "i1_bk_16.trigger"
+      "to": "i1_bk_41.trigger"
     },
     {
       "from": "apprG.pass",
@@ -6062,11 +8478,447 @@
       "to": "ui#d1book.remark_seq"
     },
     {
+      "from": "cardM.out",
+      "to": "rmFlushM.in"
+    },
+    {
+      "from": "bookOpen.out",
+      "to": "rmFlushM.in"
+    },
+    {
+      "from": "bookClose.out",
+      "to": "rmFlushM.in"
+    },
+    {
+      "from": "d_rmMore.value",
+      "to": "rmFlushOk.d_rmMore"
+    },
+    {
+      "from": "rmFlushOk.value",
+      "to": "rmFlushG.cond"
+    },
+    {
+      "from": "rmFlushM.out",
+      "to": "rmFlushG.trigger"
+    },
+    {
+      "from": "s_rmTh.value",
+      "to": "rmPend.value"
+    },
+    {
+      "from": "rmFlushG.pass",
+      "to": "rmPend.trigger"
+    },
+    {
+      "from": "K22.out",
+      "to": "i1_rmMore_42.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmMore_42.value"
+    },
+    {
+      "from": "cardM.out",
+      "to": "i1_rmMore_42.trigger"
+    },
+    {
+      "from": "K23.out",
+      "to": "i1_rmS_43.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmS_43.value"
+    },
+    {
+      "from": "cardM.out",
+      "to": "i1_rmS_43.trigger"
+    },
+    {
+      "from": "K22.out",
+      "to": "i1_rmMore_44.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmMore_44.value"
+    },
+    {
+      "from": "bookOpen.out",
+      "to": "i1_rmMore_44.trigger"
+    },
+    {
+      "from": "K23.out",
+      "to": "i1_rmS_45.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmS_45.value"
+    },
+    {
+      "from": "bookOpen.out",
+      "to": "i1_rmS_45.trigger"
+    },
+    {
+      "from": "K22.out",
+      "to": "i1_rmMore_46.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmMore_46.value"
+    },
+    {
+      "from": "bookClose.out",
+      "to": "i1_rmMore_46.trigger"
+    },
+    {
+      "from": "K23.out",
+      "to": "i1_rmS_47.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmS_47.value"
+    },
+    {
+      "from": "bookClose.out",
+      "to": "i1_rmS_47.trigger"
+    },
+    {
+      "from": "c_aprTh.value",
+      "to": "cAprThC.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "cAprThC.b"
+    },
+    {
+      "from": "cAprThC.out",
+      "to": "cAprThN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "cAprThN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "cAprThN.b"
+    },
+    {
+      "from": "stgN.out",
+      "to": "rmMoreV.stgN"
+    },
+    {
+      "from": "cAprThN.out",
+      "to": "rmMoreV.cAprThN"
+    },
+    {
+      "from": "K22.out",
+      "to": "i1_rmMore_48.key"
+    },
+    {
+      "from": "rmMoreV.value",
+      "to": "i1_rmMore_48.value"
+    },
+    {
+      "from": "apprG.pass",
+      "to": "i1_rmMore_48.trigger"
+    },
+    {
+      "from": "K23.out",
+      "to": "i1_rmS_49.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmS_49.value"
+    },
+    {
+      "from": "apprG.pass",
+      "to": "i1_rmS_49.trigger"
+    },
+    {
+      "from": "K28.out",
+      "to": "i1S_rmTh_15.key"
+    },
+    {
+      "from": "c_aprTh.value",
+      "to": "i1S_rmTh_15.value"
+    },
+    {
+      "from": "apprG.pass",
+      "to": "i1S_rmTh_15.trigger"
+    },
+    {
+      "from": "d_rmMore.value",
+      "to": "rmNextOk.d_rmMore"
+    },
+    {
+      "from": "rmNextOk.value",
+      "to": "rmNextG.cond"
+    },
+    {
+      "from": "ui#d1book.remark_next",
+      "to": "rmNextG.trigger"
+    },
+    {
+      "from": "K11.out",
+      "to": "i1S_rm_16.key"
+    },
+    {
+      "from": "c_aprThKey.value",
+      "to": "i1S_rm_16.value"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "i1S_rm_16.trigger"
+    },
+    {
+      "from": "K23.out",
+      "to": "i1_rmS_50.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_rmS_50.value"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "i1_rmS_50.trigger"
+    },
+    {
+      "from": "K22.out",
+      "to": "i1_rmMore_51.key"
+    },
+    {
+      "from": "K49.out",
+      "to": "i1_rmMore_51.value"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "i1_rmMore_51.trigger"
+    },
+    {
+      "from": "K4.out",
+      "to": "i1_bk_52.key"
+    },
+    {
+      "from": "K48.out",
+      "to": "i1_bk_52.value"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "i1_bk_52.trigger"
+    },
+    {
+      "from": "s_rmTh.value",
+      "to": "rmShown.value"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "rmShown.trigger"
+    },
+    {
+      "from": "rmNextG.pass",
+      "to": "rmSeq.increment"
+    },
+    {
+      "from": "d_rmMore.value",
+      "to": "rmMoreB.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "rmMoreB.b"
+    },
+    {
+      "from": "rmMoreB.out",
+      "to": "ui#d1book.remark_more"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_th1.row"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_thKey1.row"
+    },
+    {
+      "from": "c_th1.value",
+      "to": "cTh1C.value"
+    },
+    {
+      "from": "cTh1C.has",
+      "to": "cTh1N.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "cTh1N.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "cTh1N.b"
+    },
+    {
+      "from": "c_thKey1.value",
+      "to": "cThK1.key"
+    },
+    {
+      "from": "cTh1C.has",
+      "to": "cThT1.cond"
+    },
+    {
+      "from": "cThK1.text",
+      "to": "cThT1.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "cThT1.b"
+    },
+    {
+      "from": "cThT1.out",
+      "to": "ui#d1book.thought1"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_th2.row"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_thKey2.row"
+    },
+    {
+      "from": "c_th2.value",
+      "to": "cTh2C.value"
+    },
+    {
+      "from": "cTh2C.has",
+      "to": "cTh2N.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "cTh2N.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "cTh2N.b"
+    },
+    {
+      "from": "c_thKey2.value",
+      "to": "cThK2.key"
+    },
+    {
+      "from": "cTh2C.has",
+      "to": "cThT2.cond"
+    },
+    {
+      "from": "cThK2.text",
+      "to": "cThT2.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "cThT2.b"
+    },
+    {
+      "from": "cThT2.out",
+      "to": "ui#d1book.thought2"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_th3.row"
+    },
+    {
+      "from": "cRow.row",
+      "to": "c_thKey3.row"
+    },
+    {
+      "from": "c_th3.value",
+      "to": "cTh3C.value"
+    },
+    {
+      "from": "cTh3C.has",
+      "to": "cTh3N.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "cTh3N.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "cTh3N.b"
+    },
+    {
+      "from": "c_thKey3.value",
+      "to": "cThK3.key"
+    },
+    {
+      "from": "cTh3C.has",
+      "to": "cThT3.cond"
+    },
+    {
+      "from": "cThK3.text",
+      "to": "cThT3.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "cThT3.b"
+    },
+    {
+      "from": "cThT3.out",
+      "to": "ui#d1book.thought3"
+    },
+    {
+      "from": "s_rm.value",
+      "to": "rmEmptyC.a"
+    },
+    {
+      "from": "K51.out",
+      "to": "rmEmptyC.b"
+    },
+    {
+      "from": "rmEmptyC.out",
+      "to": "rmEmptyN.cond"
+    },
+    {
+      "from": "K48.out",
+      "to": "rmEmptyN.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "rmEmptyN.b"
+    },
+    {
+      "from": "hasCardN.out",
+      "to": "thOn.hasCardN"
+    },
+    {
+      "from": "rmEmptyN.out",
+      "to": "thOn.rmEmptyN"
+    },
+    {
+      "from": "cTh1N.out",
+      "to": "thOn.cTh1N"
+    },
+    {
+      "from": "cTh2N.out",
+      "to": "thOn.cTh2N"
+    },
+    {
+      "from": "cTh3N.out",
+      "to": "thOn.cTh3N"
+    },
+    {
+      "from": "thOn.truth",
+      "to": "ui#d1book.thoughts_on"
+    },
+    {
+      "from": "cApprN.out",
+      "to": "thDy.cApprN"
+    },
+    {
+      "from": "thDy.value",
+      "to": "ui#d1book.thoughts_dy"
+    },
+    {
       "from": "hasCardN.out",
       "to": "hasCardB.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "hasCardB.b"
     },
     {
@@ -6102,7 +8954,7 @@
       "to": "cApprB.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "cApprB.b"
     },
     {
@@ -6134,7 +8986,7 @@
       "to": "cRes.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "cRes.b"
     },
     {
@@ -6150,7 +9002,35 @@
       "to": "ui#d1book.remark"
     },
     {
+      "from": "K23.out",
+      "to": "d_rmS2.key"
+    },
+    {
+      "from": "d_rmS2.value",
+      "to": "rmSB.a"
+    },
+    {
+      "from": "K49.out",
+      "to": "rmSB.b"
+    },
+    {
+      "from": "K53.out",
+      "to": "rmSheT.key"
+    },
+    {
+      "from": "rmSB.out",
+      "to": "rmSpk.cond"
+    },
+    {
+      "from": "rmSheT.text",
+      "to": "rmSpk.a"
+    },
+    {
       "from": "vSpk.text",
+      "to": "rmSpk.b"
+    },
+    {
+      "from": "rmSpk.out",
       "to": "ui#d1book.remark_speaker"
     },
     {
@@ -6166,7 +9046,7 @@
       "to": "optNoneC.a"
     },
     {
-      "from": "K45.out",
+      "from": "K60.out",
       "to": "optNoneC.b"
     },
     {
@@ -6174,11 +9054,11 @@
       "to": "optNoneN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "optNoneN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "optNoneN.b"
     },
     {
@@ -6186,7 +9066,7 @@
       "to": "noteV.cond"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "noteV.a"
     },
     {
@@ -6207,15 +9087,15 @@
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_17.key"
+      "to": "i1_bk_53.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_bk_17.value"
+      "from": "K48.out",
+      "to": "i1_bk_53.value"
     },
     {
       "from": "optG.changed",
-      "to": "i1_bk_17.trigger"
+      "to": "i1_bk_53.trigger"
     },
     {
       "from": "d_bk.value",
@@ -6231,15 +9111,15 @@
     },
     {
       "from": "K4.out",
-      "to": "i1_bk_18.key"
+      "to": "i1_bk_54.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_bk_18.value"
+      "from": "K49.out",
+      "to": "i1_bk_54.value"
     },
     {
       "from": "bkG.pass",
-      "to": "i1_bk_18.trigger"
+      "to": "i1_bk_54.trigger"
     },
     {
       "from": "bkG.pass",
@@ -6266,11 +9146,11 @@
       "to": "bbHaveN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "bbHaveN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "bbHaveN.b"
     },
     {
@@ -6330,11 +9210,11 @@
       "to": "biDoneN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "biDoneN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "biDoneN.b"
     },
     {
@@ -6342,7 +9222,7 @@
       "to": "biHasC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "biHasC.b"
     },
     {
@@ -6350,11 +9230,11 @@
       "to": "biHasN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "biHasN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "biHasN.b"
     },
     {
@@ -6370,11 +9250,11 @@
       "to": "biMark.cond"
     },
     {
-      "from": "K46.out",
+      "from": "K61.out",
       "to": "biMark.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "biMark.b"
     },
     {
@@ -6430,11 +9310,11 @@
       "to": "oiMineN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiMineN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiMineN.b"
     },
     {
@@ -6442,7 +9322,7 @@
       "to": "oiNoneC.a"
     },
     {
-      "from": "K45.out",
+      "from": "K60.out",
       "to": "oiNoneC.b"
     },
     {
@@ -6450,11 +9330,11 @@
       "to": "oiNoneN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiNoneN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiNoneN.b"
     },
     {
@@ -6490,7 +9370,7 @@
       "to": "oiPickV.cond"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "oiPickV.a"
     },
     {
@@ -6510,11 +9390,11 @@
       "to": "oiPickN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiPickN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiPickN.b"
     },
     {
@@ -6522,7 +9402,7 @@
       "to": "oiFreeC.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "oiFreeC.b"
     },
     {
@@ -6530,11 +9410,11 @@
       "to": "oiFreeN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiFreeN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiFreeN.b"
     },
     {
@@ -6546,11 +9426,11 @@
       "to": "oiNoteN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiNoteN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiNoteN.b"
     },
     {
@@ -6562,11 +9442,11 @@
       "to": "oiApprN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "oiApprN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "oiApprN.b"
     },
     {
@@ -6618,8 +9498,32 @@
       "to": "optSel.trigger"
     },
     {
+      "from": "stgN.out",
+      "to": "optOld.stgN"
+    },
+    {
+      "from": "optOld.value",
+      "to": "optOldG.cond"
+    },
+    {
       "from": "opEach.done",
+      "to": "optOldG.trigger"
+    },
+    {
+      "from": "optOldG.pass",
       "to": "optList.trigger"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "optStgG.guard"
+    },
+    {
+      "from": "opEach.done",
+      "to": "optStgG.go"
+    },
+    {
+      "from": "optStgG.changed",
+      "to": "optListS.trigger"
     },
     {
       "from": "bkM.out",
@@ -6670,7 +9574,7 @@
       "to": "isCarK.a"
     },
     {
-      "from": "K47.out",
+      "from": "K62.out",
       "to": "isCarK.b"
     },
     {
@@ -6687,63 +9591,63 @@
     },
     {
       "from": "K12.out",
-      "to": "i1S_w1_9.key"
+      "to": "i1S_w1_17.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_w1_9.value"
+      "from": "K51.out",
+      "to": "i1S_w1_17.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1S_w1_9.trigger"
+      "to": "i1S_w1_17.trigger"
     },
     {
       "from": "K13.out",
-      "to": "i1S_s1_10.key"
+      "to": "i1S_s1_18.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_s1_10.value"
+      "from": "K51.out",
+      "to": "i1S_s1_18.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1S_s1_10.trigger"
+      "to": "i1S_s1_18.trigger"
     },
     {
       "from": "K14.out",
-      "to": "i1S_w2_11.key"
+      "to": "i1S_w2_19.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_w2_11.value"
+      "from": "K51.out",
+      "to": "i1S_w2_19.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1S_w2_11.trigger"
+      "to": "i1S_w2_19.trigger"
     },
     {
       "from": "K15.out",
-      "to": "i1S_s2_12.key"
+      "to": "i1S_s2_20.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_s2_12.value"
+      "from": "K51.out",
+      "to": "i1S_s2_20.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1S_s2_12.trigger"
+      "to": "i1S_s2_20.trigger"
     },
     {
       "from": "K7.out",
-      "to": "i1_cph_19.key"
+      "to": "i1_cph_55.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_cph_19.value"
+      "from": "K49.out",
+      "to": "i1_cph_55.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1_cph_19.trigger"
+      "to": "i1_cph_55.trigger"
     },
     {
       "from": "d_cv.value",
@@ -6751,27 +9655,27 @@
     },
     {
       "from": "K6.out",
-      "to": "i1_cv_20.key"
+      "to": "i1_cv_56.key"
     },
     {
       "from": "cvN.value",
-      "to": "i1_cv_20.value"
+      "to": "i1_cv_56.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1_cv_20.trigger"
+      "to": "i1_cv_56.trigger"
     },
     {
       "from": "K5.out",
-      "to": "i1_cr_21.key"
+      "to": "i1_cr_57.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_cr_21.value"
+      "from": "K48.out",
+      "to": "i1_cr_57.value"
     },
     {
       "from": "carB.changed",
-      "to": "i1_cr_21.trigger"
+      "to": "i1_cr_57.trigger"
     },
     {
       "from": "d_cph.value",
@@ -6803,15 +9707,15 @@
     },
     {
       "from": "K5.out",
-      "to": "i1_cr_22.key"
+      "to": "i1_cr_58.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_cr_22.value"
+      "from": "K49.out",
+      "to": "i1_cr_58.value"
     },
     {
       "from": "crG.pass",
-      "to": "i1_cr_22.trigger"
+      "to": "i1_cr_58.trigger"
     },
     {
       "from": "crG.pass",
@@ -6838,11 +9742,11 @@
       "to": "cbHaveN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "cbHaveN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "cbHaveN.b"
     },
     {
@@ -6850,7 +9754,7 @@
       "to": "cbIsE01C.a"
     },
     {
-      "from": "K48.out",
+      "from": "K63.out",
       "to": "cbIsE01C.b"
     },
     {
@@ -6858,11 +9762,11 @@
       "to": "cbIsE01.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "cbIsE01.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "cbIsE01.b"
     },
     {
@@ -6930,7 +9834,7 @@
       "to": "hint1On.d_cv"
     },
     {
-      "from": "K49.out",
+      "from": "K64.out",
       "to": "l001T.key"
     },
     {
@@ -6942,7 +9846,7 @@
       "to": "hint1.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "hint1.b"
     },
     {
@@ -6962,11 +9866,11 @@
       "to": "pvInN.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "pvInN.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "pvInN.b"
     },
     {
@@ -7051,66 +9955,66 @@
     },
     {
       "from": "K12.out",
-      "to": "i1S_w1_13.key"
+      "to": "i1S_w1_21.key"
     },
     {
-      "from": "K50.out",
-      "to": "i1S_w1_13.value"
+      "from": "K65.out",
+      "to": "i1S_w1_21.value"
     },
     {
       "from": "pvFullG.pass",
-      "to": "i1S_w1_13.trigger"
+      "to": "i1S_w1_21.trigger"
     },
     {
       "from": "K13.out",
-      "to": "i1S_s1_14.key"
+      "to": "i1S_s1_22.key"
     },
     {
-      "from": "K51.out",
-      "to": "i1S_s1_14.value"
+      "from": "K66.out",
+      "to": "i1S_s1_22.value"
     },
     {
       "from": "pvFullG.pass",
-      "to": "i1S_s1_14.trigger"
+      "to": "i1S_s1_22.trigger"
     },
     {
       "from": "K14.out",
-      "to": "i1S_w2_15.key"
+      "to": "i1S_w2_23.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_w2_15.value"
+      "from": "K51.out",
+      "to": "i1S_w2_23.value"
     },
     {
       "from": "pvFullG.pass",
-      "to": "i1S_w2_15.trigger"
+      "to": "i1S_w2_23.trigger"
     },
     {
       "from": "K15.out",
-      "to": "i1S_s2_16.key"
+      "to": "i1S_s2_24.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_s2_16.value"
+      "from": "K51.out",
+      "to": "i1S_s2_24.value"
     },
     {
       "from": "pvFullG.pass",
-      "to": "i1S_s2_16.trigger"
+      "to": "i1S_s2_24.trigger"
     },
     {
       "from": "K5.out",
-      "to": "i1_cr_23.key"
+      "to": "i1_cr_59.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_cr_23.value"
+      "from": "K48.out",
+      "to": "i1_cr_59.value"
     },
     {
       "from": "pickG.pass",
-      "to": "i1_cr_23.trigger"
+      "to": "i1_cr_59.trigger"
     },
     {
-      "from": "K52.out",
+      "from": "K67.out",
       "to": "selE05C.value"
     },
     {
@@ -7118,15 +10022,15 @@
       "to": "selE05.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "selE05.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "selE05.b"
     },
     {
-      "from": "K53.out",
+      "from": "K68.out",
       "to": "selE03C.value"
     },
     {
@@ -7134,15 +10038,15 @@
       "to": "selE03.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "selE03.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "selE03.b"
     },
     {
-      "from": "K54.out",
+      "from": "K69.out",
       "to": "selE09C.value"
     },
     {
@@ -7150,15 +10054,15 @@
       "to": "selE09.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "selE09.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "selE09.b"
     },
     {
-      "from": "K55.out",
+      "from": "K70.out",
       "to": "selE12C.value"
     },
     {
@@ -7166,15 +10070,15 @@
       "to": "selE12.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "selE12.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "selE12.b"
     },
     {
-      "from": "K20.out",
+      "from": "K33.out",
       "to": "selP1C.value"
     },
     {
@@ -7182,15 +10086,15 @@
       "to": "selP1.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "selP1.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "selP1.b"
     },
     {
-      "from": "K52.out",
+      "from": "K67.out",
       "to": "haveE05C.value"
     },
     {
@@ -7198,15 +10102,15 @@
       "to": "haveE05.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "haveE05.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "haveE05.b"
     },
     {
-      "from": "K56.out",
+      "from": "K71.out",
       "to": "saidL008C.value"
     },
     {
@@ -7214,15 +10118,15 @@
       "to": "saidL008.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL008.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL008.b"
     },
     {
-      "from": "K57.out",
+      "from": "K72.out",
       "to": "saidL004C.value"
     },
     {
@@ -7230,15 +10134,15 @@
       "to": "saidL004.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL004.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL004.b"
     },
     {
-      "from": "K58.out",
+      "from": "K73.out",
       "to": "saidL003C.value"
     },
     {
@@ -7246,15 +10150,15 @@
       "to": "saidL003.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL003.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL003.b"
     },
     {
-      "from": "K59.out",
+      "from": "K74.out",
       "to": "saidL006C.value"
     },
     {
@@ -7262,15 +10166,15 @@
       "to": "saidL006.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL006.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL006.b"
     },
     {
-      "from": "K60.out",
+      "from": "K75.out",
       "to": "saidL007C.value"
     },
     {
@@ -7278,15 +10182,15 @@
       "to": "saidL007.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL007.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL007.b"
     },
     {
-      "from": "K61.out",
+      "from": "K76.out",
       "to": "saidL011C.value"
     },
     {
@@ -7294,11 +10198,11 @@
       "to": "saidL011.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "saidL011.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "saidL011.b"
     },
     {
@@ -7379,27 +10283,27 @@
     },
     {
       "from": "K12.out",
-      "to": "i1S_w1_17.key"
+      "to": "i1S_w1_25.key"
     },
     {
-      "from": "K39.out",
-      "to": "i1S_w1_17.value"
+      "from": "K54.out",
+      "to": "i1S_w1_25.value"
     },
     {
       "from": "askG.pass",
-      "to": "i1S_w1_17.trigger"
+      "to": "i1S_w1_25.trigger"
     },
     {
       "from": "K13.out",
-      "to": "i1S_s1_18.key"
+      "to": "i1S_s1_26.key"
     },
     {
       "from": "askLine.out",
-      "to": "i1S_s1_18.value"
+      "to": "i1S_s1_26.value"
     },
     {
       "from": "askG.pass",
-      "to": "i1S_s1_18.trigger"
+      "to": "i1S_s1_26.trigger"
     },
     {
       "from": "askI.value",
@@ -7410,48 +10314,48 @@
       "to": "askW2.cond"
     },
     {
-      "from": "K62.out",
+      "from": "K53.out",
       "to": "askW2.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "askW2.b"
     },
     {
       "from": "K14.out",
-      "to": "i1S_w2_19.key"
+      "to": "i1S_w2_27.key"
     },
     {
       "from": "askW2.out",
-      "to": "i1S_w2_19.value"
+      "to": "i1S_w2_27.value"
     },
     {
       "from": "askG.pass",
-      "to": "i1S_w2_19.trigger"
+      "to": "i1S_w2_27.trigger"
     },
     {
       "from": "askBoard.truth",
       "to": "askS2.cond"
     },
     {
-      "from": "K63.out",
+      "from": "K77.out",
       "to": "askS2.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "askS2.b"
     },
     {
       "from": "K15.out",
-      "to": "i1S_s2_20.key"
+      "to": "i1S_s2_28.key"
     },
     {
       "from": "askS2.out",
-      "to": "i1S_s2_20.value"
+      "to": "i1S_s2_28.value"
     },
     {
       "from": "askG.pass",
-      "to": "i1S_s2_20.trigger"
+      "to": "i1S_s2_28.trigger"
     },
     {
       "from": "askI.value",
@@ -7518,7 +10422,7 @@
       "to": "ui#d1carry.say2"
     },
     {
-      "from": "K48.out",
+      "from": "K63.out",
       "to": "lhE01C.value"
     },
     {
@@ -7526,15 +10430,15 @@
       "to": "lhE01.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE01.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE01.b"
     },
     {
-      "from": "K48.out",
+      "from": "K63.out",
       "to": "lsE01C.value"
     },
     {
@@ -7542,11 +10446,11 @@
       "to": "lsE01.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE01.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE01.b"
     },
     {
@@ -7562,7 +10466,7 @@
       "to": "lfE01.stgN"
     },
     {
-      "from": "K64.out",
+      "from": "K78.out",
       "to": "lnE01.key"
     },
     {
@@ -7574,19 +10478,19 @@
       "to": "lpE01.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE01.b"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE01.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE01.b"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lcE01.a"
     },
     {
@@ -7618,11 +10522,11 @@
       "to": "laE01.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "laE01.b"
     },
     {
-      "from": "K65.out",
+      "from": "K79.out",
       "to": "lhE02C.value"
     },
     {
@@ -7630,15 +10534,15 @@
       "to": "lhE02.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE02.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE02.b"
     },
     {
-      "from": "K65.out",
+      "from": "K79.out",
       "to": "lsE02C.value"
     },
     {
@@ -7646,11 +10550,11 @@
       "to": "lsE02.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE02.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE02.b"
     },
     {
@@ -7662,7 +10566,7 @@
       "to": "lfE02.lsE02"
     },
     {
-      "from": "K66.out",
+      "from": "K80.out",
       "to": "lnE02.key"
     },
     {
@@ -7674,7 +10578,7 @@
       "to": "lpE02.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE02.b"
     },
     {
@@ -7682,7 +10586,7 @@
       "to": "leE02.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE02.b"
     },
     {
@@ -7722,7 +10626,7 @@
       "to": "laE02.b"
     },
     {
-      "from": "K53.out",
+      "from": "K68.out",
       "to": "lhE03C.value"
     },
     {
@@ -7730,15 +10634,15 @@
       "to": "lhE03.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE03.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE03.b"
     },
     {
-      "from": "K53.out",
+      "from": "K68.out",
       "to": "lsE03C.value"
     },
     {
@@ -7746,11 +10650,11 @@
       "to": "lsE03.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE03.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE03.b"
     },
     {
@@ -7762,7 +10666,7 @@
       "to": "lfE03.lsE03"
     },
     {
-      "from": "K67.out",
+      "from": "K81.out",
       "to": "lnE03.key"
     },
     {
@@ -7774,7 +10678,7 @@
       "to": "lpE03.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE03.b"
     },
     {
@@ -7782,7 +10686,7 @@
       "to": "leE03.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE03.b"
     },
     {
@@ -7822,7 +10726,7 @@
       "to": "laE03.b"
     },
     {
-      "from": "K68.out",
+      "from": "K82.out",
       "to": "lhE04C.value"
     },
     {
@@ -7830,15 +10734,15 @@
       "to": "lhE04.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE04.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE04.b"
     },
     {
-      "from": "K68.out",
+      "from": "K82.out",
       "to": "lsE04C.value"
     },
     {
@@ -7846,11 +10750,11 @@
       "to": "lsE04.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE04.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE04.b"
     },
     {
@@ -7862,7 +10766,7 @@
       "to": "lfE04.lsE04"
     },
     {
-      "from": "K69.out",
+      "from": "K83.out",
       "to": "lnE04.key"
     },
     {
@@ -7874,7 +10778,7 @@
       "to": "lpE04.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE04.b"
     },
     {
@@ -7882,7 +10786,7 @@
       "to": "leE04.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE04.b"
     },
     {
@@ -7922,7 +10826,7 @@
       "to": "laE04.b"
     },
     {
-      "from": "K52.out",
+      "from": "K67.out",
       "to": "lhE05C.value"
     },
     {
@@ -7930,15 +10834,15 @@
       "to": "lhE05.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE05.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE05.b"
     },
     {
-      "from": "K52.out",
+      "from": "K67.out",
       "to": "lsE05C.value"
     },
     {
@@ -7946,11 +10850,11 @@
       "to": "lsE05.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE05.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE05.b"
     },
     {
@@ -7962,7 +10866,7 @@
       "to": "lfE05.lsE05"
     },
     {
-      "from": "K70.out",
+      "from": "K84.out",
       "to": "lnE05.key"
     },
     {
@@ -7974,7 +10878,7 @@
       "to": "lpE05.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE05.b"
     },
     {
@@ -7982,7 +10886,7 @@
       "to": "leE05.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE05.b"
     },
     {
@@ -8022,7 +10926,7 @@
       "to": "laE05.b"
     },
     {
-      "from": "K71.out",
+      "from": "K85.out",
       "to": "lhE06C.value"
     },
     {
@@ -8030,15 +10934,15 @@
       "to": "lhE06.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE06.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE06.b"
     },
     {
-      "from": "K71.out",
+      "from": "K85.out",
       "to": "lsE06C.value"
     },
     {
@@ -8046,11 +10950,11 @@
       "to": "lsE06.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE06.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE06.b"
     },
     {
@@ -8062,7 +10966,7 @@
       "to": "lfE06.lsE06"
     },
     {
-      "from": "K72.out",
+      "from": "K86.out",
       "to": "lnE06.key"
     },
     {
@@ -8074,7 +10978,7 @@
       "to": "lpE06.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE06.b"
     },
     {
@@ -8082,7 +10986,7 @@
       "to": "leE06.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE06.b"
     },
     {
@@ -8122,7 +11026,7 @@
       "to": "laE06.b"
     },
     {
-      "from": "K73.out",
+      "from": "K87.out",
       "to": "lhE07C.value"
     },
     {
@@ -8130,15 +11034,15 @@
       "to": "lhE07.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE07.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE07.b"
     },
     {
-      "from": "K73.out",
+      "from": "K87.out",
       "to": "lsE07C.value"
     },
     {
@@ -8146,11 +11050,11 @@
       "to": "lsE07.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE07.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE07.b"
     },
     {
@@ -8162,7 +11066,7 @@
       "to": "lfE07.lsE07"
     },
     {
-      "from": "K74.out",
+      "from": "K88.out",
       "to": "lnE07.key"
     },
     {
@@ -8174,7 +11078,7 @@
       "to": "lpE07.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE07.b"
     },
     {
@@ -8182,7 +11086,7 @@
       "to": "leE07.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE07.b"
     },
     {
@@ -8222,7 +11126,7 @@
       "to": "laE07.b"
     },
     {
-      "from": "K75.out",
+      "from": "K89.out",
       "to": "lhE08C.value"
     },
     {
@@ -8230,15 +11134,15 @@
       "to": "lhE08.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE08.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE08.b"
     },
     {
-      "from": "K75.out",
+      "from": "K89.out",
       "to": "lsE08C.value"
     },
     {
@@ -8246,11 +11150,11 @@
       "to": "lsE08.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE08.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE08.b"
     },
     {
@@ -8262,7 +11166,7 @@
       "to": "lfE08.lsE08"
     },
     {
-      "from": "K76.out",
+      "from": "K90.out",
       "to": "lnE08.key"
     },
     {
@@ -8274,7 +11178,7 @@
       "to": "lpE08.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE08.b"
     },
     {
@@ -8282,7 +11186,7 @@
       "to": "leE08.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE08.b"
     },
     {
@@ -8322,7 +11226,7 @@
       "to": "laE08.b"
     },
     {
-      "from": "K54.out",
+      "from": "K69.out",
       "to": "lhE09C.value"
     },
     {
@@ -8330,15 +11234,15 @@
       "to": "lhE09.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE09.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE09.b"
     },
     {
-      "from": "K54.out",
+      "from": "K69.out",
       "to": "lsE09C.value"
     },
     {
@@ -8346,11 +11250,11 @@
       "to": "lsE09.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE09.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE09.b"
     },
     {
@@ -8362,7 +11266,7 @@
       "to": "lfE09.lsE09"
     },
     {
-      "from": "K77.out",
+      "from": "K91.out",
       "to": "lnE09.key"
     },
     {
@@ -8374,7 +11278,7 @@
       "to": "lpE09.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE09.b"
     },
     {
@@ -8382,7 +11286,7 @@
       "to": "leE09.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE09.b"
     },
     {
@@ -8422,7 +11326,7 @@
       "to": "laE09.b"
     },
     {
-      "from": "K78.out",
+      "from": "K92.out",
       "to": "lhE10C.value"
     },
     {
@@ -8430,15 +11334,15 @@
       "to": "lhE10.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE10.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE10.b"
     },
     {
-      "from": "K78.out",
+      "from": "K92.out",
       "to": "lsE10C.value"
     },
     {
@@ -8446,11 +11350,11 @@
       "to": "lsE10.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE10.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE10.b"
     },
     {
@@ -8462,7 +11366,7 @@
       "to": "lfE10.lsE10"
     },
     {
-      "from": "K79.out",
+      "from": "K93.out",
       "to": "lnE10.key"
     },
     {
@@ -8474,7 +11378,7 @@
       "to": "lpE10.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE10.b"
     },
     {
@@ -8482,7 +11386,7 @@
       "to": "leE10.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE10.b"
     },
     {
@@ -8522,7 +11426,7 @@
       "to": "laE10.b"
     },
     {
-      "from": "K80.out",
+      "from": "K94.out",
       "to": "lhE11C.value"
     },
     {
@@ -8530,15 +11434,15 @@
       "to": "lhE11.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE11.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE11.b"
     },
     {
-      "from": "K80.out",
+      "from": "K94.out",
       "to": "lsE11C.value"
     },
     {
@@ -8546,11 +11450,11 @@
       "to": "lsE11.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE11.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE11.b"
     },
     {
@@ -8562,7 +11466,7 @@
       "to": "lfE11.lsE11"
     },
     {
-      "from": "K81.out",
+      "from": "K95.out",
       "to": "lnE11.key"
     },
     {
@@ -8574,7 +11478,7 @@
       "to": "lpE11.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE11.b"
     },
     {
@@ -8582,7 +11486,7 @@
       "to": "leE11.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE11.b"
     },
     {
@@ -8622,7 +11526,7 @@
       "to": "laE11.b"
     },
     {
-      "from": "K55.out",
+      "from": "K70.out",
       "to": "lhE12C.value"
     },
     {
@@ -8630,15 +11534,15 @@
       "to": "lhE12.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhE12.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhE12.b"
     },
     {
-      "from": "K55.out",
+      "from": "K70.out",
       "to": "lsE12C.value"
     },
     {
@@ -8646,11 +11550,11 @@
       "to": "lsE12.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsE12.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsE12.b"
     },
     {
@@ -8662,7 +11566,7 @@
       "to": "lfE12.lsE12"
     },
     {
-      "from": "K82.out",
+      "from": "K96.out",
       "to": "lnE12.key"
     },
     {
@@ -8674,7 +11578,7 @@
       "to": "lpE12.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpE12.b"
     },
     {
@@ -8682,7 +11586,7 @@
       "to": "leE12.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leE12.b"
     },
     {
@@ -8722,7 +11626,7 @@
       "to": "laE12.b"
     },
     {
-      "from": "K20.out",
+      "from": "K33.out",
       "to": "lhP1C.value"
     },
     {
@@ -8730,15 +11634,15 @@
       "to": "lhP1.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lhP1.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lhP1.b"
     },
     {
-      "from": "K20.out",
+      "from": "K33.out",
       "to": "lsP1C.value"
     },
     {
@@ -8746,11 +11650,11 @@
       "to": "lsP1.cond"
     },
     {
-      "from": "K34.out",
+      "from": "K48.out",
       "to": "lsP1.a"
     },
     {
-      "from": "K35.out",
+      "from": "K49.out",
       "to": "lsP1.b"
     },
     {
@@ -8762,7 +11666,7 @@
       "to": "lfP1.lsP1"
     },
     {
-      "from": "K83.out",
+      "from": "K97.out",
       "to": "lnP1.key"
     },
     {
@@ -8774,7 +11678,7 @@
       "to": "lpP1.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "lpP1.b"
     },
     {
@@ -8782,7 +11686,7 @@
       "to": "leP1.a"
     },
     {
-      "from": "K37.out",
+      "from": "K51.out",
       "to": "leP1.b"
     },
     {
@@ -8923,15 +11827,15 @@
     },
     {
       "from": "K7.out",
-      "to": "i1_cph_24.key"
+      "to": "i1_cph_60.key"
     },
     {
-      "from": "K34.out",
-      "to": "i1_cph_24.value"
+      "from": "K48.out",
+      "to": "i1_cph_60.value"
     },
     {
       "from": "confAskG.pass",
-      "to": "i1_cph_24.trigger"
+      "to": "i1_cph_60.trigger"
     },
     {
       "from": "nLeft.value",
@@ -8963,15 +11867,15 @@
     },
     {
       "from": "K7.out",
-      "to": "i1_cph_25.key"
+      "to": "i1_cph_61.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_cph_25.value"
+      "from": "K49.out",
+      "to": "i1_cph_61.value"
     },
     {
       "from": "noM.out",
-      "to": "i1_cph_25.trigger"
+      "to": "i1_cph_61.trigger"
     },
     {
       "from": "d_cph.value",
@@ -9007,63 +11911,63 @@
     },
     {
       "from": "K7.out",
-      "to": "i1_cph_26.key"
+      "to": "i1_cph_62.key"
     },
     {
-      "from": "K31.out",
-      "to": "i1_cph_26.value"
+      "from": "K45.out",
+      "to": "i1_cph_62.value"
     },
     {
       "from": "l10G.pass",
-      "to": "i1_cph_26.trigger"
+      "to": "i1_cph_62.trigger"
     },
     {
       "from": "K12.out",
-      "to": "i1S_w1_21.key"
+      "to": "i1S_w1_29.key"
     },
     {
-      "from": "K39.out",
-      "to": "i1S_w1_21.value"
+      "from": "K54.out",
+      "to": "i1S_w1_29.value"
     },
     {
       "from": "l10G.pass",
-      "to": "i1S_w1_21.trigger"
+      "to": "i1S_w1_29.trigger"
     },
     {
       "from": "K13.out",
-      "to": "i1S_s1_22.key"
+      "to": "i1S_s1_30.key"
     },
     {
-      "from": "K84.out",
-      "to": "i1S_s1_22.value"
+      "from": "K98.out",
+      "to": "i1S_s1_30.value"
     },
     {
       "from": "l10G.pass",
-      "to": "i1S_s1_22.trigger"
+      "to": "i1S_s1_30.trigger"
     },
     {
       "from": "K14.out",
-      "to": "i1S_w2_23.key"
+      "to": "i1S_w2_31.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_w2_23.value"
+      "from": "K51.out",
+      "to": "i1S_w2_31.value"
     },
     {
       "from": "l10G.pass",
-      "to": "i1S_w2_23.trigger"
+      "to": "i1S_w2_31.trigger"
     },
     {
       "from": "K15.out",
-      "to": "i1S_s2_24.key"
+      "to": "i1S_s2_32.key"
     },
     {
-      "from": "K37.out",
-      "to": "i1S_s2_24.value"
+      "from": "K51.out",
+      "to": "i1S_s2_32.value"
     },
     {
       "from": "l10G.pass",
-      "to": "i1S_s2_24.trigger"
+      "to": "i1S_s2_32.trigger"
     },
     {
       "from": "l10G.pass",
@@ -9107,15 +12011,15 @@
     },
     {
       "from": "K7.out",
-      "to": "i1_cph_27.key"
+      "to": "i1_cph_63.key"
     },
     {
-      "from": "K35.out",
-      "to": "i1_cph_27.value"
+      "from": "K49.out",
+      "to": "i1_cph_63.value"
     },
     {
       "from": "goM.out",
-      "to": "i1_cph_27.trigger"
+      "to": "i1_cph_63.trigger"
     },
     {
       "from": "stgN.out",

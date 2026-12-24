@@ -1581,6 +1581,24 @@
       }
     },
     {
+      "id": "talkLate",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": false,
+        "repeat": false
+      }
+    },
+    {
+      "id": "talkBackLate",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": false,
+        "repeat": false
+      }
+    },
+    {
       "id": "verListT",
       "type": "timer",
       "params": {
@@ -2524,6 +2542,22 @@
     {
       "from": "world.d1ResScreen",
       "to": "screen.to_d1result"
+    },
+    {
+      "from": "world.d1TalkGo",
+      "to": "talkLate.start"
+    },
+    {
+      "from": "talkLate.tick",
+      "to": "screen.to_vn"
+    },
+    {
+      "from": "world.d1TalkBack",
+      "to": "talkBackLate.start"
+    },
+    {
+      "from": "talkBackLate.tick",
+      "to": "screen.to_d1inv"
     },
     {
       "from": "ui#d1end.back",

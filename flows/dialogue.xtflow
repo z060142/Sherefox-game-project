@@ -191,6 +191,24 @@
       }
     },
     {
+      "id": "talkMode",
+      "type": "toggle",
+      "params": {
+        "initial": false
+      }
+    },
+    {
+      "id": "talkN",
+      "type": "select"
+    },
+    {
+      "id": "advOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "vnOrRes || talkN"
+      }
+    },
+    {
       "id": "vnScene",
       "type": "select"
     },
@@ -257,6 +275,10 @@
     },
     {
       "id": "sceneKey",
+      "type": "select"
+    },
+    {
+      "id": "findKey",
       "type": "select"
     },
     {
@@ -552,6 +574,43 @@
       "type": "merge"
     },
     {
+      "id": "K15",
+      "type": "constant",
+      "params": {
+        "value": "d1investigate"
+      }
+    },
+    {
+      "id": "isInvC",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "talkBeginG",
+      "type": "state",
+      "params": {
+        "states": [
+          "a",
+          "b"
+        ],
+        "initial": "a",
+        "transitions": [
+          {
+            "from": "a",
+            "on": "go",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "on": "go",
+            "to": "a"
+          }
+        ]
+      }
+    },
+    {
       "id": "advGate",
       "type": "state",
       "params": {
@@ -613,7 +672,7 @@
       "id": "overDone",
       "type": "atrium.expr",
       "params": {
-        "expr": "(!isDebK && !isD1ResN) || (isDebK && postModeN && !asideN)"
+        "expr": "(!isDebK && !isD1ResN && !talkN) || (isDebK && postModeN && !asideN)"
       }
     },
     {
@@ -652,6 +711,29 @@
     {
       "id": "overGoG",
       "type": "atrium.gate"
+    },
+    {
+      "id": "overTalkG",
+      "type": "state",
+      "params": {
+        "states": [
+          "a",
+          "b"
+        ],
+        "initial": "a",
+        "transitions": [
+          {
+            "from": "a",
+            "on": "go",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "on": "go",
+            "to": "a"
+          }
+        ]
+      }
     },
     {
       "id": "disp",
@@ -836,7 +918,7 @@
       }
     },
     {
-      "id": "K15",
+      "id": "K16",
       "type": "constant",
       "params": {
         "value": "CHAP_D01_TITLE"
@@ -1026,6 +1108,26 @@
       "to": "vnOrRes.isListK"
     },
     {
+      "from": "talkMode.value",
+      "to": "talkN.cond"
+    },
+    {
+      "from": "K1.out",
+      "to": "talkN.a"
+    },
+    {
+      "from": "K2.out",
+      "to": "talkN.b"
+    },
+    {
+      "from": "vnOrRes.value",
+      "to": "advOk.vnOrRes"
+    },
+    {
+      "from": "talkN.out",
+      "to": "advOk.talkN"
+    },
+    {
       "from": "world.stepKind",
       "to": "isVn.a"
     },
@@ -1122,6 +1224,18 @@
       "to": "sceneKey.b"
     },
     {
+      "from": "talkMode.value",
+      "to": "findKey.cond"
+    },
+    {
+      "from": "world.d1TalkKey",
+      "to": "findKey.a"
+    },
+    {
+      "from": "sceneKey.out",
+      "to": "findKey.b"
+    },
+    {
       "from": "isRes.out",
       "to": "branch.cond"
     },
@@ -1134,7 +1248,7 @@
       "to": "branch.b"
     },
     {
-      "from": "sceneKey.out",
+      "from": "findKey.out",
       "to": "first.value"
     },
     {
@@ -1150,7 +1264,7 @@
       "to": "from.cur"
     },
     {
-      "from": "sceneKey.out",
+      "from": "findKey.out",
       "to": "next.value"
     },
     {
@@ -1422,7 +1536,35 @@
       "to": "postAnyM.in"
     },
     {
-      "from": "vnOrRes.truth",
+      "from": "world.stepKind",
+      "to": "isInvC.a"
+    },
+    {
+      "from": "K15.out",
+      "to": "isInvC.b"
+    },
+    {
+      "from": "isInvC.out",
+      "to": "talkBeginG.guard"
+    },
+    {
+      "from": "world.d1TalkGo",
+      "to": "talkBeginG.go"
+    },
+    {
+      "from": "talkBeginG.changed",
+      "to": "talkMode.setTrue"
+    },
+    {
+      "from": "world.stepBegin",
+      "to": "talkMode.setFalse"
+    },
+    {
+      "from": "talkMode.value",
+      "to": "ui#vn.quick_off"
+    },
+    {
+      "from": "advOk.truth",
       "to": "advGate.guard"
     },
     {
@@ -1463,6 +1605,10 @@
     },
     {
       "from": "listBeginG.pass",
+      "to": "atBegin.setTrue"
+    },
+    {
+      "from": "talkBeginG.changed",
       "to": "atBegin.setTrue"
     },
     {
@@ -1515,6 +1661,10 @@
     },
     {
       "from": "listBeginG.pass",
+      "to": "show.in"
+    },
+    {
+      "from": "talkBeginG.changed",
       "to": "show.in"
     },
     {
@@ -1572,6 +1722,10 @@
     {
       "from": "isD1ResN.out",
       "to": "overDone.isD1ResN"
+    },
+    {
+      "from": "talkN.out",
+      "to": "overDone.talkN"
     },
     {
       "from": "postModeN.out",
@@ -1652,6 +1806,18 @@
     {
       "from": "overGoG.pass",
       "to": "world.debGo"
+    },
+    {
+      "from": "talkMode.value",
+      "to": "overTalkG.guard"
+    },
+    {
+      "from": "overGate.pass",
+      "to": "overTalkG.go"
+    },
+    {
+      "from": "overTalkG.changed",
+      "to": "world.d1TalkEnd"
     },
     {
       "from": "pick.out",
@@ -1858,7 +2024,7 @@
       "to": "chTitleK.cond"
     },
     {
-      "from": "K15.out",
+      "from": "K16.out",
       "to": "chTitleK.a"
     },
     {
