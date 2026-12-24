@@ -1,6 +1,6 @@
 # Chapter 103 investigation writing (design copies)
 
-Byte copies of the design repo's `v2/demo/` tables at commit **c2f76b4** (branch `v2`), the spec
+Byte copies of the design repo's `v2/demo/` tables at commit **d8d2fa0** (branch `v2`), the spec
 `v2/24_investigation_talk.md` of the same commit:
 
 | File | What |

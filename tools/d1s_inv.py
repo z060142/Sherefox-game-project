@@ -3,8 +3,8 @@ clue, the private views reworded as her guesses, and the seven talks in AVG pres
 
 Source: byte copies of the design repo's tables in source/staging/d1s_inv/ (README there names the design commit):
 investigation_reactions.csv, investigation_views.csv, talk_scenes.csv, talk_index.csv. The design gives zh-TW only;
-the English is this repository's drafts (source/localization/d01s/inv_en_drafts.csv, every row a DRAFT for the
-design team to redo). ``build(game, people)`` turns them into
+the English is this repository's drafts (source/localization/d01s/inv_en_drafts.csv, written here as drafts and
+reviewed by the design team on 2026-12-24: note REVIEWED). ``build(game, people)`` turns them into
 
 * the string rows of source/localization/d01s/strings_d01s_inv.csv (generated; tools/build_data.py writes it and
   merges it; never edit it by hand),

@@ -761,7 +761,7 @@ INV_D01S_E02_PN3,"Twenty to ten. Right up to the very end, Mr Hyde was still cal
 INV_D01S_E03_FOUND,"The wake candles ought to be in the parlour, surely? So how did one drip all the way into the study?"
 INV_D01S_E03_PN4,The one who cared so much about this mirror didn't cover it again when the cloth fell. ...How strange.
 INV_D01S_E04_A04,"Soot from the study fireplace? So that hand touched the fireplace first, and then came down here to turn this!"
-INV_D01S_E04_FOUND,"Someone turned this only just now. So this is where the lights were turned down last night? Come to think of it, the kitchen's right next door."
+INV_D01S_E04_FOUND,"Someone turned this not long ago. So this is where the lights were turned down last night? Come to think of it, the kitchen's right next door."
 INV_D01S_E05_FOUND,"Ugh, what a smell of oil. Twelve keys, and every single one of them oiled. ...I wonder if any of these could open that tube?"
 INV_D01S_E06_FOUND,"Such tidy writing. A new spring, ""tested"", opened in front of the client, finished at five... not one thing left out."
 INV_D01S_E07_FOUND,"M... could that be Martha? But why would Martha's handkerchief smell of machine oil? I do know someone who smells like that, though."
@@ -2346,14 +2346,14 @@ TLK_D01S_talk_cedric_7,Fine workmanship. So that's the fashion these days.
 TLK_D01S_talk_cedric_8,All of them from your travels? You've been to ever so many places.
 TLK_D01S_talk_cedric_9,"More or less. Do finish up soon, Miss Fox. There is a great deal of my uncle's estate still to be inventoried."
 TLK_D01S_talk_cedric_REPEAT,"Take your time looking around, Miss Fox. Only do try not to break anything."
-TLK_D01S_talk_irene_1,"The young maid Eileen stands by the wall, clutching a tray. The cups on it rattle softly, on and on."
+TLK_D01S_talk_irene_1,"The young maid Eileen stands by the wall, hugging a tray to her chest, her shoulders trembling."
 TLK_D01S_talk_irene_10,"(Shakes her head hard) Master Cedric says a servant's job is to carry the plates, not to talk."
 TLK_D01S_talk_irene_11,"I see. Then I'll carry this statement off, ever so carefully."
-TLK_D01S_talk_irene_12,"(Quietly) Frightened as she is, she tells it in good order."
-TLK_D01S_talk_irene_2,"You're Eileen, aren't you? Keep shaking like that and the cups will get seasick before you do."
+TLK_D01S_talk_irene_12,"(Quietly) She's shaking with fright, but her account hangs together very well."
+TLK_D01S_talk_irene_2,"You're Eileen, aren't you? Don't worry, nobody's going to take your tray."
 TLK_D01S_talk_irene_3,"S-sorry! I... I saw something last night. Only, I don't know if I ought to say."
 TLK_D01S_talk_irene_4,"Then tell me first, and we'll see."
-TLK_D01S_talk_irene_5,"Long before the lights went out, the chair Master Cedric was sitting in was already empty."
+TLK_D01S_talk_irene_5,"Even before the lights went out, the chair Master Cedric had been sitting in was already empty."
 TLK_D01S_talk_irene_6,Before the lights went out? You're sure?
 TLK_D01S_talk_irene_7,"Yes. The lamps were still lit, I saw it clear as day. And when the lights came back, he was standing at the end of the corridor."
 TLK_D01S_talk_irene_8,"Master Cedric wears black gloves. They're black all over, but the fingertips were shiny... like they'd got dust on them."

@@ -6,7 +6,7 @@ INV_D01S_E02_A02,十一點零二分……那不就是熄燈的時候嗎！,Two m
 INV_D01S_E02_PN3,九點四十分。海德先生到最後一刻，都還在叫那個人的名字……,"Twenty to ten. Right up to the very end, Mr Hyde was still calling that person's name...",thought,English: draft
 INV_D01S_E03_FOUND,守靈的蠟燭，應該都在靈堂才對吧？怎麼會滴到書房來呢。,"The wake candles ought to be in the parlour, surely? So how did one drip all the way into the study?",thought,English: draft
 INV_D01S_E03_PN4,那麼在意這面鏡子的人，布掉了卻沒有蓋回去。……真奇怪。,The one who cared so much about this mirror didn't cover it again when the cloth fell. ...How strange.,thought,English: draft
-INV_D01S_E04_FOUND,才剛有人轉過它。昨晚的燈，就是在這裡被關小的吧？話說回來，隔壁就是廚房耶。,"Someone turned this only just now. So this is where the lights were turned down last night? Come to think of it, the kitchen's right next door.",thought,English: draft
+INV_D01S_E04_FOUND,才剛有人轉過它。昨晚的燈，就是在這裡被關小的吧？話說回來，隔壁就是廚房耶。,"Someone turned this not long ago. So this is where the lights were turned down last night? Come to think of it, the kitchen's right next door.",thought,English: draft
 INV_D01S_E04_A04,書房壁爐的灰？也就是說，那隻手先摸過壁爐，才來轉這個！,"Soot from the study fireplace? So that hand touched the fireplace first, and then came down here to turn this!",thought,English: draft
 INV_D01S_E05_FOUND,嗚，好重的油味。十二把，每一把都有。……這裡面，有沒有一把打得開那個筒子呢？,"Ugh, what a smell of oil. Twelve keys, and every single one of them oiled. ...I wonder if any of these could open that tube?",thought,English: draft
 INV_D01S_E06_FOUND,字寫得好整齊。換彈簧、「校試」、當面試開，五點收工……一項也沒有漏掉。,"Such tidy writing. A new spring, ""tested"", opened in front of the client, finished at five... not one thing left out.",thought,English: draft
@@ -58,18 +58,18 @@ INV_D01S_VIEW_11B,手套上的灰，是在哪裡沾到的？,Where did the dust 
 INV_D01S_VIEW_12A,守靈的規矩，每個人都遵守了嗎？,Did everyone keep the rules of the wake?,view,English: draft
 INV_D01S_VIEW_P1A,問問看，他還在不在這裡？,Ask it whether he's still here?,view,English: draft
 INV_D01S_VIEW_P1B,問問看，他知不知道是誰？,Ask it whether he knows who did it?,view,English: draft
-TLK_D01S_talk_irene_1,年輕女僕艾琳抱著托盤站在牆邊。托盤上的杯子一直輕輕作響。,"The young maid Eileen stands by the wall, clutching a tray. The cups on it rattle softly, on and on.",talk,English: draft
-TLK_D01S_talk_irene_2,妳是艾琳吧？再抖下去，杯子們會先暈船喔。,"You're Eileen, aren't you? Keep shaking like that and the cups will get seasick before you do.",talk,English: draft
+TLK_D01S_talk_irene_1,年輕女僕艾琳站在牆邊，把托盤緊緊抱在胸前，肩膀微微發抖。,"The young maid Eileen stands by the wall, hugging a tray to her chest, her shoulders trembling.",talk,English: draft
+TLK_D01S_talk_irene_2,妳是艾琳吧？別怕，沒有人要搶妳的托盤喔。,"You're Eileen, aren't you? Don't worry, nobody's going to take your tray.",talk,English: draft
 TLK_D01S_talk_irene_3,對、對不起！我……我昨晚看到了一件事。可是，不知道該不該說。,"S-sorry! I... I saw something last night. Only, I don't know if I ought to say.",talk,English: draft
 TLK_D01S_talk_irene_4,那就先說給我聽聽看。,"Then tell me first, and we'll see.",talk,English: draft
-TLK_D01S_talk_irene_5,早在燈滅之前，塞德里克少爺坐的那張椅子，就已經空著了。,"Long before the lights went out, the chair Master Cedric was sitting in was already empty.",talk,English: draft
+TLK_D01S_talk_irene_5,早在燈滅之前，塞德里克少爺坐的那張椅子，就已經空著了。,"Even before the lights went out, the chair Master Cedric had been sitting in was already empty.",talk,English: draft
 TLK_D01S_talk_irene_6,燈滅之「前」？妳確定嗎？,Before the lights went out? You're sure?,talk,English: draft
 TLK_D01S_talk_irene_7,確定。那時候燈還亮著，我看得很清楚。等燈重新亮起來的時候，他正站在走廊口。,"Yes. The lamps were still lit, I saw it clear as day. And when the lights came back, he was standing at the end of the corridor.",talk,English: draft
 TLK_D01S_talk_irene_8,少爺戴著黑手套。本來是全黑的，可是指尖亮亮的……看起來像沾了灰。,"Master Cedric wears black gloves. They're black all over, but the fingertips were shiny... like they'd got dust on them.",talk,English: draft
 TLK_D01S_talk_irene_9,這件事，妳跟警督說過了嗎？,Have you told the Inspector about this?,talk,English: draft
 TLK_D01S_talk_irene_10,（用力搖頭）少爺說，下人只要端好盤子就好，不用多嘴。,"(Shakes her head hard) Master Cedric says a servant's job is to carry the plates, not to talk.",talk,English: draft
 TLK_D01S_talk_irene_11,這樣啊。那這份證詞，我就小心地端走囉。,"I see. Then I'll carry this statement off, ever so carefully.",talk,English: draft
-TLK_D01S_talk_irene_12,（低聲）她怕得直發抖，說的話倒是很有條理。,"(Quietly) Frightened as she is, she tells it in good order.",talk,English: draft
+TLK_D01S_talk_irene_12,（低聲）她怕得直發抖，說的話倒是很有條理。,"(Quietly) She's shaking with fright, but her account hangs together very well.",talk,English: draft
 TLK_D01S_talk_irene_REPEAT,（抱緊托盤）我、我知道的，已經全部都說了。,(Hugging the tray tight) I-I've already told you everything I know.,repeat,English: draft
 TLK_D01S_talk_cedric_1,塞德里克站在窗邊，背對著靈柩。,"Mr Cedric stands by the window, his back to the coffin.",talk,English: draft
 TLK_D01S_talk_cedric_2,嬸嬸，屋裡這些守靈規矩，都是鄉下人的迷信。要是傳出去，會讓人笑話的。,"Aunt, all these customs about the house are country superstition. If word got out, we'd be a laughing stock.",talk,English: draft
