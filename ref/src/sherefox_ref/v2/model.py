@@ -134,6 +134,20 @@ class IllegalAction(ValueError):
     pass
 
 
+# --------------------------------------------------------------------------- §16 staged debate encodings
+# State.entry
+ENTRY_NONE, ENTRY_WON, ENTRY_LOST = 0, 1, 2
+# State.stage_result[i]: result of stage i + 1 (§16.6)
+RES_PENDING, RES_WON_THESIS, RES_WON_LINKS, RES_HELD = 0, 1, 2, 3
+RESULT_NAMES = {RES_PENDING: "pending", RES_WON_THESIS: "won_thesis", RES_WON_LINKS: "won_links", RES_HELD: "held"}
+# State.thesis[i]: where the thesis of stage i + 1 is (§16.5, §16.11 "這一段的主張有沒有上鏈")
+TH_UNSAID, TH_CHAIN, TH_DOWN, TH_HAND = 0, 1, 2, 3
+THESIS_NAMES = {TH_UNSAID: "unsaid", TH_CHAIN: "on_chain", TH_DOWN: "down", TH_HAND: "back_in_hand"}
+# the source of a play (§16.3 table); legal.py and resolve.py both use known.source_of
+SRC_TABLE, SRC_NOTED, SRC_BLOCKED_NOTED, SRC_BLOCKED_PAST, SRC_NO_CLAIM = (
+    "table", "noted", "blocked_noted", "blocked_past", "no_claim")
+
+
 @dataclass(frozen=True)
 class Loadout:
     carried: tuple[str, ...]
@@ -152,6 +166,7 @@ class PNode:
     soph: bool
     cracked: bool
     psych_card: bool = False
+    stage: int = 0  # §16: the stage the link landed in (0 in the unstaged debate)
 
 
 @dataclass
@@ -229,6 +244,19 @@ class State:
     outcome: str | None = None  # win / loss
     grade: int | None = None
     end_reason: str | None = None
+    # §16 staged debate (00_core_rules 0.7.1). Every field is a number, a small enum or a claim / card id, with
+    # a fixed set of keys (per-stage lists are indexed by stage - 1). Untouched (zero / empty) when ch.acts is None.
+    entry: int = ENTRY_NONE  # §16.10 result
+    stage: int = 0  # current stage: 1..n, n + 1 = the final stage
+    stage_round: int = 0  # rounds of the current stage already played (the round in stage is stage_round + 1)
+    stage_limit: int = 0  # the current stage's round limit (0 = none: the final stage)
+    stage_result: list = field(default_factory=list)  # RES_* per stage 1..n
+    stage_noted: list = field(default_factory=list)  # per stage 1..n + 1: the claim noted during it, or None
+    thesis: list = field(default_factory=list)  # TH_* per stage 1..n + 1
+    note: str | None = None  # the noted claim pending in the host's notebook (one in the whole debate, §16.4)
+    stages_won: int = 0
+    stage_spoke: int = 0  # times he spoke (立論 / 強辯) in the current stage (§16.5 first speech)
+    pend_down: bool = False  # §16.2: the thesis fell in a round that entered the endgame; judged after it
 
     # -- helpers
     def chain_claims(self) -> list[str]:
@@ -242,6 +270,36 @@ class State:
 
     def opp_locked(self) -> bool:
         return self.endgame is not None
+
+    # -- §16
+    @property
+    def staged(self) -> bool:
+        return self.ch.acts is not None
+
+    def in_final(self) -> bool:
+        return self.staged and self.stage == self.ch.acts.final
+
+    def links_from(self, stage: int) -> int:
+        """Links standing on the player's chain that landed in `stage` (recalled ones included)."""
+        return sum(1 for n in self.player_chain if n.stage == stage)
+
+    def stage_thesis(self) -> str | None:
+        return self.ch.acts.thesis(self.stage) if self.staged else None
+
+
+def stage_playable(s: State, cid: str) -> bool:
+    """§16.5 (0.7.1): a card he may play in the current stage. In stage i: the stage's thesis, and the fact cards
+    and picked-up cards whose issue is the stage's; not other theses, his other lies or retraction cards. The final
+    stage (and the unstaged debate) unlocks everything."""
+    if not s.staged or s.in_final():
+        return True
+    ch = s.ch
+    if cid == s.stage_thesis():
+        return True
+    cd = ch.cards[cid]
+    if cd.retract_of is not None or cd.issue != ch.acts.order[s.stage - 1]:
+        return False
+    return cd.kind in ("fav", "unfav", "pickup")
 
 
 def pickups_for(ch: Chapter, carried) -> tuple[str, ...]:
@@ -266,6 +324,8 @@ def validate_loadout(ch: Chapter, lo: Loadout) -> None:
     for e in lo.carried:
         if e not in ch.evidence:
             raise IllegalAction(f"unknown evidence {e}")
+        if not ch.evidence[e].carriable:
+            raise IllegalAction(f"evidence {e} cannot be carried")
     limit = ch.warmup[lo.warmup]["appraisal_limit"]
     if len(lo.appraisals) > limit:
         raise IllegalAction(f"{len(lo.appraisals)} appraisals > {limit}")
@@ -277,7 +337,10 @@ def validate_loadout(ch: Chapter, lo: Loadout) -> None:
             raise IllegalAction(f"unknown note {n}")
 
 
-def initial_state(lo: Loadout, ch: Chapter | None = None) -> State:
+def initial_state(lo: Loadout, ch: Chapter | None = None, entry: str | None = None) -> State:
+    """The state before round 1. With staged data (§16) `entry` is the result of 進入事態 ("won" / "lost", default
+    "won"; see entry.py): it only sets the first stage's round limit (§16.10). The state is stage 1, already
+    open: debate_start_events() gives the events of that opening."""
     ch = ch or load_chapter()
     validate_loadout(ch, lo)
     s = State(ch=ch, loadout=lo)
@@ -285,7 +348,21 @@ def initial_state(lo: Loadout, ch: Chapter | None = None) -> State:
     s.opp_hp = ch.opp_max_hp
     s.psych = list(ch.psych_start)
     s.psych_end = tuple(ch.psych_start)
-    s.known = set(lo.carried) | set(lo.appraisals) | set(lo.notes)
+    s.known = set(lo.carried) | set(lo.appraisals) | set(lo.notes) | set(ch.always_known)
+    if ch.acts is not None:
+        a = ch.acts
+        if entry not in (None, "won", "lost"):
+            raise IllegalAction(f"entry result {entry!r}")
+        s.entry = ENTRY_LOST if entry == "lost" else ENTRY_WON
+        s.stage = 1
+        s.stage_limit = a.limits[0]
+        if s.entry == ENTRY_LOST and a.entry is not None:
+            s.stage_limit = a.entry.first_limit_on_fail
+        s.stage_result = [RES_PENDING] * a.n
+        s.stage_noted = [None] * a.final
+        s.thesis = [TH_UNSAID] * a.final
+    elif entry is not None:
+        raise IllegalAction("entry result given for unstaged data")
     picked = pickups_for(ch, lo.carried)
     s.picked = tuple(ch.cards[c].source for c in picked)
     # ch §3.4 / §6.5: the highest-priority picked-up card is kept as the last card
@@ -295,5 +372,5 @@ def initial_state(lo: Loadout, ch: Chapter | None = None) -> State:
     else:
         held = list(picked)
     s.scripted_last = next((c for c in ch.last_card_order if not c.startswith("@")), None)
-    s.hand = [c.id for c in ch.cards.values() if c.kind in ("lie", "fav", "unfav")] + held
+    s.hand = [c.id for c in ch.cards.values() if c.kind in ("lie", "fav", "unfav") and c.retract_of is None] + held
     return s

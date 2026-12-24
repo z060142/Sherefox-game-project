@@ -23,6 +23,22 @@ only when its condition holds:
   5. decoy                    uniform(other available actions, canonical order)
                                                    vague tell
 
+Staged debate (00_core_rules §16.5, rules 0.7.1; data with ``acts``). No stream is added and no draw is added,
+removed or moved; what changes is which cards count, and so the conditions and the n of existing draws:
+
+* every card test (can he speak, the unfavourable facts of the slip, the normal cards) sees only the cards
+  playable in the current stage (model.stage_playable); in the final stage the normal cards follow the data's
+  final order (play_order_by_act), not play_order;
+* no playable card: 立論 / 強辯 are not available (as with an empty hand); while angry he then chooses between
+  反駁 and 周旋 by the base weights: draw 3 is weighted(反駁 35, 周旋 20) on the base stream instead of the
+  怒氣 split (n = 55 instead of 40 or 100); the clarity stays forced clear (怒氣);
+* the card he says (no draw): 困獸 / slip as before, else his first speech in a stage plays a favourable fact of
+  the stage, else the stage's thesis until he has played it, else the normal order;
+* the forced thesis: on the stage's last round, if he has not played the thesis and the decision so far is not
+  "speak the thesis", the action becomes 立論 with the thesis. This is decided after draw 4 (slip) and before
+  draw 5 (decoy), so the decoy is drawn among the actions other than 立論; draws 1-4 are made exactly as they
+  would be without it (phase_sim.py overrides after the normal choice the same way).
+
 This is the order of the design-owner ruling's list, with the 怒氣 split taking the place
 of the base weights and the slip after the action (§15〔M2〕). RngChooser maps weighted() to
 roll(sum of weights) over the items in canonical order (立論, 強辯, 反駁, 周旋), percent(p) to
@@ -37,8 +53,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .model import (
-    ACTION_BY_NAME, ACTIONS, FLOAT_BAND, SLIP_PCT, A, Clarity, G, OA, OpponentAction, P,
-    State, Tell, tell,
+    ACTION_BY_NAME, ACTIONS, FLOAT_BAND, RES_WON_LINKS, RES_WON_THESIS, SLIP_PCT, TH_UNSAID, A, Clarity, G, OA,
+    OpponentAction, P, State, Tell, stage_playable, tell,
 )
 
 
@@ -109,7 +125,20 @@ class Decision:
 
 
 def _unfav_in_hand(s: State) -> list[str]:
-    return [u for u in s.ch.unfav_order if u in s.hand]
+    return [u for u in s.ch.unfav_order if u in s.hand and stage_playable(s, u)]
+
+
+def _play_order(s: State) -> tuple:
+    """ch §11 出牌順序; in the staged final stage the data's final order (play_order_by_act of the final issue,
+    picked by the named stage's result). SPEC-QUESTION (§16.5 says "照原規則出牌" in the final stage): the data's
+    final order is followed; cards it does not name (F1 / F2 left over, retraction cards...) go last, in hand
+    order, as every unnamed card does."""
+    if s.in_final():
+        st, won, lost = s.ch.acts.final_orders
+        if st == 0 or s.stage_result[st - 1] in (RES_WON_THESIS, RES_WON_LINKS):
+            return won
+        return lost
+    return s.ch.play_order
 
 
 def normal_cards(s: State) -> list[str]:
@@ -117,7 +146,7 @@ def normal_cards(s: State) -> list[str]:
     栽贓 cards are skipped (§8.3)."""
     ch = s.ch
     out = []
-    for slot in ch.play_order:
+    for slot in _play_order(s):
         if slot == "@pickups":
             ids = [ch.evidence[e].opponent_use for e in ch.pickup_priority]
             ids = [c for c in ids if c in s.hand and c not in s.reraised]
@@ -128,6 +157,8 @@ def normal_cards(s: State) -> list[str]:
         out += ids
     # any normal card the order does not name goes last, in hand order
     out += [c for c in s.hand if c not in out and ch.cards[c].kind != "unfav"]
+    if s.staged:
+        out = [c for c in out if stage_playable(s, c)]
     if s.over[G]:
         out = [c for c in out if not ch.cards[c].frames]
     return out
@@ -147,6 +178,17 @@ def choose_card(s: State, slip: bool) -> str | None:
         return unfav[0]
     if slip and unfav:
         return unfav[0]
+    if s.staged and not s.in_final():
+        # §16.5: the first speech in a stage plays a favourable fact of the stage, then the thesis until played.
+        # SPEC-QUESTION (§16.5 says 怒氣/困獸/說溜嘴 follow the original rules): 困獸 and a slip still take
+        # precedence over these two (phase_sim.py lets the stage order override them).
+        if s.stage_spoke == 0:
+            fav = [c for c in normal if s.ch.cards[c].is_fact]
+            if fav:
+                return fav[0]
+        th = s.stage_thesis()
+        if th in normal and s.thesis[s.stage - 1] == TH_UNSAID:
+            return th
     if normal:
         return normal[0]
     return unfav[0] if unfav else None  # 有利的牌與謊言用盡 (§5.2)
@@ -159,6 +201,9 @@ def available_actions(s: State) -> list[OA]:
     if s.over[A]:
         # §8.3 怒氣: only 強辯 / 反駁, "忽略原本的行為表". SPEC-QUESTION: rule ⑤ is part of
         # that table, so it is ignored while angry.
+        if s.staged and OA.FORCE not in acts:
+            # §16.5 (0.7.1): no playable card: he cannot speak and chooses between 反駁 and 周旋 (base weights)
+            return [a for a in acts if a in (OA.REBUT, OA.PARRY)]
         return [a for a in acts if a in (OA.FORCE, OA.REBUT)]
     h = [x for x in s.opp_history]
     if len(h) >= 2 and h[-1] == h[-2] and h[-1] in acts and len(acts) > 1:
@@ -226,7 +271,7 @@ def decide(s: State, chooser) -> Decision:
         clarity = chooser.weighted([(Clarity.CLEAR, c), (Clarity.VAGUE, v)], "clarity")
     # 3. base action
     if action is None:
-        if rage:
+        if rage and not (s.staged and OA.FORCE not in avail):
             f, r = ch.rage_split
             action = chooser.weighted([(a, w) for a, w in ((OA.FORCE, f), (OA.REBUT, r)) if a in avail],
                                       "base")
@@ -241,6 +286,15 @@ def decide(s: State, chooser) -> Decision:
     if speaks and floating(s) and _unfav_in_hand(s) and normal_cards(s) and not s.next_unfav:
         slip = chooser.percent(SLIP_PCT, "slip")
     card = choose_card(s, slip) if speaks else None
+    # §16.5 forced thesis on the stage's last round, before the tell is built (see the docstring).
+    # SPEC-QUESTION (§16.5 "強制為立論"; phase_sim.py and v2/demo/trial_ops.csv step 7 keep a natural 強辯 of the
+    # thesis): the override applies only when the decision is not already "speak the thesis", so a 強辯 with the
+    # thesis stays a 強辯. While angry and with no playable card the tell stays clear (怒氣), so the 0.7.1 wish
+    # "不固定為周旋，免得一看就知道" is met by the action, not by the tell.
+    th = s.stage_thesis() if s.staged and not s.in_final() else None
+    if (th is not None and s.stage_round + 1 >= s.stage_limit and th in s.hand
+            and s.thesis[s.stage - 1] == TH_UNSAID and not (speaks and card == th)):
+        action, card, forced, speaks = OA.ATTACK, th, "thesis", True
     partial = card is not None and ch.cards[card].kind == "unfav"
     # 5. decoy
     if clarity == Clarity.VAGUE:

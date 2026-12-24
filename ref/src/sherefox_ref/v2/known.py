@@ -8,13 +8,18 @@
   Playing the picked-up handkerchief P07 does not make "said:鎖匠昨晚回來過" known
   (design ruling, rules 0.6; ch §5.2 corrected in ea48cc1).
 * Red crack: the claim is exclusive with a claim on the player's public record (§3.4).
+* §16 (staged data only): a claim without evidence (W1A) is always in the picker; a host exhibit (evidence
+  ``on_table``, E01) is never carried but always the player's. ``source_of`` classifies a command by the
+  §16.3 table.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .model import CATCH, State
+from .model import (
+    CATCH, PA, SRC_BLOCKED_NOTED, SRC_BLOCKED_PAST, SRC_NO_CLAIM, SRC_NOTED, SRC_TABLE, PlayerAction, State,
+)
 
 
 @dataclass(frozen=True)
@@ -31,6 +36,57 @@ class ClaimView:
 
 def is_catch(claim_id: str | None) -> bool:
     return claim_id is not None and claim_id.startswith(CATCH)
+
+
+def has_evidence(s: State, evidence: str | None) -> bool:
+    """The player has the evidence: carried, or a host exhibit (§16.3), or the claim needs none (W1A). With the
+    unstaged data this is exactly `evidence in carried`."""
+    if evidence is None:
+        return True
+    return evidence in s.loadout.carried or s.ch.evidence[evidence].on_table
+
+
+def claim_stage(ch, claim_id: str) -> int:
+    """§16.3: the stage a claim belongs to: its evidence's (acts.table.by_act) or, without evidence, its own
+    (acts.table.claims_without_evidence)."""
+    a = ch.acts
+    c = ch.claims[claim_id]
+    if c.evidence is None:
+        st = a.claim_stage.get(claim_id)
+    else:
+        st = a.ev_stage.get(c.evidence)
+    if st is None:
+        # SPEC-QUESTION (§16.3 says every evidence and every evidence-less claim belongs to one stage): an item the
+        # data does not place would belong to the final stage. The D01 acts data places every item.
+        return a.final
+    return st
+
+
+def source_of(s: State, pa: PlayerAction) -> str:
+    """§16.3 說法的來源 of the command `pa` in state `s`: table / noted / blocked_noted / blocked_past / no_claim.
+
+    * no_claim: 打迷糊仗 and every command without a claim. In the unstaged debate every claim command is table.
+    * SPEC-QUESTION (§16.3 names 議論、截斷、拆台、接話 only): endgame and §7.5 rounds are not restricted (§16.2:
+      殘局 照 7.4、7.5, 不變): table.
+    * The final stage: everything is on the table (§16.3).
+    * 抓住他的話 (CATCH): SPEC-QUESTION (§16.3 lists 接話 under the table but a caught line has no evidence): table.
+      His cards are limited to the stage (§16.5), so a caught unfavourable fact is always of the current
+      stage, except a catch carried over into the next stage's first round, which is the final (all open).
+    * Otherwise by the claim's stage: this stage -> table; a later one -> noted, or blocked_noted while a claim is
+      pending in the notebook (one in the whole debate, 0.7.1); an earlier one -> blocked_past.
+    """
+    if pa.claim is None or pa.kind == PA.STALL:
+        return SRC_NO_CLAIM
+    if not s.staged or s.endgame is not None or s.player_locked or s.in_final() or is_catch(pa.claim):
+        return SRC_TABLE
+    st = claim_stage(s.ch, pa.claim)
+    if st == s.stage:
+        return SRC_TABLE
+    if st < s.stage:
+        return SRC_BLOCKED_PAST
+    # Rules 0.7.1 §16.3/§16.4: one pending note in the whole debate (data d479073 and later:
+    # acts.table.noted_claim.pending_max = 1); a second bag play while one is pending is blocked.
+    return SRC_BLOCKED_NOTED if s.note is not None else SRC_NOTED
 
 
 def displayed_soph(s: State, claim_id: str) -> bool:
@@ -57,7 +113,7 @@ def view(s: State, claim_id: str) -> ClaimView:
         return ClaimView(claim_id, issue, ok, False, False, False, True)
     c = s.ch.claims[claim_id]
     available = (
-        c.evidence in s.loadout.carried
+        has_evidence(s, c.evidence)
         and all(u in s.known for u in c.unlock)
         and claim_id not in s.voided
     )
@@ -100,7 +156,7 @@ def void_rows(s: State) -> list[str]:
     out = []
     for cid in s.voided:
         c = s.ch.claims[cid]
-        if c.evidence in s.loadout.carried and all(u in s.known for u in c.unlock):
+        if has_evidence(s, c.evidence) and all(u in s.known for u in c.unlock):
             out.append(cid)
     order = list(s.ch.claims)
     return sorted(out, key=order.index)

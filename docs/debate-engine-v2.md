@@ -16,17 +16,18 @@ M2（2026-11-19）：`game.json` 已接上（`tools/gen_flows.py` 把 §2 的訊
 |---|---|---|
 | `flows/d01_debate_engine.xtflow` | 引擎：一回合結算＋下一回合對手決定＋結算結果 | `uv run tools/gen_debate_v2.py`（`--check` 只比對） |
 | `data/d01/d1Claim.json` 等 7 張 | 衍生表（§5） | 同上 |
-| `tools/gen_debate_v2.py` | 產生器：資料、狀態鍵、規則（以 Python 寫成、逐行對應 ref） | — |
+| `flows/d01s_debate_engine.xtflow`、`data/d01s/d1sClaim.json` 等 9 張 | 分段論戰引擎（§10；表見 §10.8） | 同上（同一次執行產生兩個變體） |
+| `tools/gen_debate_v2.py` | 產生器：資料、狀態鍵、規則（以 Python 寫成、逐行對應 ref）；`setup(變體)` 選資料集與名稱前綴 | — |
 | `tools/v2trace.py` | 追蹤編譯器（§3.1） | — |
-| `tests/check_debate_v2.py` | 重產 → 以 ref 重播 → headless harness → 逐回合逐欄比對 | `uv run tests/check_debate_v2.py` |
+| `tests/check_debate_v2.py` | 重產 → 以 ref 重播 → headless harness → 逐回合逐欄比對 | `uv run tests/check_debate_v2.py [--variant d01s]` |
 
 **資料來源的決定**：產生器直接讀 `ref/data/` 的兩個 JSON，而且透過 ref 自己的載入器（`sherefox_ref.v2.data.load_chapter`：exclusive 雙向合併、breakers 與 breakable_by 合併、`follow_pct = round(behavior.tendency × 100)`）。不在 `data/d01/` 放第二份拷貝，避免引擎與 oracle 對資料的讀法分歧；`data/d01/*.json` 全是衍生表。資料改了就重產（`--check` 會報 stale）。
 
 不要手改產生的 `.xtflow` 與 `data/d01/*.json`。
 
-產生器碰到它沒有建模的資料形狀會停下（`_static_checks`）：出牌順序沒點名的謊言／有利事實（ref 的「依手牌順序補在最後」）、最後一張牌順序不是 `[@pickup, <卡>]`、`opp_refute` 的 via 不是證物也不是卡。
+產生器碰到它沒有建模的資料形狀會停下（`_static_checks`）：出牌順序沒點名的謊言／有利事實（ref 的「依手牌順序補在最後」；分段資料的改口牌除外，見 §10.6）、最後一張牌順序不是 `[@pickup, <卡>]`、`opp_refute` 的 via 不是證物也不是卡。
 
-圖的大小：4264 節點／10872 邊（E2 後；M1 的組成：expr 1782、map.set 756、constant 391、gate 329、map.get 282、coll.add 269、lookup 115、coll.remove 114、format 113）。
+圖的大小（2026-12-24）：`d01` 4430 節點／11134 邊（expr 1842、map.set 762、constant 427、gate 356、coll.add 308、map.get 285、lookup 115、coll.remove 114、format 113）；`d01s` 6000 節點／17152 邊（§10.9）。
 
 ## 2. 介面
 
@@ -202,7 +203,9 @@ E4（企劃 3689f6d）：拆台失敗的扣血改為「正論打事實 −10，�
 
 規則常數（傷害、倍率、心理事件、門檻、名聲…）由產生器從 ref `model.py` 與資料代入運算式，不另成表。
 
-## 6. 驗證（`uv run tests/check_debate_v2.py [--seeds K] [--route NAME] [--no-play] [--keep DIR] [--verbose]`）
+## 6. 驗證（`uv run tests/check_debate_v2.py [--variant d01|d01s] [--seeds K] [--route NAME] [--no-play] [--keep DIR] [--verbose]`）
+
+本節是預設（`d01`）的執行；`--variant d01s` 見 §10.10。
 
 1. 重產引擎。
 2. **路線 A～D**：每次執行時從 ref `routes.py` 讀（不快取），以 ref `resolve_round` 強制重播（對手行動照路線表，引擎以 `d1OppAct`／`d1OppCard` 覆蓋；每條路線一個種子 1000＋i，AI 照樣每回合決定，決定也比）。ref 標 xfail 的列也一樣比 ref（ref 是判準，不是章節表）。
@@ -231,3 +234,256 @@ E4（企劃 3689f6d）：拆台失敗的扣血改為「正論打事實 −10，�
 2. E1：模糊預兆時他不開口，而「會說」的那張是不利事實（正常的牌已用完，或困獸待打的不利事實）：照他開口時的樣子只顯示前半句（「欲言又止」）。這是保守讀法（論點框與他開口時一樣，不洩漏開不開口），但 §15 說「欲言又止」只出現在他真的立論的回合，兩者在這個情形衝突，待企劃確認。
 3. E1：「說溜嘴的判定只在他真的立論時進行」的「立論」照原本的口誤規則讀成立論或強辯（開口）；若企劃的意思是只有立論，強辯時不再口誤。
 4. E2：論戰的亂數用每個抽籤一條流（§3.4），種子由一個論戰種子導出；設計只說「每次遊玩一個種子」，這是實作上的分法。
+
+## 9. 分段論戰（staged；ref 資料集 `d01s`，00_core_rules §16，規則 0.7.1）
+
+狀態：ref 已完成；引擎已產生（`flows/d01s_debate_engine.xtflow`，介面見 §10，本節描述 ref）。資料：`ref/data/d01s_debate.json`＝設計 repo `v2/demo/debate_data_acts.json` 9d3db8f（d479073 起 `noted_claim.pending_max: 1`；9d3db8f 加上改口牌的 loc 鍵）。設計裁決（規則 0.7.2，7866e40）：ref 的 SPEC-QUESTION 讀法全部成立。給 `tools/gen_debate_v2.py` 的作者：分段規則只在章節資料有 `acts` 時生效（ref `Chapter.acts`；`load_chapter("d01s")`＝`ref/data/d01s_debate.json`＋`d01s_extra.json`），`d01` 的行為、四條路線與 golden trace 位元不變。判準照舊是 ref：`resolve.py`（`_held`、`_stage_step`、`_end_stage`、`_open_stage`、`_recall`、`_thesis_hit`、`_key_ok`、`_break_links_ok`）、`policy.py`、`known.source_of`、`entry.py`。逐條對照設計的 SPEC-QUESTION 標在原始碼。
+
+### 9.1 新的狀態（ref `State` 欄位 → 建議的 `d1State` 鍵）
+
+全部是數字或小列舉，鍵集合固定（每段的欄位以段號 1..N＋1 編，N＋1＝決勝；D01 是 N＝2）。
+
+| ref 欄位 | 建議鍵 | 編碼 |
+|---|---|---|
+| `entry` | `ent` | 0 不適用／1 進入事態成功／2 失敗（§16.10，只影響第 1 段上限） |
+| `stage` | `stg` | 目前的段 1..N，N＋1＝決勝 |
+| `stage_round` | `sr` | 這一段已打完的回合數（段內第幾回合＝`sr`＋1）。進入殘局的那一回合不算，殘局那一回合算（§16.2）；決勝也照數（只供顯示） |
+| `stage_limit` | `sl` | 這一段的回合上限；決勝 0（無上限） |
+| `stage_result[i]` | `res<i>`（i＝1..N） | 0 未判、1 玩家贏（打掉主張）、2 玩家贏（站住兩節）、3 對手守住 |
+| `thesis[i]` | `th<i>`（i＝1..N＋1） | 該段主張的位置：0 沒打出過、1 在他鏈上、2 被打掉（作廢或在被打下的牌裡）、3 周旋收回後又在他手上 |
+| `stage_noted[i]` | `nt<i>` | 第 i 段裡記下的說法（說法索引＋1，0＝無；畫面「主持人的筆記」） |
+| `note` | `note` | 筆記上待議的那一筆（整場同時最多一筆，0.7.1） |
+| `stages_won` | `sw` | 贏的段數 |
+| `stage_spoke` | `ssp` | 他在這一段開口（立論／強辯）的次數（§16.5「第一次開口」） |
+| `pend_down` | `pdn` | 進殘局那一回合主張被打掉，殘局後補判（§16.2） |
+| `PNode.stage` | `pst_<說法>` | 玩家鏈上每一節是在哪一段接上的（提回的節＝提回時開的那一段） |
+
+由這些推得、不另存：段內站著的節數 `links_from(i)`＝`pst_* == i` 且在鏈上的節數；決勝的節數＝`links_from(N＋1)`。
+
+卡：改口牌（`L1'`、`L2'`、`L5'`）是 ref `Chapter.cards` 裡 `retract_of` 非空的謊言卡（爭點同原牌、不是要害、`frames` 同原牌），破解清單是資料 `retract.breakable_by`。卡 id 有撇號，產生鍵名時要換字（例：`hd_L2r`）。開場時不在他手上。
+
+### 9.2 事件（`resolve_round` 的新種類；欄位順序即建議的 `d1Events` 欄位）
+
+| ref 事件 | 欄位 | 何時 |
+|---|---|---|
+| `stage_open` | stage、issue、final、limit、thesis | 一段開始（第 1 段由 `debate_start_events` 給，在第 1 回合之前；其餘在結束上一段的那次 lock 裡） |
+| `claim_noted` | claim、stage（記下時的段）、belongs（說法所屬的段）、use（argue／intercept／dismantle） | 拿包裡屬於後面階段的、筆記上沒有待議 |
+| `claim_blocked` | claim、stage、belongs、use、reason（`notebook_full`／`past`） | 筆記上已有一筆，或屬於已談過的段 |
+| `rebut_void` | — | 記下／擋下的回合他反駁：沒有對象，什麼都不發生 |
+| `recall_land` | claim、stage、soph、crack | 提回的節接上（前面可能有 `red_crack`、`player_damage`〔contradiction〕；之後可能有 `card_dropped`） |
+| `claim_land` | claim、stage | 回合內玩家的節接上（緊接在 `player_attach`／`opp_damage` 之後；決勝也發） |
+| `claim_cut` | claim、card、stage | 截斷成功（在 `intercept` 之後） |
+| `claim_dismantle` | claim、card、stage | 拆台成功（在 `dismantle` 之前，與 `opp_damage` 同段） |
+| `thesis_void` | card、stage | 主張作廢：段的主張在段結束時（打掉主張而贏），決勝主張在被打掉的當下 |
+| `retract_card` | card、of | 改口牌進他手上（緊接在 `thesis_void` 之後） |
+| `card_dropped` | card、reason（`stage_won`／`not_after`）、stage 或 claim | 贏段移除 `dropped_if_act_won` 的牌；`not_after_claims` 的說法站上鏈後移除那張牌 |
+| `stage_end` | stage、issue、result（`won_thesis`／`won_links`／`held`）、won、thesis_broken、links、stages_won | 段結束 |
+| `keystone_break` | claim、card、via（`cut`／`dismantle`） | 抓漏洞成立（緊接在 `ronpa` 之前；`ronpa` 的 via 仍是 `keystone`） |
+| `round_limit` | player_pct、opp_pct、ahead（`player`／`opponent`／`level`） | 時限到了（在 `debate_over` 之前；只在分段模式發） |
+
+既有事件的意義不變。進入事態（`entry.py`，不是 `resolve_round`）：`entry_start`、`entry_reason|reason`、`entry_correct|reason|card`、`entry_wrong|reason|card|wrong`、`entry_end|won|wrong`（名稱＝`scene_index.csv` 的 `event`）。
+
+### 9.3 一次 lock 裡的順序（進入點）
+
+1. **進入事態**在論戰之前，自成一段（`entry.answer` 一次一張觀察卡）；結果只決定 `initial_state(..., entry="won"/"lost")` 的 `sl`（失敗＝`on_fail.act_round_limit_first`）。
+2. `round` 紀錄。
+3. 判定來源（`known.source_of`，下一回合的選擇器旁要顯示的同一個函式）：`noted`／`blocked_noted`／`blocked_past` → 記下回合（`_held`）：玩家的行動是「沒有效果的周旋」；他的立論／強辯照常接上並造成論證（`hit_player`、破竹歸零）、周旋照常回復與重提、反駁 `rebut_void`；之後照常做心理與態勢。`table`／`no_claim` → 一般回合；殘局與 §7.5 回合不受 §16.3 限制。
+4. 一般回合結算（同 §4）。截斷／拆台打掉牌時：這一段的主張 → 本回合記「主張被打掉」；決勝的主張 → 當下作廢＋改口牌進手。決勝才判抓漏洞（拆台：回合開始時 (a)(b)(c)；截斷：(b)(c)）、論破（依贏的段數：全贏 1 節、贏 1 段要決勝站著的節 ≥ 3、0 段不能；不看爭點數）與逆論破（照 7.3）。
+5. 本回合接上的說法若在某張牌的 `not_after_claims` 裡 → 那張牌離開他的手（`card_dropped`）。
+6. 規則 ③。
+7. **段的判定**（`_stage_step`，只在論戰未結束時）：這回合進了殘局（或 §7.5 回合）→ 不算回合，主張被打掉的記在 `pdn`；否則 `sr`＋1，然後依序：主張被打掉（本回合或 `pdn`）→ 贏（打掉主張）；`sr` 到上限 → 本段站著的節 ≥ `win_by_standing_links` 贏（站住兩節）否則守住；其他 → 繼續。段結束：`thesis_void`／`retract_card`／`card_dropped`、`stage_end`，接著**開下一段**：`stage_open`，若筆記上待議的說法屬於這一段 → **提回**（`recall_land`：接上、不加連擊、沒有論證、心理作用不生效、算說過〔公開紀錄 use＝`recall`、紅色裂痕、私事、心理牌次數〕、詭辯帶裂紋；本身不觸發論破，也不能打掉主張）。
+8. 整場回合上限（`round ≥ round_limit`）：殘局或 §7.5 回合待打時不判（0.7.1：殘局打完再分勝負，模擬是直接收場）；否則 `round_limit` 事件，玩家百分比**高於**對手才贏（等級四）。
+9. 下一回合開始的衰退與可抓的卡（不變）。
+
+勝利等級：決勝裡贏的段數為 0 時，任何勝利最高等級四（段裡的認罪不受限）。
+
+### 9.4 對手 AI 與抽籤順序（分段模式）
+
+**沒有新增的流，也沒有新增、刪除或搬動的抽籤。** 五條流、順序、`seed × 8 + k` 都同 §3.4：1 傾向 percent、2 清晰度 weighted、3 基本行動 weighted、4 口誤 percent、5 誘餌 uniform。改變的是「哪些牌算數」，所以既有抽籤的條件與 n 會不同：
+
+- 牌的可用性（`model.stage_playable`）：第 i 段只有該段主張、爭點屬於該段的事實牌（有利／不利）與撿來的牌；其他段的主張、他其他的謊言、改口牌都不能打。決勝全開。凡是「他能不能開口」「手上有沒有不利事實（口誤、困獸）」「一般的牌」都只看可用的牌。
+- 沒有可用的牌：立論／強辯不在可用行動裡（原本手牌用完的規則）。**怒氣中**沒有可用的牌時，抽籤 3 改為在反駁與周旋間照基本權重選（`weighted(反駁 35, 周旋 20)`，n＝55，原本怒氣是 `weighted(強辯 60, 反駁 40)`），預兆仍因怒氣強制明示。
+- 出牌（不抽籤）：困獸／口誤照舊優先；否則這一段第一次開口打這一段的有利事實（依出牌順序的第一張）；否則主張還沒打過就打主張；否則照出牌順序。決勝的出牌順序是資料 `play_order_by_act` 決勝那一欄（依第 1 段勝負選 won／lost），沒列到的牌（剩下的 F1／F2、改口牌…）依手牌順序排在最後。
+- **強制主張**：這一段的最後一回合（`sr`＋1 ≥ `sl`）主張還沒打過而且在手上，而到抽籤 4 為止的決定不是「開口說主張」→ 行動改為立論、牌為主張（`dfo`＝`thesis`）。這發生在抽籤 4 之後、抽籤 5 之前：抽籤 1～4 照常抽（條件、n 都不受影響），誘餌的候選是「立論以外的可用行動」，預兆照改過的行動與牌產生。
+- 每條流每次決定仍最多抽一次（`ref/tests/test_v2_acts_rules.py::test_draw_contract_unchanged_in_staged_mode`）。
+
+### 9.5 驗證素材
+
+- `ref/src/sherefox_ref/v2/routes_acts.py`：8 條強制對手的整場重播（`ref/routes_acts.md` 是產生的逐回合表；每一手都是 AI 做得出來的）。
+- `ref/tests/test_v2_acts_play.py`：`play.play(..., data="d01s")` 300 個種子×5 組攜帶，另有隨機合法行動玩家（會拿包裡的），每回合檢查不變量。
+- `ref/tests/test_v2_acts_sim_traces.py`：企劃的 11 場對照紀錄（設計 repo `daf4b61` 的 `v2/sim/traces/acts_0_7_1.json`，9d3db8f 不變）。
+
+## 10. 分段論戰引擎（`d01s`）介面
+
+給論戰畫面（分段版）的作者：只讀本節即可。本節描述 `flows/d01s_debate_engine.xtflow` 的介面；規則本身是 ref（§9），引擎逐回合與 ref 位元相同（§10.10）。沒有寫到的部分與 §2～§5 的 `d01` 引擎相同，只是名稱前綴從 `d1` 換成 `d1s`。
+
+### 10.1 名稱與檔案
+
+- 兩個引擎由同一支產生器產生（`uv run tools/gen_debate_v2.py`；`setup("d01")`／`setup("d01s")`），規則只寫一次：資料有 `acts` 時才編入分段規則，所以 `d01` 的輸出位元不變。
+- `d01s` 的一切名稱用前綴 `d1s`：訊號（`d1sStart`、`d1sLock`、`d1sCmdKind`…）、集合（`d1sState`、`d1sEvents`、`d1sPChain`…）、表（`d1sClaim`、`d1sCard`…）。兩個引擎不共用任何訊號、集合或表，可同時載入一個遊戲。圖內的具名節點也加前綴：亂數流 `d1s_rs_tendency`、`d1s_rs_clarity`、`d1s_rs_base`、`d1s_rs_slip`、`d1s_rs_decoy`，toggle `d1s_rsFrom`（流的種子＝`d1sSeed × 8 + k`，同 §3.4）。
+- 檔案：`flows/d01s_debate_engine.xtflow`；`data/d01s/` 的 9 張表（§10.8）。資料來源：`load_chapter("d01s")`（`ref/data/d01s_debate.json`＋`d01s_extra.json`）。
+- 尚未接進 `game.json`（只有 headless 驗證）。接進遊戲時照抄 `gen_debate_v2.setup("d01s")` 之後的 `SIGNALS`、`COLLECTIONS`、`TABLES`。
+
+### 10.2 輸入訊號
+
+§2.1 的全部輸入，前綴 `d1s`（`d1sStart`、`d1sLock`、`d1sCmdKind`、`d1sCmdClaim`、`d1sCmdTarget`、`d1sCmdGuard`、`d1sOppAct`、`d1sOppCard`、`d1sSeed`、`d1sWarmup`）。`d1sWarmup` 在分段資料只有 `pass`（熱身已拿掉，督察好感不變）。另加：
+
+| 訊號 | 型別 | 意義 |
+|---|---|---|
+| `d1sEntry` | string | 進入事態的結果，`d1sStart` 時讀（ref `initial_state(..., entry)`）：`lost`＝失敗（第 1 段上限 2），其他（含空字串）＝成功（上限 3）。畫面在 `d1sStart` 之前把 `d1sEntryResult` 抄進來 |
+| `d1sEntryStart` | pulse | 進入事態開始（ref `entry.start`）：重設 `d1sEntryState`，`d1sEvents` 寫 `entryStart`、`entryReason\|1` |
+| `d1sEntryCard` | string | 玩家選的觀察卡（`d1sEntryCard` 表的 id：`ENT1`、`ENT2`、`ENT3`），在 `d1sEntryAnswer` 之前寫好 |
+| `d1sEntryAnswer` | pulse | 回答目前的理由（ref `entry.answer`）。進入事態沒開始、已結束、或卡不在表上時什麼都不做（ref 會丟 IllegalAction；畫面不要送） |
+
+`d1sCmdClaim` 可以是包裡（不在桌上）的說法：引擎自己依 §16.3 判斷來源（記下／擋下），畫面不用改寫指令，只要在鎖定前用 `d1sClaimSource` 警告。
+
+### 10.3 輸出訊號
+
+§2.1 的全部輸出，前綴 `d1s`；不同處：`d1sRoundLimit`＝16（`acts.round_limit`）；`d1sTellForced` 多一個值 `thesis`（這一段最後一回合強制打主張，§9.4）；`d1sEndReason` 同一組（時限仍是 `round_limit`）。新增：
+
+| 訊號 | 型別 | 意義（都描述下一回合，即鎖定後的狀態） |
+|---|---|---|
+| `d1sStage`、`d1sStageCount` | number | 目前的段 1..N＋1；段數 N＋1（D01＝3，3＝決勝） |
+| `d1sStageFinal` | number | 1＝決勝 |
+| `d1sStageIssue`、`d1sThesis` | string | 這一段的爭點 id（`法`／`機`／`動`）與主張卡（`L2`／`L1`／`L5`） |
+| `d1sThesisStatus` | string | 這一段主張的狀態：`unsaid`（還沒打出、在他手上）、`on_chain`、`down`（被打下或作廢）、`back_in_hand`（打出後被周旋收回） |
+| `d1sStageRound`、`d1sStageLimit` | number | 這一段的第幾回合（ref `stage_round + 1`）與上限（決勝 0＝無上限）。殘局／§7.5 回合待打時第幾回合不前進 |
+| `d1sRound`、`d1sRoundLimit` | number | 整場的回合與上限（同 §2.1） |
+| `d1sStageResult1`、`d1sStageResult2` | string | 每段結果：空＝未判、`won_thesis`（打掉主張）、`won_links`（站住兩節）、`held`（他守住） |
+| `d1sStagesWon` | number | 贏的段數 |
+| `d1sLinks` | number | 這一段接上而仍站著的節數（ref `links_from(stage)`，提回的節算在它被提回的段） |
+| `d1sLinksFinal` | number | 決勝接上而仍站著的節數（ref `links_from(final)`） |
+| `d1sBreakRow`、`d1sBreakNeed` | string、number | 決勝的論破條件（16.7，ref `_break_links_ok`）：依贏的段數 `all`（全贏，需 1 節）／`some`（需 3 節）／`none`（不能論破，`d1sBreakNeed`＝0）。目前的節數是 `d1sLinksFinal`；另需破防且本回合有接上一節 |
+| `d1sNoted`、`d1sNotedStage` | string、number | 筆記上待議的說法（空＝沒有）與它要在第幾段開場時提回 |
+| `d1sStageNoted1..3` | string | 每一段裡記下的說法（「主持人的筆記」，空＝沒有） |
+| `d1sEntryReason` | number | 進入事態正在問的理由 id（1..3；未開始或已結束時 0） |
+| `d1sEntryWrong`、`d1sEntryLimit` | number | 累計答錯次數；失敗門檻（3） |
+| `d1sEntryResult` | string | 空＝進行中／未開始、`won`、`lost` |
+| `d1sEntryFirstLimit` | number | 這個結果給第 1 段的回合上限（`lost`＝2，其他 3） |
+
+### 10.4 集合
+
+§2.2 的全部集合，前綴 `d1s`（`d1sCarry`、`d1sAppraised`、`d1sNotes` 由畫面在 `d1sStart` 前一 tick 寫好；`d1sState`、`d1sEvents`、`d1sPChain`、`d1sOChain`、`d1sHand`、`d1sKnocked`、`d1sKnown`、`d1sRecord`、`d1sClaimList`、`d1sClaimVoid`、`d1sClaimSoph`、`d1sClaimCrack`、`d1sClaimStand`、`d1sRep`、`d1sFavour`、`d1sEpS08..10`、`d1sEpRep` 由引擎寫）。不同處與新增：
+
+| 集合 | 種類 | 內容 |
+|---|---|---|
+| `d1sEvents` | list string | 同 §2.3，加 §10.5 的新紀錄。**`d1sStart` 之後不是空的**：第 1 段開場的 `stageOpen`（ref `debate_start_events`）。進入事態的兩個脈衝也各自清空它再寫進入事態的紀錄 |
+| `d1sHand`、`d1sOChain`、`d1sKnocked` | list string | 改口牌的 id 帶撇號（`L1'`、`L2'`、`L5'`，`d1sCard` 表的 id） |
+| `d1sRecord` | list string | 用法多一種 `recall`（提回的說法也算說過） |
+| `d1sClaimList` | list string | 同 ref `known.claim_list`：**包裡的說法也列**（ref 的選擇器不灰掉），W1A（沒有證物）永遠在；E01（主持人展示的物證）的說法不必攜帶 |
+| `d1sClaimSource` | map string | 鍵＝說法 id（含 `CATCH:<卡>`），值＝下一回合用它議論／截斷／拆台時的來源（ref `known.source_of`）：`table`、`noted`（會被記下）、`blocked_noted`（筆記上已有一筆，會被擋下）、`blocked_past`（屬於已談過的段，會被擋下）。殘局、§7.5 回合與決勝一律 `table`；抓住他的話一律 `table` |
+| `d1sTable` | list string | 下一回合桌上的證物（資料順序）：持有（攜帶或主持人展示）且屬於目前這一段；決勝、殘局、§7.5 回合時是持有的全部 |
+| `d1sBag` | list string | 攜帶了但不在桌上的證物（資料順序；主持人展示的物證不在包裡） |
+| `d1sEntryState` | map number | 進入事態：`on`（已開始）、`ri`（正在問的理由索引，0 起）、`wr`（答錯次數）、`res`（0 進行中／1 won／2 lost） |
+
+主持人展示的物證：`d1sEvidence.host`＝1（`hostStage`＝它展示的段）。說法屬於哪一段：`d1sClaim.stage`；證物：`d1sEvidence.stage`。
+
+### 10.5 事件紀錄（新的紀錄種類）
+
+格式同 §2.3（`|` 分隔、數字 `%.6g`、布林 1／0）。順序＝ ref `resolve_round` 的事件順序。
+
+| 紀錄 | ref 事件 | 欄位 | 何時 |
+|---|---|---|---|
+| `stageOpen\|段\|爭點\|決勝\|上限\|主張` | `stage_open` | | `d1sStart`（第 1 段）；結束一段的那次 lock 裡緊接在 `stageEnd` 之後 |
+| `claimNoted\|說法\|段\|所屬段\|用法` | `claim_noted` | 用法 `argue`／`intercept`／`dismantle` | 拿包裡屬於後面的段的說法、筆記是空的：記下（這一回合玩家的行動是沒有效果的周旋） |
+| `claimBlocked\|說法\|段\|所屬段\|用法\|原因` | `claim_blocked` | 原因 `notebook_full`／`past` | 筆記上已有一筆，或屬於已談過的段 |
+| `rebutVoid` | `rebut_void` | | 記下／擋下的回合他反駁：沒有對象 |
+| `recall\|說法\|段\|詭辯\|裂痕` | `recall_land` | | 提回：開場之後，筆記上的說法接上她的鏈（前面可能有 `pDmg\|10\|contradiction` 與 `redCrack`，之後可能有 `cardDropped`） |
+| `recallVoid\|說法` | `recall_void` | | 提回時說法已不可用（D01 資料不會發生） |
+| `claimLand\|說法\|段` | `claim_land` | | 回合內她的節接上（緊接在 `pAttach`、`oDmg` 之後） |
+| `claimCut\|說法\|卡\|段` | `claim_cut` | | 截斷成功（緊接在 `intercept` 之後） |
+| `claimDismantle\|說法\|卡\|段` | `claim_dismantle` | | 拆台成功（在 `dismantle` 之前） |
+| `thesisVoid\|卡\|段` | `thesis_void` | | 主張作廢：段的主張在段結束時（打掉主張而贏），決勝的主張在被打掉的當下 |
+| `retractCard\|卡\|原卡` | `retract_card` | | 改口牌進他手上（緊接在 `thesisVoid` 之後） |
+| `cardDropped\|卡\|原因\|段或說法` | `card_dropped` | 原因 `stage_won`（第三欄＝段）／`not_after`（第三欄＝站上鏈的說法） | 牌離開他的手 |
+| `stageEnd\|段\|爭點\|結果\|贏\|打掉主張\|站著的節\|贏的段數` | `stage_end` | 結果 `won_thesis`／`won_links`／`held` | 段結束 |
+| `keystoneBreak\|說法\|卡\|方式` | `keystone_break` | 方式 `cut`／`dismantle` | 抓漏洞（緊接在 `ronpa\|keystone` 之前） |
+| `roundLimit\|她的百分比\|他的百分比\|領先` | `round_limit` | 領先 `player`／`opponent`／`level`（百分比是 0～1 的比值） | 時限到了（在 `over` 之前） |
+| `entryStart`、`entryReason\|理由`、`entryCorrect\|理由\|卡`、`entryWrong\|理由\|卡\|答錯次數`、`entryEnd\|贏\|答錯次數` | `entry_*`（ref `entry.py`） | | 進入事態的兩個脈衝 |
+
+紅色裂痕 `redCrack` 的第二欄（與之矛盾的說法）在提回時也看同一次 lock 裡稍早說過的說法。
+
+### 10.6 狀態鍵與內部做法
+
+`d1sState` 的鍵＝§3.2 的全部（卡的鍵把撇號換成 `r`：`hd_L2r`、`oc_L1r`、`kk_L5r`…），加：
+
+| 鍵 | 意義 |
+|---|---|
+| `ent` | 進入事態結果 1 won／2 lost |
+| `stg`、`sr`、`sl` | 目前的段、這一段已打完的回合數、這一段的上限（決勝 0） |
+| `res1`、`res2` | 段結果 0 未判／1 打掉主張／2 站住兩節／3 守住 |
+| `th1..th3` | 主張狀態 0 unsaid／1 on_chain／2 down／3 back_in_hand（ref `_sync_theses`，每次 lock 結束時同步） |
+| `nt1..nt3` | 每段記下的說法（說法索引＋1） |
+| `nb` | 筆記上待議的說法（說法索引＋1；整場最多一筆） |
+| `sw`、`ssp`、`pdn` | 贏的段數、他這一段開口的次數、進殘局那一回合主張被打下（殘局後補判） |
+| `pst_<說法>` | 她的鏈上這一節接上的段（ref `PNode.stage`） |
+
+做法同 §3：一次 lock＝一個純函式（產生器裡逐行照 ref 寫的 `held`、`thesis_hit`、`not_after`、`stage_step`、`end_stage`、`open_next_stage`、`recall`、`staged_cards`）。段轉換與提回**在結束那一段的同一次 lock 裡**做（ref `resolve_round` 結尾的 `_stage_step`），沒有另外的「下一段」脈衝。
+
+對手 AI（§9.4）：牌的可用性逐段判定；決勝的出牌順序依第 1 段結果選 `play_order_by_act` 的 won／lost 那一欄；出牌順序沒點名的牌（決勝時剩下的 F1／F2、改口牌…）依手牌順序（`hd_` 序號）排在最後；怒氣中沒有可用的牌時抽籤 3 是 `weighted(反駁 35, 周旋 20)`（同一條 `d1s_rs_base` 流，n＝55）；強制主張在抽籤 4 之後、抽籤 5 之前。五條流與抽籤契約同 §3.4，每條流每次決定最多抽一次。
+
+### 10.7 進入點
+
+1. `d1sEntryStart` → 若干次 `d1sEntryAnswer`（每次之前寫 `d1sEntryCard`）：只動 `d1sEntryState` 與 `d1sEvents`。
+2. 寫 `d1sCarry`／`d1sAppraised`／`d1sNotes`、`d1sEntry`、`d1sSeed`，下一 tick `d1sStart`：清空引擎的清單、依攜帶集合與進入事態結果寫初值（第 1 段開場，`sl`＝3 或 2）、`d1sEvents` 寫 `stageOpen|1|法|0|<上限>|L2`、抽第 1 回合的決定、寫選擇器、`d1sClaimSource`、`d1sTable`、`d1sBag`。
+3. 每回合 `d1sLock`：清空 `d1sEvents` → 判定來源（§16.3：記下／擋下回合或一般回合；殘局與 §7.5 回合不受限）→ 結算 → 站上鏈的說法的 `not_after_claims` → 規則 ③ → 段的判定、結束、開下一段與提回 → 整場時限（殘局或 §7.5 回合待打時不判）→ 下一回合開始的衰退 → 抽下一回合的決定 → 選擇器與來源、桌上與包裡 → 結束時的結算 → 寫回全部鍵。
+
+### 10.8 衍生表（`data/d01s/`）
+
+§5 的 7 張（前綴 `d1s`），欄位相同，另加：`d1sClaim.stage`（說法屬於的段；抓住他的話 0）；`d1sCard.stage`（牌的爭點所屬的段）、`thesisOf`（是第幾段的主張，0＝不是）、`retractOf`（改口牌取代的原卡）；`d1sEvidence.stage`、`host`（主持人展示）、`hostStage`。新表 `d1sEntryCard`（`id`、`idx`：觀察卡 ENT1..3）與 `d1sEntryReason`（`idx`、`id`＝理由 id、`answer`＝正確的卡）。改口牌的 loc 鍵（`label`、`state`、`push`、`down`）取自資料的 `retract.loc`（9d3db8f：`CARD_D01_L1R` 等；短名照慣例是 `<label>_SHORT`），沒有時用原卡的；`tell`、`retract`、`catch` 為空字串。產生器跟其他 loc 鍵一樣直接讀 `ref/data/d01s_debate.json`（ref 載入器不讀 loc）。
+
+### 10.9 圖的大小
+
+6000 節點／17152 邊（expr 2668、map.set 983、constant 531、gate 456、coll.add 400、map.get 360、lookup 178、coll.remove 154、format 143）；狀態鍵 356 個。`d01` 引擎不變：4430／11134。
+
+### 10.10 驗證（`uv run tests/check_debate_v2.py --variant d01s [--seeds K] [--route NAME] [--no-play] [--verbose]`）
+
+同 §6 的 harness 與逐回合逐欄比對，加上：
+
+1. **8 條路線**（ref `routes_acts.py`，執行時讀）：強制對手，每條一個種子 2000＋i、一次 harness 執行；每條路線前面先跑進入事態（依路線的 won／lost，以種子決定答錯幾次、在哪裡答錯），每次回答後比 `d1sEntryState`、進入事態的事件與輸出。
+2. **補充的劇本局**（`STAGED_SCRIPTED`，種子 3000＋i）：強制的前段（每一手都是 AI 在那個狀態做得出來的，執行時以 `possible_decisions` 檢查），之後 ref 機器人對 AI 打到結束：`keystone cut`（截斷 L2 抓漏洞）、`retractions`（他打出 L2′、L1′、L5′）。
+3. **ref 機器人對局**：`play.play(攜帶, 種子, data="d01s", entry=…)`，種子 1..K × 5 組攜帶（ref `test_v2_acts_play.py` 的 full／psych／min／clock／liars）× 進入事態 won／lost。
+4. **隨機合法行動對局**：同樣的種子、攜帶與進入事態結果；玩家每回合從 ref `legal.legal_moves` 隨機挑一個 ref 接受的（含包裡的說法＝記下與擋下、每個拆台目標、援護、殘局與 §7.5 的選擇）。
+5. 每回合比：ref `State` 每個欄位（含 §16 的全部欄位與鏈上每節的段）、清單鏡像、完整事件紀錄（起始的 `stageOpen` 也比）、選擇器與四張說法 map（含 `d1sClaimSource`，逐一對 `known.source_of`）、`d1sTable`／`d1sBag`、§10.3 的段輸出、下一回合的決定與預兆；結束時 `results.compute` 與 `epilogue`（`results.py`／`epilogue.py` 在分段資料下不必改）。
+
+結果（2026-12-24）：
+
+- `--variant d01s`（`--seeds 4`）：90／90 PASS（路線 8＋劇本局 2＋機器人 40＋隨機 40），90 次 harness 執行約 20 秒。`--seeds 20`：410／410 PASS（約 100 秒）。
+- 預設（`d01`）不變：60／60、結局台詞 29／29；`uv run tools/gen_debate_v2.py --check` 對兩個變體都通過，`d01` 的輸出位元不變。
+- 結局台詞（只印、不判失敗）：分段 25／29（沒走到 S08 L009／L010〔通靈板：P1 的說法屬於決勝〕、S09 L008、S10 L005）。
+
+涵蓋（預設的 90 場，多少場走到；`--seeds 4` 的完整執行任何一項為 0 就判失敗，列為不可達的除外）：
+
+| 項目 | 場數 | 項目 | 場數 |
+|---|---|---|---|
+| 記下 | 40 | 提回 | 40 |
+| 擋下：筆記已有一筆 | 27 | 擋下：已談過的段 | 31 |
+| 段結果：打掉主張 | 48 | 段結果：站住兩節 | 26 |
+| 段結果：守住 | 48 | 論破：全贏（1 節） | 39 |
+| 論破：贏 1 段（3 節） | 4 | 0 段：到決勝而不能論破 | 33 |
+| 抓漏洞：拆台 | 2 | 抓漏洞：截斷 | 1（劇本局） |
+| 逆論破 | 3 | 時限：她領先 | 1 |
+| 時限：他領先 | 2 | L1′／L2′／L5′ 打出 | 1／1／1（劇本局） |
+| F3 因 `not_after_claims` 離手 | 1 | 她在段內歸零 | 1 |
+| 進入事態 won／lost | 49／41 | 他在段內歸零（殘局在決勝之前） | 0：不可達 |
+
+他在段內歸零不可達：決勝之前最多 6 個算數的回合（3＋3；進入殘局的回合不算，但殘局只能由歸零進入），他有 230。對 ref 做完整的分支定界搜尋（玩家每回合只議論或截斷強辯、只用桌上的說法；他周旋、立論或強辯任何可打的牌；四組攜帶），決勝前他最低剩 71.64；沒算進的行動（拆台 10、反駁落空 5、打迷糊仗 3）每回合都比議論少。所以段內的殘局（`pdn` 補判、段的回合不前進）只有在 `d1sStageRound` 的規則上由「殘局待打時不前進」的程式碼覆蓋，沒有對局走到。
+
+變異檢查（改產生器 → `--variant d01s` 失敗 → 還原）：
+
+| 變異 | 結果 |
+|---|---|
+| 筆記上已有一筆時仍可再記下 | 63／90，第一個：路線 4 第 2 回合 `stage_noted` |
+| 提回的節加連擊 | 50／90，路線 3 第 2 回合 `player_combo` |
+| 段的最後一回合不強制主張 | 32／90，路線 5 第 2 回合 決定的牌 |
+| 提回的節不算這一段站著的節 | 50／90，路線 3 第 2 回合 鏈上的段 |
+| 決勝的主張被打掉時不立即作廢 | 56／90，路線 8 第 7 回合 他的手牌 |
+| 時限平手算她贏 | 沒抓到（90／90）：沒有一場在時限時兩邊百分比相等（浮點的比值幾乎不會相等） |
+
+### 10.11 限制與待確認
+
+1. 進入事態的無效回答（未開始、已結束、卡不在表上）引擎不做事；ref 會丟 IllegalAction。畫面只送有效的卡。
+2. `d1sTable`／`d1sBag` 在殘局、§7.5 回合與決勝把持有的證物全放桌上（跟 `known.source_of` 一致：那些回合沒有 §16.3 的限制）；ref 沒有這兩張清單的函式（`routes_acts._table` 只看段），這是引擎的定義。
+3. 他在段內歸零不可達（§10.10），相關的程式碼路徑沒有對局驗證。
+4. 時限平手（兩邊百分比相等）沒有對局走到。
+5. 框架限制：沒有遇到。分段規則全部能以 §3 的做法表示；集合的容量（`d1sState` 1024、`d1sEvents` 512）足夠。harness 的 `hNum` 上限 65536，所以分段的路線每條一次 harness 執行。
