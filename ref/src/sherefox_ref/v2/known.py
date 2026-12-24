@@ -84,7 +84,7 @@ def source_of(s: State, pa: PlayerAction) -> str:
         return SRC_TABLE
     if st < s.stage:
         return SRC_BLOCKED_PAST
-    # Rules 0.7.1 §16.3/§16.4: one pending note in the whole debate (data d479073:
+    # Rules 0.7.1 §16.3/§16.4: one pending note in the whole debate (data d479073 and later:
     # acts.table.noted_claim.pending_max = 1); a second bag play while one is pending is blocked.
     return SRC_BLOCKED_NOTED if s.note is not None else SRC_NOTED
 
