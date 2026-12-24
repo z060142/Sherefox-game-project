@@ -75,7 +75,9 @@ COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, 
 # and English; designer-owned scene lines are checked too (none says it at design 0bbc7af)
 STAGE_WORDS = re.compile(r"第 ?\d+ ?段|這一段|已贏|決勝|進入事態|翻案|指認|定罪|Part \d|Parts won|This part|Final:|"
                          r"Setting the Stage|Clearing His Name|Naming the Culprit|Proving It")
-REMOVED_PORTS = ("seg_title", "seg_round_text", "seg_score", "seg_r1", "seg_r2", "seg_goal", "seg_links", "res_score")
+# ... and the masthead's round count (design 771a88e; the result overlay keeps res_rounds)
+REMOVED_PORTS = ("seg_title", "seg_round_text", "seg_score", "seg_r1", "seg_r2", "seg_goal", "seg_links", "res_score",
+                 "round_text")
 PLAYED: set = set()      # scenes whose rows a passing step check saw
 
 
@@ -541,8 +543,8 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
         got_t = [x for x in got_t if x[1]]
         if got_t != [(S[lang][w], S[lang][sk(k)]) for w, k in hint]:
             bad.append(f"{label} R{n}: tell lines {got_t} (want {hint}; no advice before the ask button)")
-        if f"ask{n}" in marks:      # Arthur's advice after the button, in his slot of the box
-            ta = marks[f"ask{n}"]
+        if f"advice{n}" in marks:      # Arthur's advice after the button, in his slot of the box
+            ta = marks[f"advice{n}"]
             slot = advice_slots(hint)
             wl = [(S[lang][w], S[lang][sk(k)]) for w, k in hint]
             while len(wl) < slot:

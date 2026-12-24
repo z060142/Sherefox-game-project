@@ -64,6 +64,7 @@ LOCK_XY = (1190, 664)
 SKIP_XY = gd.SKIP_XY          # #hit during the playback
 CARD_XY = {1: (300, 420), 2: (640, 420), 3: (980, 420)}     # #ent-1..3 (ent_choose)
 ASK_XY = (1180, 327)          # #btn-ask (問亞瑟的意見, while choosing; 16.14)
+ASK_HOLD = 30                 # the advice stays on screen this long before the lock (review screenshots)
 RES_BACK_XY = (640, 554)      # #res-back on #res-card
 EV_X = 138
 CLAIM_X = 415
@@ -160,8 +161,8 @@ class Rec(gd.Rec):
             self.click(UI, GUARD_XY)
         self.marks[f"chosen{n}"] = self.t + 4
         self.click(UI, ASK_XY)              # Arthur's advice (not an engine input): check_d1s_play reads it here
-        self.marks[f"ask{n}"] = self.t + 4
-        self.click(UI, LOCK_XY)
+        self.marks[f"advice{n}"] = self.t + 4
+        self.click(UI, LOCK_XY, ASK_HOLD)
         self.marks[f"lock{n}"] = self.t
         self.t += gap_hold
         self.steps(steps, f"adv{n}")

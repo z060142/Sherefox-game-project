@@ -1643,8 +1643,8 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     g.edge("modeN", f"{P}.mode")
     g.edge("act", f"{P}.act")
     # the stage's scene rows: the masthead names the showcase instead of the round
-    if STAGED:
-        g.edge(g.textf("roundT", key="UI_V2_ROUND", n="L_Round", max="L_RoundLimit"), f"{P}.round_text")
+    if STAGED:      # 16.14 (design 771a88e): the staged masthead shows no round count (the result keeps its line)
+        pass
     else:
         g.edge(g.sel("roundOut", "scOnC", g.text("stChapT", g.k(STAGE_TITLE)),
                      g.textf("roundT", key="UI_V2_ROUND", n="L_Round", max="L_RoundLimit")), f"{P}.round_text")

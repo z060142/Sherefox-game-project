@@ -22625,17 +22625,6 @@
       }
     },
     {
-      "id": "roundT",
-      "type": "atrium.textf",
-      "params": {
-        "key": "UI_V2_ROUND",
-        "args": [
-          "n",
-          "max"
-        ]
-      }
-    },
-    {
       "id": "credOpp",
       "type": "atrium.textf",
       "params": {
@@ -56334,18 +56323,6 @@
     {
       "from": "d_act.value",
       "to": "ui#d1sdebate.act"
-    },
-    {
-      "from": "L_Round.out",
-      "to": "roundT.n"
-    },
-    {
-      "from": "L_RoundLimit.out",
-      "to": "roundT.max"
-    },
-    {
-      "from": "roundT.text",
-      "to": "ui#d1sdebate.round_text"
     },
     {
       "from": "oppName.text",

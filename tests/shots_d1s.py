@@ -210,9 +210,9 @@ def nolabels_plan(ticks: dict) -> list[tuple[str, str, int]]:
     n = next(n for n in range(1, 20) if f"warnB{n}" in m and at.get(m[f"warnB{n}"], P("warn_kind")) == 1.0)
     out.append(("05_noted_warning", "1", m[f"warnB{n}"] + 2))
     # Arthur's advice after the button: a stage round and a final round (route 1)
-    out.append(("06a_advice_stage", "1", m["ask1"] + 6))
+    out.append(("06a_advice_stage", "1", m["advice1"] + 20))
     fin = next(n for n, (s, _, _) in enumerate(G.forced("1"), start=1) if s.in_final())
-    out.append(("06b_advice_final", "1", m[f"ask{fin}"] + 6))
+    out.append(("06b_advice_final", "1", m[f"advice{fin}"] + 20))
     # the result overlay: a win and a loss
     won = {"won": None, "lost": None}
     for route in G.ROUTES:
