@@ -1250,7 +1250,7 @@ SCN_D01S_method_open_8,（把東西放上桌）這一件用得到的，我也先
 SCN_D01S_method_win_1,……我的意思只是，鎖匠「可能」動了手腳。
 SCN_D01S_method_win_2,（搔頭）鑰匙、鎖、工作單……本警督越聽，越覺得不像鎖匠做的。
 SCN_D01S_method_win_3,這一件，狐狸小姐有理！來人，把鎖匠的手銬鬆開！……只是先鬆開而已！
-SCN_D01S_method_win_4,（揉著手腕）謝謝您……真的謝謝您！
+SCN_D01S_method_win_4,（揉著手腕）謝謝妳……真的謝謝妳！
 SCN_D01S_method_win_5,站在最後面的瑪莎，悄悄鬆了一口氣。
 SCN_D01S_method_win_6,真是感人。那麼附錄是自己長了腳走掉的嗎？
 SCN_D01S_method_win_7,當然不是。拿走它的人，昨晚就在這棟屋子裡喔。
@@ -2884,6 +2884,7 @@ UI_V2_MENU_OLD_DEBATE,只玩論戰（舊：不分階段）
 UI_V2_MENU_STAGED,示範關卡（新：分階段的論戰）
 UI_V2_MENU_STAGED_DEBATE,只玩論戰（新：分階段）
 UI_V2_MENU_TRIAL,演出試作（只能看，附操作說明卡）
+UI_V2_MENU_V1,v1 原型
 UI_V2_MENU_VERSIONS,選擇版本
 UI_V2_MENU_WIP,製作中
 UI_V2_MY_LAST_CARD,最後一張牌：選他的一句話，用正論駁倒它。

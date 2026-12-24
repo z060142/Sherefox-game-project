@@ -1118,6 +1118,16 @@ def script_cues(rows: list[dict], info: dict) -> None:
         r["cue"] = f"wrong:{card}"
 
 
+# D01 speaker keys stay as they were when the designers rename a speaker's English name (the key is an id the flows,
+# the stage tables and the oracle use): design d5a9646 renamed Irene to Eileen; SPK_IRENE now reads "Eileen".
+D01_SPEAKER_KEY_SLUG = {"EILEEN": "IRENE"}
+
+
+def d01_speaker_slug(speaker_en: str) -> str:
+    slug = slug_upper(speaker_en)
+    return D01_SPEAKER_KEY_SLUG.get(slug, slug)
+
+
 def build_d01_script(strings: dict) -> list[dict]:
     """Script rows of the v2 demo D01 scenes the step table plays (D01_SCRIPT_SCENES; docs/flows.md §4.14), from the
     package's script_d01.csv: chapter D01_CHAPTER, sceneKey D01_Sxx, the scene heading SCR_D01_Sxx_TITLE first (seq 0,
@@ -1137,7 +1147,7 @@ def build_d01_script(strings: dict) -> list[dict]:
         kind = "heading" if title else PSEUDO_SPEAKERS.get(r["speaker_zh"], "line")
         speaker = ""
         if kind == "line":
-            slug = slug_upper(r["speaker_en"])
+            slug = d01_speaker_slug(r["speaker_en"])
             speaker = f"SPK_D01_{slug}" if f"SPK_D01_{slug}" in strings else f"SPK_{slug}"
             if speaker not in strings:
                 strings[speaker] = {"zh-TW": r["speaker_zh"], "en": r["speaker_en"]}
@@ -1153,7 +1163,7 @@ def build_d01_script(strings: dict) -> list[dict]:
     # ref sherefox_ref.v2.lines), made the same way when no string has them yet (Martha, Irene)
     for r in read_csv(path):
         if r["ID"].startswith(("BEAT_D01_", "REACT_D01_", "TELL_D01_")) and r["speaker_zh"] not in PSEUDO_SPEAKERS:
-            slug = slug_upper(r["speaker_en"])
+            slug = d01_speaker_slug(r["speaker_en"])
             if f"SPK_D01_{slug}" not in strings and f"SPK_{slug}" not in strings:
                 strings[f"SPK_{slug}"] = {"zh-TW": r["speaker_zh"], "en": r["speaker_en"]}
     out.sort(key=lambda r: (r["scene"], r["seq"]))
