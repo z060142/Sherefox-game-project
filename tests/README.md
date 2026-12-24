@@ -88,6 +88,20 @@ opens it and a click on the dimmed screen closes it (the paper stays on page 1);
 On while it is on sends nothing); every `res_options` write is the selected auto option only (`display.native*` are 0
 headless). It also checks the game.json `display` block and that the settings surface is modal, right below cutin.
 
+## Title version panel
+
+`uv run tests/check_settings.py` also checks the title's version panel (docs/ui-contracts.md「title：版本選單」). It
+regenerates six recordings (`tests/gen_playthrough.py` `title_menus`): `title_menu.atrec`, `title_menu_debate.atrec`,
+`title_menu_trial.atrec`, and the same with `_en` (first the title's language toggle, so the panel's rows are written
+again in English), and replays each with `--ports` and with `xtatrium trace --signals world.*`:
+
+| Recording | What it asserts |
+|---|---|
+| (static) | `data/versions.json` has the rows staged, staged_debate, old, old_debate, trial in this order with their chapter, debateOnly and enabled (103/0/off, 103/1/off, 101/0, 101/1, 102/0); `game.json` registers the table; the imported `ui/project/title/title.xt`: the v2 entry emits `menu_open` and shows `UI_V2_TITLE_ENTRY`, `CHAP_D01_TITLE`, `UI_V2_MENU_VERSIONS`; the panel `#v2menu` is `display=menu_on`, `focus-trap`, Esc closes; `#ver-list` repeats `versions`, a row is `disabled=item(enabled) \| not` and sends `set(version, repeat.index)`, its title and note bind `item(title)` / `item(note)`, the tag `UI_V2_MENU_WIP` is `display=item(enabled) \| not`; no `v2dev` / `stagedev`; the chapter entries, settings, quit and the language toggle are disabled while the panel is open |
+| `title_menu`, `title_menu_en` | the rows the panel shows when it opens: the five titles and notes in the language of the moment, enabled false, false, true, true, true (`_en`: written in zh-TW at start, again in English after the toggle); `menu_on` true after each open, false after 返回, Esc on the panel, Esc on 返回 and the chosen row; the title's emits are exactly the opens, the closes, the chosen `version` (and `lang_toggle`): a click on each disabled row, where the v2 entry is, and on Ch.1's place outside the panel sends nothing while the panel stays open; the disabled rows never take the focus; from Enter on the entry the focus goes panel, 返回, rows 2, 3, 4, panel, 返回, row 2 (Tab), row 3 (Down), row 2 (Up); after every close the focus is back on the entry; Enter on `old`: `world.stepRow` changes once, to D01_00, `world.verStart` with it, no `world.d1Dev`; the title is hidden |
+| `title_menu_debate`, `_en` | the row `old_debate`: `world.stepRow` -> D01_06 (`d1debate`), `world.d1Dev` true, no `world.verStart` |
+| `title_menu_trial`, `_en` | the row `trial`: `world.stepRow` -> STG_00 (`d1show`), `world.verStart` |
+
 ## Investigation area arrows
 
 ```
@@ -200,7 +214,7 @@ uv run tests/check_d1_play.py [--shots DIR]
 ```
 
 `check_d1_play.py` regenerates the recordings (`tests/gen_d1_play.py`) and replays them with `--ports`. Each one starts
-at the title's v2 entry and plays the whole D01 debate by clicking the `d1debate` screen (action, evidence, claim,
+at the title's version row `old_debate` (the v2 entry, then that row of its version panel: `gen_d1_play.choose`) and plays the whole D01 debate by clicking the `d1debate` screen (action, evidence, claim,
 target, cover, lock, one click per text step of the playback), then (4.4) the ending: S08, the result screen, S09, S10 and S11's back to title
 (E8: first a click beside the button and a wait; `check_d1_full` checks S11 is still shown then, with its heading
 UI_V2_NEXT_PLACEHOLDER and the button UI_V2_BACK_TITLE; `check_d1_m3` checks the carry confirm box no longer carries
@@ -211,7 +225,7 @@ UI_V2_CARRY_LEFT_ASK: S06 L009 already ends with the question).
 | `route A`, `route A [en]` | `d1_routeA.atrec` on `tests/d1play_harnessA` | ref route A (ch §12.1) with Cedric's moves pinned through the engine's `d1OppAct`／`d1OppCard` test hook (a flow the harness adds): the result screen shows grade 1 and 9 rounds, a win; round 9 was shown; back to title leaves only the title; nothing on stderr |
 | `route B`, `route C [en]` | `d1_routeB.atrec`, `d1_routeC.atrec` on `tests/d1play_harnessB`, `C` | ref routes B (talking board, seize his words, he gives up: grade 1, 5 rounds) and C (sophistry, a private matter, the picked-up keys as his last card taken, a second endgame: grade 3, 10 rounds), each with its own loadout |
 | `route D` | `d1_routeD.atrec` on `tests/d1play_harnessD` | ref route D (ch §12.4; the harness also swaps in route D's loadout): grade 5, 8 rounds, a loss (Reverse Break, then the last card fails; route D names L1 as the target, no longer on his chain, so no target is clicked: same result) |
-| `replay after a win`, `replay after a loss [en]` | `d1_twiceA.atrec`, `d1_twiceD.atrec` on harnesses A, D | v2 demo E6: route A (won) / D (lost) to the end and back to the title, then the dev entry again: the second debate's first visible tick shows a new debate and its round 1 the engine's |
+| `replay after a win`, `replay after a loss [en]` | `d1_twiceA.atrec`, `d1_twiceD.atrec` on harnesses A, D | v2 demo E6: route A (won) / D (lost) to the end and back to the title, then the version row `old_debate` again: the second debate's first visible tick shows a new debate and its round 1 the engine's |
 | `seeded AI (seed 3)` | `d1_bot.atrec` on the game itself | nothing pinned: the engine's AI on the debate seed the UI draws from the run's rng (`check_debate_v2.py` `ui_debate_seed`) against the moves of ref `play.bot` on the same seed; the outcome matches ref |
 
 Since v2 demo 4.3 each recording also clicks S07 L001-L003 on the vn before the debate, clicks the opening step (S07
@@ -338,7 +352,7 @@ uv run tests/check_d1_m3.py [--shots DIR]
 ```
 
 `check_d1_m3.py` regenerates `tests/d1_m3.atrec` (`tests/gen_d1_m3.py`) and replays it with `--ports` in zh-TW and en,
-from the title's v2 entry (chapter 101; since M4a through the S01 paper, S02 / S03 and a clean warm-up, `gen_d1_story.py`
+from the title's version row `old` (chapter 101; since M4a through the S01 paper, S02 / S03 and a clean warm-up, `gen_d1_story.py`
 `story()`) to the debate's end and (4.4) the ending:
 
 | Check | What it asserts |
@@ -384,7 +398,7 @@ uv run tests/check_d1_story.py [--shots DIR]
 ```
 
 `check_d1_story.py` regenerates `tests/d1_story_{clean,pass,fail}.atrec` and `tests/d1_story_ticks.json`
-(`tests/gen_d1_story.py`) and replays them with `--ports` in zh-TW and en, from the title's v2 entry:
+(`tests/gen_d1_story.py`) and replays them with `--ports` in zh-TW and en, from the title's version row `old`:
 
 | Check | What it asserts |
 |---|---|
@@ -395,7 +409,7 @@ the S01 paper, S02 with the landlady, S03 with Arthur's aside (L002A), with Brig
 (L005), the success (L013) and the failure (L014, L015). `tests/check_music.py` replays `d1_story_clean` for the D01
 cues. The check fails if it leaves anything behind (the temp-leak check below).
 
-`check_d1_play.py` (M2) now enters through the title's dev shortcut (`v2dev`, the D01 debate row with route A's set).
+`check_d1_play.py` (M2) now enters through the title's version row `old_debate` (formerly the dev shortcut `v2dev`: the D01 debate row with route A's set).
 
 ## Edge smoothing, msaa 1 vs msaa 4 (report aid)
 
@@ -423,7 +437,7 @@ uv run tests/check_d1_full.py [--shots DIR]
 
 `check_d1_full.py` regenerates `tests/d1_full{A,B,C,D}.atrec` and `tests/d1_full_ticks.json` (`tests/gen_d1_full.py`)
 and replays them with `--ports` on `tests/d1full_harness{A..D}` (gen_d1_play's harness: Cedric's moves pinned through
-the engine's test hook; deleted at the end). Each run starts at the title's v2 entry: S01 paper, S02 / S03, the
+the engine's test hook; deleted at the end). Each run starts at the title's version row `old`: S01 paper, S02 / S03, the
 warm-up (A-C passed with mistakes, the ref routes' `pass`; route D fails it), the real investigation (every evidence hotspot, only the route's note hotspots,
 the route's appraisals), the carry screen (the route's nine, confirm, yes, then L010 where something he could pick up stays: C, D), the debate with the route's moves,
 S07's lines after it, S08, the result screen, the S09 paper, S10, the S11 placeholder, back to the title, and the
@@ -466,7 +480,7 @@ uv run tests/check_d1_fuzz.py --plan 150      # ref only: the situations each se
 ```
 
 The engine does not reject an illegal command, so the `d1debate` screen must offer exactly the legal ones (v2 demo plan
-§2 decision 3). Each seed plays a whole debate from the title's dev entry with Cedric's real AI (nothing pinned; the
+§2 decision 3). Each seed plays a whole debate from the title's version row `old_debate` with Cedric's real AI (nothing pinned; the
 debate seed is the one the screen draws from the run's rng, `check_debate_v2.ui_debate_seed`), on route A's loadout
 (the game itself) or B (the talking board), C or D's carry set (`tests/d1fuzz_harness{B,C,D}`: `gen_d1_play`'s harness
 with `pin=False`, deleted at the end). A recording cannot branch on the screen, so the reference model is stepped while
@@ -508,7 +522,7 @@ uv run tests/shots_d1_labels.py DIR
 ```
 
 Not a pass/fail check: a copy of the game (`tests/d1labels_harness`, deleted at the end) writes pages straight into
-`ui#d1debate` once round 1 of the dev entry's debate is shown: per claim (30 and the two 抓住他的話 rows) the picker's
+`ui#d1debate` once round 1 of the `old_debate` row's debate is shown: per claim (30 and the two 抓住他的話 rows) the picker's
 four rows from it, the confirm row with its full title and a card's, our chain and his chain (seven short labels each);
 then the public record (14 rows a page). Shots in zh-TW and en under `DIR/labels/<lang>/`. E7: before shooting it checks
 the labels against the design's keys (a claim `CLM_D01_<id>` / `_SHORT`; a 抓住他的話 row `UI_V2_SEIZE` in the picker
@@ -533,7 +547,7 @@ uv run tests/check_d1_stage.py [--shots DIR]
 ```
 
 `check_d1_stage.py` regenerates `tests/d1_stage.atrec` and `tests/d1_stage_ticks.json` (`tests/gen_d1_stage.py`: the
-title's 開發：演出試作 chip, a click per scene row and per operation card, none on a title card) and replays it with `--ports` in zh-TW and en:
+title's version row `trial` (formerly the 開發：演出試作 chip), a click per scene row and per operation card, none on a title card) and replays it with `--ports` in zh-TW and en:
 every row of the showcase's playlist (the d1show step's `steps.arg`, the rows `d1Stage.showcase` keeps) reaches
 `ui#d1debate` on its row (line, name plate, slots, who is lit, Cedric's face, spot, colour grade, zoom, and each
 flash / shake / speed one-shot exactly on its row), two title cards on `ui#cutin` with no line while they play, scene

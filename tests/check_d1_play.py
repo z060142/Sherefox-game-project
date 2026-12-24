@@ -878,7 +878,7 @@ def check(label: str, rec: str, game: str, ticks: int, marks: dict, want: tuple[
     if "title" not in end_vis or end_vis & {"vn", "paper", "d1debate", "d1result", "d1end"}:
         bad.append(f"after back to title the visible screens are {sorted(end_vis)}")
     import check_d1_m3 as cm
-    # E6 (V1): the first debate of the run on its first visible tick (the dev entry)
+    # E6 (V1): the first debate of the run on its first visible tick (the version row old_debate)
     bad += check_first_tick(cm.At(tr, events), 0, lang, "first debate")
     if route:
         from sherefox_ref.v2 import lines as LN
@@ -907,7 +907,7 @@ def check(label: str, rec: str, game: str, ticks: int, marks: dict, want: tuple[
 
 
 def check_twice(label: str, rec: str, game: str, ticks: int, marks: dict, lang: str, fails: list) -> None:
-    """v2 demo E6 (V1): a debate played to its end (a win / a loss), back to the title, the dev entry again: the second
+    """v2 demo E6 (V1): a debate played to its end (a win / a loss), back to the title, the version row old_debate again: the second
     debate's first visible tick shows a new debate (not the one before), and its round 1 then the engine's round 1."""
     import check_d1_m3 as cm
     events, err = run(rec, game, ticks, lang)

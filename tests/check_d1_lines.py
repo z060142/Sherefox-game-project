@@ -224,7 +224,7 @@ SLOW = {("S1", 3), ("S2", 6), ("S6", 1),      # rounds clicked slowly (gen_d1_pl
 
 def record(name: str, rt: RT.Route) -> tuple[int, dict]:
     rec = gd.Rec(f"tests/d1play_harness{name}")
-    rec.click("title", gd.TITLE_V2, 40)
+    gd.choose(rec, "old_debate", 40)
     rec.t += 40
     gd.opening(rec)
     for n, (s, pa, oa) in enumerate(gd.forced(rt), start=1):

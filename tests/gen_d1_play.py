@@ -4,7 +4,7 @@
 # ///
 """Write the v2 demo D01 debate recordings (docs/flows.md §4.12, tests/README.md) and their forced-opponent harnesses.
 
-Every recording starts at the title, clicks the v2 entry and plays the D01 debate by clicking the d1debate screen
+Every recording starts at the title, chooses the version row old_debate (gen_d1_play.choose) and plays the D01 debate by clicking the d1debate screen
 (action, evidence, claim, target, cover, lock; a click per text step of the playback, ref lines.round_steps), then (4.4) the S07 lines after it, the result
 step (S08 lines, the result screen), the S09 paper, S10 Arthur's notes and the S11 placeholder's back to title:
 
@@ -14,7 +14,8 @@ step (S08 lines, the result screen), the S09 paper, S10 Arthur's notes and the S
   words, guilt over the threshold: he gives up) and C (sophistry, Irene's parentage, the picked-up keys as his last
   card, a win after a second endgame).
 - tests/d1_routeD.atrec (tests/d1play_harnessD): ref route D (ch §12.4: a Reverse Break and a failed last card, a
-  loss in 8 rounds); the harness also replaces the dev entry's loadout with route D's (build_harness).
+  loss in 8 rounds); the harness also replaces the fixed loadout of the version row old_debate with route D's
+  (build_harness).
 - tests/d1_bot.atrec (the game itself, run seed BOT_SEED): nothing pinned. The opponent is the engine's AI on the
   debate seed the debate UI draws from the run's rng (BOT_DEBATE_SEED, tests/check_debate_v2.py ui_debate_seed: the
   first atrium.rng value of the run); the player's moves are ref play.bot's against ref policy.decide on that seed,
@@ -22,7 +23,7 @@ step (S08 lines, the result screen), the S09 paper, S10 Arthur's notes and the S
 - tests/d1_shots.atrec (tests/d1play_harnessA, route A): round 8 (the Break) clicked slowly (SLOW_GAP), for the
   screenshots of tests/check_d1_play.py --shots.
 - tests/d1_twiceA.atrec, tests/d1_twiceD.atrec (v2 demo E6): route A (a win) / D (a loss) as above, back to the title,
-  then the dev entry again up to the second debate's round 1 (its first ticks: check_d1_play; its music:
+  then the version row old_debate again up to the second debate's round 1 (its first ticks: check_d1_play; its music:
   check_music).
 
 Usage (from the project root):
@@ -42,6 +43,7 @@ sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "ref" / "src"))
 import check_debate_v2 as CV  # noqa: E402
+import gen_playthrough as gp  # noqa: E402
 from sherefox_ref.v2 import known as K  # noqa: E402
 from sherefox_ref.v2 import routes as RT  # noqa: E402
 from sherefox_ref.v2.model import PA, initial_state  # noqa: E402
@@ -52,7 +54,6 @@ GAP = 8
 BOT_SEED = 3
 BOT_DEBATE_SEED = CV.ui_debate_seed(BOT_SEED)  # no atrium.rng draw before the debate starts
 # ui/boards/project/D1Debate.dc.html (1280x720 logical; the sheet is at 0, 0)
-TITLE_V2 = (654, 624)                                   # Title.dc.html #btn-v2-dev (the dev shortcut to the debate)
 ACT_XY = {1: (107, 664), 2: (295, 664), 3: (469, 664), 4: (657, 664), 5: (432, 664), 6: (642, 664), 7: (432, 664)}
 GUARD_XY = (847, 664)
 LOCK_XY = (1157, 664)
@@ -72,6 +73,13 @@ ADV_GAP = 150             # measured: at most 102 ticks from a click to the next
 OPEN_WAIT = 40            # the last S07 line before -> the click on L004 (shown about 0.2 s after it)
 SLOW_GAP = 300            # a round clicked slowly (the review screenshots: each step and its cut-in in full)
 ROUND_TAIL = 200          # after the last click: the records without text after it, the hold (0.6 s), the lists
+
+
+def choose(rec: "Rec", version: str, wait: int = GAP) -> None:
+    """The title's v2 entry, then the version panel's row `version` (data/versions.json id) MENU_WAIT ticks later;
+    rec.t ends at the row's click (the version starts on the next tick)."""
+    rec.click("title", gp.TITLE_V2, wait)
+    rec.click("title", gp.menu_row_xy(gp.VERSIONS.index(version)), gp.MENU_WAIT)
 
 
 def ev_xy(i: int) -> tuple[int, int]:
@@ -244,7 +252,7 @@ def play(rec: Rec, rounds: list, slow: set[int] = frozenset(), outcome: str | No
          holds: dict[int, int] | None = None) -> None:
     """The debate from the title: `rounds` = [(state before, player action, opponent action)]; rounds in `slow` are
     clicked SLOW_GAP apart; holds[n] = ticks without input after round n's lock."""
-    rec.click("title", TITLE_V2, 40)
+    choose(rec, "old_debate", 40)
     rec.t += 40
     opening(rec)
     for n, (s, pa, oa) in enumerate(rounds, start=1):
@@ -256,10 +264,10 @@ def play(rec: Rec, rounds: list, slow: set[int] = frozenset(), outcome: str | No
 
 
 def again(rec: Rec) -> None:
-    """v2 demo E6: after a debate and back to the title, the dev entry again: S07 L001-L003, the new debate's first
-    ticks (marks `again_start`, `again_pre_*`) and its round 1 shown (mark `again_r1`)."""
+    """v2 demo E6: after a debate and back to the title, the version row old_debate again: S07 L001-L003, the new
+    debate's first ticks (marks `again_start`, `again_pre_*`) and its round 1 shown (mark `again_r1`)."""
     before = dict(rec.marks)
-    rec.click("title", TITLE_V2, 40)
+    choose(rec, "old_debate", 40)
     rec.t += 40
     opening(rec)
     for k in [k for k in rec.marks if k == "start" or k.startswith("pre_")]:
@@ -298,9 +306,9 @@ def harness_dir(route: str) -> Path:
 def build_harness(route: str, rt=None, out: Path | None = None, pin: bool = True) -> None:
     """tests/d1play_harness<route>/ (or `out`): a copy of the game with one more flow (d1test, before the D01 engine)
     that writes the route's pinned opponent move of the round into the engine's test hook d1OppAct / d1OppCard
-    (pin=False: nothing is pinned, his own AI plays; tests/check_d1_fuzz.py), and replaces the dev entry's loadout
-    with the route's 20 ms after the title's v2 entry (the debate starts 100 ms after it, so the engine reads this
-    loadout). Game paths may not leave the game directory, so it is a copy."""
+    (pin=False: nothing is pinned, his own AI plays; tests/check_d1_fuzz.py), and replaces the fixed loadout of the
+    version row old_debate with the route's 20 ms after that row's click (the debate starts 100 ms after it, so the
+    engine reads this loadout). Game paths may not leave the game directory, so it is a copy."""
     out = out or harness_dir(route)
     for sub in ("flows", "data", "strings", "ui", "audio"):
         shutil.rmtree(out / sub, ignore_errors=True)
@@ -313,8 +321,15 @@ def build_harness(route: str, rt=None, out: Path | None = None, pin: bool = True
     game = json.loads((ROOT / "game.json").read_text(encoding="utf-8"))
     rt = rt or RT.ROUTES[route]
     lo = rt.loadout
-    nodes = [{"id": "late", "type": "timer", "params": {"interval": 0.02, "autostart": False, "repeat": False}}]
-    edges = [{"from": "ui#title.v2dev", "to": "late.start"}]
+    # started by a click on the title's version row old_debate only (its index in the versions table)
+    nodes = [{"id": "late", "type": "timer", "params": {"interval": 0.02, "autostart": False, "repeat": False}},
+             {"id": "isDev", "type": "compare", "params": {"op": "eq"}},
+             {"id": "devIdx", "type": "constant", "params": {"value": gp.VERSIONS.index("old_debate")}},
+             {"id": "devGo", "type": "state", "params": {"initial": "a", "states": ["a", "b"], "transitions": [
+                 {"from": "a", "on": "go", "to": "b"}, {"from": "b", "on": "go", "to": "a"}]}}]
+    edges = [{"from": "ui#title.version", "to": "isDev.a"}, {"from": "devIdx.out", "to": "isDev.b"},
+             {"from": "isDev.out", "to": "devGo.guard"}, {"from": "ui#title.version.emitted", "to": "devGo.go"},
+             {"from": "devGo.changed", "to": "late.start"}]
     if pin:
         rows = [{"id": str(n), "act": oa.kind.value, "card": oa.card or ""}
                 for n, (_, _, oa) in enumerate(forced(rt), start=1)]
@@ -370,7 +385,8 @@ def main() -> int:
              holds={WAIT_ROUND: WAIT_TICKS} if name == "d1_routeA" else None)
         ticks[name] = r.write(name, 60)
         ticks[name + "_marks"] = r.marks
-    # v2 demo E6: a whole debate (a win, a loss), back to the title, the dev entry again (V1 first tick, V2 music)
+    # v2 demo E6: a whole debate (a win, a loss), back to the title, the version row old_debate again (V1 first tick,
+    # V2 music)
     for name, route in TWICE:
         r = Rec(f"tests/d1play_harness{route}")
         play(r, forced(route), outcome=outcome_of(forced(route)))

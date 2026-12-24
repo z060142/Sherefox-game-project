@@ -5,7 +5,7 @@
 """Write the v2 demo D01 chapter recording (M3: investigation, evidence list, notes, appraisal, carry screen, debate;
 docs/flows.md §4.13, tests/README.md) and its harness.
 
-tests/d1_m3.atrec clicks, from the title's v2 entry (chapter 101), through the story steps (S01 paper, S02 / S03 vn,
+tests/d1_m3.atrec clicks, from the title's version row old (chapter 101), through the story steps (S01 paper, S02 / S03 vn,
 a clean warm-up: tests/gen_d1_story.py story()), then:
 - the investigation: every place by its tab, every hotspot of it (data/d01/d1Hotspot.json), closing each note;
 - the evidence list: appraise E01 and E04 (A01, A04: the two appraisals), the private view of E01 set to 01A, the
@@ -50,8 +50,7 @@ HARNESS = TESTS / "d1m3_harness"
 SLOW = {2, 3}              # debate rounds clicked slowly (gen_d1_play.SLOW_GAP: the screenshots of a line and a stamp)
 ASK_LINES = ["L003", "L004", "L006", "L007", "L008", "L011", "L012"]   # S06 Ask Arthur lines
 
-# board coordinates (1280x720; ui/boards/project/D1Inv, D1Book, D1Carry, Title)
-TITLE_V2 = (404, 643)                                  # Title #btn-v2 (chapter 101)
+# board coordinates (1280x720; ui/boards/project/D1Inv, D1Book, D1Carry)
 SHADE = (60, 400)                                      # d1inv #pop-shade (only while a note is open)
 BOOK_BTN, NOTES_BTN, END_BTN = (792, 678), (984, 678), (1176, 678)
 TAB_EV, TAB_PN, BOOK_X = (214, 76), (442, 76), (1160, 76)
@@ -86,7 +85,7 @@ class Rec(gs.Rec):
 
 
 def investigate(r: Rec) -> None:
-    gs.story(r, gs.RUNS["clean"])   # the title's v2 entry, S01-S03 and a clean warm-up (M4a) -> the investigation
+    gs.story(r, gs.RUNS["clean"])   # the title's version row old, S01-S03 and a clean warm-up (M4a) -> the investigation
     for i, scene in enumerate(SCENES):
         if i:
             r.click("d1inv", loc_xy(i), 10)
@@ -204,8 +203,8 @@ def debate(r: Rec) -> None:
 
 
 def build_harness() -> None:
-    """tests/d1m3_harness: gen_d1_play's route A harness (its loadout swap answers only the dev shortcut, unused
-    here) plus the mirror flow t1mirror."""
+    """tests/d1m3_harness: gen_d1_play's route A harness (its loadout swap answers only the version row old_debate,
+    unused here) plus the mirror flow t1mirror."""
     gd.build_harness("A")
     shutil.rmtree(HARNESS, ignore_errors=True)
     shutil.move(str(gd.harness_dir("A")), str(HARNESS))

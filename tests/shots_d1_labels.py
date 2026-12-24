@@ -6,7 +6,7 @@
 
 The routes show only the claims and cards they use, so this writes a scripted gallery instead: a copy of the game
 (tests/d1labels_harness, gen_d1_play's route A harness plus one flow, deleted at the end) that, once round 1 of the
-dev entry's debate is shown, writes pages straight into ui#d1debate's ports (the debate flow writes its lists only on
+version row old_debate's debate is shown, writes pages straight into ui#d1debate's ports (the debate flow writes its lists only on
 its own pulses, and nothing is clicked while the pages run):
 
 - page k (one per claim, 30 claims and the two 抓住他的話 rows, CATCH:U1 / CATCH:U2): the claim picker shows four
@@ -81,7 +81,7 @@ def pages() -> tuple[list[dict], list[list[str]]]:
 
 
 def flow(start: float, main: list[dict], rec: list[list[str]]) -> dict:
-    """The gallery flow: one one-shot timer per page, started by the title's dev entry."""
+    """The gallery flow: one one-shot timer per page, started by the click on the title's version row old_debate."""
     g = Graph()
     claim_f = {"id": "item", "label": tref("d1uiClaim", "id", "label"), "issue": tref("d1uiClaim", "id", "issue"),
                "kind": tref("lbRow", "id", "kind"), "soph": tref("lbRow", "id", "soph"), "crack": tref("lbRow", "id", "crack"),
@@ -107,7 +107,7 @@ def flow(start: float, main: list[dict], rec: list[list[str]]) -> dict:
     g.edge("pon_t", "ui#d1debate.picker_on")
     for k, pg in enumerate(main):
         st, tk = g.timer(f"p{k}", start + k * PAGE / 60)
-        g.edge("ui#title.v2dev", st)
+        g.edge("ui#title.version.emitted", st)
         for coll, ids, port, fields, lz in (("lbC", pg["claims"], "claims", claim_f, loc),
                                              ("lbP", pg["pchain"], "pchain", pc_f, ["label", "issue"]),
                                              ("lbO", pg["ochain"], "ochain", oc_f, ["label", "issue"])):
@@ -115,7 +115,7 @@ def flow(start: float, main: list[dict], rec: list[list[str]]) -> dict:
             g.edge(tk, add_all(g, f"a{k}{coll}", coll, g.k(",".join(ids))))
         # the lists are read back on the next tick: written by a second timer one tick later
         st2, tk2 = g.timer(f"q{k}", start + (k * PAGE + 2) / 60)
-        g.edge("ui#title.v2dev", st2)
+        g.edge("ui#title.version.emitted", st2)
         for coll, port, fields, lz in (("lbC", "claims", claim_f, loc), ("lbP", "pchain", pc_f, ["label", "issue"]),
                                        ("lbO", "ochain", oc_f, ["label", "issue"])):
             g.edge(tk2, g.ui_list(f"w{k}{coll}", f"ui.d1debate.{port}", coll, fields, localize=lz))
@@ -123,11 +123,11 @@ def flow(start: float, main: list[dict], rec: list[list[str]]) -> dict:
     base = start + (len(main) * PAGE + 30) / 60
     for k, ids in enumerate(rec):
         st, tk = g.timer(f"r{k}", base + k * PAGE / 60)
-        g.edge("ui#title.v2dev", st)
+        g.edge("ui#title.version.emitted", st)
         g.edge(tk, g.eff(f"rc{k}", "atrium.coll.clear", "lbR"))
         g.edge(tk, add_all(g, f"ra{k}", "lbR", g.k(",".join(ids))))
         st2, tk2 = g.timer(f"s{k}", base + (k * PAGE + 2) / 60)
-        g.edge("ui#title.v2dev", st2)
+        g.edge("ui#title.version.emitted", st2)
         g.edge(tk2, g.ui_list(f"rw{k}", "ui.d1debate.record", "lbR", rec_f,
                                localize=["label", "use", "soph", "crack", "state"]))
     return json.loads(g.text_out())
@@ -166,9 +166,9 @@ def main() -> int:
     tw = TempWatch().__enter__()
     try:
         main_p, rec_p = pages()
-        # the recording: the dev entry, S07 L001-L003, the opening skipped, round 1 shown; the pages run on timers
+        # the recording: the version row old_debate, S07 L001-L003, the opening skipped, round 1 shown; the pages run on timers
         r = gd.Rec(str(HARNESS.relative_to(ROOT)).replace("\\", "/"))
-        r.click("title", gd.TITLE_V2, 40)
+        gd.choose(r, "old_debate", 40)
         dev = r.t
         r.t += 40
         gd.opening(r)

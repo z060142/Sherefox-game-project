@@ -4,7 +4,7 @@
 # ///
 """Write the v2 demo D01 full-chapter recordings (v2 demo 4.4; tests/README.md, docs/flows.md §4.15) and their harnesses.
 
-tests/d1_full<R>.atrec, one per route R of ch §12 (A-D), from the title's v2 entry (chapter 101) to the S11 placeholder
+tests/d1_full<R>.atrec, one per route R of ch §12 (A-D), from the title's version row old (chapter 101) to the S11 placeholder
 and back to the title, then the chapter started again:
 - S01 paper, S02 / S03, the warm-up with the route's result (ref routes.py: A-C `pass`, passed with mistakes, so no
   inspector favour, as §12.1-§12.3 show none; route D fails it), tests/gen_d1_story.py story() and RUNS;

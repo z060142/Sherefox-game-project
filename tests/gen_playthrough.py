@@ -18,6 +18,15 @@
   (tests/check_settings.py).
 - tests/settings_display.atrec: the host's display.* as a window would write them (native 1920x1080, rendering
   1600x900, borderless; recorded like input, XTAtrium 09 §9.3), then 設定 and the 1280 x 720 option.
+- tests/title_menu.atrec: the title's v2 entry opens the version panel; a click on each of the two disabled rows,
+  on the old entry's place and on Ch.1's place outside the panel (nothing reacts); 返回 closes it; open again, Esc
+  closes it; open again, Tab to 返回, Esc closes it; then the keyboard only: Enter on the v2 entry (the focus came
+  back to it) opens the panel, Tab round it and on to the first enabled row, Down, Up, and Enter on that row `old`
+  (chapter 101 from its first step) (tests/check_settings.py).
+- tests/title_menu_debate.atrec, tests/title_menu_trial.atrec: the v2 entry, then a click on the row old_debate
+  (chapter 101's debate step, the fixed loadout) / trial (chapter 102's showcase).
+- tests/title_menu_en.atrec, title_menu_debate_en.atrec, title_menu_trial_en.atrec: the same after the title's
+  language toggle (English).
 
 The click count per step comes from the data tables (steps, script), so the recording follows the data:
 paper = 2 clicks (page 1 -> page 2 -> done), vn = one click per playable line (script.playable; the first line
@@ -53,9 +62,24 @@ TITLE_CH = {1: (1000, 382), 2: (1000, 490), 3: (1000, 598)}   # entries btn-ch1.
 TITLE_SETTINGS = (924, 662)   # btn-settings: x 824-1024, y 640-684
 TITLE_QUIT = (1132, 662)      # btn-quit: x 1032-1232
 END_CARD = (640, 360)
+# The v2 entry and its version panel (Title #btn-v2, #v2menu: the sheet 860x524 centred, at 210,98; its rows from y 208).
+TITLE_V2 = (404, 643)         # btn-v2: x 48-760, y 604-682 (opens the panel: title.menu_open)
+MENU_BACK = (974, 148)        # menu-back (返回): x 910-1038, y 128-168
+MENU_WAIT = 12                # the entry's click -> a click in the panel (shown on the tick after the click)
+VERSIONS = [r["id"] for r in json.loads((ROOT / "data" / "versions.json").read_text(encoding="utf-8"))]
+
+
+def menu_row_xy(i: int) -> tuple[int, int]:
+    """Title #ver-list row i (72 high, 6 apart) of the panel, x 242-1038 (its centre, left of the 製作中 tag)."""
+    return 640, 244 + 78 * i
+
+
 KEY_ENTER = 40     # XtKey.Enter
 KEY_ESC = 41       # XtKey.Escape
 KEY_BACKSPACE = 42
+KEY_TAB = 43
+KEY_DOWN = 81
+KEY_UP = 82
 KEY_F1 = 83
 TITLE_LANG = (1150, 25)
 # The settings sheet (dock 760x440 centred: 260,140; its page at 280,220): option rows of 152x34 chips from x 490.
@@ -217,8 +241,72 @@ def settings_display() -> int:
     return r.write("settings_display", 30)
 
 
+# the title's version panel (tests/check_settings.py check_menu): TITLE_MENU_PLAN[name] = (what, tick) of each input,
+# in input order (the check reads it to know which tick did what). The _en recordings first press the title's
+# language toggle (the panel's rows are written again in English), then do the same.
+TITLE_MENU_PLAN: dict[str, list[tuple[str, int]]] = {}
+
+
+def title_menu_rec(name: str, inputs: list[tuple[str, int, list]], en: bool) -> int:
+    r = Recording()
+    if en:
+        name += "_en"
+        inputs = [("lang", 30, click("title", TITLE_LANG))] + inputs
+    TITLE_MENU_PLAN[name] = []
+    for what, dt, events in inputs:
+        r.at(dt, events)
+        TITLE_MENU_PLAN[name].append((what, r.t))
+    return r.write(name, 40)
+
+
+def title_menu(en: bool = False) -> int:
+    row = {v: menu_row_xy(i) for i, v in enumerate(VERSIONS)}
+    return title_menu_rec("title_menu", [
+        ("open", 30, click("title", TITLE_V2)),
+        ("disabled:staged", MENU_WAIT, click("title", row["staged"])),
+        ("disabled:staged_debate", GAP, click("title", row["staged_debate"])),
+        ("stray:entry", GAP, click("title", TITLE_V2)),                  # where the v2 entry is, under the panel
+        ("stray:ch1", GAP, click("title", (1150, TITLE_CH[1][1]))),      # Ch.1's entry, outside the panel
+        ("close:back", GAP, click("title", MENU_BACK)),
+        ("open", GAP, click("title", TITLE_V2)),
+        ("close:esc", MENU_WAIT, key("title", KEY_ESC)),                 # the focus is on the panel
+        ("open", GAP, click("title", TITLE_V2)),
+        ("tab", MENU_WAIT, key("title", KEY_TAB)),                       # -> 返回
+        ("close:esc", GAP, key("title", KEY_ESC)),                       # Esc on 返回
+        ("open:enter", GAP, key("title", KEY_ENTER)),                    # the focus came back to the v2 entry
+        *[("tab", GAP if i else MENU_WAIT, key("title", KEY_TAB)) for i in range(7)],  # 返回, 3 rows, panel, 返回, row
+        ("down", GAP, key("title", KEY_DOWN)),
+        ("up", GAP, key("title", KEY_UP)),
+        ("choose:old", GAP, key("title", KEY_ENTER)),
+    ], en)
+
+
+def title_menu_debate(en: bool = False) -> int:
+    return title_menu_rec("title_menu_debate", [("open", 30, click("title", TITLE_V2)),
+                                                ("choose:old_debate", MENU_WAIT,
+                                                 click("title", menu_row_xy(VERSIONS.index("old_debate"))))], en)
+
+
+def title_menu_trial(en: bool = False) -> int:
+    return title_menu_rec("title_menu_trial", [("open", 30, click("title", TITLE_V2)),
+                                               ("choose:trial", MENU_WAIT,
+                                                click("title", menu_row_xy(VERSIONS.index("trial"))))], en)
+
+
+TITLE_MENU = {"title_menu": title_menu, "title_menu_debate": title_menu_debate, "title_menu_trial": title_menu_trial}
+
+
+def title_menus() -> dict[str, int]:
+    """Every title menu recording, zh-TW and _en: name -> ticks."""
+    out = {}
+    for name, fn in TITLE_MENU.items():
+        out[name] = fn(False)
+        out[name + "_en"] = fn(True)
+    return out
+
+
 RECORDINGS = {"ch1_playthrough": ch1_playthrough, "full_run": full_run, "lang_toggle": lang_toggle,
-              "settings": settings, "settings_display": settings_display}
+              "settings": settings, "settings_display": settings_display, "title_menus": title_menus}
 
 
 def main() -> int:

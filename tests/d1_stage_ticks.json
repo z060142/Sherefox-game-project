@@ -1,343 +1,343 @@
 {
- "ticks": 5866,
+ "ticks": 5878,
  "rows": [
   [
    "entry_open:1",
-   32
+   44
   ],
   [
    "entry_open:2",
-   124
+   136
   ],
   [
    "entry_open:3",
-   216
+   228
   ],
   [
    "entry_open:4",
-   308
+   320
   ],
   [
    "ops_1",
-   400
+   412
   ],
   [
    "entry_reason_1:1",
-   492
+   504
   ],
   [
    "entry_answer_1:1",
-   584
+   596
   ],
   [
    "entry_answer_1:2",
-   676
+   688
   ],
   [
    "ops_2",
-   768
+   780
   ],
   [
    "entry_reason_2:1",
-   860
+   872
   ],
   [
    "entry_answer_2:1",
-   952
+   964
   ],
   [
    "entry_answer_2:2",
-   1044
+   1056
   ],
   [
    "entry_answer_2:3",
-   1136
+   1148
   ],
   [
    "ops_3",
-   1228
+   1240
   ],
   [
    "entry_reason_3:1",
-   1320
+   1332
   ],
   [
    "entry_answer_3:1",
-   1412
+   1424
   ],
   [
    "entry_answer_3:2",
-   1504
+   1516
   ],
   [
    "entry_win:1",
-   1596
+   1608
   ],
   [
    "entry_win:2",
-   1688
+   1700
   ],
   [
    "entry_win:3",
-   1780
+   1792
   ],
   [
    "entry_win:4",
-   1872
+   1884
   ],
   [
    "entry_win:5",
-   1964
+   1976
   ],
   [
    "ops_4",
-   2056
+   2068
   ],
   [
    "method_open:1",
-   2148
+   2160
   ],
   [
    "method_open:2",
-   2280
+   2292
   ],
   [
    "method_open:3",
-   2372
+   2384
   ],
   [
    "method_open:4",
-   2464
+   2476
   ],
   [
    "method_open:5",
-   2556
+   2568
   ],
   [
    "method_open:6",
-   2648
+   2660
   ],
   [
    "method_open:7",
-   2740
+   2752
   ],
   [
    "method_open:8",
-   2832
+   2844
   ],
   [
    "ops_5",
-   2924
+   2936
   ],
   [
    "method_land_W1A:1",
-   3016
+   3028
   ],
   [
    "method_land_W1A:2",
-   3108
+   3120
   ],
   [
    "method_land_W1A:3",
-   3200
+   3212
   ],
   [
    "ops_6",
-   3292
+   3304
   ],
   [
    "method_noted_E11:1",
-   3384
+   3396
   ],
   [
    "deflect_method:1",
-   3476
+   3488
   ],
   [
    "deflect_method:2",
-   3568
+   3580
   ],
   [
    "ops_7",
-   3660
+   3672
   ],
   [
    "method_cut_06A:1",
-   3752
+   3764
   ],
   [
    "method_cut_06A:2",
-   3844
+   3856
   ],
   [
    "method_cut_06A:3",
-   3936
+   3948
   ],
   [
    "method_cut_06A:4",
-   4028
+   4040
   ],
   [
    "method_cut_06A:5",
-   4120
+   4132
   ],
   [
    "method_cut_06A:6",
-   4212
+   4224
   ],
   [
    "method_cut_06A:7",
-   4304
+   4316
   ],
   [
    "ops_8",
-   4396
+   4408
   ],
   [
    "method_win:1",
-   4488
+   4500
   ],
   [
    "method_win:3",
-   4580
+   4592
   ],
   [
    "method_win:4",
-   4672
+   4684
   ],
   [
    "method_win:5",
-   4764
+   4776
   ],
   [
    "method_win:6",
-   4856
+   4868
   ],
   [
    "method_win:7",
-   4948
+   4960
   ],
   [
    "method_win:8",
-   5040
+   5052
   ],
   [
    "ops_9",
-   5132
+   5144
   ],
   [
    "recall:1",
-   5224
+   5236
   ],
   [
    "recall:2",
-   5316
+   5328
   ],
   [
    "act1_land_11:2",
-   5408
+   5420
   ],
   [
    "act1_land_11:3",
-   5500
+   5512
   ],
   [
    "act1_land_11:4",
-   5592
+   5604
   ],
   [
    "act1_land_11:5",
-   5684
+   5696
   ]
  ],
  "clicks": {
-  "entry_open:1": 112,
-  "entry_open:2": 204,
-  "entry_open:3": 296,
-  "entry_open:4": 388,
-  "ops_1": 480,
-  "entry_reason_1:1": 572,
-  "entry_answer_1:1": 664,
-  "entry_answer_1:2": 756,
-  "ops_2": 848,
-  "entry_reason_2:1": 940,
-  "entry_answer_2:1": 1032,
-  "entry_answer_2:2": 1124,
-  "entry_answer_2:3": 1216,
-  "ops_3": 1308,
-  "entry_reason_3:1": 1400,
-  "entry_answer_3:1": 1492,
-  "entry_answer_3:2": 1584,
-  "entry_win:1": 1676,
-  "entry_win:2": 1768,
-  "entry_win:3": 1860,
-  "entry_win:4": 1952,
-  "entry_win:5": 2044,
-  "ops_4": 2136,
-  "method_open:2": 2360,
-  "method_open:3": 2452,
-  "method_open:4": 2544,
-  "method_open:5": 2636,
-  "method_open:6": 2728,
-  "method_open:7": 2820,
-  "method_open:8": 2912,
-  "ops_5": 3004,
-  "method_land_W1A:1": 3096,
-  "method_land_W1A:2": 3188,
-  "method_land_W1A:3": 3280,
-  "ops_6": 3372,
-  "method_noted_E11:1": 3464,
-  "deflect_method:1": 3556,
-  "deflect_method:2": 3648,
-  "ops_7": 3740,
-  "method_cut_06A:1": 3832,
-  "method_cut_06A:2": 3924,
-  "method_cut_06A:3": 4016,
-  "method_cut_06A:4": 4108,
-  "method_cut_06A:5": 4200,
-  "method_cut_06A:6": 4292,
-  "method_cut_06A:7": 4384,
-  "ops_8": 4476,
-  "method_win:1": 4568,
-  "method_win:3": 4660,
-  "method_win:4": 4752,
-  "method_win:5": 4844,
-  "method_win:6": 4936,
-  "method_win:7": 5028,
-  "method_win:8": 5120,
-  "ops_9": 5212,
-  "recall:1": 5304,
-  "recall:2": 5396,
-  "act1_land_11:2": 5488,
-  "act1_land_11:3": 5580,
-  "act1_land_11:4": 5672,
-  "act1_land_11:5": 5764
+  "entry_open:1": 124,
+  "entry_open:2": 216,
+  "entry_open:3": 308,
+  "entry_open:4": 400,
+  "ops_1": 492,
+  "entry_reason_1:1": 584,
+  "entry_answer_1:1": 676,
+  "entry_answer_1:2": 768,
+  "ops_2": 860,
+  "entry_reason_2:1": 952,
+  "entry_answer_2:1": 1044,
+  "entry_answer_2:2": 1136,
+  "entry_answer_2:3": 1228,
+  "ops_3": 1320,
+  "entry_reason_3:1": 1412,
+  "entry_answer_3:1": 1504,
+  "entry_answer_3:2": 1596,
+  "entry_win:1": 1688,
+  "entry_win:2": 1780,
+  "entry_win:3": 1872,
+  "entry_win:4": 1964,
+  "entry_win:5": 2056,
+  "ops_4": 2148,
+  "method_open:2": 2372,
+  "method_open:3": 2464,
+  "method_open:4": 2556,
+  "method_open:5": 2648,
+  "method_open:6": 2740,
+  "method_open:7": 2832,
+  "method_open:8": 2924,
+  "ops_5": 3016,
+  "method_land_W1A:1": 3108,
+  "method_land_W1A:2": 3200,
+  "method_land_W1A:3": 3292,
+  "ops_6": 3384,
+  "method_noted_E11:1": 3476,
+  "deflect_method:1": 3568,
+  "deflect_method:2": 3660,
+  "ops_7": 3752,
+  "method_cut_06A:1": 3844,
+  "method_cut_06A:2": 3936,
+  "method_cut_06A:3": 4028,
+  "method_cut_06A:4": 4120,
+  "method_cut_06A:5": 4212,
+  "method_cut_06A:6": 4304,
+  "method_cut_06A:7": 4396,
+  "ops_8": 4488,
+  "method_win:1": 4580,
+  "method_win:3": 4672,
+  "method_win:4": 4764,
+  "method_win:5": 4856,
+  "method_win:6": 4948,
+  "method_win:7": 5040,
+  "method_win:8": 5132,
+  "ops_9": 5224,
+  "recall:1": 5316,
+  "recall:2": 5408,
+  "act1_land_11:2": 5500,
+  "act1_land_11:3": 5592,
+  "act1_land_11:4": 5684,
+  "act1_land_11:5": 5776
  },
  "beats": {
-  "entry_open": 136,
-  "entry_answer": 682,
-  "entry_win": 1608,
-  "method_card": 2208,
-  "method_land": 3120,
-  "method_cut_06A_speed": 3758,
-  "method_cut_06A_shake": 4218,
-  "method_cut_06A_zoom": 4320,
-  "method_win": 4776
+  "entry_open": 148,
+  "entry_answer": 694,
+  "entry_win": 1620,
+  "method_card": 2220,
+  "method_land": 3132,
+  "method_cut_06A_speed": 3770,
+  "method_cut_06A_shake": 4230,
+  "method_cut_06A_zoom": 4332,
+  "method_win": 4788
  },
  "ops_beats": {
-  "card_1": 430,
-  "card_2": 798,
-  "card_3": 1258,
-  "card_4": 2086,
-  "card_5": 2954,
-  "card_6": 3322,
-  "method_noted_E11_1": 3404,
-  "deflect_method_1": 3496,
-  "deflect_method_2": 3588,
-  "card_7": 3690,
-  "card_8": 4426,
-  "card_9": 5162,
-  "recall_1": 5244,
-  "act1_land_11_irene": 5428
+  "card_1": 442,
+  "card_2": 810,
+  "card_3": 1270,
+  "card_4": 2098,
+  "card_5": 2966,
+  "card_6": 3334,
+  "method_noted_E11_1": 3416,
+  "deflect_method_1": 3508,
+  "deflect_method_2": 3600,
+  "card_7": 3702,
+  "card_8": 4438,
+  "card_9": 5174,
+  "recall_1": 5256,
+  "act1_land_11_irene": 5440
  }
 }

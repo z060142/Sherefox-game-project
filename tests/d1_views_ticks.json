@@ -1,5 +1,5 @@
 {
-"ticks": 19166,
+"ticks": 19178,
 "views": {
 "E01": "01C",
 "E02": "02C",
@@ -17,7 +17,7 @@
 },
 "checks": [
 {
-"t": 2488,
+"t": 2500,
 "kind": "locs",
 "what": "place tab PARLOR at centre",
 "sel": [
@@ -25,7 +25,7 @@
 ]
 },
 {
-"t": 2500,
+"t": 2512,
 "kind": "locs",
 "what": "place tab PARLOR at left",
 "sel": [
@@ -33,7 +33,7 @@
 ]
 },
 {
-"t": 2512,
+"t": 2524,
 "kind": "locs",
 "what": "place tab PARLOR at right",
 "sel": [
@@ -41,7 +41,7 @@
 ]
 },
 {
-"t": 2524,
+"t": 2536,
 "kind": "locs",
 "what": "place tab PARLOR at top",
 "sel": [
@@ -49,7 +49,7 @@
 ]
 },
 {
-"t": 2536,
+"t": 2548,
 "kind": "locs",
 "what": "place tab PARLOR at bottom",
 "sel": [
@@ -57,7 +57,7 @@
 ]
 },
 {
-"t": 2548,
+"t": 2560,
 "kind": "locs",
 "what": "place tab STUDY at centre",
 "sel": [
@@ -65,7 +65,7 @@
 ]
 },
 {
-"t": 2560,
+"t": 2572,
 "kind": "locs",
 "what": "place tab STUDY at left",
 "sel": [
@@ -73,7 +73,7 @@
 ]
 },
 {
-"t": 2572,
+"t": 2584,
 "kind": "locs",
 "what": "place tab STUDY at right",
 "sel": [
@@ -81,7 +81,7 @@
 ]
 },
 {
-"t": 2584,
+"t": 2596,
 "kind": "locs",
 "what": "place tab STUDY at top",
 "sel": [
@@ -89,7 +89,7 @@
 ]
 },
 {
-"t": 2596,
+"t": 2608,
 "kind": "locs",
 "what": "place tab STUDY at bottom",
 "sel": [
@@ -97,7 +97,7 @@
 ]
 },
 {
-"t": 2608,
+"t": 2620,
 "kind": "locs",
 "what": "place tab BASEMENT at centre",
 "sel": [
@@ -105,7 +105,7 @@
 ]
 },
 {
-"t": 2620,
+"t": 2632,
 "kind": "locs",
 "what": "place tab BASEMENT at left",
 "sel": [
@@ -113,7 +113,7 @@
 ]
 },
 {
-"t": 2632,
+"t": 2644,
 "kind": "locs",
 "what": "place tab BASEMENT at right",
 "sel": [
@@ -121,7 +121,7 @@
 ]
 },
 {
-"t": 2644,
+"t": 2656,
 "kind": "locs",
 "what": "place tab BASEMENT at top",
 "sel": [
@@ -129,7 +129,7 @@
 ]
 },
 {
-"t": 2656,
+"t": 2668,
 "kind": "locs",
 "what": "place tab BASEMENT at bottom",
 "sel": [
@@ -137,7 +137,7 @@
 ]
 },
 {
-"t": 2668,
+"t": 2680,
 "kind": "locs",
 "what": "place tab ATTIC at centre",
 "sel": [
@@ -145,7 +145,7 @@
 ]
 },
 {
-"t": 2680,
+"t": 2692,
 "kind": "locs",
 "what": "place tab ATTIC at left",
 "sel": [
@@ -153,7 +153,7 @@
 ]
 },
 {
-"t": 2692,
+"t": 2704,
 "kind": "locs",
 "what": "place tab ATTIC at right",
 "sel": [
@@ -161,7 +161,7 @@
 ]
 },
 {
-"t": 2704,
+"t": 2716,
 "kind": "locs",
 "what": "place tab ATTIC at top",
 "sel": [
@@ -169,7 +169,7 @@
 ]
 },
 {
-"t": 2716,
+"t": 2728,
 "kind": "locs",
 "what": "place tab ATTIC at bottom",
 "sel": [
@@ -177,7 +177,7 @@
 ]
 },
 {
-"t": 2728,
+"t": 2740,
 "kind": "locs",
 "what": "place tab BEDROOM at centre",
 "sel": [
@@ -185,7 +185,7 @@
 ]
 },
 {
-"t": 2740,
+"t": 2752,
 "kind": "locs",
 "what": "place tab BEDROOM at left",
 "sel": [
@@ -193,7 +193,7 @@
 ]
 },
 {
-"t": 2752,
+"t": 2764,
 "kind": "locs",
 "what": "place tab BEDROOM at right",
 "sel": [
@@ -201,7 +201,7 @@
 ]
 },
 {
-"t": 2764,
+"t": 2776,
 "kind": "locs",
 "what": "place tab BEDROOM at top",
 "sel": [
@@ -209,7 +209,7 @@
 ]
 },
 {
-"t": 2776,
+"t": 2788,
 "kind": "locs",
 "what": "place tab BEDROOM at bottom",
 "sel": [
@@ -217,7 +217,7 @@
 ]
 },
 {
-"t": 2788,
+"t": 2800,
 "kind": "locs",
 "what": "place tab HALL at centre",
 "sel": [
@@ -225,7 +225,7 @@
 ]
 },
 {
-"t": 2800,
+"t": 2812,
 "kind": "locs",
 "what": "place tab HALL at left",
 "sel": [
@@ -233,7 +233,7 @@
 ]
 },
 {
-"t": 2812,
+"t": 2824,
 "kind": "locs",
 "what": "place tab HALL at right",
 "sel": [
@@ -241,7 +241,7 @@
 ]
 },
 {
-"t": 2824,
+"t": 2836,
 "kind": "locs",
 "what": "place tab HALL at top",
 "sel": [
@@ -249,7 +249,7 @@
 ]
 },
 {
-"t": 2836,
+"t": 2848,
 "kind": "locs",
 "what": "place tab HALL at bottom",
 "sel": [
@@ -257,7 +257,7 @@
 ]
 },
 {
-"t": 2910,
+"t": 2922,
 "kind": "cards",
 "what": "entry E01 at centre",
 "sel": [
@@ -265,31 +265,9 @@
 ]
 },
 {
-"t": 2910,
+"t": 2922,
 "kind": "opts",
 "what": "entry E01 at centre",
-"rows": [
-"-",
-"01B",
-"01D"
-],
-"sel": [
-"-"
-],
-"card": "E01"
-},
-{
-"t": 2922,
-"kind": "cards",
-"what": "entry E01 at left",
-"sel": [
-"E01"
-]
-},
-{
-"t": 2922,
-"kind": "opts",
-"what": "entry E01 at left",
 "rows": [
 "-",
 "01B",
@@ -303,7 +281,7 @@
 {
 "t": 2934,
 "kind": "cards",
-"what": "entry E01 at right",
+"what": "entry E01 at left",
 "sel": [
 "E01"
 ]
@@ -311,6 +289,28 @@
 {
 "t": 2934,
 "kind": "opts",
+"what": "entry E01 at left",
+"rows": [
+"-",
+"01B",
+"01D"
+],
+"sel": [
+"-"
+],
+"card": "E01"
+},
+{
+"t": 2946,
+"kind": "cards",
+"what": "entry E01 at right",
+"sel": [
+"E01"
+]
+},
+{
+"t": 2946,
+"kind": "opts",
 "what": "entry E01 at right",
 "rows": [
 "-",
@@ -323,7 +323,7 @@
 "card": "E01"
 },
 {
-"t": 2946,
+"t": 2958,
 "kind": "cards",
 "what": "entry E01 at top",
 "sel": [
@@ -331,7 +331,7 @@
 ]
 },
 {
-"t": 2946,
+"t": 2958,
 "kind": "opts",
 "what": "entry E01 at top",
 "rows": [
@@ -345,7 +345,7 @@
 "card": "E01"
 },
 {
-"t": 2958,
+"t": 2970,
 "kind": "cards",
 "what": "entry E01 at bottom",
 "sel": [
@@ -353,7 +353,7 @@
 ]
 },
 {
-"t": 2958,
+"t": 2970,
 "kind": "opts",
 "what": "entry E01 at bottom",
 "rows": [
@@ -367,7 +367,7 @@
 "card": "E01"
 },
 {
-"t": 2970,
+"t": 2982,
 "kind": "cards",
 "what": "entry E02 at centre",
 "sel": [
@@ -375,31 +375,9 @@
 ]
 },
 {
-"t": 2970,
+"t": 2982,
 "kind": "opts",
 "what": "entry E02 at centre",
-"rows": [
-"-",
-"02B",
-"02C"
-],
-"sel": [
-"-"
-],
-"card": "E02"
-},
-{
-"t": 2982,
-"kind": "cards",
-"what": "entry E02 at left",
-"sel": [
-"E02"
-]
-},
-{
-"t": 2982,
-"kind": "opts",
-"what": "entry E02 at left",
 "rows": [
 "-",
 "02B",
@@ -413,7 +391,7 @@
 {
 "t": 2994,
 "kind": "cards",
-"what": "entry E02 at right",
+"what": "entry E02 at left",
 "sel": [
 "E02"
 ]
@@ -421,6 +399,28 @@
 {
 "t": 2994,
 "kind": "opts",
+"what": "entry E02 at left",
+"rows": [
+"-",
+"02B",
+"02C"
+],
+"sel": [
+"-"
+],
+"card": "E02"
+},
+{
+"t": 3006,
+"kind": "cards",
+"what": "entry E02 at right",
+"sel": [
+"E02"
+]
+},
+{
+"t": 3006,
+"kind": "opts",
 "what": "entry E02 at right",
 "rows": [
 "-",
@@ -433,7 +433,7 @@
 "card": "E02"
 },
 {
-"t": 3006,
+"t": 3018,
 "kind": "cards",
 "what": "entry E02 at top",
 "sel": [
@@ -441,7 +441,7 @@
 ]
 },
 {
-"t": 3006,
+"t": 3018,
 "kind": "opts",
 "what": "entry E02 at top",
 "rows": [
@@ -455,7 +455,7 @@
 "card": "E02"
 },
 {
-"t": 3018,
+"t": 3030,
 "kind": "cards",
 "what": "entry E02 at bottom",
 "sel": [
@@ -463,7 +463,7 @@
 ]
 },
 {
-"t": 3018,
+"t": 3030,
 "kind": "opts",
 "what": "entry E02 at bottom",
 "rows": [
@@ -477,7 +477,7 @@
 "card": "E02"
 },
 {
-"t": 3030,
+"t": 3042,
 "kind": "cards",
 "what": "entry E03 at centre",
 "sel": [
@@ -485,31 +485,9 @@
 ]
 },
 {
-"t": 3030,
+"t": 3042,
 "kind": "opts",
 "what": "entry E03 at centre",
-"rows": [
-"-",
-"03A",
-"03B"
-],
-"sel": [
-"-"
-],
-"card": "E03"
-},
-{
-"t": 3042,
-"kind": "cards",
-"what": "entry E03 at left",
-"sel": [
-"E03"
-]
-},
-{
-"t": 3042,
-"kind": "opts",
-"what": "entry E03 at left",
 "rows": [
 "-",
 "03A",
@@ -523,7 +501,7 @@
 {
 "t": 3054,
 "kind": "cards",
-"what": "entry E03 at right",
+"what": "entry E03 at left",
 "sel": [
 "E03"
 ]
@@ -531,6 +509,28 @@
 {
 "t": 3054,
 "kind": "opts",
+"what": "entry E03 at left",
+"rows": [
+"-",
+"03A",
+"03B"
+],
+"sel": [
+"-"
+],
+"card": "E03"
+},
+{
+"t": 3066,
+"kind": "cards",
+"what": "entry E03 at right",
+"sel": [
+"E03"
+]
+},
+{
+"t": 3066,
+"kind": "opts",
 "what": "entry E03 at right",
 "rows": [
 "-",
@@ -543,7 +543,7 @@
 "card": "E03"
 },
 {
-"t": 3066,
+"t": 3078,
 "kind": "cards",
 "what": "entry E03 at top",
 "sel": [
@@ -551,7 +551,7 @@
 ]
 },
 {
-"t": 3066,
+"t": 3078,
 "kind": "opts",
 "what": "entry E03 at top",
 "rows": [
@@ -565,7 +565,7 @@
 "card": "E03"
 },
 {
-"t": 3078,
+"t": 3090,
 "kind": "cards",
 "what": "entry E03 at bottom",
 "sel": [
@@ -573,7 +573,7 @@
 ]
 },
 {
-"t": 3078,
+"t": 3090,
 "kind": "opts",
 "what": "entry E03 at bottom",
 "rows": [
@@ -587,7 +587,7 @@
 "card": "E03"
 },
 {
-"t": 3090,
+"t": 3102,
 "kind": "cards",
 "what": "entry E04 at centre",
 "sel": [
@@ -595,31 +595,9 @@
 ]
 },
 {
-"t": 3090,
+"t": 3102,
 "kind": "opts",
 "what": "entry E04 at centre",
-"rows": [
-"-",
-"04A",
-"04C"
-],
-"sel": [
-"-"
-],
-"card": "E04"
-},
-{
-"t": 3102,
-"kind": "cards",
-"what": "entry E04 at left",
-"sel": [
-"E04"
-]
-},
-{
-"t": 3102,
-"kind": "opts",
-"what": "entry E04 at left",
 "rows": [
 "-",
 "04A",
@@ -633,7 +611,7 @@
 {
 "t": 3114,
 "kind": "cards",
-"what": "entry E04 at right",
+"what": "entry E04 at left",
 "sel": [
 "E04"
 ]
@@ -641,6 +619,28 @@
 {
 "t": 3114,
 "kind": "opts",
+"what": "entry E04 at left",
+"rows": [
+"-",
+"04A",
+"04C"
+],
+"sel": [
+"-"
+],
+"card": "E04"
+},
+{
+"t": 3126,
+"kind": "cards",
+"what": "entry E04 at right",
+"sel": [
+"E04"
+]
+},
+{
+"t": 3126,
+"kind": "opts",
 "what": "entry E04 at right",
 "rows": [
 "-",
@@ -653,7 +653,7 @@
 "card": "E04"
 },
 {
-"t": 3126,
+"t": 3138,
 "kind": "cards",
 "what": "entry E04 at top",
 "sel": [
@@ -661,7 +661,7 @@
 ]
 },
 {
-"t": 3126,
+"t": 3138,
 "kind": "opts",
 "what": "entry E04 at top",
 "rows": [
@@ -675,7 +675,7 @@
 "card": "E04"
 },
 {
-"t": 3138,
+"t": 3150,
 "kind": "cards",
 "what": "entry E04 at bottom",
 "sel": [
@@ -683,7 +683,7 @@
 ]
 },
 {
-"t": 3138,
+"t": 3150,
 "kind": "opts",
 "what": "entry E04 at bottom",
 "rows": [
@@ -697,7 +697,7 @@
 "card": "E04"
 },
 {
-"t": 3150,
+"t": 3162,
 "kind": "cards",
 "what": "entry E05 at centre",
 "sel": [
@@ -705,31 +705,9 @@
 ]
 },
 {
-"t": 3150,
+"t": 3162,
 "kind": "opts",
 "what": "entry E05 at centre",
-"rows": [
-"-",
-"05A",
-"05B"
-],
-"sel": [
-"-"
-],
-"card": "E05"
-},
-{
-"t": 3162,
-"kind": "cards",
-"what": "entry E05 at left",
-"sel": [
-"E05"
-]
-},
-{
-"t": 3162,
-"kind": "opts",
-"what": "entry E05 at left",
 "rows": [
 "-",
 "05A",
@@ -743,7 +721,7 @@
 {
 "t": 3174,
 "kind": "cards",
-"what": "entry E05 at right",
+"what": "entry E05 at left",
 "sel": [
 "E05"
 ]
@@ -751,6 +729,28 @@
 {
 "t": 3174,
 "kind": "opts",
+"what": "entry E05 at left",
+"rows": [
+"-",
+"05A",
+"05B"
+],
+"sel": [
+"-"
+],
+"card": "E05"
+},
+{
+"t": 3186,
+"kind": "cards",
+"what": "entry E05 at right",
+"sel": [
+"E05"
+]
+},
+{
+"t": 3186,
+"kind": "opts",
 "what": "entry E05 at right",
 "rows": [
 "-",
@@ -763,7 +763,7 @@
 "card": "E05"
 },
 {
-"t": 3186,
+"t": 3198,
 "kind": "cards",
 "what": "entry E05 at top",
 "sel": [
@@ -771,7 +771,7 @@
 ]
 },
 {
-"t": 3186,
+"t": 3198,
 "kind": "opts",
 "what": "entry E05 at top",
 "rows": [
@@ -785,7 +785,7 @@
 "card": "E05"
 },
 {
-"t": 3198,
+"t": 3210,
 "kind": "cards",
 "what": "entry E05 at bottom",
 "sel": [
@@ -793,7 +793,7 @@
 ]
 },
 {
-"t": 3198,
+"t": 3210,
 "kind": "opts",
 "what": "entry E05 at bottom",
 "rows": [
@@ -807,7 +807,7 @@
 "card": "E05"
 },
 {
-"t": 3210,
+"t": 3222,
 "kind": "cards",
 "what": "entry E06 at centre",
 "sel": [
@@ -815,32 +815,9 @@
 ]
 },
 {
-"t": 3210,
+"t": 3222,
 "kind": "opts",
 "what": "entry E06 at centre",
-"rows": [
-"-",
-"06A",
-"06B",
-"06C"
-],
-"sel": [
-"-"
-],
-"card": "E06"
-},
-{
-"t": 3222,
-"kind": "cards",
-"what": "entry E06 at left",
-"sel": [
-"E06"
-]
-},
-{
-"t": 3222,
-"kind": "opts",
-"what": "entry E06 at left",
 "rows": [
 "-",
 "06A",
@@ -855,7 +832,7 @@
 {
 "t": 3234,
 "kind": "cards",
-"what": "entry E06 at right",
+"what": "entry E06 at left",
 "sel": [
 "E06"
 ]
@@ -863,6 +840,29 @@
 {
 "t": 3234,
 "kind": "opts",
+"what": "entry E06 at left",
+"rows": [
+"-",
+"06A",
+"06B",
+"06C"
+],
+"sel": [
+"-"
+],
+"card": "E06"
+},
+{
+"t": 3246,
+"kind": "cards",
+"what": "entry E06 at right",
+"sel": [
+"E06"
+]
+},
+{
+"t": 3246,
+"kind": "opts",
 "what": "entry E06 at right",
 "rows": [
 "-",
@@ -876,7 +876,7 @@
 "card": "E06"
 },
 {
-"t": 3246,
+"t": 3258,
 "kind": "cards",
 "what": "entry E06 at top",
 "sel": [
@@ -884,7 +884,7 @@
 ]
 },
 {
-"t": 3246,
+"t": 3258,
 "kind": "opts",
 "what": "entry E06 at top",
 "rows": [
@@ -899,7 +899,7 @@
 "card": "E06"
 },
 {
-"t": 3258,
+"t": 3270,
 "kind": "cards",
 "what": "entry E06 at bottom",
 "sel": [
@@ -907,7 +907,7 @@
 ]
 },
 {
-"t": 3258,
+"t": 3270,
 "kind": "opts",
 "what": "entry E06 at bottom",
 "rows": [
@@ -922,7 +922,7 @@
 "card": "E06"
 },
 {
-"t": 3270,
+"t": 3282,
 "kind": "cards",
 "what": "entry E07 at centre",
 "sel": [
@@ -930,31 +930,9 @@
 ]
 },
 {
-"t": 3270,
+"t": 3282,
 "kind": "opts",
 "what": "entry E07 at centre",
-"rows": [
-"-",
-"07A",
-"07B"
-],
-"sel": [
-"-"
-],
-"card": "E07"
-},
-{
-"t": 3282,
-"kind": "cards",
-"what": "entry E07 at left",
-"sel": [
-"E07"
-]
-},
-{
-"t": 3282,
-"kind": "opts",
-"what": "entry E07 at left",
 "rows": [
 "-",
 "07A",
@@ -968,7 +946,7 @@
 {
 "t": 3294,
 "kind": "cards",
-"what": "entry E07 at right",
+"what": "entry E07 at left",
 "sel": [
 "E07"
 ]
@@ -976,6 +954,28 @@
 {
 "t": 3294,
 "kind": "opts",
+"what": "entry E07 at left",
+"rows": [
+"-",
+"07A",
+"07B"
+],
+"sel": [
+"-"
+],
+"card": "E07"
+},
+{
+"t": 3306,
+"kind": "cards",
+"what": "entry E07 at right",
+"sel": [
+"E07"
+]
+},
+{
+"t": 3306,
+"kind": "opts",
 "what": "entry E07 at right",
 "rows": [
 "-",
@@ -988,7 +988,7 @@
 "card": "E07"
 },
 {
-"t": 3306,
+"t": 3318,
 "kind": "cards",
 "what": "entry E07 at top",
 "sel": [
@@ -996,7 +996,7 @@
 ]
 },
 {
-"t": 3306,
+"t": 3318,
 "kind": "opts",
 "what": "entry E07 at top",
 "rows": [
@@ -1010,7 +1010,7 @@
 "card": "E07"
 },
 {
-"t": 3318,
+"t": 3330,
 "kind": "cards",
 "what": "entry E07 at bottom",
 "sel": [
@@ -1018,7 +1018,7 @@
 ]
 },
 {
-"t": 3318,
+"t": 3330,
 "kind": "opts",
 "what": "entry E07 at bottom",
 "rows": [
@@ -1032,7 +1032,7 @@
 "card": "E07"
 },
 {
-"t": 3330,
+"t": 3342,
 "kind": "cards",
 "what": "entry E08 at centre",
 "sel": [
@@ -1040,31 +1040,9 @@
 ]
 },
 {
-"t": 3330,
+"t": 3342,
 "kind": "opts",
 "what": "entry E08 at centre",
-"rows": [
-"-",
-"08A",
-"08B"
-],
-"sel": [
-"-"
-],
-"card": "E08"
-},
-{
-"t": 3342,
-"kind": "cards",
-"what": "entry E08 at left",
-"sel": [
-"E08"
-]
-},
-{
-"t": 3342,
-"kind": "opts",
-"what": "entry E08 at left",
 "rows": [
 "-",
 "08A",
@@ -1078,7 +1056,7 @@
 {
 "t": 3354,
 "kind": "cards",
-"what": "entry E08 at right",
+"what": "entry E08 at left",
 "sel": [
 "E08"
 ]
@@ -1086,6 +1064,28 @@
 {
 "t": 3354,
 "kind": "opts",
+"what": "entry E08 at left",
+"rows": [
+"-",
+"08A",
+"08B"
+],
+"sel": [
+"-"
+],
+"card": "E08"
+},
+{
+"t": 3366,
+"kind": "cards",
+"what": "entry E08 at right",
+"sel": [
+"E08"
+]
+},
+{
+"t": 3366,
+"kind": "opts",
 "what": "entry E08 at right",
 "rows": [
 "-",
@@ -1098,7 +1098,7 @@
 "card": "E08"
 },
 {
-"t": 3366,
+"t": 3378,
 "kind": "cards",
 "what": "entry E08 at top",
 "sel": [
@@ -1106,7 +1106,7 @@
 ]
 },
 {
-"t": 3366,
+"t": 3378,
 "kind": "opts",
 "what": "entry E08 at top",
 "rows": [
@@ -1120,7 +1120,7 @@
 "card": "E08"
 },
 {
-"t": 3378,
+"t": 3390,
 "kind": "cards",
 "what": "entry E08 at bottom",
 "sel": [
@@ -1128,7 +1128,7 @@
 ]
 },
 {
-"t": 3378,
+"t": 3390,
 "kind": "opts",
 "what": "entry E08 at bottom",
 "rows": [
@@ -1142,7 +1142,7 @@
 "card": "E08"
 },
 {
-"t": 3390,
+"t": 3402,
 "kind": "cards",
 "what": "entry E09 at centre",
 "sel": [
@@ -1150,31 +1150,9 @@
 ]
 },
 {
-"t": 3390,
+"t": 3402,
 "kind": "opts",
 "what": "entry E09 at centre",
-"rows": [
-"-",
-"09A",
-"09B"
-],
-"sel": [
-"-"
-],
-"card": "E09"
-},
-{
-"t": 3402,
-"kind": "cards",
-"what": "entry E09 at left",
-"sel": [
-"E09"
-]
-},
-{
-"t": 3402,
-"kind": "opts",
-"what": "entry E09 at left",
 "rows": [
 "-",
 "09A",
@@ -1188,7 +1166,7 @@
 {
 "t": 3414,
 "kind": "cards",
-"what": "entry E09 at right",
+"what": "entry E09 at left",
 "sel": [
 "E09"
 ]
@@ -1196,6 +1174,28 @@
 {
 "t": 3414,
 "kind": "opts",
+"what": "entry E09 at left",
+"rows": [
+"-",
+"09A",
+"09B"
+],
+"sel": [
+"-"
+],
+"card": "E09"
+},
+{
+"t": 3426,
+"kind": "cards",
+"what": "entry E09 at right",
+"sel": [
+"E09"
+]
+},
+{
+"t": 3426,
+"kind": "opts",
 "what": "entry E09 at right",
 "rows": [
 "-",
@@ -1208,7 +1208,7 @@
 "card": "E09"
 },
 {
-"t": 3426,
+"t": 3438,
 "kind": "cards",
 "what": "entry E09 at top",
 "sel": [
@@ -1216,7 +1216,7 @@
 ]
 },
 {
-"t": 3426,
+"t": 3438,
 "kind": "opts",
 "what": "entry E09 at top",
 "rows": [
@@ -1230,7 +1230,7 @@
 "card": "E09"
 },
 {
-"t": 3438,
+"t": 3450,
 "kind": "cards",
 "what": "entry E09 at bottom",
 "sel": [
@@ -1238,7 +1238,7 @@
 ]
 },
 {
-"t": 3438,
+"t": 3450,
 "kind": "opts",
 "what": "entry E09 at bottom",
 "rows": [
@@ -1252,7 +1252,7 @@
 "card": "E09"
 },
 {
-"t": 3450,
+"t": 3462,
 "kind": "cards",
 "what": "entry E10 at centre",
 "sel": [
@@ -1260,31 +1260,9 @@
 ]
 },
 {
-"t": 3450,
+"t": 3462,
 "kind": "opts",
 "what": "entry E10 at centre",
-"rows": [
-"-",
-"10A",
-"10B"
-],
-"sel": [
-"-"
-],
-"card": "E10"
-},
-{
-"t": 3462,
-"kind": "cards",
-"what": "entry E10 at left",
-"sel": [
-"E10"
-]
-},
-{
-"t": 3462,
-"kind": "opts",
-"what": "entry E10 at left",
 "rows": [
 "-",
 "10A",
@@ -1298,7 +1276,7 @@
 {
 "t": 3474,
 "kind": "cards",
-"what": "entry E10 at right",
+"what": "entry E10 at left",
 "sel": [
 "E10"
 ]
@@ -1306,6 +1284,28 @@
 {
 "t": 3474,
 "kind": "opts",
+"what": "entry E10 at left",
+"rows": [
+"-",
+"10A",
+"10B"
+],
+"sel": [
+"-"
+],
+"card": "E10"
+},
+{
+"t": 3486,
+"kind": "cards",
+"what": "entry E10 at right",
+"sel": [
+"E10"
+]
+},
+{
+"t": 3486,
+"kind": "opts",
 "what": "entry E10 at right",
 "rows": [
 "-",
@@ -1318,7 +1318,7 @@
 "card": "E10"
 },
 {
-"t": 3486,
+"t": 3498,
 "kind": "cards",
 "what": "entry E10 at top",
 "sel": [
@@ -1326,7 +1326,7 @@
 ]
 },
 {
-"t": 3486,
+"t": 3498,
 "kind": "opts",
 "what": "entry E10 at top",
 "rows": [
@@ -1340,7 +1340,7 @@
 "card": "E10"
 },
 {
-"t": 3498,
+"t": 3510,
 "kind": "cards",
 "what": "entry E10 at bottom",
 "sel": [
@@ -1348,7 +1348,7 @@
 ]
 },
 {
-"t": 3498,
+"t": 3510,
 "kind": "opts",
 "what": "entry E10 at bottom",
 "rows": [
@@ -1362,7 +1362,7 @@
 "card": "E10"
 },
 {
-"t": 3510,
+"t": 3522,
 "kind": "cards",
 "what": "entry E11 at centre",
 "sel": [
@@ -1370,31 +1370,9 @@
 ]
 },
 {
-"t": 3510,
+"t": 3522,
 "kind": "opts",
 "what": "entry E11 at centre",
-"rows": [
-"-",
-"11A",
-"11B"
-],
-"sel": [
-"-"
-],
-"card": "E11"
-},
-{
-"t": 3522,
-"kind": "cards",
-"what": "entry E11 at left",
-"sel": [
-"E11"
-]
-},
-{
-"t": 3522,
-"kind": "opts",
-"what": "entry E11 at left",
 "rows": [
 "-",
 "11A",
@@ -1408,7 +1386,7 @@
 {
 "t": 3534,
 "kind": "cards",
-"what": "entry E11 at right",
+"what": "entry E11 at left",
 "sel": [
 "E11"
 ]
@@ -1416,6 +1394,28 @@
 {
 "t": 3534,
 "kind": "opts",
+"what": "entry E11 at left",
+"rows": [
+"-",
+"11A",
+"11B"
+],
+"sel": [
+"-"
+],
+"card": "E11"
+},
+{
+"t": 3546,
+"kind": "cards",
+"what": "entry E11 at right",
+"sel": [
+"E11"
+]
+},
+{
+"t": 3546,
+"kind": "opts",
 "what": "entry E11 at right",
 "rows": [
 "-",
@@ -1428,7 +1428,7 @@
 "card": "E11"
 },
 {
-"t": 3546,
+"t": 3558,
 "kind": "cards",
 "what": "entry E11 at top",
 "sel": [
@@ -1436,7 +1436,7 @@
 ]
 },
 {
-"t": 3546,
+"t": 3558,
 "kind": "opts",
 "what": "entry E11 at top",
 "rows": [
@@ -1450,7 +1450,7 @@
 "card": "E11"
 },
 {
-"t": 3558,
+"t": 3570,
 "kind": "cards",
 "what": "entry E11 at bottom",
 "sel": [
@@ -1458,7 +1458,7 @@
 ]
 },
 {
-"t": 3558,
+"t": 3570,
 "kind": "opts",
 "what": "entry E11 at bottom",
 "rows": [
@@ -1472,7 +1472,7 @@
 "card": "E11"
 },
 {
-"t": 3570,
+"t": 3582,
 "kind": "cards",
 "what": "entry E12 at centre",
 "sel": [
@@ -1480,30 +1480,9 @@
 ]
 },
 {
-"t": 3570,
+"t": 3582,
 "kind": "opts",
 "what": "entry E12 at centre",
-"rows": [
-"-",
-"12A"
-],
-"sel": [
-"-"
-],
-"card": "E12"
-},
-{
-"t": 3582,
-"kind": "cards",
-"what": "entry E12 at left",
-"sel": [
-"E12"
-]
-},
-{
-"t": 3582,
-"kind": "opts",
-"what": "entry E12 at left",
 "rows": [
 "-",
 "12A"
@@ -1516,7 +1495,7 @@
 {
 "t": 3594,
 "kind": "cards",
-"what": "entry E12 at right",
+"what": "entry E12 at left",
 "sel": [
 "E12"
 ]
@@ -1524,6 +1503,27 @@
 {
 "t": 3594,
 "kind": "opts",
+"what": "entry E12 at left",
+"rows": [
+"-",
+"12A"
+],
+"sel": [
+"-"
+],
+"card": "E12"
+},
+{
+"t": 3606,
+"kind": "cards",
+"what": "entry E12 at right",
+"sel": [
+"E12"
+]
+},
+{
+"t": 3606,
+"kind": "opts",
 "what": "entry E12 at right",
 "rows": [
 "-",
@@ -1535,7 +1535,7 @@
 "card": "E12"
 },
 {
-"t": 3606,
+"t": 3618,
 "kind": "cards",
 "what": "entry E12 at top",
 "sel": [
@@ -1543,7 +1543,7 @@
 ]
 },
 {
-"t": 3606,
+"t": 3618,
 "kind": "opts",
 "what": "entry E12 at top",
 "rows": [
@@ -1556,7 +1556,7 @@
 "card": "E12"
 },
 {
-"t": 3618,
+"t": 3630,
 "kind": "cards",
 "what": "entry E12 at bottom",
 "sel": [
@@ -1564,7 +1564,7 @@
 ]
 },
 {
-"t": 3618,
+"t": 3630,
 "kind": "opts",
 "what": "entry E12 at bottom",
 "rows": [
@@ -1577,7 +1577,7 @@
 "card": "E12"
 },
 {
-"t": 3630,
+"t": 3642,
 "kind": "cards",
 "what": "entry P1 at centre",
 "sel": [
@@ -1585,31 +1585,9 @@
 ]
 },
 {
-"t": 3630,
+"t": 3642,
 "kind": "opts",
 "what": "entry P1 at centre",
-"rows": [
-"-",
-"P1A",
-"P1B"
-],
-"sel": [
-"-"
-],
-"card": "P1"
-},
-{
-"t": 3642,
-"kind": "cards",
-"what": "entry P1 at left",
-"sel": [
-"P1"
-]
-},
-{
-"t": 3642,
-"kind": "opts",
-"what": "entry P1 at left",
 "rows": [
 "-",
 "P1A",
@@ -1623,7 +1601,7 @@
 {
 "t": 3654,
 "kind": "cards",
-"what": "entry P1 at right",
+"what": "entry P1 at left",
 "sel": [
 "P1"
 ]
@@ -1631,6 +1609,28 @@
 {
 "t": 3654,
 "kind": "opts",
+"what": "entry P1 at left",
+"rows": [
+"-",
+"P1A",
+"P1B"
+],
+"sel": [
+"-"
+],
+"card": "P1"
+},
+{
+"t": 3666,
+"kind": "cards",
+"what": "entry P1 at right",
+"sel": [
+"P1"
+]
+},
+{
+"t": 3666,
+"kind": "opts",
 "what": "entry P1 at right",
 "rows": [
 "-",
@@ -1643,7 +1643,7 @@
 "card": "P1"
 },
 {
-"t": 3666,
+"t": 3678,
 "kind": "cards",
 "what": "entry P1 at top",
 "sel": [
@@ -1651,31 +1651,9 @@
 ]
 },
 {
-"t": 3666,
+"t": 3678,
 "kind": "opts",
 "what": "entry P1 at top",
-"rows": [
-"-",
-"P1A",
-"P1B"
-],
-"sel": [
-"-"
-],
-"card": "P1"
-},
-{
-"t": 3678,
-"kind": "cards",
-"what": "entry P1 at bottom",
-"sel": [
-"P1"
-]
-},
-{
-"t": 3678,
-"kind": "opts",
-"what": "entry P1 at bottom",
 "rows": [
 "-",
 "P1A",
@@ -1688,6 +1666,28 @@
 },
 {
 "t": 3690,
+"kind": "cards",
+"what": "entry P1 at bottom",
+"sel": [
+"P1"
+]
+},
+{
+"t": 3690,
+"kind": "opts",
+"what": "entry P1 at bottom",
+"rows": [
+"-",
+"P1A",
+"P1B"
+],
+"sel": [
+"-"
+],
+"card": "P1"
+},
+{
+"t": 3702,
 "kind": "cards",
 "what": "entry E01",
 "sel": [
@@ -1695,7 +1695,7 @@
 ]
 },
 {
-"t": 3690,
+"t": 3702,
 "kind": "opts",
 "what": "entry E01",
 "rows": [
@@ -1709,7 +1709,7 @@
 "card": "E01"
 },
 {
-"t": 3700,
+"t": 3712,
 "kind": "opts",
 "what": "E01 row 0 (-) at centre",
 "rows": [
@@ -1723,7 +1723,7 @@
 "card": "E01"
 },
 {
-"t": 3710,
+"t": 3722,
 "kind": "opts",
 "what": "E01 row 0 (-) at left",
 "rows": [
@@ -1737,7 +1737,7 @@
 "card": "E01"
 },
 {
-"t": 3720,
+"t": 3732,
 "kind": "opts",
 "what": "E01 row 0 (-) at right",
 "rows": [
@@ -1751,7 +1751,7 @@
 "card": "E01"
 },
 {
-"t": 3730,
+"t": 3742,
 "kind": "opts",
 "what": "E01 row 0 (-) at top",
 "rows": [
@@ -1765,7 +1765,7 @@
 "card": "E01"
 },
 {
-"t": 3740,
+"t": 3752,
 "kind": "opts",
 "what": "E01 row 0 (-) at bottom",
 "rows": [
@@ -1779,7 +1779,7 @@
 "card": "E01"
 },
 {
-"t": 3750,
+"t": 3762,
 "kind": "opts",
 "what": "E01 row 1 (01B) at centre",
 "rows": [
@@ -1793,7 +1793,7 @@
 "card": "E01"
 },
 {
-"t": 3760,
+"t": 3772,
 "kind": "opts",
 "what": "E01 row 1 (01B) at left",
 "rows": [
@@ -1807,7 +1807,7 @@
 "card": "E01"
 },
 {
-"t": 3770,
+"t": 3782,
 "kind": "opts",
 "what": "E01 row 1 (01B) at right",
 "rows": [
@@ -1821,7 +1821,7 @@
 "card": "E01"
 },
 {
-"t": 3780,
+"t": 3792,
 "kind": "opts",
 "what": "E01 row 1 (01B) at top",
 "rows": [
@@ -1835,7 +1835,7 @@
 "card": "E01"
 },
 {
-"t": 3790,
+"t": 3802,
 "kind": "opts",
 "what": "E01 row 1 (01B) at bottom",
 "rows": [
@@ -1849,7 +1849,7 @@
 "card": "E01"
 },
 {
-"t": 3800,
+"t": 3812,
 "kind": "opts",
 "what": "E01 row 2 (01D) at centre",
 "rows": [
@@ -1863,7 +1863,7 @@
 "card": "E01"
 },
 {
-"t": 3810,
+"t": 3822,
 "kind": "opts",
 "what": "E01 row 2 (01D) at left",
 "rows": [
@@ -1877,7 +1877,7 @@
 "card": "E01"
 },
 {
-"t": 3820,
+"t": 3832,
 "kind": "opts",
 "what": "E01 row 2 (01D) at right",
 "rows": [
@@ -1891,7 +1891,7 @@
 "card": "E01"
 },
 {
-"t": 3830,
+"t": 3842,
 "kind": "opts",
 "what": "E01 row 2 (01D) at top",
 "rows": [
@@ -1905,7 +1905,7 @@
 "card": "E01"
 },
 {
-"t": 3840,
+"t": 3852,
 "kind": "opts",
 "what": "E01 row 2 (01D) at bottom",
 "rows": [
@@ -1919,7 +1919,7 @@
 "card": "E01"
 },
 {
-"t": 3852,
+"t": 3864,
 "kind": "cards",
 "what": "entry E02",
 "sel": [
@@ -1927,7 +1927,7 @@
 ]
 },
 {
-"t": 3852,
+"t": 3864,
 "kind": "opts",
 "what": "entry E02",
 "rows": [
@@ -1941,7 +1941,7 @@
 "card": "E02"
 },
 {
-"t": 3862,
+"t": 3874,
 "kind": "opts",
 "what": "E02 row 0 (-) at centre",
 "rows": [
@@ -1955,7 +1955,7 @@
 "card": "E02"
 },
 {
-"t": 3872,
+"t": 3884,
 "kind": "opts",
 "what": "E02 row 0 (-) at left",
 "rows": [
@@ -1969,7 +1969,7 @@
 "card": "E02"
 },
 {
-"t": 3882,
+"t": 3894,
 "kind": "opts",
 "what": "E02 row 0 (-) at right",
 "rows": [
@@ -1983,7 +1983,7 @@
 "card": "E02"
 },
 {
-"t": 3892,
+"t": 3904,
 "kind": "opts",
 "what": "E02 row 0 (-) at top",
 "rows": [
@@ -1997,7 +1997,7 @@
 "card": "E02"
 },
 {
-"t": 3902,
+"t": 3914,
 "kind": "opts",
 "what": "E02 row 0 (-) at bottom",
 "rows": [
@@ -2011,7 +2011,7 @@
 "card": "E02"
 },
 {
-"t": 3912,
+"t": 3924,
 "kind": "opts",
 "what": "E02 row 1 (02B) at centre",
 "rows": [
@@ -2025,7 +2025,7 @@
 "card": "E02"
 },
 {
-"t": 3922,
+"t": 3934,
 "kind": "opts",
 "what": "E02 row 1 (02B) at left",
 "rows": [
@@ -2039,7 +2039,7 @@
 "card": "E02"
 },
 {
-"t": 3932,
+"t": 3944,
 "kind": "opts",
 "what": "E02 row 1 (02B) at right",
 "rows": [
@@ -2053,7 +2053,7 @@
 "card": "E02"
 },
 {
-"t": 3942,
+"t": 3954,
 "kind": "opts",
 "what": "E02 row 1 (02B) at top",
 "rows": [
@@ -2067,7 +2067,7 @@
 "card": "E02"
 },
 {
-"t": 3952,
+"t": 3964,
 "kind": "opts",
 "what": "E02 row 1 (02B) at bottom",
 "rows": [
@@ -2081,7 +2081,7 @@
 "card": "E02"
 },
 {
-"t": 3962,
+"t": 3974,
 "kind": "opts",
 "what": "E02 row 2 (02C) at centre",
 "rows": [
@@ -2095,7 +2095,7 @@
 "card": "E02"
 },
 {
-"t": 3972,
+"t": 3984,
 "kind": "opts",
 "what": "E02 row 2 (02C) at left",
 "rows": [
@@ -2109,7 +2109,7 @@
 "card": "E02"
 },
 {
-"t": 3982,
+"t": 3994,
 "kind": "opts",
 "what": "E02 row 2 (02C) at right",
 "rows": [
@@ -2123,7 +2123,7 @@
 "card": "E02"
 },
 {
-"t": 3992,
+"t": 4004,
 "kind": "opts",
 "what": "E02 row 2 (02C) at top",
 "rows": [
@@ -2137,7 +2137,7 @@
 "card": "E02"
 },
 {
-"t": 4002,
+"t": 4014,
 "kind": "opts",
 "what": "E02 row 2 (02C) at bottom",
 "rows": [
@@ -2151,7 +2151,7 @@
 "card": "E02"
 },
 {
-"t": 4014,
+"t": 4026,
 "kind": "cards",
 "what": "entry E03",
 "sel": [
@@ -2159,7 +2159,7 @@
 ]
 },
 {
-"t": 4014,
+"t": 4026,
 "kind": "opts",
 "what": "entry E03",
 "rows": [
@@ -2173,7 +2173,7 @@
 "card": "E03"
 },
 {
-"t": 4024,
+"t": 4036,
 "kind": "opts",
 "what": "E03 row 0 (-) at centre",
 "rows": [
@@ -2187,7 +2187,7 @@
 "card": "E03"
 },
 {
-"t": 4034,
+"t": 4046,
 "kind": "opts",
 "what": "E03 row 0 (-) at left",
 "rows": [
@@ -2201,7 +2201,7 @@
 "card": "E03"
 },
 {
-"t": 4044,
+"t": 4056,
 "kind": "opts",
 "what": "E03 row 0 (-) at right",
 "rows": [
@@ -2215,7 +2215,7 @@
 "card": "E03"
 },
 {
-"t": 4054,
+"t": 4066,
 "kind": "opts",
 "what": "E03 row 0 (-) at top",
 "rows": [
@@ -2229,7 +2229,7 @@
 "card": "E03"
 },
 {
-"t": 4064,
+"t": 4076,
 "kind": "opts",
 "what": "E03 row 0 (-) at bottom",
 "rows": [
@@ -2243,7 +2243,7 @@
 "card": "E03"
 },
 {
-"t": 4074,
+"t": 4086,
 "kind": "opts",
 "what": "E03 row 1 (03A) at centre",
 "rows": [
@@ -2257,7 +2257,7 @@
 "card": "E03"
 },
 {
-"t": 4084,
+"t": 4096,
 "kind": "opts",
 "what": "E03 row 1 (03A) at left",
 "rows": [
@@ -2271,7 +2271,7 @@
 "card": "E03"
 },
 {
-"t": 4094,
+"t": 4106,
 "kind": "opts",
 "what": "E03 row 1 (03A) at right",
 "rows": [
@@ -2285,7 +2285,7 @@
 "card": "E03"
 },
 {
-"t": 4104,
+"t": 4116,
 "kind": "opts",
 "what": "E03 row 1 (03A) at top",
 "rows": [
@@ -2299,7 +2299,7 @@
 "card": "E03"
 },
 {
-"t": 4114,
+"t": 4126,
 "kind": "opts",
 "what": "E03 row 1 (03A) at bottom",
 "rows": [
@@ -2313,7 +2313,7 @@
 "card": "E03"
 },
 {
-"t": 4124,
+"t": 4136,
 "kind": "opts",
 "what": "E03 row 2 (03B) at centre",
 "rows": [
@@ -2327,7 +2327,7 @@
 "card": "E03"
 },
 {
-"t": 4134,
+"t": 4146,
 "kind": "opts",
 "what": "E03 row 2 (03B) at left",
 "rows": [
@@ -2341,7 +2341,7 @@
 "card": "E03"
 },
 {
-"t": 4144,
+"t": 4156,
 "kind": "opts",
 "what": "E03 row 2 (03B) at right",
 "rows": [
@@ -2355,7 +2355,7 @@
 "card": "E03"
 },
 {
-"t": 4154,
+"t": 4166,
 "kind": "opts",
 "what": "E03 row 2 (03B) at top",
 "rows": [
@@ -2369,7 +2369,7 @@
 "card": "E03"
 },
 {
-"t": 4164,
+"t": 4176,
 "kind": "opts",
 "what": "E03 row 2 (03B) at bottom",
 "rows": [
@@ -2383,7 +2383,7 @@
 "card": "E03"
 },
 {
-"t": 4176,
+"t": 4188,
 "kind": "cards",
 "what": "entry E04",
 "sel": [
@@ -2391,7 +2391,7 @@
 ]
 },
 {
-"t": 4176,
+"t": 4188,
 "kind": "opts",
 "what": "entry E04",
 "rows": [
@@ -2405,7 +2405,7 @@
 "card": "E04"
 },
 {
-"t": 4186,
+"t": 4198,
 "kind": "opts",
 "what": "E04 row 0 (-) at centre",
 "rows": [
@@ -2419,7 +2419,7 @@
 "card": "E04"
 },
 {
-"t": 4196,
+"t": 4208,
 "kind": "opts",
 "what": "E04 row 0 (-) at left",
 "rows": [
@@ -2433,7 +2433,7 @@
 "card": "E04"
 },
 {
-"t": 4206,
+"t": 4218,
 "kind": "opts",
 "what": "E04 row 0 (-) at right",
 "rows": [
@@ -2447,7 +2447,7 @@
 "card": "E04"
 },
 {
-"t": 4216,
+"t": 4228,
 "kind": "opts",
 "what": "E04 row 0 (-) at top",
 "rows": [
@@ -2461,7 +2461,7 @@
 "card": "E04"
 },
 {
-"t": 4226,
+"t": 4238,
 "kind": "opts",
 "what": "E04 row 0 (-) at bottom",
 "rows": [
@@ -2475,7 +2475,7 @@
 "card": "E04"
 },
 {
-"t": 4236,
+"t": 4248,
 "kind": "opts",
 "what": "E04 row 1 (04A) at centre",
 "rows": [
@@ -2489,7 +2489,7 @@
 "card": "E04"
 },
 {
-"t": 4246,
+"t": 4258,
 "kind": "opts",
 "what": "E04 row 1 (04A) at left",
 "rows": [
@@ -2503,7 +2503,7 @@
 "card": "E04"
 },
 {
-"t": 4256,
+"t": 4268,
 "kind": "opts",
 "what": "E04 row 1 (04A) at right",
 "rows": [
@@ -2517,7 +2517,7 @@
 "card": "E04"
 },
 {
-"t": 4266,
+"t": 4278,
 "kind": "opts",
 "what": "E04 row 1 (04A) at top",
 "rows": [
@@ -2531,7 +2531,7 @@
 "card": "E04"
 },
 {
-"t": 4276,
+"t": 4288,
 "kind": "opts",
 "what": "E04 row 1 (04A) at bottom",
 "rows": [
@@ -2545,7 +2545,7 @@
 "card": "E04"
 },
 {
-"t": 4286,
+"t": 4298,
 "kind": "opts",
 "what": "E04 row 2 (04C) at centre",
 "rows": [
@@ -2559,7 +2559,7 @@
 "card": "E04"
 },
 {
-"t": 4296,
+"t": 4308,
 "kind": "opts",
 "what": "E04 row 2 (04C) at left",
 "rows": [
@@ -2573,7 +2573,7 @@
 "card": "E04"
 },
 {
-"t": 4306,
+"t": 4318,
 "kind": "opts",
 "what": "E04 row 2 (04C) at right",
 "rows": [
@@ -2587,7 +2587,7 @@
 "card": "E04"
 },
 {
-"t": 4316,
+"t": 4328,
 "kind": "opts",
 "what": "E04 row 2 (04C) at top",
 "rows": [
@@ -2601,7 +2601,7 @@
 "card": "E04"
 },
 {
-"t": 4326,
+"t": 4338,
 "kind": "opts",
 "what": "E04 row 2 (04C) at bottom",
 "rows": [
@@ -2615,7 +2615,7 @@
 "card": "E04"
 },
 {
-"t": 4338,
+"t": 4350,
 "kind": "cards",
 "what": "entry E05",
 "sel": [
@@ -2623,7 +2623,7 @@
 ]
 },
 {
-"t": 4338,
+"t": 4350,
 "kind": "opts",
 "what": "entry E05",
 "rows": [
@@ -2637,7 +2637,7 @@
 "card": "E05"
 },
 {
-"t": 4348,
+"t": 4360,
 "kind": "opts",
 "what": "E05 row 0 (-) at centre",
 "rows": [
@@ -2651,7 +2651,7 @@
 "card": "E05"
 },
 {
-"t": 4358,
+"t": 4370,
 "kind": "opts",
 "what": "E05 row 0 (-) at left",
 "rows": [
@@ -2665,7 +2665,7 @@
 "card": "E05"
 },
 {
-"t": 4368,
+"t": 4380,
 "kind": "opts",
 "what": "E05 row 0 (-) at right",
 "rows": [
@@ -2679,7 +2679,7 @@
 "card": "E05"
 },
 {
-"t": 4378,
+"t": 4390,
 "kind": "opts",
 "what": "E05 row 0 (-) at top",
 "rows": [
@@ -2693,7 +2693,7 @@
 "card": "E05"
 },
 {
-"t": 4388,
+"t": 4400,
 "kind": "opts",
 "what": "E05 row 0 (-) at bottom",
 "rows": [
@@ -2707,7 +2707,7 @@
 "card": "E05"
 },
 {
-"t": 4398,
+"t": 4410,
 "kind": "opts",
 "what": "E05 row 1 (05A) at centre",
 "rows": [
@@ -2721,7 +2721,7 @@
 "card": "E05"
 },
 {
-"t": 4408,
+"t": 4420,
 "kind": "opts",
 "what": "E05 row 1 (05A) at left",
 "rows": [
@@ -2735,7 +2735,7 @@
 "card": "E05"
 },
 {
-"t": 4418,
+"t": 4430,
 "kind": "opts",
 "what": "E05 row 1 (05A) at right",
 "rows": [
@@ -2749,7 +2749,7 @@
 "card": "E05"
 },
 {
-"t": 4428,
+"t": 4440,
 "kind": "opts",
 "what": "E05 row 1 (05A) at top",
 "rows": [
@@ -2763,7 +2763,7 @@
 "card": "E05"
 },
 {
-"t": 4438,
+"t": 4450,
 "kind": "opts",
 "what": "E05 row 1 (05A) at bottom",
 "rows": [
@@ -2777,7 +2777,7 @@
 "card": "E05"
 },
 {
-"t": 4448,
+"t": 4460,
 "kind": "opts",
 "what": "E05 row 2 (05B) at centre",
 "rows": [
@@ -2791,7 +2791,7 @@
 "card": "E05"
 },
 {
-"t": 4458,
+"t": 4470,
 "kind": "opts",
 "what": "E05 row 2 (05B) at left",
 "rows": [
@@ -2805,7 +2805,7 @@
 "card": "E05"
 },
 {
-"t": 4468,
+"t": 4480,
 "kind": "opts",
 "what": "E05 row 2 (05B) at right",
 "rows": [
@@ -2819,7 +2819,7 @@
 "card": "E05"
 },
 {
-"t": 4478,
+"t": 4490,
 "kind": "opts",
 "what": "E05 row 2 (05B) at top",
 "rows": [
@@ -2833,7 +2833,7 @@
 "card": "E05"
 },
 {
-"t": 4488,
+"t": 4500,
 "kind": "opts",
 "what": "E05 row 2 (05B) at bottom",
 "rows": [
@@ -2847,7 +2847,7 @@
 "card": "E05"
 },
 {
-"t": 4500,
+"t": 4512,
 "kind": "cards",
 "what": "entry E06",
 "sel": [
@@ -2855,7 +2855,7 @@
 ]
 },
 {
-"t": 4500,
+"t": 4512,
 "kind": "opts",
 "what": "entry E06",
 "rows": [
@@ -2870,7 +2870,7 @@
 "card": "E06"
 },
 {
-"t": 4510,
+"t": 4522,
 "kind": "opts",
 "what": "E06 row 0 (-) at centre",
 "rows": [
@@ -2885,7 +2885,7 @@
 "card": "E06"
 },
 {
-"t": 4520,
+"t": 4532,
 "kind": "opts",
 "what": "E06 row 0 (-) at left",
 "rows": [
@@ -2900,7 +2900,7 @@
 "card": "E06"
 },
 {
-"t": 4530,
+"t": 4542,
 "kind": "opts",
 "what": "E06 row 0 (-) at right",
 "rows": [
@@ -2915,7 +2915,7 @@
 "card": "E06"
 },
 {
-"t": 4540,
+"t": 4552,
 "kind": "opts",
 "what": "E06 row 0 (-) at top",
 "rows": [
@@ -2930,7 +2930,7 @@
 "card": "E06"
 },
 {
-"t": 4550,
+"t": 4562,
 "kind": "opts",
 "what": "E06 row 0 (-) at bottom",
 "rows": [
@@ -2945,7 +2945,7 @@
 "card": "E06"
 },
 {
-"t": 4560,
+"t": 4572,
 "kind": "opts",
 "what": "E06 row 1 (06A) at centre",
 "rows": [
@@ -2960,7 +2960,7 @@
 "card": "E06"
 },
 {
-"t": 4570,
+"t": 4582,
 "kind": "opts",
 "what": "E06 row 1 (06A) at left",
 "rows": [
@@ -2975,7 +2975,7 @@
 "card": "E06"
 },
 {
-"t": 4580,
+"t": 4592,
 "kind": "opts",
 "what": "E06 row 1 (06A) at right",
 "rows": [
@@ -2990,7 +2990,7 @@
 "card": "E06"
 },
 {
-"t": 4590,
+"t": 4602,
 "kind": "opts",
 "what": "E06 row 1 (06A) at top",
 "rows": [
@@ -3005,7 +3005,7 @@
 "card": "E06"
 },
 {
-"t": 4600,
+"t": 4612,
 "kind": "opts",
 "what": "E06 row 1 (06A) at bottom",
 "rows": [
@@ -3020,7 +3020,7 @@
 "card": "E06"
 },
 {
-"t": 4610,
+"t": 4622,
 "kind": "opts",
 "what": "E06 row 2 (06B) at centre",
 "rows": [
@@ -3035,7 +3035,7 @@
 "card": "E06"
 },
 {
-"t": 4620,
+"t": 4632,
 "kind": "opts",
 "what": "E06 row 2 (06B) at left",
 "rows": [
@@ -3050,7 +3050,7 @@
 "card": "E06"
 },
 {
-"t": 4630,
+"t": 4642,
 "kind": "opts",
 "what": "E06 row 2 (06B) at right",
 "rows": [
@@ -3065,7 +3065,7 @@
 "card": "E06"
 },
 {
-"t": 4640,
+"t": 4652,
 "kind": "opts",
 "what": "E06 row 2 (06B) at top",
 "rows": [
@@ -3080,7 +3080,7 @@
 "card": "E06"
 },
 {
-"t": 4650,
+"t": 4662,
 "kind": "opts",
 "what": "E06 row 2 (06B) at bottom",
 "rows": [
@@ -3095,7 +3095,7 @@
 "card": "E06"
 },
 {
-"t": 4660,
+"t": 4672,
 "kind": "opts",
 "what": "E06 row 3 (06C) at centre",
 "rows": [
@@ -3110,7 +3110,7 @@
 "card": "E06"
 },
 {
-"t": 4670,
+"t": 4682,
 "kind": "opts",
 "what": "E06 row 3 (06C) at left",
 "rows": [
@@ -3125,7 +3125,7 @@
 "card": "E06"
 },
 {
-"t": 4680,
+"t": 4692,
 "kind": "opts",
 "what": "E06 row 3 (06C) at right",
 "rows": [
@@ -3140,7 +3140,7 @@
 "card": "E06"
 },
 {
-"t": 4690,
+"t": 4702,
 "kind": "opts",
 "what": "E06 row 3 (06C) at top",
 "rows": [
@@ -3155,7 +3155,7 @@
 "card": "E06"
 },
 {
-"t": 4700,
+"t": 4712,
 "kind": "opts",
 "what": "E06 row 3 (06C) at bottom",
 "rows": [
@@ -3170,7 +3170,7 @@
 "card": "E06"
 },
 {
-"t": 4712,
+"t": 4724,
 "kind": "cards",
 "what": "entry E07",
 "sel": [
@@ -3178,7 +3178,7 @@
 ]
 },
 {
-"t": 4712,
+"t": 4724,
 "kind": "opts",
 "what": "entry E07",
 "rows": [
@@ -3192,7 +3192,7 @@
 "card": "E07"
 },
 {
-"t": 4722,
+"t": 4734,
 "kind": "opts",
 "what": "E07 row 0 (-) at centre",
 "rows": [
@@ -3206,7 +3206,7 @@
 "card": "E07"
 },
 {
-"t": 4732,
+"t": 4744,
 "kind": "opts",
 "what": "E07 row 0 (-) at left",
 "rows": [
@@ -3220,7 +3220,7 @@
 "card": "E07"
 },
 {
-"t": 4742,
+"t": 4754,
 "kind": "opts",
 "what": "E07 row 0 (-) at right",
 "rows": [
@@ -3234,7 +3234,7 @@
 "card": "E07"
 },
 {
-"t": 4752,
+"t": 4764,
 "kind": "opts",
 "what": "E07 row 0 (-) at top",
 "rows": [
@@ -3248,7 +3248,7 @@
 "card": "E07"
 },
 {
-"t": 4762,
+"t": 4774,
 "kind": "opts",
 "what": "E07 row 0 (-) at bottom",
 "rows": [
@@ -3262,7 +3262,7 @@
 "card": "E07"
 },
 {
-"t": 4772,
+"t": 4784,
 "kind": "opts",
 "what": "E07 row 1 (07A) at centre",
 "rows": [
@@ -3276,7 +3276,7 @@
 "card": "E07"
 },
 {
-"t": 4782,
+"t": 4794,
 "kind": "opts",
 "what": "E07 row 1 (07A) at left",
 "rows": [
@@ -3290,7 +3290,7 @@
 "card": "E07"
 },
 {
-"t": 4792,
+"t": 4804,
 "kind": "opts",
 "what": "E07 row 1 (07A) at right",
 "rows": [
@@ -3304,7 +3304,7 @@
 "card": "E07"
 },
 {
-"t": 4802,
+"t": 4814,
 "kind": "opts",
 "what": "E07 row 1 (07A) at top",
 "rows": [
@@ -3318,7 +3318,7 @@
 "card": "E07"
 },
 {
-"t": 4812,
+"t": 4824,
 "kind": "opts",
 "what": "E07 row 1 (07A) at bottom",
 "rows": [
@@ -3332,7 +3332,7 @@
 "card": "E07"
 },
 {
-"t": 4822,
+"t": 4834,
 "kind": "opts",
 "what": "E07 row 2 (07B) at centre",
 "rows": [
@@ -3346,7 +3346,7 @@
 "card": "E07"
 },
 {
-"t": 4832,
+"t": 4844,
 "kind": "opts",
 "what": "E07 row 2 (07B) at left",
 "rows": [
@@ -3360,7 +3360,7 @@
 "card": "E07"
 },
 {
-"t": 4842,
+"t": 4854,
 "kind": "opts",
 "what": "E07 row 2 (07B) at right",
 "rows": [
@@ -3374,7 +3374,7 @@
 "card": "E07"
 },
 {
-"t": 4852,
+"t": 4864,
 "kind": "opts",
 "what": "E07 row 2 (07B) at top",
 "rows": [
@@ -3388,7 +3388,7 @@
 "card": "E07"
 },
 {
-"t": 4862,
+"t": 4874,
 "kind": "opts",
 "what": "E07 row 2 (07B) at bottom",
 "rows": [
@@ -3402,7 +3402,7 @@
 "card": "E07"
 },
 {
-"t": 4874,
+"t": 4886,
 "kind": "cards",
 "what": "entry E08",
 "sel": [
@@ -3410,7 +3410,7 @@
 ]
 },
 {
-"t": 4874,
+"t": 4886,
 "kind": "opts",
 "what": "entry E08",
 "rows": [
@@ -3424,7 +3424,7 @@
 "card": "E08"
 },
 {
-"t": 4884,
+"t": 4896,
 "kind": "opts",
 "what": "E08 row 0 (-) at centre",
 "rows": [
@@ -3438,7 +3438,7 @@
 "card": "E08"
 },
 {
-"t": 4894,
+"t": 4906,
 "kind": "opts",
 "what": "E08 row 0 (-) at left",
 "rows": [
@@ -3452,7 +3452,7 @@
 "card": "E08"
 },
 {
-"t": 4904,
+"t": 4916,
 "kind": "opts",
 "what": "E08 row 0 (-) at right",
 "rows": [
@@ -3466,7 +3466,7 @@
 "card": "E08"
 },
 {
-"t": 4914,
+"t": 4926,
 "kind": "opts",
 "what": "E08 row 0 (-) at top",
 "rows": [
@@ -3480,7 +3480,7 @@
 "card": "E08"
 },
 {
-"t": 4924,
+"t": 4936,
 "kind": "opts",
 "what": "E08 row 0 (-) at bottom",
 "rows": [
@@ -3494,7 +3494,7 @@
 "card": "E08"
 },
 {
-"t": 4934,
+"t": 4946,
 "kind": "opts",
 "what": "E08 row 1 (08A) at centre",
 "rows": [
@@ -3508,7 +3508,7 @@
 "card": "E08"
 },
 {
-"t": 4944,
+"t": 4956,
 "kind": "opts",
 "what": "E08 row 1 (08A) at left",
 "rows": [
@@ -3522,7 +3522,7 @@
 "card": "E08"
 },
 {
-"t": 4954,
+"t": 4966,
 "kind": "opts",
 "what": "E08 row 1 (08A) at right",
 "rows": [
@@ -3536,7 +3536,7 @@
 "card": "E08"
 },
 {
-"t": 4964,
+"t": 4976,
 "kind": "opts",
 "what": "E08 row 1 (08A) at top",
 "rows": [
@@ -3550,7 +3550,7 @@
 "card": "E08"
 },
 {
-"t": 4974,
+"t": 4986,
 "kind": "opts",
 "what": "E08 row 1 (08A) at bottom",
 "rows": [
@@ -3564,7 +3564,7 @@
 "card": "E08"
 },
 {
-"t": 4984,
+"t": 4996,
 "kind": "opts",
 "what": "E08 row 2 (08B) at centre",
 "rows": [
@@ -3578,7 +3578,7 @@
 "card": "E08"
 },
 {
-"t": 4994,
+"t": 5006,
 "kind": "opts",
 "what": "E08 row 2 (08B) at left",
 "rows": [
@@ -3592,7 +3592,7 @@
 "card": "E08"
 },
 {
-"t": 5004,
+"t": 5016,
 "kind": "opts",
 "what": "E08 row 2 (08B) at right",
 "rows": [
@@ -3606,7 +3606,7 @@
 "card": "E08"
 },
 {
-"t": 5014,
+"t": 5026,
 "kind": "opts",
 "what": "E08 row 2 (08B) at top",
 "rows": [
@@ -3620,7 +3620,7 @@
 "card": "E08"
 },
 {
-"t": 5024,
+"t": 5036,
 "kind": "opts",
 "what": "E08 row 2 (08B) at bottom",
 "rows": [
@@ -3634,7 +3634,7 @@
 "card": "E08"
 },
 {
-"t": 5036,
+"t": 5048,
 "kind": "cards",
 "what": "entry E09",
 "sel": [
@@ -3642,7 +3642,7 @@
 ]
 },
 {
-"t": 5036,
+"t": 5048,
 "kind": "opts",
 "what": "entry E09",
 "rows": [
@@ -3656,7 +3656,7 @@
 "card": "E09"
 },
 {
-"t": 5046,
+"t": 5058,
 "kind": "opts",
 "what": "E09 row 0 (-) at centre",
 "rows": [
@@ -3670,7 +3670,7 @@
 "card": "E09"
 },
 {
-"t": 5056,
+"t": 5068,
 "kind": "opts",
 "what": "E09 row 0 (-) at left",
 "rows": [
@@ -3684,7 +3684,7 @@
 "card": "E09"
 },
 {
-"t": 5066,
+"t": 5078,
 "kind": "opts",
 "what": "E09 row 0 (-) at right",
 "rows": [
@@ -3698,7 +3698,7 @@
 "card": "E09"
 },
 {
-"t": 5076,
+"t": 5088,
 "kind": "opts",
 "what": "E09 row 0 (-) at top",
 "rows": [
@@ -3712,7 +3712,7 @@
 "card": "E09"
 },
 {
-"t": 5086,
+"t": 5098,
 "kind": "opts",
 "what": "E09 row 0 (-) at bottom",
 "rows": [
@@ -3726,7 +3726,7 @@
 "card": "E09"
 },
 {
-"t": 5096,
+"t": 5108,
 "kind": "opts",
 "what": "E09 row 1 (09A) at centre",
 "rows": [
@@ -3740,7 +3740,7 @@
 "card": "E09"
 },
 {
-"t": 5106,
+"t": 5118,
 "kind": "opts",
 "what": "E09 row 1 (09A) at left",
 "rows": [
@@ -3754,7 +3754,7 @@
 "card": "E09"
 },
 {
-"t": 5116,
+"t": 5128,
 "kind": "opts",
 "what": "E09 row 1 (09A) at right",
 "rows": [
@@ -3768,7 +3768,7 @@
 "card": "E09"
 },
 {
-"t": 5126,
+"t": 5138,
 "kind": "opts",
 "what": "E09 row 1 (09A) at top",
 "rows": [
@@ -3782,7 +3782,7 @@
 "card": "E09"
 },
 {
-"t": 5136,
+"t": 5148,
 "kind": "opts",
 "what": "E09 row 1 (09A) at bottom",
 "rows": [
@@ -3796,7 +3796,7 @@
 "card": "E09"
 },
 {
-"t": 5146,
+"t": 5158,
 "kind": "opts",
 "what": "E09 row 2 (09B) at centre",
 "rows": [
@@ -3810,7 +3810,7 @@
 "card": "E09"
 },
 {
-"t": 5156,
+"t": 5168,
 "kind": "opts",
 "what": "E09 row 2 (09B) at left",
 "rows": [
@@ -3824,7 +3824,7 @@
 "card": "E09"
 },
 {
-"t": 5166,
+"t": 5178,
 "kind": "opts",
 "what": "E09 row 2 (09B) at right",
 "rows": [
@@ -3838,7 +3838,7 @@
 "card": "E09"
 },
 {
-"t": 5176,
+"t": 5188,
 "kind": "opts",
 "what": "E09 row 2 (09B) at top",
 "rows": [
@@ -3852,7 +3852,7 @@
 "card": "E09"
 },
 {
-"t": 5186,
+"t": 5198,
 "kind": "opts",
 "what": "E09 row 2 (09B) at bottom",
 "rows": [
@@ -3866,7 +3866,7 @@
 "card": "E09"
 },
 {
-"t": 5198,
+"t": 5210,
 "kind": "cards",
 "what": "entry E10",
 "sel": [
@@ -3874,7 +3874,7 @@
 ]
 },
 {
-"t": 5198,
+"t": 5210,
 "kind": "opts",
 "what": "entry E10",
 "rows": [
@@ -3888,7 +3888,7 @@
 "card": "E10"
 },
 {
-"t": 5208,
+"t": 5220,
 "kind": "opts",
 "what": "E10 row 0 (-) at centre",
 "rows": [
@@ -3902,7 +3902,7 @@
 "card": "E10"
 },
 {
-"t": 5218,
+"t": 5230,
 "kind": "opts",
 "what": "E10 row 0 (-) at left",
 "rows": [
@@ -3916,7 +3916,7 @@
 "card": "E10"
 },
 {
-"t": 5228,
+"t": 5240,
 "kind": "opts",
 "what": "E10 row 0 (-) at right",
 "rows": [
@@ -3930,7 +3930,7 @@
 "card": "E10"
 },
 {
-"t": 5238,
+"t": 5250,
 "kind": "opts",
 "what": "E10 row 0 (-) at top",
 "rows": [
@@ -3944,7 +3944,7 @@
 "card": "E10"
 },
 {
-"t": 5248,
+"t": 5260,
 "kind": "opts",
 "what": "E10 row 0 (-) at bottom",
 "rows": [
@@ -3958,7 +3958,7 @@
 "card": "E10"
 },
 {
-"t": 5258,
+"t": 5270,
 "kind": "opts",
 "what": "E10 row 1 (10A) at centre",
 "rows": [
@@ -3972,7 +3972,7 @@
 "card": "E10"
 },
 {
-"t": 5268,
+"t": 5280,
 "kind": "opts",
 "what": "E10 row 1 (10A) at left",
 "rows": [
@@ -3986,7 +3986,7 @@
 "card": "E10"
 },
 {
-"t": 5278,
+"t": 5290,
 "kind": "opts",
 "what": "E10 row 1 (10A) at right",
 "rows": [
@@ -4000,7 +4000,7 @@
 "card": "E10"
 },
 {
-"t": 5288,
+"t": 5300,
 "kind": "opts",
 "what": "E10 row 1 (10A) at top",
 "rows": [
@@ -4014,7 +4014,7 @@
 "card": "E10"
 },
 {
-"t": 5298,
+"t": 5310,
 "kind": "opts",
 "what": "E10 row 1 (10A) at bottom",
 "rows": [
@@ -4028,7 +4028,7 @@
 "card": "E10"
 },
 {
-"t": 5308,
+"t": 5320,
 "kind": "opts",
 "what": "E10 row 2 (10B) at centre",
 "rows": [
@@ -4042,7 +4042,7 @@
 "card": "E10"
 },
 {
-"t": 5318,
+"t": 5330,
 "kind": "opts",
 "what": "E10 row 2 (10B) at left",
 "rows": [
@@ -4056,7 +4056,7 @@
 "card": "E10"
 },
 {
-"t": 5328,
+"t": 5340,
 "kind": "opts",
 "what": "E10 row 2 (10B) at right",
 "rows": [
@@ -4070,7 +4070,7 @@
 "card": "E10"
 },
 {
-"t": 5338,
+"t": 5350,
 "kind": "opts",
 "what": "E10 row 2 (10B) at top",
 "rows": [
@@ -4084,7 +4084,7 @@
 "card": "E10"
 },
 {
-"t": 5348,
+"t": 5360,
 "kind": "opts",
 "what": "E10 row 2 (10B) at bottom",
 "rows": [
@@ -4098,7 +4098,7 @@
 "card": "E10"
 },
 {
-"t": 5360,
+"t": 5372,
 "kind": "cards",
 "what": "entry E11",
 "sel": [
@@ -4106,7 +4106,7 @@
 ]
 },
 {
-"t": 5360,
+"t": 5372,
 "kind": "opts",
 "what": "entry E11",
 "rows": [
@@ -4120,7 +4120,7 @@
 "card": "E11"
 },
 {
-"t": 5370,
+"t": 5382,
 "kind": "opts",
 "what": "E11 row 0 (-) at centre",
 "rows": [
@@ -4134,7 +4134,7 @@
 "card": "E11"
 },
 {
-"t": 5380,
+"t": 5392,
 "kind": "opts",
 "what": "E11 row 0 (-) at left",
 "rows": [
@@ -4148,7 +4148,7 @@
 "card": "E11"
 },
 {
-"t": 5390,
+"t": 5402,
 "kind": "opts",
 "what": "E11 row 0 (-) at right",
 "rows": [
@@ -4162,7 +4162,7 @@
 "card": "E11"
 },
 {
-"t": 5400,
+"t": 5412,
 "kind": "opts",
 "what": "E11 row 0 (-) at top",
 "rows": [
@@ -4176,7 +4176,7 @@
 "card": "E11"
 },
 {
-"t": 5410,
+"t": 5422,
 "kind": "opts",
 "what": "E11 row 0 (-) at bottom",
 "rows": [
@@ -4190,7 +4190,7 @@
 "card": "E11"
 },
 {
-"t": 5420,
+"t": 5432,
 "kind": "opts",
 "what": "E11 row 1 (11A) at centre",
 "rows": [
@@ -4204,7 +4204,7 @@
 "card": "E11"
 },
 {
-"t": 5430,
+"t": 5442,
 "kind": "opts",
 "what": "E11 row 1 (11A) at left",
 "rows": [
@@ -4218,7 +4218,7 @@
 "card": "E11"
 },
 {
-"t": 5440,
+"t": 5452,
 "kind": "opts",
 "what": "E11 row 1 (11A) at right",
 "rows": [
@@ -4232,7 +4232,7 @@
 "card": "E11"
 },
 {
-"t": 5450,
+"t": 5462,
 "kind": "opts",
 "what": "E11 row 1 (11A) at top",
 "rows": [
@@ -4246,7 +4246,7 @@
 "card": "E11"
 },
 {
-"t": 5460,
+"t": 5472,
 "kind": "opts",
 "what": "E11 row 1 (11A) at bottom",
 "rows": [
@@ -4260,7 +4260,7 @@
 "card": "E11"
 },
 {
-"t": 5470,
+"t": 5482,
 "kind": "opts",
 "what": "E11 row 2 (11B) at centre",
 "rows": [
@@ -4274,7 +4274,7 @@
 "card": "E11"
 },
 {
-"t": 5480,
+"t": 5492,
 "kind": "opts",
 "what": "E11 row 2 (11B) at left",
 "rows": [
@@ -4288,7 +4288,7 @@
 "card": "E11"
 },
 {
-"t": 5490,
+"t": 5502,
 "kind": "opts",
 "what": "E11 row 2 (11B) at right",
 "rows": [
@@ -4302,7 +4302,7 @@
 "card": "E11"
 },
 {
-"t": 5500,
+"t": 5512,
 "kind": "opts",
 "what": "E11 row 2 (11B) at top",
 "rows": [
@@ -4316,7 +4316,7 @@
 "card": "E11"
 },
 {
-"t": 5510,
+"t": 5522,
 "kind": "opts",
 "what": "E11 row 2 (11B) at bottom",
 "rows": [
@@ -4330,7 +4330,7 @@
 "card": "E11"
 },
 {
-"t": 5522,
+"t": 5534,
 "kind": "cards",
 "what": "entry E12",
 "sel": [
@@ -4338,7 +4338,7 @@
 ]
 },
 {
-"t": 5522,
+"t": 5534,
 "kind": "opts",
 "what": "entry E12",
 "rows": [
@@ -4351,7 +4351,7 @@
 "card": "E12"
 },
 {
-"t": 5532,
+"t": 5544,
 "kind": "opts",
 "what": "E12 row 0 (-) at centre",
 "rows": [
@@ -4364,7 +4364,7 @@
 "card": "E12"
 },
 {
-"t": 5542,
+"t": 5554,
 "kind": "opts",
 "what": "E12 row 0 (-) at left",
 "rows": [
@@ -4377,7 +4377,7 @@
 "card": "E12"
 },
 {
-"t": 5552,
+"t": 5564,
 "kind": "opts",
 "what": "E12 row 0 (-) at right",
 "rows": [
@@ -4390,7 +4390,7 @@
 "card": "E12"
 },
 {
-"t": 5562,
+"t": 5574,
 "kind": "opts",
 "what": "E12 row 0 (-) at top",
 "rows": [
@@ -4403,7 +4403,7 @@
 "card": "E12"
 },
 {
-"t": 5572,
+"t": 5584,
 "kind": "opts",
 "what": "E12 row 0 (-) at bottom",
 "rows": [
@@ -4416,7 +4416,7 @@
 "card": "E12"
 },
 {
-"t": 5582,
+"t": 5594,
 "kind": "opts",
 "what": "E12 row 1 (12A) at centre",
 "rows": [
@@ -4429,7 +4429,7 @@
 "card": "E12"
 },
 {
-"t": 5592,
+"t": 5604,
 "kind": "opts",
 "what": "E12 row 1 (12A) at left",
 "rows": [
@@ -4442,7 +4442,7 @@
 "card": "E12"
 },
 {
-"t": 5602,
+"t": 5614,
 "kind": "opts",
 "what": "E12 row 1 (12A) at right",
 "rows": [
@@ -4455,7 +4455,7 @@
 "card": "E12"
 },
 {
-"t": 5612,
+"t": 5624,
 "kind": "opts",
 "what": "E12 row 1 (12A) at top",
 "rows": [
@@ -4468,7 +4468,7 @@
 "card": "E12"
 },
 {
-"t": 5622,
+"t": 5634,
 "kind": "opts",
 "what": "E12 row 1 (12A) at bottom",
 "rows": [
@@ -4481,7 +4481,7 @@
 "card": "E12"
 },
 {
-"t": 5634,
+"t": 5646,
 "kind": "cards",
 "what": "entry P1",
 "sel": [
@@ -4489,7 +4489,7 @@
 ]
 },
 {
-"t": 5634,
+"t": 5646,
 "kind": "opts",
 "what": "entry P1",
 "rows": [
@@ -4503,7 +4503,7 @@
 "card": "P1"
 },
 {
-"t": 5644,
+"t": 5656,
 "kind": "opts",
 "what": "P1 row 0 (-) at centre",
 "rows": [
@@ -4517,7 +4517,7 @@
 "card": "P1"
 },
 {
-"t": 5654,
+"t": 5666,
 "kind": "opts",
 "what": "P1 row 0 (-) at left",
 "rows": [
@@ -4531,7 +4531,7 @@
 "card": "P1"
 },
 {
-"t": 5664,
+"t": 5676,
 "kind": "opts",
 "what": "P1 row 0 (-) at right",
 "rows": [
@@ -4545,7 +4545,7 @@
 "card": "P1"
 },
 {
-"t": 5674,
+"t": 5686,
 "kind": "opts",
 "what": "P1 row 0 (-) at top",
 "rows": [
@@ -4559,7 +4559,7 @@
 "card": "P1"
 },
 {
-"t": 5684,
+"t": 5696,
 "kind": "opts",
 "what": "P1 row 0 (-) at bottom",
 "rows": [
@@ -4573,7 +4573,7 @@
 "card": "P1"
 },
 {
-"t": 5694,
+"t": 5706,
 "kind": "opts",
 "what": "P1 row 1 (P1A) at centre",
 "rows": [
@@ -4587,7 +4587,7 @@
 "card": "P1"
 },
 {
-"t": 5704,
+"t": 5716,
 "kind": "opts",
 "what": "P1 row 1 (P1A) at left",
 "rows": [
@@ -4601,7 +4601,7 @@
 "card": "P1"
 },
 {
-"t": 5714,
+"t": 5726,
 "kind": "opts",
 "what": "P1 row 1 (P1A) at right",
 "rows": [
@@ -4615,7 +4615,7 @@
 "card": "P1"
 },
 {
-"t": 5724,
+"t": 5736,
 "kind": "opts",
 "what": "P1 row 1 (P1A) at top",
 "rows": [
@@ -4629,7 +4629,7 @@
 "card": "P1"
 },
 {
-"t": 5734,
+"t": 5746,
 "kind": "opts",
 "what": "P1 row 1 (P1A) at bottom",
 "rows": [
@@ -4643,7 +4643,7 @@
 "card": "P1"
 },
 {
-"t": 5744,
+"t": 5756,
 "kind": "opts",
 "what": "P1 row 2 (P1B) at centre",
 "rows": [
@@ -4657,7 +4657,7 @@
 "card": "P1"
 },
 {
-"t": 5754,
+"t": 5766,
 "kind": "opts",
 "what": "P1 row 2 (P1B) at left",
 "rows": [
@@ -4671,7 +4671,7 @@
 "card": "P1"
 },
 {
-"t": 5764,
+"t": 5776,
 "kind": "opts",
 "what": "P1 row 2 (P1B) at right",
 "rows": [
@@ -4685,7 +4685,7 @@
 "card": "P1"
 },
 {
-"t": 5774,
+"t": 5786,
 "kind": "opts",
 "what": "P1 row 2 (P1B) at top",
 "rows": [
@@ -4699,7 +4699,7 @@
 "card": "P1"
 },
 {
-"t": 5784,
+"t": 5796,
 "kind": "opts",
 "what": "P1 row 2 (P1B) at bottom",
 "rows": [
@@ -4713,7 +4713,7 @@
 "card": "P1"
 },
 {
-"t": 5796,
+"t": 5808,
 "kind": "cards",
 "what": "entry E01",
 "sel": [
@@ -4721,7 +4721,7 @@
 ]
 },
 {
-"t": 5796,
+"t": 5808,
 "kind": "opts",
 "what": "entry E01",
 "rows": [
@@ -4735,7 +4735,7 @@
 "card": "E01"
 },
 {
-"t": 5806,
+"t": 5818,
 "kind": "opts",
 "what": "plan: E01 -> 01D",
 "rows": [
@@ -4749,7 +4749,7 @@
 "card": "E01"
 },
 {
-"t": 5818,
+"t": 5830,
 "kind": "cards",
 "what": "entry E02",
 "sel": [
@@ -4757,7 +4757,7 @@
 ]
 },
 {
-"t": 5818,
+"t": 5830,
 "kind": "opts",
 "what": "entry E02",
 "rows": [
@@ -4771,7 +4771,7 @@
 "card": "E02"
 },
 {
-"t": 5828,
+"t": 5840,
 "kind": "opts",
 "what": "plan: E02 -> 02C",
 "rows": [
@@ -4785,7 +4785,7 @@
 "card": "E02"
 },
 {
-"t": 5840,
+"t": 5852,
 "kind": "cards",
 "what": "entry E03",
 "sel": [
@@ -4793,7 +4793,7 @@
 ]
 },
 {
-"t": 5840,
+"t": 5852,
 "kind": "opts",
 "what": "entry E03",
 "rows": [
@@ -4807,7 +4807,7 @@
 "card": "E03"
 },
 {
-"t": 5850,
+"t": 5862,
 "kind": "opts",
 "what": "plan: E03 -> 03B",
 "rows": [
@@ -4821,7 +4821,7 @@
 "card": "E03"
 },
 {
-"t": 5862,
+"t": 5874,
 "kind": "cards",
 "what": "entry E04",
 "sel": [
@@ -4829,7 +4829,7 @@
 ]
 },
 {
-"t": 5862,
+"t": 5874,
 "kind": "opts",
 "what": "entry E04",
 "rows": [
@@ -4843,7 +4843,7 @@
 "card": "E04"
 },
 {
-"t": 5872,
+"t": 5884,
 "kind": "opts",
 "what": "plan: E04 -> 04C",
 "rows": [
@@ -4857,7 +4857,7 @@
 "card": "E04"
 },
 {
-"t": 5884,
+"t": 5896,
 "kind": "cards",
 "what": "entry E05",
 "sel": [
@@ -4865,7 +4865,7 @@
 ]
 },
 {
-"t": 5884,
+"t": 5896,
 "kind": "opts",
 "what": "entry E05",
 "rows": [
@@ -4879,7 +4879,7 @@
 "card": "E05"
 },
 {
-"t": 5894,
+"t": 5906,
 "kind": "opts",
 "what": "plan: E05 -> 05B",
 "rows": [
@@ -4893,7 +4893,7 @@
 "card": "E05"
 },
 {
-"t": 5906,
+"t": 5918,
 "kind": "cards",
 "what": "entry E06",
 "sel": [
@@ -4901,7 +4901,7 @@
 ]
 },
 {
-"t": 5906,
+"t": 5918,
 "kind": "opts",
 "what": "entry E06",
 "rows": [
@@ -4916,7 +4916,7 @@
 "card": "E06"
 },
 {
-"t": 5916,
+"t": 5928,
 "kind": "opts",
 "what": "plan: E06 -> 06A",
 "rows": [
@@ -4931,7 +4931,7 @@
 "card": "E06"
 },
 {
-"t": 5928,
+"t": 5940,
 "kind": "cards",
 "what": "entry E07",
 "sel": [
@@ -4939,7 +4939,7 @@
 ]
 },
 {
-"t": 5928,
+"t": 5940,
 "kind": "opts",
 "what": "entry E07",
 "rows": [
@@ -4953,7 +4953,7 @@
 "card": "E07"
 },
 {
-"t": 5938,
+"t": 5950,
 "kind": "opts",
 "what": "plan: E07 -> 07B",
 "rows": [
@@ -4967,7 +4967,7 @@
 "card": "E07"
 },
 {
-"t": 5950,
+"t": 5962,
 "kind": "cards",
 "what": "entry E08",
 "sel": [
@@ -4975,7 +4975,7 @@
 ]
 },
 {
-"t": 5950,
+"t": 5962,
 "kind": "opts",
 "what": "entry E08",
 "rows": [
@@ -4989,7 +4989,7 @@
 "card": "E08"
 },
 {
-"t": 5960,
+"t": 5972,
 "kind": "opts",
 "what": "plan: E08 -> 08A",
 "rows": [
@@ -5003,7 +5003,7 @@
 "card": "E08"
 },
 {
-"t": 5972,
+"t": 5984,
 "kind": "cards",
 "what": "entry E09",
 "sel": [
@@ -5011,7 +5011,7 @@
 ]
 },
 {
-"t": 5972,
+"t": 5984,
 "kind": "opts",
 "what": "entry E09",
 "rows": [
@@ -5025,7 +5025,7 @@
 "card": "E09"
 },
 {
-"t": 5982,
+"t": 5994,
 "kind": "opts",
 "what": "plan: E09 -> 09A",
 "rows": [
@@ -5039,7 +5039,7 @@
 "card": "E09"
 },
 {
-"t": 5994,
+"t": 6006,
 "kind": "cards",
 "what": "entry E10",
 "sel": [
@@ -5047,7 +5047,7 @@
 ]
 },
 {
-"t": 5994,
+"t": 6006,
 "kind": "opts",
 "what": "entry E10",
 "rows": [
@@ -5061,7 +5061,7 @@
 "card": "E10"
 },
 {
-"t": 6004,
+"t": 6016,
 "kind": "opts",
 "what": "plan: E10 -> 10B",
 "rows": [
@@ -5075,7 +5075,7 @@
 "card": "E10"
 },
 {
-"t": 6016,
+"t": 6028,
 "kind": "cards",
 "what": "entry E11",
 "sel": [
@@ -5083,7 +5083,7 @@
 ]
 },
 {
-"t": 6016,
+"t": 6028,
 "kind": "opts",
 "what": "entry E11",
 "rows": [
@@ -5097,7 +5097,7 @@
 "card": "E11"
 },
 {
-"t": 6026,
+"t": 6038,
 "kind": "opts",
 "what": "plan: E11 -> 11A",
 "rows": [
@@ -5111,7 +5111,7 @@
 "card": "E11"
 },
 {
-"t": 6038,
+"t": 6050,
 "kind": "cards",
 "what": "entry E12",
 "sel": [
@@ -5119,7 +5119,7 @@
 ]
 },
 {
-"t": 6038,
+"t": 6050,
 "kind": "opts",
 "what": "entry E12",
 "rows": [
@@ -5132,7 +5132,7 @@
 "card": "E12"
 },
 {
-"t": 6048,
+"t": 6060,
 "kind": "opts",
 "what": "plan: E12 -> 12A",
 "rows": [
@@ -5145,7 +5145,7 @@
 "card": "E12"
 },
 {
-"t": 6060,
+"t": 6072,
 "kind": "cards",
 "what": "entry P1",
 "sel": [
@@ -5153,7 +5153,7 @@
 ]
 },
 {
-"t": 6060,
+"t": 6072,
 "kind": "opts",
 "what": "entry P1",
 "rows": [
@@ -5167,7 +5167,7 @@
 "card": "P1"
 },
 {
-"t": 6070,
+"t": 6082,
 "kind": "opts",
 "what": "plan: P1 -> P1B",
 "rows": [
@@ -5181,7 +5181,7 @@
 "card": "P1"
 },
 {
-"t": 6082,
+"t": 6094,
 "kind": "cards",
 "what": "views on every evidence: E01's view",
 "sel": [
@@ -5189,7 +5189,7 @@
 ]
 },
 {
-"t": 6082,
+"t": 6094,
 "kind": "opts",
 "what": "views on every evidence: E01's view",
 "rows": [
@@ -5203,7 +5203,7 @@
 "card": "E01"
 },
 {
-"t": 6094,
+"t": 6106,
 "kind": "cards",
 "what": "views on every evidence: E02's view",
 "sel": [
@@ -5211,7 +5211,7 @@
 ]
 },
 {
-"t": 6094,
+"t": 6106,
 "kind": "opts",
 "what": "views on every evidence: E02's view",
 "rows": [
@@ -5225,7 +5225,7 @@
 "card": "E02"
 },
 {
-"t": 6106,
+"t": 6118,
 "kind": "cards",
 "what": "views on every evidence: E03's view",
 "sel": [
@@ -5233,7 +5233,7 @@
 ]
 },
 {
-"t": 6106,
+"t": 6118,
 "kind": "opts",
 "what": "views on every evidence: E03's view",
 "rows": [
@@ -5247,7 +5247,7 @@
 "card": "E03"
 },
 {
-"t": 6118,
+"t": 6130,
 "kind": "cards",
 "what": "views on every evidence: E04's view",
 "sel": [
@@ -5255,7 +5255,7 @@
 ]
 },
 {
-"t": 6118,
+"t": 6130,
 "kind": "opts",
 "what": "views on every evidence: E04's view",
 "rows": [
@@ -5269,7 +5269,7 @@
 "card": "E04"
 },
 {
-"t": 6130,
+"t": 6142,
 "kind": "cards",
 "what": "views on every evidence: E05's view",
 "sel": [
@@ -5277,7 +5277,7 @@
 ]
 },
 {
-"t": 6130,
+"t": 6142,
 "kind": "opts",
 "what": "views on every evidence: E05's view",
 "rows": [
@@ -5291,7 +5291,7 @@
 "card": "E05"
 },
 {
-"t": 6142,
+"t": 6154,
 "kind": "cards",
 "what": "views on every evidence: E06's view",
 "sel": [
@@ -5299,7 +5299,7 @@
 ]
 },
 {
-"t": 6142,
+"t": 6154,
 "kind": "opts",
 "what": "views on every evidence: E06's view",
 "rows": [
@@ -5314,7 +5314,7 @@
 "card": "E06"
 },
 {
-"t": 6154,
+"t": 6166,
 "kind": "cards",
 "what": "views on every evidence: E07's view",
 "sel": [
@@ -5322,7 +5322,7 @@
 ]
 },
 {
-"t": 6154,
+"t": 6166,
 "kind": "opts",
 "what": "views on every evidence: E07's view",
 "rows": [
@@ -5336,7 +5336,7 @@
 "card": "E07"
 },
 {
-"t": 6166,
+"t": 6178,
 "kind": "cards",
 "what": "views on every evidence: E08's view",
 "sel": [
@@ -5344,7 +5344,7 @@
 ]
 },
 {
-"t": 6166,
+"t": 6178,
 "kind": "opts",
 "what": "views on every evidence: E08's view",
 "rows": [
@@ -5358,7 +5358,7 @@
 "card": "E08"
 },
 {
-"t": 6178,
+"t": 6190,
 "kind": "cards",
 "what": "views on every evidence: E09's view",
 "sel": [
@@ -5366,7 +5366,7 @@
 ]
 },
 {
-"t": 6178,
+"t": 6190,
 "kind": "opts",
 "what": "views on every evidence: E09's view",
 "rows": [
@@ -5380,7 +5380,7 @@
 "card": "E09"
 },
 {
-"t": 6190,
+"t": 6202,
 "kind": "cards",
 "what": "views on every evidence: E10's view",
 "sel": [
@@ -5388,7 +5388,7 @@
 ]
 },
 {
-"t": 6190,
+"t": 6202,
 "kind": "opts",
 "what": "views on every evidence: E10's view",
 "rows": [
@@ -5402,7 +5402,7 @@
 "card": "E10"
 },
 {
-"t": 6202,
+"t": 6214,
 "kind": "cards",
 "what": "views on every evidence: E11's view",
 "sel": [
@@ -5410,7 +5410,7 @@
 ]
 },
 {
-"t": 6202,
+"t": 6214,
 "kind": "opts",
 "what": "views on every evidence: E11's view",
 "rows": [
@@ -5424,7 +5424,7 @@
 "card": "E11"
 },
 {
-"t": 6214,
+"t": 6226,
 "kind": "cards",
 "what": "views on every evidence: E12's view",
 "sel": [
@@ -5432,7 +5432,7 @@
 ]
 },
 {
-"t": 6214,
+"t": 6226,
 "kind": "opts",
 "what": "views on every evidence: E12's view",
 "rows": [
@@ -5445,7 +5445,7 @@
 "card": "E12"
 },
 {
-"t": 6226,
+"t": 6238,
 "kind": "cards",
 "what": "views on every evidence: P1's view",
 "sel": [
@@ -5453,7 +5453,7 @@
 ]
 },
 {
-"t": 6226,
+"t": 6238,
 "kind": "opts",
 "what": "views on every evidence: P1's view",
 "rows": [
@@ -5467,7 +5467,7 @@
 "card": "P1"
 },
 {
-"t": 6238,
+"t": 6250,
 "kind": "cards",
 "what": "entry E06",
 "sel": [
@@ -5475,7 +5475,7 @@
 ]
 },
 {
-"t": 6238,
+"t": 6250,
 "kind": "opts",
 "what": "entry E06",
 "rows": [
@@ -5490,7 +5490,7 @@
 "card": "E06"
 },
 {
-"t": 6248,
+"t": 6260,
 "kind": "opts",
 "what": "stray click on below the entries",
 "rows": [
@@ -5505,7 +5505,7 @@
 "card": "E06"
 },
 {
-"t": 6258,
+"t": 6270,
 "kind": "opts",
 "what": "stray click on the description",
 "rows": [
@@ -5520,7 +5520,7 @@
 "card": "E06"
 },
 {
-"t": 6268,
+"t": 6280,
 "kind": "opts",
 "what": "stray click on the heading",
 "rows": [
@@ -5535,7 +5535,7 @@
 "card": "E06"
 },
 {
-"t": 6278,
+"t": 6290,
 "kind": "opts",
 "what": "stray click on the remark area",
 "rows": [
@@ -5550,7 +5550,7 @@
 "card": "E06"
 },
 {
-"t": 6288,
+"t": 6300,
 "kind": "opts",
 "what": "stray click on the tab strip",
 "rows": [
@@ -5565,7 +5565,7 @@
 "card": "E06"
 },
 {
-"t": 6298,
+"t": 6310,
 "kind": "opts",
 "what": "stray click on the evidence kind",
 "rows": [
@@ -5580,7 +5580,7 @@
 "card": "E06"
 },
 {
-"t": 6308,
+"t": 6320,
 "kind": "opts",
 "what": "stray click on the gap under row 0",
 "rows": [
@@ -5595,7 +5595,7 @@
 "card": "E06"
 },
 {
-"t": 6318,
+"t": 6330,
 "kind": "opts",
 "what": "stray click on the gap under row 1",
 "rows": [
@@ -5610,7 +5610,7 @@
 "card": "E06"
 },
 {
-"t": 6328,
+"t": 6340,
 "kind": "opts",
 "what": "stray click on the gap under row 2",
 "rows": [
@@ -5625,7 +5625,7 @@
 "card": "E06"
 },
 {
-"t": 6338,
+"t": 6350,
 "kind": "opts",
 "what": "stray click on the gap under row 3",
 "rows": [
@@ -5640,7 +5640,7 @@
 "card": "E06"
 },
 {
-"t": 6348,
+"t": 6360,
 "kind": "opts",
 "what": "stray click on below the last row",
 "rows": [
@@ -5655,7 +5655,7 @@
 "card": "E06"
 },
 {
-"t": 6378,
+"t": 6390,
 "kind": "opts",
 "what": "the pointer over the rows",
 "rows": [
@@ -5670,7 +5670,7 @@
 "card": "E06"
 },
 {
-"t": 6390,
+"t": 6402,
 "kind": "cards",
 "what": "after the stray clicks: E01's view",
 "sel": [
@@ -5678,7 +5678,7 @@
 ]
 },
 {
-"t": 6390,
+"t": 6402,
 "kind": "opts",
 "what": "after the stray clicks: E01's view",
 "rows": [
@@ -5692,7 +5692,7 @@
 "card": "E01"
 },
 {
-"t": 6402,
+"t": 6414,
 "kind": "cards",
 "what": "after the stray clicks: E02's view",
 "sel": [
@@ -5700,7 +5700,7 @@
 ]
 },
 {
-"t": 6402,
+"t": 6414,
 "kind": "opts",
 "what": "after the stray clicks: E02's view",
 "rows": [
@@ -5714,7 +5714,7 @@
 "card": "E02"
 },
 {
-"t": 6414,
+"t": 6426,
 "kind": "cards",
 "what": "after the stray clicks: E03's view",
 "sel": [
@@ -5722,7 +5722,7 @@
 ]
 },
 {
-"t": 6414,
+"t": 6426,
 "kind": "opts",
 "what": "after the stray clicks: E03's view",
 "rows": [
@@ -5736,7 +5736,7 @@
 "card": "E03"
 },
 {
-"t": 6426,
+"t": 6438,
 "kind": "cards",
 "what": "after the stray clicks: E04's view",
 "sel": [
@@ -5744,7 +5744,7 @@
 ]
 },
 {
-"t": 6426,
+"t": 6438,
 "kind": "opts",
 "what": "after the stray clicks: E04's view",
 "rows": [
@@ -5758,7 +5758,7 @@
 "card": "E04"
 },
 {
-"t": 6438,
+"t": 6450,
 "kind": "cards",
 "what": "after the stray clicks: E05's view",
 "sel": [
@@ -5766,7 +5766,7 @@
 ]
 },
 {
-"t": 6438,
+"t": 6450,
 "kind": "opts",
 "what": "after the stray clicks: E05's view",
 "rows": [
@@ -5780,7 +5780,7 @@
 "card": "E05"
 },
 {
-"t": 6450,
+"t": 6462,
 "kind": "cards",
 "what": "after the stray clicks: E06's view",
 "sel": [
@@ -5788,7 +5788,7 @@
 ]
 },
 {
-"t": 6450,
+"t": 6462,
 "kind": "opts",
 "what": "after the stray clicks: E06's view",
 "rows": [
@@ -5803,7 +5803,7 @@
 "card": "E06"
 },
 {
-"t": 6462,
+"t": 6474,
 "kind": "cards",
 "what": "after the stray clicks: E07's view",
 "sel": [
@@ -5811,7 +5811,7 @@
 ]
 },
 {
-"t": 6462,
+"t": 6474,
 "kind": "opts",
 "what": "after the stray clicks: E07's view",
 "rows": [
@@ -5825,7 +5825,7 @@
 "card": "E07"
 },
 {
-"t": 6474,
+"t": 6486,
 "kind": "cards",
 "what": "after the stray clicks: E08's view",
 "sel": [
@@ -5833,7 +5833,7 @@
 ]
 },
 {
-"t": 6474,
+"t": 6486,
 "kind": "opts",
 "what": "after the stray clicks: E08's view",
 "rows": [
@@ -5847,7 +5847,7 @@
 "card": "E08"
 },
 {
-"t": 6486,
+"t": 6498,
 "kind": "cards",
 "what": "after the stray clicks: E09's view",
 "sel": [
@@ -5855,7 +5855,7 @@
 ]
 },
 {
-"t": 6486,
+"t": 6498,
 "kind": "opts",
 "what": "after the stray clicks: E09's view",
 "rows": [
@@ -5869,7 +5869,7 @@
 "card": "E09"
 },
 {
-"t": 6498,
+"t": 6510,
 "kind": "cards",
 "what": "after the stray clicks: E10's view",
 "sel": [
@@ -5877,7 +5877,7 @@
 ]
 },
 {
-"t": 6498,
+"t": 6510,
 "kind": "opts",
 "what": "after the stray clicks: E10's view",
 "rows": [
@@ -5891,7 +5891,7 @@
 "card": "E10"
 },
 {
-"t": 6510,
+"t": 6522,
 "kind": "cards",
 "what": "after the stray clicks: E11's view",
 "sel": [
@@ -5899,7 +5899,7 @@
 ]
 },
 {
-"t": 6510,
+"t": 6522,
 "kind": "opts",
 "what": "after the stray clicks: E11's view",
 "rows": [
@@ -5913,7 +5913,7 @@
 "card": "E11"
 },
 {
-"t": 6522,
+"t": 6534,
 "kind": "cards",
 "what": "after the stray clicks: E12's view",
 "sel": [
@@ -5921,7 +5921,7 @@
 ]
 },
 {
-"t": 6522,
+"t": 6534,
 "kind": "opts",
 "what": "after the stray clicks: E12's view",
 "rows": [
@@ -5934,7 +5934,7 @@
 "card": "E12"
 },
 {
-"t": 6534,
+"t": 6546,
 "kind": "cards",
 "what": "after the stray clicks: P1's view",
 "sel": [
@@ -5942,7 +5942,7 @@
 ]
 },
 {
-"t": 6534,
+"t": 6546,
 "kind": "opts",
 "what": "after the stray clicks: P1's view",
 "rows": [
@@ -5956,7 +5956,7 @@
 "card": "P1"
 },
 {
-"t": 6546,
+"t": 6558,
 "kind": "cards",
 "what": "entry E01",
 "sel": [
@@ -5964,7 +5964,7 @@
 ]
 },
 {
-"t": 6546,
+"t": 6558,
 "kind": "opts",
 "what": "entry E01",
 "rows": [
@@ -5978,7 +5978,7 @@
 "card": "E01"
 },
 {
-"t": 6558,
+"t": 6570,
 "kind": "opts",
 "what": "E01 appraised: its view stays",
 "rows": [
@@ -5994,7 +5994,7 @@
 "card": "E01"
 },
 {
-"t": 6578,
+"t": 6590,
 "kind": "cards",
 "what": "entry E04",
 "sel": [
@@ -6002,7 +6002,7 @@
 ]
 },
 {
-"t": 6578,
+"t": 6590,
 "kind": "opts",
 "what": "entry E04",
 "rows": [
@@ -6016,7 +6016,7 @@
 "card": "E04"
 },
 {
-"t": 6590,
+"t": 6602,
 "kind": "opts",
 "what": "E04 appraised: its view stays",
 "rows": [
@@ -6031,7 +6031,7 @@
 "card": "E04"
 },
 {
-"t": 6610,
+"t": 6622,
 "kind": "cards",
 "what": "after the appraisals: E01's view",
 "sel": [
@@ -6039,7 +6039,7 @@
 ]
 },
 {
-"t": 6610,
+"t": 6622,
 "kind": "opts",
 "what": "after the appraisals: E01's view",
 "rows": [
@@ -6055,7 +6055,7 @@
 "card": "E01"
 },
 {
-"t": 6622,
+"t": 6634,
 "kind": "cards",
 "what": "after the appraisals: E02's view",
 "sel": [
@@ -6063,7 +6063,7 @@
 ]
 },
 {
-"t": 6622,
+"t": 6634,
 "kind": "opts",
 "what": "after the appraisals: E02's view",
 "rows": [
@@ -6077,7 +6077,7 @@
 "card": "E02"
 },
 {
-"t": 6634,
+"t": 6646,
 "kind": "cards",
 "what": "after the appraisals: E03's view",
 "sel": [
@@ -6085,7 +6085,7 @@
 ]
 },
 {
-"t": 6634,
+"t": 6646,
 "kind": "opts",
 "what": "after the appraisals: E03's view",
 "rows": [
@@ -6099,7 +6099,7 @@
 "card": "E03"
 },
 {
-"t": 6646,
+"t": 6658,
 "kind": "cards",
 "what": "after the appraisals: E04's view",
 "sel": [
@@ -6107,7 +6107,7 @@
 ]
 },
 {
-"t": 6646,
+"t": 6658,
 "kind": "opts",
 "what": "after the appraisals: E04's view",
 "rows": [
@@ -6122,7 +6122,7 @@
 "card": "E04"
 },
 {
-"t": 6658,
+"t": 6670,
 "kind": "cards",
 "what": "after the appraisals: E05's view",
 "sel": [
@@ -6130,7 +6130,7 @@
 ]
 },
 {
-"t": 6658,
+"t": 6670,
 "kind": "opts",
 "what": "after the appraisals: E05's view",
 "rows": [
@@ -6144,7 +6144,7 @@
 "card": "E05"
 },
 {
-"t": 6670,
+"t": 6682,
 "kind": "cards",
 "what": "after the appraisals: E06's view",
 "sel": [
@@ -6152,7 +6152,7 @@
 ]
 },
 {
-"t": 6670,
+"t": 6682,
 "kind": "opts",
 "what": "after the appraisals: E06's view",
 "rows": [
@@ -6167,7 +6167,7 @@
 "card": "E06"
 },
 {
-"t": 6682,
+"t": 6694,
 "kind": "cards",
 "what": "after the appraisals: E07's view",
 "sel": [
@@ -6175,7 +6175,7 @@
 ]
 },
 {
-"t": 6682,
+"t": 6694,
 "kind": "opts",
 "what": "after the appraisals: E07's view",
 "rows": [
@@ -6189,7 +6189,7 @@
 "card": "E07"
 },
 {
-"t": 6694,
+"t": 6706,
 "kind": "cards",
 "what": "after the appraisals: E08's view",
 "sel": [
@@ -6197,7 +6197,7 @@
 ]
 },
 {
-"t": 6694,
+"t": 6706,
 "kind": "opts",
 "what": "after the appraisals: E08's view",
 "rows": [
@@ -6211,7 +6211,7 @@
 "card": "E08"
 },
 {
-"t": 6706,
+"t": 6718,
 "kind": "cards",
 "what": "after the appraisals: E09's view",
 "sel": [
@@ -6219,7 +6219,7 @@
 ]
 },
 {
-"t": 6706,
+"t": 6718,
 "kind": "opts",
 "what": "after the appraisals: E09's view",
 "rows": [
@@ -6233,7 +6233,7 @@
 "card": "E09"
 },
 {
-"t": 6718,
+"t": 6730,
 "kind": "cards",
 "what": "after the appraisals: E10's view",
 "sel": [
@@ -6241,7 +6241,7 @@
 ]
 },
 {
-"t": 6718,
+"t": 6730,
 "kind": "opts",
 "what": "after the appraisals: E10's view",
 "rows": [
@@ -6255,7 +6255,7 @@
 "card": "E10"
 },
 {
-"t": 6730,
+"t": 6742,
 "kind": "cards",
 "what": "after the appraisals: E11's view",
 "sel": [
@@ -6263,7 +6263,7 @@
 ]
 },
 {
-"t": 6730,
+"t": 6742,
 "kind": "opts",
 "what": "after the appraisals: E11's view",
 "rows": [
@@ -6277,7 +6277,7 @@
 "card": "E11"
 },
 {
-"t": 6742,
+"t": 6754,
 "kind": "cards",
 "what": "after the appraisals: E12's view",
 "sel": [
@@ -6285,7 +6285,7 @@
 ]
 },
 {
-"t": 6742,
+"t": 6754,
 "kind": "opts",
 "what": "after the appraisals: E12's view",
 "rows": [
@@ -6298,7 +6298,7 @@
 "card": "E12"
 },
 {
-"t": 6754,
+"t": 6766,
 "kind": "cards",
 "what": "after the appraisals: P1's view",
 "sel": [
@@ -6306,7 +6306,7 @@
 ]
 },
 {
-"t": 6754,
+"t": 6766,
 "kind": "opts",
 "what": "after the appraisals: P1's view",
 "rows": [
@@ -6320,7 +6320,7 @@
 "card": "P1"
 },
 {
-"t": 6766,
+"t": 6778,
 "kind": "cards",
 "what": "entry E01",
 "sel": [
@@ -6328,7 +6328,7 @@
 ]
 },
 {
-"t": 6766,
+"t": 6778,
 "kind": "opts",
 "what": "entry E01",
 "rows": [
@@ -6344,7 +6344,7 @@
 "card": "E01"
 },
 {
-"t": 6776,
+"t": 6788,
 "kind": "opts",
 "what": "appraised E01 row - at centre",
 "rows": [
@@ -6360,7 +6360,7 @@
 "card": "E01"
 },
 {
-"t": 6786,
+"t": 6798,
 "kind": "opts",
 "what": "appraised E01 row - at left",
 "rows": [
@@ -6376,7 +6376,7 @@
 "card": "E01"
 },
 {
-"t": 6796,
+"t": 6808,
 "kind": "opts",
 "what": "appraised E01 row - at right",
 "rows": [
@@ -6392,7 +6392,7 @@
 "card": "E01"
 },
 {
-"t": 6806,
+"t": 6818,
 "kind": "opts",
 "what": "appraised E01 row - at top",
 "rows": [
@@ -6408,7 +6408,7 @@
 "card": "E01"
 },
 {
-"t": 6816,
+"t": 6828,
 "kind": "opts",
 "what": "appraised E01 row - at bottom",
 "rows": [
@@ -6424,7 +6424,7 @@
 "card": "E01"
 },
 {
-"t": 6826,
+"t": 6838,
 "kind": "opts",
 "what": "appraised E01 row 01A at centre",
 "rows": [
@@ -6440,7 +6440,7 @@
 "card": "E01"
 },
 {
-"t": 6836,
+"t": 6848,
 "kind": "opts",
 "what": "appraised E01 row 01A at left",
 "rows": [
@@ -6456,7 +6456,7 @@
 "card": "E01"
 },
 {
-"t": 6846,
+"t": 6858,
 "kind": "opts",
 "what": "appraised E01 row 01A at right",
 "rows": [
@@ -6472,7 +6472,7 @@
 "card": "E01"
 },
 {
-"t": 6856,
+"t": 6868,
 "kind": "opts",
 "what": "appraised E01 row 01A at top",
 "rows": [
@@ -6488,7 +6488,7 @@
 "card": "E01"
 },
 {
-"t": 6866,
+"t": 6878,
 "kind": "opts",
 "what": "appraised E01 row 01A at bottom",
 "rows": [
@@ -6504,7 +6504,7 @@
 "card": "E01"
 },
 {
-"t": 6876,
+"t": 6888,
 "kind": "opts",
 "what": "appraised E01 row 01B at centre",
 "rows": [
@@ -6520,7 +6520,7 @@
 "card": "E01"
 },
 {
-"t": 6886,
+"t": 6898,
 "kind": "opts",
 "what": "appraised E01 row 01B at left",
 "rows": [
@@ -6536,7 +6536,7 @@
 "card": "E01"
 },
 {
-"t": 6896,
+"t": 6908,
 "kind": "opts",
 "what": "appraised E01 row 01B at right",
 "rows": [
@@ -6552,7 +6552,7 @@
 "card": "E01"
 },
 {
-"t": 6906,
+"t": 6918,
 "kind": "opts",
 "what": "appraised E01 row 01B at top",
 "rows": [
@@ -6568,7 +6568,7 @@
 "card": "E01"
 },
 {
-"t": 6916,
+"t": 6928,
 "kind": "opts",
 "what": "appraised E01 row 01B at bottom",
 "rows": [
@@ -6584,7 +6584,7 @@
 "card": "E01"
 },
 {
-"t": 6926,
+"t": 6938,
 "kind": "opts",
 "what": "appraised E01 row 01C at centre",
 "rows": [
@@ -6600,7 +6600,7 @@
 "card": "E01"
 },
 {
-"t": 6936,
+"t": 6948,
 "kind": "opts",
 "what": "appraised E01 row 01C at left",
 "rows": [
@@ -6616,7 +6616,7 @@
 "card": "E01"
 },
 {
-"t": 6946,
+"t": 6958,
 "kind": "opts",
 "what": "appraised E01 row 01C at right",
 "rows": [
@@ -6632,7 +6632,7 @@
 "card": "E01"
 },
 {
-"t": 6956,
+"t": 6968,
 "kind": "opts",
 "what": "appraised E01 row 01C at top",
 "rows": [
@@ -6648,7 +6648,7 @@
 "card": "E01"
 },
 {
-"t": 6966,
+"t": 6978,
 "kind": "opts",
 "what": "appraised E01 row 01C at bottom",
 "rows": [
@@ -6664,7 +6664,7 @@
 "card": "E01"
 },
 {
-"t": 6976,
+"t": 6988,
 "kind": "opts",
 "what": "appraised E01 row 01D at centre",
 "rows": [
@@ -6680,7 +6680,7 @@
 "card": "E01"
 },
 {
-"t": 6986,
+"t": 6998,
 "kind": "opts",
 "what": "appraised E01 row 01D at left",
 "rows": [
@@ -6696,7 +6696,7 @@
 "card": "E01"
 },
 {
-"t": 6996,
+"t": 7008,
 "kind": "opts",
 "what": "appraised E01 row 01D at right",
 "rows": [
@@ -6712,7 +6712,7 @@
 "card": "E01"
 },
 {
-"t": 7006,
+"t": 7018,
 "kind": "opts",
 "what": "appraised E01 row 01D at top",
 "rows": [
@@ -6728,7 +6728,7 @@
 "card": "E01"
 },
 {
-"t": 7016,
+"t": 7028,
 "kind": "opts",
 "what": "appraised E01 row 01D at bottom",
 "rows": [
@@ -6744,7 +6744,7 @@
 "card": "E01"
 },
 {
-"t": 7026,
+"t": 7038,
 "kind": "opts",
 "what": "plan: E01 -> 01C",
 "rows": [
@@ -6760,7 +6760,7 @@
 "card": "E01"
 },
 {
-"t": 7038,
+"t": 7050,
 "kind": "cards",
 "what": "entry E04",
 "sel": [
@@ -6768,7 +6768,7 @@
 ]
 },
 {
-"t": 7038,
+"t": 7050,
 "kind": "opts",
 "what": "entry E04",
 "rows": [
@@ -6783,7 +6783,7 @@
 "card": "E04"
 },
 {
-"t": 7048,
+"t": 7060,
 "kind": "opts",
 "what": "appraised E04 row - at centre",
 "rows": [
@@ -6798,7 +6798,7 @@
 "card": "E04"
 },
 {
-"t": 7058,
+"t": 7070,
 "kind": "opts",
 "what": "appraised E04 row - at left",
 "rows": [
@@ -6813,7 +6813,7 @@
 "card": "E04"
 },
 {
-"t": 7068,
+"t": 7080,
 "kind": "opts",
 "what": "appraised E04 row - at right",
 "rows": [
@@ -6828,7 +6828,7 @@
 "card": "E04"
 },
 {
-"t": 7078,
+"t": 7090,
 "kind": "opts",
 "what": "appraised E04 row - at top",
 "rows": [
@@ -6843,7 +6843,7 @@
 "card": "E04"
 },
 {
-"t": 7088,
+"t": 7100,
 "kind": "opts",
 "what": "appraised E04 row - at bottom",
 "rows": [
@@ -6858,7 +6858,7 @@
 "card": "E04"
 },
 {
-"t": 7098,
+"t": 7110,
 "kind": "opts",
 "what": "appraised E04 row 04A at centre",
 "rows": [
@@ -6873,7 +6873,7 @@
 "card": "E04"
 },
 {
-"t": 7108,
+"t": 7120,
 "kind": "opts",
 "what": "appraised E04 row 04A at left",
 "rows": [
@@ -6888,7 +6888,7 @@
 "card": "E04"
 },
 {
-"t": 7118,
+"t": 7130,
 "kind": "opts",
 "what": "appraised E04 row 04A at right",
 "rows": [
@@ -6903,7 +6903,7 @@
 "card": "E04"
 },
 {
-"t": 7128,
+"t": 7140,
 "kind": "opts",
 "what": "appraised E04 row 04A at top",
 "rows": [
@@ -6918,7 +6918,7 @@
 "card": "E04"
 },
 {
-"t": 7138,
+"t": 7150,
 "kind": "opts",
 "what": "appraised E04 row 04A at bottom",
 "rows": [
@@ -6933,7 +6933,7 @@
 "card": "E04"
 },
 {
-"t": 7148,
+"t": 7160,
 "kind": "opts",
 "what": "appraised E04 row 04B at centre",
 "rows": [
@@ -6948,7 +6948,7 @@
 "card": "E04"
 },
 {
-"t": 7158,
+"t": 7170,
 "kind": "opts",
 "what": "appraised E04 row 04B at left",
 "rows": [
@@ -6963,7 +6963,7 @@
 "card": "E04"
 },
 {
-"t": 7168,
+"t": 7180,
 "kind": "opts",
 "what": "appraised E04 row 04B at right",
 "rows": [
@@ -6978,7 +6978,7 @@
 "card": "E04"
 },
 {
-"t": 7178,
+"t": 7190,
 "kind": "opts",
 "what": "appraised E04 row 04B at top",
 "rows": [
@@ -6993,7 +6993,7 @@
 "card": "E04"
 },
 {
-"t": 7188,
+"t": 7200,
 "kind": "opts",
 "what": "appraised E04 row 04B at bottom",
 "rows": [
@@ -7008,7 +7008,7 @@
 "card": "E04"
 },
 {
-"t": 7198,
+"t": 7210,
 "kind": "opts",
 "what": "appraised E04 row 04C at centre",
 "rows": [
@@ -7023,7 +7023,7 @@
 "card": "E04"
 },
 {
-"t": 7208,
+"t": 7220,
 "kind": "opts",
 "what": "appraised E04 row 04C at left",
 "rows": [
@@ -7038,7 +7038,7 @@
 "card": "E04"
 },
 {
-"t": 7218,
+"t": 7230,
 "kind": "opts",
 "what": "appraised E04 row 04C at right",
 "rows": [
@@ -7053,7 +7053,7 @@
 "card": "E04"
 },
 {
-"t": 7228,
+"t": 7240,
 "kind": "opts",
 "what": "appraised E04 row 04C at top",
 "rows": [
@@ -7068,7 +7068,7 @@
 "card": "E04"
 },
 {
-"t": 7238,
+"t": 7250,
 "kind": "opts",
 "what": "appraised E04 row 04C at bottom",
 "rows": [
@@ -7083,7 +7083,7 @@
 "card": "E04"
 },
 {
-"t": 7248,
+"t": 7260,
 "kind": "opts",
 "what": "plan: E04 -> 04B",
 "rows": [
@@ -7098,7 +7098,7 @@
 "card": "E04"
 },
 {
-"t": 7260,
+"t": 7272,
 "kind": "cards",
 "what": "entry E08",
 "sel": [
@@ -7106,7 +7106,7 @@
 ]
 },
 {
-"t": 7260,
+"t": 7272,
 "kind": "opts",
 "what": "entry E08",
 "rows": [
@@ -7120,7 +7120,7 @@
 "card": "E08"
 },
 {
-"t": 7270,
+"t": 7282,
 "kind": "opts",
 "what": "E08 changed to 08B",
 "rows": [
@@ -7134,7 +7134,7 @@
 "card": "E08"
 },
 {
-"t": 7280,
+"t": 7292,
 "kind": "opts",
 "what": "E08 changed to 08A",
 "rows": [
@@ -7148,7 +7148,7 @@
 "card": "E08"
 },
 {
-"t": 7290,
+"t": 7302,
 "kind": "opts",
 "what": "E08 changed to -",
 "rows": [
@@ -7162,7 +7162,7 @@
 "card": "E08"
 },
 {
-"t": 7302,
+"t": 7314,
 "kind": "cards",
 "what": "after the change and the clear: E01's view",
 "sel": [
@@ -7170,7 +7170,7 @@
 ]
 },
 {
-"t": 7302,
+"t": 7314,
 "kind": "opts",
 "what": "after the change and the clear: E01's view",
 "rows": [
@@ -7186,7 +7186,7 @@
 "card": "E01"
 },
 {
-"t": 7314,
+"t": 7326,
 "kind": "cards",
 "what": "after the change and the clear: E02's view",
 "sel": [
@@ -7194,7 +7194,7 @@
 ]
 },
 {
-"t": 7314,
+"t": 7326,
 "kind": "opts",
 "what": "after the change and the clear: E02's view",
 "rows": [
@@ -7208,7 +7208,7 @@
 "card": "E02"
 },
 {
-"t": 7326,
+"t": 7338,
 "kind": "cards",
 "what": "after the change and the clear: E03's view",
 "sel": [
@@ -7216,7 +7216,7 @@
 ]
 },
 {
-"t": 7326,
+"t": 7338,
 "kind": "opts",
 "what": "after the change and the clear: E03's view",
 "rows": [
@@ -7230,7 +7230,7 @@
 "card": "E03"
 },
 {
-"t": 7338,
+"t": 7350,
 "kind": "cards",
 "what": "after the change and the clear: E04's view",
 "sel": [
@@ -7238,7 +7238,7 @@
 ]
 },
 {
-"t": 7338,
+"t": 7350,
 "kind": "opts",
 "what": "after the change and the clear: E04's view",
 "rows": [
@@ -7253,7 +7253,7 @@
 "card": "E04"
 },
 {
-"t": 7350,
+"t": 7362,
 "kind": "cards",
 "what": "after the change and the clear: E05's view",
 "sel": [
@@ -7261,7 +7261,7 @@
 ]
 },
 {
-"t": 7350,
+"t": 7362,
 "kind": "opts",
 "what": "after the change and the clear: E05's view",
 "rows": [
@@ -7275,7 +7275,7 @@
 "card": "E05"
 },
 {
-"t": 7362,
+"t": 7374,
 "kind": "cards",
 "what": "after the change and the clear: E06's view",
 "sel": [
@@ -7283,7 +7283,7 @@
 ]
 },
 {
-"t": 7362,
+"t": 7374,
 "kind": "opts",
 "what": "after the change and the clear: E06's view",
 "rows": [
@@ -7298,7 +7298,7 @@
 "card": "E06"
 },
 {
-"t": 7374,
+"t": 7386,
 "kind": "cards",
 "what": "after the change and the clear: E07's view",
 "sel": [
@@ -7306,7 +7306,7 @@
 ]
 },
 {
-"t": 7374,
+"t": 7386,
 "kind": "opts",
 "what": "after the change and the clear: E07's view",
 "rows": [
@@ -7320,7 +7320,7 @@
 "card": "E07"
 },
 {
-"t": 7386,
+"t": 7398,
 "kind": "cards",
 "what": "after the change and the clear: E08's view",
 "sel": [
@@ -7328,7 +7328,7 @@
 ]
 },
 {
-"t": 7386,
+"t": 7398,
 "kind": "opts",
 "what": "after the change and the clear: E08's view",
 "rows": [
@@ -7342,7 +7342,7 @@
 "card": "E08"
 },
 {
-"t": 7398,
+"t": 7410,
 "kind": "cards",
 "what": "after the change and the clear: E09's view",
 "sel": [
@@ -7350,7 +7350,7 @@
 ]
 },
 {
-"t": 7398,
+"t": 7410,
 "kind": "opts",
 "what": "after the change and the clear: E09's view",
 "rows": [
@@ -7364,7 +7364,7 @@
 "card": "E09"
 },
 {
-"t": 7410,
+"t": 7422,
 "kind": "cards",
 "what": "after the change and the clear: E10's view",
 "sel": [
@@ -7372,7 +7372,7 @@
 ]
 },
 {
-"t": 7410,
+"t": 7422,
 "kind": "opts",
 "what": "after the change and the clear: E10's view",
 "rows": [
@@ -7386,7 +7386,7 @@
 "card": "E10"
 },
 {
-"t": 7422,
+"t": 7434,
 "kind": "cards",
 "what": "after the change and the clear: E11's view",
 "sel": [
@@ -7394,7 +7394,7 @@
 ]
 },
 {
-"t": 7422,
+"t": 7434,
 "kind": "opts",
 "what": "after the change and the clear: E11's view",
 "rows": [
@@ -7408,7 +7408,7 @@
 "card": "E11"
 },
 {
-"t": 7434,
+"t": 7446,
 "kind": "cards",
 "what": "after the change and the clear: E12's view",
 "sel": [
@@ -7416,7 +7416,7 @@
 ]
 },
 {
-"t": 7434,
+"t": 7446,
 "kind": "opts",
 "what": "after the change and the clear: E12's view",
 "rows": [
@@ -7429,7 +7429,7 @@
 "card": "E12"
 },
 {
-"t": 7446,
+"t": 7458,
 "kind": "cards",
 "what": "after the change and the clear: P1's view",
 "sel": [
@@ -7437,7 +7437,7 @@
 ]
 },
 {
-"t": 7446,
+"t": 7458,
 "kind": "opts",
 "what": "after the change and the clear: P1's view",
 "rows": [
@@ -7451,7 +7451,7 @@
 "card": "P1"
 },
 {
-"t": 7490,
+"t": 7502,
 "kind": "opts",
 "what": "back from the notes tab",
 "rows": [
@@ -7465,7 +7465,7 @@
 "card": "P1"
 },
 {
-"t": 7502,
+"t": 7514,
 "kind": "cards",
 "what": "after the notes tab: E01's view",
 "sel": [
@@ -7473,7 +7473,7 @@
 ]
 },
 {
-"t": 7502,
+"t": 7514,
 "kind": "opts",
 "what": "after the notes tab: E01's view",
 "rows": [
@@ -7489,7 +7489,7 @@
 "card": "E01"
 },
 {
-"t": 7514,
+"t": 7526,
 "kind": "cards",
 "what": "after the notes tab: E02's view",
 "sel": [
@@ -7497,7 +7497,7 @@
 ]
 },
 {
-"t": 7514,
+"t": 7526,
 "kind": "opts",
 "what": "after the notes tab: E02's view",
 "rows": [
@@ -7511,7 +7511,7 @@
 "card": "E02"
 },
 {
-"t": 7526,
+"t": 7538,
 "kind": "cards",
 "what": "after the notes tab: E03's view",
 "sel": [
@@ -7519,7 +7519,7 @@
 ]
 },
 {
-"t": 7526,
+"t": 7538,
 "kind": "opts",
 "what": "after the notes tab: E03's view",
 "rows": [
@@ -7533,7 +7533,7 @@
 "card": "E03"
 },
 {
-"t": 7538,
+"t": 7550,
 "kind": "cards",
 "what": "after the notes tab: E04's view",
 "sel": [
@@ -7541,7 +7541,7 @@
 ]
 },
 {
-"t": 7538,
+"t": 7550,
 "kind": "opts",
 "what": "after the notes tab: E04's view",
 "rows": [
@@ -7556,7 +7556,7 @@
 "card": "E04"
 },
 {
-"t": 7550,
+"t": 7562,
 "kind": "cards",
 "what": "after the notes tab: E05's view",
 "sel": [
@@ -7564,7 +7564,7 @@
 ]
 },
 {
-"t": 7550,
+"t": 7562,
 "kind": "opts",
 "what": "after the notes tab: E05's view",
 "rows": [
@@ -7578,7 +7578,7 @@
 "card": "E05"
 },
 {
-"t": 7562,
+"t": 7574,
 "kind": "cards",
 "what": "after the notes tab: E06's view",
 "sel": [
@@ -7586,7 +7586,7 @@
 ]
 },
 {
-"t": 7562,
+"t": 7574,
 "kind": "opts",
 "what": "after the notes tab: E06's view",
 "rows": [
@@ -7601,7 +7601,7 @@
 "card": "E06"
 },
 {
-"t": 7574,
+"t": 7586,
 "kind": "cards",
 "what": "after the notes tab: E07's view",
 "sel": [
@@ -7609,7 +7609,7 @@
 ]
 },
 {
-"t": 7574,
+"t": 7586,
 "kind": "opts",
 "what": "after the notes tab: E07's view",
 "rows": [
@@ -7623,7 +7623,7 @@
 "card": "E07"
 },
 {
-"t": 7586,
+"t": 7598,
 "kind": "cards",
 "what": "after the notes tab: E08's view",
 "sel": [
@@ -7631,7 +7631,7 @@
 ]
 },
 {
-"t": 7586,
+"t": 7598,
 "kind": "opts",
 "what": "after the notes tab: E08's view",
 "rows": [
@@ -7645,7 +7645,7 @@
 "card": "E08"
 },
 {
-"t": 7598,
+"t": 7610,
 "kind": "cards",
 "what": "after the notes tab: E09's view",
 "sel": [
@@ -7653,7 +7653,7 @@
 ]
 },
 {
-"t": 7598,
+"t": 7610,
 "kind": "opts",
 "what": "after the notes tab: E09's view",
 "rows": [
@@ -7667,7 +7667,7 @@
 "card": "E09"
 },
 {
-"t": 7610,
+"t": 7622,
 "kind": "cards",
 "what": "after the notes tab: E10's view",
 "sel": [
@@ -7675,7 +7675,7 @@
 ]
 },
 {
-"t": 7610,
+"t": 7622,
 "kind": "opts",
 "what": "after the notes tab: E10's view",
 "rows": [
@@ -7689,7 +7689,7 @@
 "card": "E10"
 },
 {
-"t": 7622,
+"t": 7634,
 "kind": "cards",
 "what": "after the notes tab: E11's view",
 "sel": [
@@ -7697,7 +7697,7 @@
 ]
 },
 {
-"t": 7622,
+"t": 7634,
 "kind": "opts",
 "what": "after the notes tab: E11's view",
 "rows": [
@@ -7711,7 +7711,7 @@
 "card": "E11"
 },
 {
-"t": 7634,
+"t": 7646,
 "kind": "cards",
 "what": "after the notes tab: E12's view",
 "sel": [
@@ -7719,7 +7719,7 @@
 ]
 },
 {
-"t": 7634,
+"t": 7646,
 "kind": "opts",
 "what": "after the notes tab: E12's view",
 "rows": [
@@ -7732,7 +7732,7 @@
 "card": "E12"
 },
 {
-"t": 7646,
+"t": 7658,
 "kind": "cards",
 "what": "after the notes tab: P1's view",
 "sel": [
@@ -7740,7 +7740,7 @@
 ]
 },
 {
-"t": 7646,
+"t": 7658,
 "kind": "opts",
 "what": "after the notes tab: P1's view",
 "rows": [
@@ -7754,7 +7754,7 @@
 "card": "P1"
 },
 {
-"t": 7710,
+"t": 7722,
 "kind": "opts",
 "what": "reopened",
 "rows": [
@@ -7768,7 +7768,7 @@
 "card": "P1"
 },
 {
-"t": 7722,
+"t": 7734,
 "kind": "cards",
 "what": "after close and reopen: E01's view",
 "sel": [
@@ -7776,7 +7776,7 @@
 ]
 },
 {
-"t": 7722,
+"t": 7734,
 "kind": "opts",
 "what": "after close and reopen: E01's view",
 "rows": [
@@ -7792,7 +7792,7 @@
 "card": "E01"
 },
 {
-"t": 7734,
+"t": 7746,
 "kind": "cards",
 "what": "after close and reopen: E02's view",
 "sel": [
@@ -7800,7 +7800,7 @@
 ]
 },
 {
-"t": 7734,
+"t": 7746,
 "kind": "opts",
 "what": "after close and reopen: E02's view",
 "rows": [
@@ -7814,7 +7814,7 @@
 "card": "E02"
 },
 {
-"t": 7746,
+"t": 7758,
 "kind": "cards",
 "what": "after close and reopen: E03's view",
 "sel": [
@@ -7822,7 +7822,7 @@
 ]
 },
 {
-"t": 7746,
+"t": 7758,
 "kind": "opts",
 "what": "after close and reopen: E03's view",
 "rows": [
@@ -7836,7 +7836,7 @@
 "card": "E03"
 },
 {
-"t": 7758,
+"t": 7770,
 "kind": "cards",
 "what": "after close and reopen: E04's view",
 "sel": [
@@ -7844,7 +7844,7 @@
 ]
 },
 {
-"t": 7758,
+"t": 7770,
 "kind": "opts",
 "what": "after close and reopen: E04's view",
 "rows": [
@@ -7859,7 +7859,7 @@
 "card": "E04"
 },
 {
-"t": 7770,
+"t": 7782,
 "kind": "cards",
 "what": "after close and reopen: E05's view",
 "sel": [
@@ -7867,7 +7867,7 @@
 ]
 },
 {
-"t": 7770,
+"t": 7782,
 "kind": "opts",
 "what": "after close and reopen: E05's view",
 "rows": [
@@ -7881,7 +7881,7 @@
 "card": "E05"
 },
 {
-"t": 7782,
+"t": 7794,
 "kind": "cards",
 "what": "after close and reopen: E06's view",
 "sel": [
@@ -7889,7 +7889,7 @@
 ]
 },
 {
-"t": 7782,
+"t": 7794,
 "kind": "opts",
 "what": "after close and reopen: E06's view",
 "rows": [
@@ -7904,7 +7904,7 @@
 "card": "E06"
 },
 {
-"t": 7794,
+"t": 7806,
 "kind": "cards",
 "what": "after close and reopen: E07's view",
 "sel": [
@@ -7912,7 +7912,7 @@
 ]
 },
 {
-"t": 7794,
+"t": 7806,
 "kind": "opts",
 "what": "after close and reopen: E07's view",
 "rows": [
@@ -7926,7 +7926,7 @@
 "card": "E07"
 },
 {
-"t": 7806,
+"t": 7818,
 "kind": "cards",
 "what": "after close and reopen: E08's view",
 "sel": [
@@ -7934,7 +7934,7 @@
 ]
 },
 {
-"t": 7806,
+"t": 7818,
 "kind": "opts",
 "what": "after close and reopen: E08's view",
 "rows": [
@@ -7948,7 +7948,7 @@
 "card": "E08"
 },
 {
-"t": 7818,
+"t": 7830,
 "kind": "cards",
 "what": "after close and reopen: E09's view",
 "sel": [
@@ -7956,7 +7956,7 @@
 ]
 },
 {
-"t": 7818,
+"t": 7830,
 "kind": "opts",
 "what": "after close and reopen: E09's view",
 "rows": [
@@ -7970,7 +7970,7 @@
 "card": "E09"
 },
 {
-"t": 7830,
+"t": 7842,
 "kind": "cards",
 "what": "after close and reopen: E10's view",
 "sel": [
@@ -7978,7 +7978,7 @@
 ]
 },
 {
-"t": 7830,
+"t": 7842,
 "kind": "opts",
 "what": "after close and reopen: E10's view",
 "rows": [
@@ -7992,7 +7992,7 @@
 "card": "E10"
 },
 {
-"t": 7842,
+"t": 7854,
 "kind": "cards",
 "what": "after close and reopen: E11's view",
 "sel": [
@@ -8000,7 +8000,7 @@
 ]
 },
 {
-"t": 7842,
+"t": 7854,
 "kind": "opts",
 "what": "after close and reopen: E11's view",
 "rows": [
@@ -8014,7 +8014,7 @@
 "card": "E11"
 },
 {
-"t": 7854,
+"t": 7866,
 "kind": "cards",
 "what": "after close and reopen: E12's view",
 "sel": [
@@ -8022,7 +8022,7 @@
 ]
 },
 {
-"t": 7854,
+"t": 7866,
 "kind": "opts",
 "what": "after close and reopen: E12's view",
 "rows": [
@@ -8035,7 +8035,7 @@
 "card": "E12"
 },
 {
-"t": 7866,
+"t": 7878,
 "kind": "cards",
 "what": "after close and reopen: P1's view",
 "sel": [
@@ -8043,7 +8043,7 @@
 ]
 },
 {
-"t": 7866,
+"t": 7878,
 "kind": "opts",
 "what": "after close and reopen: P1's view",
 "rows": [
@@ -8057,7 +8057,7 @@
 "card": "P1"
 },
 {
-"t": 7968,
+"t": 7980,
 "kind": "opts",
 "what": "after the language switch en",
 "rows": [
@@ -8071,7 +8071,7 @@
 "card": "P1"
 },
 {
-"t": 7980,
+"t": 7992,
 "kind": "cards",
 "what": "after the language switch en: E01's view",
 "sel": [
@@ -8079,7 +8079,7 @@
 ]
 },
 {
-"t": 7980,
+"t": 7992,
 "kind": "opts",
 "what": "after the language switch en: E01's view",
 "rows": [
@@ -8095,7 +8095,7 @@
 "card": "E01"
 },
 {
-"t": 7992,
+"t": 8004,
 "kind": "cards",
 "what": "after the language switch en: E02's view",
 "sel": [
@@ -8103,7 +8103,7 @@
 ]
 },
 {
-"t": 7992,
+"t": 8004,
 "kind": "opts",
 "what": "after the language switch en: E02's view",
 "rows": [
@@ -8117,7 +8117,7 @@
 "card": "E02"
 },
 {
-"t": 8004,
+"t": 8016,
 "kind": "cards",
 "what": "after the language switch en: E03's view",
 "sel": [
@@ -8125,7 +8125,7 @@
 ]
 },
 {
-"t": 8004,
+"t": 8016,
 "kind": "opts",
 "what": "after the language switch en: E03's view",
 "rows": [
@@ -8139,7 +8139,7 @@
 "card": "E03"
 },
 {
-"t": 8016,
+"t": 8028,
 "kind": "cards",
 "what": "after the language switch en: E04's view",
 "sel": [
@@ -8147,7 +8147,7 @@
 ]
 },
 {
-"t": 8016,
+"t": 8028,
 "kind": "opts",
 "what": "after the language switch en: E04's view",
 "rows": [
@@ -8162,7 +8162,7 @@
 "card": "E04"
 },
 {
-"t": 8028,
+"t": 8040,
 "kind": "cards",
 "what": "after the language switch en: E05's view",
 "sel": [
@@ -8170,7 +8170,7 @@
 ]
 },
 {
-"t": 8028,
+"t": 8040,
 "kind": "opts",
 "what": "after the language switch en: E05's view",
 "rows": [
@@ -8184,7 +8184,7 @@
 "card": "E05"
 },
 {
-"t": 8040,
+"t": 8052,
 "kind": "cards",
 "what": "after the language switch en: E06's view",
 "sel": [
@@ -8192,7 +8192,7 @@
 ]
 },
 {
-"t": 8040,
+"t": 8052,
 "kind": "opts",
 "what": "after the language switch en: E06's view",
 "rows": [
@@ -8207,7 +8207,7 @@
 "card": "E06"
 },
 {
-"t": 8052,
+"t": 8064,
 "kind": "cards",
 "what": "after the language switch en: E07's view",
 "sel": [
@@ -8215,7 +8215,7 @@
 ]
 },
 {
-"t": 8052,
+"t": 8064,
 "kind": "opts",
 "what": "after the language switch en: E07's view",
 "rows": [
@@ -8229,7 +8229,7 @@
 "card": "E07"
 },
 {
-"t": 8064,
+"t": 8076,
 "kind": "cards",
 "what": "after the language switch en: E08's view",
 "sel": [
@@ -8237,7 +8237,7 @@
 ]
 },
 {
-"t": 8064,
+"t": 8076,
 "kind": "opts",
 "what": "after the language switch en: E08's view",
 "rows": [
@@ -8251,7 +8251,7 @@
 "card": "E08"
 },
 {
-"t": 8076,
+"t": 8088,
 "kind": "cards",
 "what": "after the language switch en: E09's view",
 "sel": [
@@ -8259,7 +8259,7 @@
 ]
 },
 {
-"t": 8076,
+"t": 8088,
 "kind": "opts",
 "what": "after the language switch en: E09's view",
 "rows": [
@@ -8273,7 +8273,7 @@
 "card": "E09"
 },
 {
-"t": 8088,
+"t": 8100,
 "kind": "cards",
 "what": "after the language switch en: E10's view",
 "sel": [
@@ -8281,7 +8281,7 @@
 ]
 },
 {
-"t": 8088,
+"t": 8100,
 "kind": "opts",
 "what": "after the language switch en: E10's view",
 "rows": [
@@ -8295,7 +8295,7 @@
 "card": "E10"
 },
 {
-"t": 8100,
+"t": 8112,
 "kind": "cards",
 "what": "after the language switch en: E11's view",
 "sel": [
@@ -8303,7 +8303,7 @@
 ]
 },
 {
-"t": 8100,
+"t": 8112,
 "kind": "opts",
 "what": "after the language switch en: E11's view",
 "rows": [
@@ -8317,7 +8317,7 @@
 "card": "E11"
 },
 {
-"t": 8112,
+"t": 8124,
 "kind": "cards",
 "what": "after the language switch en: E12's view",
 "sel": [
@@ -8325,7 +8325,7 @@
 ]
 },
 {
-"t": 8112,
+"t": 8124,
 "kind": "opts",
 "what": "after the language switch en: E12's view",
 "rows": [
@@ -8338,7 +8338,7 @@
 "card": "E12"
 },
 {
-"t": 8124,
+"t": 8136,
 "kind": "cards",
 "what": "after the language switch en: P1's view",
 "sel": [
@@ -8346,7 +8346,7 @@
 ]
 },
 {
-"t": 8124,
+"t": 8136,
 "kind": "opts",
 "what": "after the language switch en: P1's view",
 "rows": [
@@ -8360,7 +8360,7 @@
 "card": "P1"
 },
 {
-"t": 8226,
+"t": 8238,
 "kind": "opts",
 "what": "after the language switch zh-TW",
 "rows": [
@@ -8374,7 +8374,7 @@
 "card": "P1"
 },
 {
-"t": 8238,
+"t": 8250,
 "kind": "cards",
 "what": "after the language switch zh-TW: E01's view",
 "sel": [
@@ -8382,7 +8382,7 @@
 ]
 },
 {
-"t": 8238,
+"t": 8250,
 "kind": "opts",
 "what": "after the language switch zh-TW: E01's view",
 "rows": [
@@ -8398,7 +8398,7 @@
 "card": "E01"
 },
 {
-"t": 8250,
+"t": 8262,
 "kind": "cards",
 "what": "after the language switch zh-TW: E02's view",
 "sel": [
@@ -8406,7 +8406,7 @@
 ]
 },
 {
-"t": 8250,
+"t": 8262,
 "kind": "opts",
 "what": "after the language switch zh-TW: E02's view",
 "rows": [
@@ -8420,7 +8420,7 @@
 "card": "E02"
 },
 {
-"t": 8262,
+"t": 8274,
 "kind": "cards",
 "what": "after the language switch zh-TW: E03's view",
 "sel": [
@@ -8428,7 +8428,7 @@
 ]
 },
 {
-"t": 8262,
+"t": 8274,
 "kind": "opts",
 "what": "after the language switch zh-TW: E03's view",
 "rows": [
@@ -8442,7 +8442,7 @@
 "card": "E03"
 },
 {
-"t": 8274,
+"t": 8286,
 "kind": "cards",
 "what": "after the language switch zh-TW: E04's view",
 "sel": [
@@ -8450,7 +8450,7 @@
 ]
 },
 {
-"t": 8274,
+"t": 8286,
 "kind": "opts",
 "what": "after the language switch zh-TW: E04's view",
 "rows": [
@@ -8465,7 +8465,7 @@
 "card": "E04"
 },
 {
-"t": 8286,
+"t": 8298,
 "kind": "cards",
 "what": "after the language switch zh-TW: E05's view",
 "sel": [
@@ -8473,7 +8473,7 @@
 ]
 },
 {
-"t": 8286,
+"t": 8298,
 "kind": "opts",
 "what": "after the language switch zh-TW: E05's view",
 "rows": [
@@ -8487,7 +8487,7 @@
 "card": "E05"
 },
 {
-"t": 8298,
+"t": 8310,
 "kind": "cards",
 "what": "after the language switch zh-TW: E06's view",
 "sel": [
@@ -8495,7 +8495,7 @@
 ]
 },
 {
-"t": 8298,
+"t": 8310,
 "kind": "opts",
 "what": "after the language switch zh-TW: E06's view",
 "rows": [
@@ -8510,7 +8510,7 @@
 "card": "E06"
 },
 {
-"t": 8310,
+"t": 8322,
 "kind": "cards",
 "what": "after the language switch zh-TW: E07's view",
 "sel": [
@@ -8518,7 +8518,7 @@
 ]
 },
 {
-"t": 8310,
+"t": 8322,
 "kind": "opts",
 "what": "after the language switch zh-TW: E07's view",
 "rows": [
@@ -8532,7 +8532,7 @@
 "card": "E07"
 },
 {
-"t": 8322,
+"t": 8334,
 "kind": "cards",
 "what": "after the language switch zh-TW: E08's view",
 "sel": [
@@ -8540,7 +8540,7 @@
 ]
 },
 {
-"t": 8322,
+"t": 8334,
 "kind": "opts",
 "what": "after the language switch zh-TW: E08's view",
 "rows": [
@@ -8554,7 +8554,7 @@
 "card": "E08"
 },
 {
-"t": 8334,
+"t": 8346,
 "kind": "cards",
 "what": "after the language switch zh-TW: E09's view",
 "sel": [
@@ -8562,7 +8562,7 @@
 ]
 },
 {
-"t": 8334,
+"t": 8346,
 "kind": "opts",
 "what": "after the language switch zh-TW: E09's view",
 "rows": [
@@ -8576,7 +8576,7 @@
 "card": "E09"
 },
 {
-"t": 8346,
+"t": 8358,
 "kind": "cards",
 "what": "after the language switch zh-TW: E10's view",
 "sel": [
@@ -8584,7 +8584,7 @@
 ]
 },
 {
-"t": 8346,
+"t": 8358,
 "kind": "opts",
 "what": "after the language switch zh-TW: E10's view",
 "rows": [
@@ -8598,7 +8598,7 @@
 "card": "E10"
 },
 {
-"t": 8358,
+"t": 8370,
 "kind": "cards",
 "what": "after the language switch zh-TW: E11's view",
 "sel": [
@@ -8606,7 +8606,7 @@
 ]
 },
 {
-"t": 8358,
+"t": 8370,
 "kind": "opts",
 "what": "after the language switch zh-TW: E11's view",
 "rows": [
@@ -8620,7 +8620,7 @@
 "card": "E11"
 },
 {
-"t": 8370,
+"t": 8382,
 "kind": "cards",
 "what": "after the language switch zh-TW: E12's view",
 "sel": [
@@ -8628,7 +8628,7 @@
 ]
 },
 {
-"t": 8370,
+"t": 8382,
 "kind": "opts",
 "what": "after the language switch zh-TW: E12's view",
 "rows": [
@@ -8641,7 +8641,7 @@
 "card": "E12"
 },
 {
-"t": 8382,
+"t": 8394,
 "kind": "cards",
 "what": "after the language switch zh-TW: P1's view",
 "sel": [
@@ -8649,7 +8649,7 @@
 ]
 },
 {
-"t": 8382,
+"t": 8394,
 "kind": "opts",
 "what": "after the language switch zh-TW: P1's view",
 "rows": [
@@ -8663,7 +8663,7 @@
 "card": "P1"
 },
 {
-"t": 8464,
+"t": 8476,
 "kind": "carry",
 "what": "carry row E01 at centre: taken",
 "sel": [
@@ -8671,13 +8671,13 @@
 ]
 },
 {
-"t": 8474,
+"t": 8486,
 "kind": "carry",
 "what": "carry row E01 at centre: put down",
 "sel": []
 },
 {
-"t": 8484,
+"t": 8496,
 "kind": "carry",
 "what": "carry row E01 at left: taken",
 "sel": [
@@ -8685,13 +8685,13 @@
 ]
 },
 {
-"t": 8494,
+"t": 8506,
 "kind": "carry",
 "what": "carry row E01 at left: put down",
 "sel": []
 },
 {
-"t": 8504,
+"t": 8516,
 "kind": "carry",
 "what": "carry row E01 at right: taken",
 "sel": [
@@ -8699,13 +8699,13 @@
 ]
 },
 {
-"t": 8514,
+"t": 8526,
 "kind": "carry",
 "what": "carry row E01 at right: put down",
 "sel": []
 },
 {
-"t": 8524,
+"t": 8536,
 "kind": "carry",
 "what": "carry row E01 at top: taken",
 "sel": [
@@ -8713,13 +8713,13 @@
 ]
 },
 {
-"t": 8534,
+"t": 8546,
 "kind": "carry",
 "what": "carry row E01 at top: put down",
 "sel": []
 },
 {
-"t": 8544,
+"t": 8556,
 "kind": "carry",
 "what": "carry row E01 at bottom: taken",
 "sel": [
@@ -8727,13 +8727,13 @@
 ]
 },
 {
-"t": 8554,
+"t": 8566,
 "kind": "carry",
 "what": "carry row E01 at bottom: put down",
 "sel": []
 },
 {
-"t": 8564,
+"t": 8576,
 "kind": "carry",
 "what": "carry row E02 at centre: taken",
 "sel": [
@@ -8741,13 +8741,13 @@
 ]
 },
 {
-"t": 8574,
+"t": 8586,
 "kind": "carry",
 "what": "carry row E02 at centre: put down",
 "sel": []
 },
 {
-"t": 8584,
+"t": 8596,
 "kind": "carry",
 "what": "carry row E02 at left: taken",
 "sel": [
@@ -8755,13 +8755,13 @@
 ]
 },
 {
-"t": 8594,
+"t": 8606,
 "kind": "carry",
 "what": "carry row E02 at left: put down",
 "sel": []
 },
 {
-"t": 8604,
+"t": 8616,
 "kind": "carry",
 "what": "carry row E02 at right: taken",
 "sel": [
@@ -8769,13 +8769,13 @@
 ]
 },
 {
-"t": 8614,
+"t": 8626,
 "kind": "carry",
 "what": "carry row E02 at right: put down",
 "sel": []
 },
 {
-"t": 8624,
+"t": 8636,
 "kind": "carry",
 "what": "carry row E02 at top: taken",
 "sel": [
@@ -8783,13 +8783,13 @@
 ]
 },
 {
-"t": 8634,
+"t": 8646,
 "kind": "carry",
 "what": "carry row E02 at top: put down",
 "sel": []
 },
 {
-"t": 8644,
+"t": 8656,
 "kind": "carry",
 "what": "carry row E02 at bottom: taken",
 "sel": [
@@ -8797,13 +8797,13 @@
 ]
 },
 {
-"t": 8654,
+"t": 8666,
 "kind": "carry",
 "what": "carry row E02 at bottom: put down",
 "sel": []
 },
 {
-"t": 8664,
+"t": 8676,
 "kind": "carry",
 "what": "carry row E03 at centre: taken",
 "sel": [
@@ -8811,13 +8811,13 @@
 ]
 },
 {
-"t": 8674,
+"t": 8686,
 "kind": "carry",
 "what": "carry row E03 at centre: put down",
 "sel": []
 },
 {
-"t": 8684,
+"t": 8696,
 "kind": "carry",
 "what": "carry row E03 at left: taken",
 "sel": [
@@ -8825,13 +8825,13 @@
 ]
 },
 {
-"t": 8694,
+"t": 8706,
 "kind": "carry",
 "what": "carry row E03 at left: put down",
 "sel": []
 },
 {
-"t": 8704,
+"t": 8716,
 "kind": "carry",
 "what": "carry row E03 at right: taken",
 "sel": [
@@ -8839,13 +8839,13 @@
 ]
 },
 {
-"t": 8714,
+"t": 8726,
 "kind": "carry",
 "what": "carry row E03 at right: put down",
 "sel": []
 },
 {
-"t": 8724,
+"t": 8736,
 "kind": "carry",
 "what": "carry row E03 at top: taken",
 "sel": [
@@ -8853,13 +8853,13 @@
 ]
 },
 {
-"t": 8734,
+"t": 8746,
 "kind": "carry",
 "what": "carry row E03 at top: put down",
 "sel": []
 },
 {
-"t": 8744,
+"t": 8756,
 "kind": "carry",
 "what": "carry row E03 at bottom: taken",
 "sel": [
@@ -8867,13 +8867,13 @@
 ]
 },
 {
-"t": 8754,
+"t": 8766,
 "kind": "carry",
 "what": "carry row E03 at bottom: put down",
 "sel": []
 },
 {
-"t": 8764,
+"t": 8776,
 "kind": "carry",
 "what": "carry row E04 at centre: taken",
 "sel": [
@@ -8881,13 +8881,13 @@
 ]
 },
 {
-"t": 8774,
+"t": 8786,
 "kind": "carry",
 "what": "carry row E04 at centre: put down",
 "sel": []
 },
 {
-"t": 8784,
+"t": 8796,
 "kind": "carry",
 "what": "carry row E04 at left: taken",
 "sel": [
@@ -8895,13 +8895,13 @@
 ]
 },
 {
-"t": 8794,
+"t": 8806,
 "kind": "carry",
 "what": "carry row E04 at left: put down",
 "sel": []
 },
 {
-"t": 8804,
+"t": 8816,
 "kind": "carry",
 "what": "carry row E04 at right: taken",
 "sel": [
@@ -8909,13 +8909,13 @@
 ]
 },
 {
-"t": 8814,
+"t": 8826,
 "kind": "carry",
 "what": "carry row E04 at right: put down",
 "sel": []
 },
 {
-"t": 8824,
+"t": 8836,
 "kind": "carry",
 "what": "carry row E04 at top: taken",
 "sel": [
@@ -8923,13 +8923,13 @@
 ]
 },
 {
-"t": 8834,
+"t": 8846,
 "kind": "carry",
 "what": "carry row E04 at top: put down",
 "sel": []
 },
 {
-"t": 8844,
+"t": 8856,
 "kind": "carry",
 "what": "carry row E04 at bottom: taken",
 "sel": [
@@ -8937,13 +8937,13 @@
 ]
 },
 {
-"t": 8854,
+"t": 8866,
 "kind": "carry",
 "what": "carry row E04 at bottom: put down",
 "sel": []
 },
 {
-"t": 8864,
+"t": 8876,
 "kind": "carry",
 "what": "carry row E05 at centre: taken",
 "sel": [
@@ -8951,13 +8951,13 @@
 ]
 },
 {
-"t": 8874,
+"t": 8886,
 "kind": "carry",
 "what": "carry row E05 at centre: put down",
 "sel": []
 },
 {
-"t": 8884,
+"t": 8896,
 "kind": "carry",
 "what": "carry row E05 at left: taken",
 "sel": [
@@ -8965,13 +8965,13 @@
 ]
 },
 {
-"t": 8894,
+"t": 8906,
 "kind": "carry",
 "what": "carry row E05 at left: put down",
 "sel": []
 },
 {
-"t": 8904,
+"t": 8916,
 "kind": "carry",
 "what": "carry row E05 at right: taken",
 "sel": [
@@ -8979,13 +8979,13 @@
 ]
 },
 {
-"t": 8914,
+"t": 8926,
 "kind": "carry",
 "what": "carry row E05 at right: put down",
 "sel": []
 },
 {
-"t": 8924,
+"t": 8936,
 "kind": "carry",
 "what": "carry row E05 at top: taken",
 "sel": [
@@ -8993,13 +8993,13 @@
 ]
 },
 {
-"t": 8934,
+"t": 8946,
 "kind": "carry",
 "what": "carry row E05 at top: put down",
 "sel": []
 },
 {
-"t": 8944,
+"t": 8956,
 "kind": "carry",
 "what": "carry row E05 at bottom: taken",
 "sel": [
@@ -9007,13 +9007,13 @@
 ]
 },
 {
-"t": 8954,
+"t": 8966,
 "kind": "carry",
 "what": "carry row E05 at bottom: put down",
 "sel": []
 },
 {
-"t": 8964,
+"t": 8976,
 "kind": "carry",
 "what": "carry row E06 at centre: taken",
 "sel": [
@@ -9021,13 +9021,13 @@
 ]
 },
 {
-"t": 8974,
+"t": 8986,
 "kind": "carry",
 "what": "carry row E06 at centre: put down",
 "sel": []
 },
 {
-"t": 8984,
+"t": 8996,
 "kind": "carry",
 "what": "carry row E06 at left: taken",
 "sel": [
@@ -9035,13 +9035,13 @@
 ]
 },
 {
-"t": 8994,
+"t": 9006,
 "kind": "carry",
 "what": "carry row E06 at left: put down",
 "sel": []
 },
 {
-"t": 9004,
+"t": 9016,
 "kind": "carry",
 "what": "carry row E06 at right: taken",
 "sel": [
@@ -9049,13 +9049,13 @@
 ]
 },
 {
-"t": 9014,
+"t": 9026,
 "kind": "carry",
 "what": "carry row E06 at right: put down",
 "sel": []
 },
 {
-"t": 9024,
+"t": 9036,
 "kind": "carry",
 "what": "carry row E06 at top: taken",
 "sel": [
@@ -9063,13 +9063,13 @@
 ]
 },
 {
-"t": 9034,
+"t": 9046,
 "kind": "carry",
 "what": "carry row E06 at top: put down",
 "sel": []
 },
 {
-"t": 9044,
+"t": 9056,
 "kind": "carry",
 "what": "carry row E06 at bottom: taken",
 "sel": [
@@ -9077,13 +9077,13 @@
 ]
 },
 {
-"t": 9054,
+"t": 9066,
 "kind": "carry",
 "what": "carry row E06 at bottom: put down",
 "sel": []
 },
 {
-"t": 9064,
+"t": 9076,
 "kind": "carry",
 "what": "carry row E07 at centre: taken",
 "sel": [
@@ -9091,13 +9091,13 @@
 ]
 },
 {
-"t": 9074,
+"t": 9086,
 "kind": "carry",
 "what": "carry row E07 at centre: put down",
 "sel": []
 },
 {
-"t": 9084,
+"t": 9096,
 "kind": "carry",
 "what": "carry row E07 at left: taken",
 "sel": [
@@ -9105,13 +9105,13 @@
 ]
 },
 {
-"t": 9094,
+"t": 9106,
 "kind": "carry",
 "what": "carry row E07 at left: put down",
 "sel": []
 },
 {
-"t": 9104,
+"t": 9116,
 "kind": "carry",
 "what": "carry row E07 at right: taken",
 "sel": [
@@ -9119,13 +9119,13 @@
 ]
 },
 {
-"t": 9114,
+"t": 9126,
 "kind": "carry",
 "what": "carry row E07 at right: put down",
 "sel": []
 },
 {
-"t": 9124,
+"t": 9136,
 "kind": "carry",
 "what": "carry row E07 at top: taken",
 "sel": [
@@ -9133,13 +9133,13 @@
 ]
 },
 {
-"t": 9134,
+"t": 9146,
 "kind": "carry",
 "what": "carry row E07 at top: put down",
 "sel": []
 },
 {
-"t": 9144,
+"t": 9156,
 "kind": "carry",
 "what": "carry row E07 at bottom: taken",
 "sel": [
@@ -9147,13 +9147,13 @@
 ]
 },
 {
-"t": 9154,
+"t": 9166,
 "kind": "carry",
 "what": "carry row E07 at bottom: put down",
 "sel": []
 },
 {
-"t": 9164,
+"t": 9176,
 "kind": "carry",
 "what": "carry row E08 at centre: taken",
 "sel": [
@@ -9161,13 +9161,13 @@
 ]
 },
 {
-"t": 9174,
+"t": 9186,
 "kind": "carry",
 "what": "carry row E08 at centre: put down",
 "sel": []
 },
 {
-"t": 9184,
+"t": 9196,
 "kind": "carry",
 "what": "carry row E08 at left: taken",
 "sel": [
@@ -9175,13 +9175,13 @@
 ]
 },
 {
-"t": 9194,
+"t": 9206,
 "kind": "carry",
 "what": "carry row E08 at left: put down",
 "sel": []
 },
 {
-"t": 9204,
+"t": 9216,
 "kind": "carry",
 "what": "carry row E08 at right: taken",
 "sel": [
@@ -9189,13 +9189,13 @@
 ]
 },
 {
-"t": 9214,
+"t": 9226,
 "kind": "carry",
 "what": "carry row E08 at right: put down",
 "sel": []
 },
 {
-"t": 9224,
+"t": 9236,
 "kind": "carry",
 "what": "carry row E08 at top: taken",
 "sel": [
@@ -9203,13 +9203,13 @@
 ]
 },
 {
-"t": 9234,
+"t": 9246,
 "kind": "carry",
 "what": "carry row E08 at top: put down",
 "sel": []
 },
 {
-"t": 9244,
+"t": 9256,
 "kind": "carry",
 "what": "carry row E08 at bottom: taken",
 "sel": [
@@ -9217,13 +9217,13 @@
 ]
 },
 {
-"t": 9254,
+"t": 9266,
 "kind": "carry",
 "what": "carry row E08 at bottom: put down",
 "sel": []
 },
 {
-"t": 9264,
+"t": 9276,
 "kind": "carry",
 "what": "carry row E09 at centre: taken",
 "sel": [
@@ -9231,13 +9231,13 @@
 ]
 },
 {
-"t": 9274,
+"t": 9286,
 "kind": "carry",
 "what": "carry row E09 at centre: put down",
 "sel": []
 },
 {
-"t": 9284,
+"t": 9296,
 "kind": "carry",
 "what": "carry row E09 at left: taken",
 "sel": [
@@ -9245,13 +9245,13 @@
 ]
 },
 {
-"t": 9294,
+"t": 9306,
 "kind": "carry",
 "what": "carry row E09 at left: put down",
 "sel": []
 },
 {
-"t": 9304,
+"t": 9316,
 "kind": "carry",
 "what": "carry row E09 at right: taken",
 "sel": [
@@ -9259,13 +9259,13 @@
 ]
 },
 {
-"t": 9314,
+"t": 9326,
 "kind": "carry",
 "what": "carry row E09 at right: put down",
 "sel": []
 },
 {
-"t": 9324,
+"t": 9336,
 "kind": "carry",
 "what": "carry row E09 at top: taken",
 "sel": [
@@ -9273,13 +9273,13 @@
 ]
 },
 {
-"t": 9334,
+"t": 9346,
 "kind": "carry",
 "what": "carry row E09 at top: put down",
 "sel": []
 },
 {
-"t": 9344,
+"t": 9356,
 "kind": "carry",
 "what": "carry row E09 at bottom: taken",
 "sel": [
@@ -9287,13 +9287,13 @@
 ]
 },
 {
-"t": 9354,
+"t": 9366,
 "kind": "carry",
 "what": "carry row E09 at bottom: put down",
 "sel": []
 },
 {
-"t": 9364,
+"t": 9376,
 "kind": "carry",
 "what": "carry row E10 at centre: taken",
 "sel": [
@@ -9301,13 +9301,13 @@
 ]
 },
 {
-"t": 9374,
+"t": 9386,
 "kind": "carry",
 "what": "carry row E10 at centre: put down",
 "sel": []
 },
 {
-"t": 9384,
+"t": 9396,
 "kind": "carry",
 "what": "carry row E10 at left: taken",
 "sel": [
@@ -9315,13 +9315,13 @@
 ]
 },
 {
-"t": 9394,
+"t": 9406,
 "kind": "carry",
 "what": "carry row E10 at left: put down",
 "sel": []
 },
 {
-"t": 9404,
+"t": 9416,
 "kind": "carry",
 "what": "carry row E10 at right: taken",
 "sel": [
@@ -9329,13 +9329,13 @@
 ]
 },
 {
-"t": 9414,
+"t": 9426,
 "kind": "carry",
 "what": "carry row E10 at right: put down",
 "sel": []
 },
 {
-"t": 9424,
+"t": 9436,
 "kind": "carry",
 "what": "carry row E10 at top: taken",
 "sel": [
@@ -9343,13 +9343,13 @@
 ]
 },
 {
-"t": 9434,
+"t": 9446,
 "kind": "carry",
 "what": "carry row E10 at top: put down",
 "sel": []
 },
 {
-"t": 9444,
+"t": 9456,
 "kind": "carry",
 "what": "carry row E10 at bottom: taken",
 "sel": [
@@ -9357,13 +9357,13 @@
 ]
 },
 {
-"t": 9454,
+"t": 9466,
 "kind": "carry",
 "what": "carry row E10 at bottom: put down",
 "sel": []
 },
 {
-"t": 9464,
+"t": 9476,
 "kind": "carry",
 "what": "carry row E11 at centre: taken",
 "sel": [
@@ -9371,13 +9371,13 @@
 ]
 },
 {
-"t": 9474,
+"t": 9486,
 "kind": "carry",
 "what": "carry row E11 at centre: put down",
 "sel": []
 },
 {
-"t": 9484,
+"t": 9496,
 "kind": "carry",
 "what": "carry row E11 at left: taken",
 "sel": [
@@ -9385,13 +9385,13 @@
 ]
 },
 {
-"t": 9494,
+"t": 9506,
 "kind": "carry",
 "what": "carry row E11 at left: put down",
 "sel": []
 },
 {
-"t": 9504,
+"t": 9516,
 "kind": "carry",
 "what": "carry row E11 at right: taken",
 "sel": [
@@ -9399,13 +9399,13 @@
 ]
 },
 {
-"t": 9514,
+"t": 9526,
 "kind": "carry",
 "what": "carry row E11 at right: put down",
 "sel": []
 },
 {
-"t": 9524,
+"t": 9536,
 "kind": "carry",
 "what": "carry row E11 at top: taken",
 "sel": [
@@ -9413,13 +9413,13 @@
 ]
 },
 {
-"t": 9534,
+"t": 9546,
 "kind": "carry",
 "what": "carry row E11 at top: put down",
 "sel": []
 },
 {
-"t": 9544,
+"t": 9556,
 "kind": "carry",
 "what": "carry row E11 at bottom: taken",
 "sel": [
@@ -9427,13 +9427,13 @@
 ]
 },
 {
-"t": 9554,
+"t": 9566,
 "kind": "carry",
 "what": "carry row E11 at bottom: put down",
 "sel": []
 },
 {
-"t": 9564,
+"t": 9576,
 "kind": "carry",
 "what": "carry row E12 at centre: taken",
 "sel": [
@@ -9441,13 +9441,13 @@
 ]
 },
 {
-"t": 9574,
+"t": 9586,
 "kind": "carry",
 "what": "carry row E12 at centre: put down",
 "sel": []
 },
 {
-"t": 9584,
+"t": 9596,
 "kind": "carry",
 "what": "carry row E12 at left: taken",
 "sel": [
@@ -9455,13 +9455,13 @@
 ]
 },
 {
-"t": 9594,
+"t": 9606,
 "kind": "carry",
 "what": "carry row E12 at left: put down",
 "sel": []
 },
 {
-"t": 9604,
+"t": 9616,
 "kind": "carry",
 "what": "carry row E12 at right: taken",
 "sel": [
@@ -9469,13 +9469,13 @@
 ]
 },
 {
-"t": 9614,
+"t": 9626,
 "kind": "carry",
 "what": "carry row E12 at right: put down",
 "sel": []
 },
 {
-"t": 9624,
+"t": 9636,
 "kind": "carry",
 "what": "carry row E12 at top: taken",
 "sel": [
@@ -9483,13 +9483,13 @@
 ]
 },
 {
-"t": 9634,
+"t": 9646,
 "kind": "carry",
 "what": "carry row E12 at top: put down",
 "sel": []
 },
 {
-"t": 9644,
+"t": 9656,
 "kind": "carry",
 "what": "carry row E12 at bottom: taken",
 "sel": [
@@ -9497,13 +9497,13 @@
 ]
 },
 {
-"t": 9654,
+"t": 9666,
 "kind": "carry",
 "what": "carry row E12 at bottom: put down",
 "sel": []
 },
 {
-"t": 9664,
+"t": 9676,
 "kind": "carry",
 "what": "carry row P1 at centre: taken",
 "sel": [
@@ -9511,13 +9511,13 @@
 ]
 },
 {
-"t": 9674,
+"t": 9686,
 "kind": "carry",
 "what": "carry row P1 at centre: put down",
 "sel": []
 },
 {
-"t": 9684,
+"t": 9696,
 "kind": "carry",
 "what": "carry row P1 at left: taken",
 "sel": [
@@ -9525,13 +9525,13 @@
 ]
 },
 {
-"t": 9694,
+"t": 9706,
 "kind": "carry",
 "what": "carry row P1 at left: put down",
 "sel": []
 },
 {
-"t": 9704,
+"t": 9716,
 "kind": "carry",
 "what": "carry row P1 at right: taken",
 "sel": [
@@ -9539,13 +9539,13 @@
 ]
 },
 {
-"t": 9714,
+"t": 9726,
 "kind": "carry",
 "what": "carry row P1 at right: put down",
 "sel": []
 },
 {
-"t": 9724,
+"t": 9736,
 "kind": "carry",
 "what": "carry row P1 at top: taken",
 "sel": [
@@ -9553,13 +9553,13 @@
 ]
 },
 {
-"t": 9734,
+"t": 9746,
 "kind": "carry",
 "what": "carry row P1 at top: put down",
 "sel": []
 },
 {
-"t": 9744,
+"t": 9756,
 "kind": "carry",
 "what": "carry row P1 at bottom: taken",
 "sel": [
@@ -9567,13 +9567,13 @@
 ]
 },
 {
-"t": 9754,
+"t": 9766,
 "kind": "carry",
 "what": "carry row P1 at bottom: put down",
 "sel": []
 },
 {
-"t": 9826,
+"t": 9838,
 "kind": "opts",
 "what": "after the carry screen's Back",
 "rows": [
@@ -9587,7 +9587,7 @@
 "card": "P1"
 },
 {
-"t": 9838,
+"t": 9850,
 "kind": "cards",
 "what": "after the carry screen's Back: E01's view",
 "sel": [
@@ -9595,7 +9595,7 @@
 ]
 },
 {
-"t": 9838,
+"t": 9850,
 "kind": "opts",
 "what": "after the carry screen's Back: E01's view",
 "rows": [
@@ -9611,7 +9611,7 @@
 "card": "E01"
 },
 {
-"t": 9850,
+"t": 9862,
 "kind": "cards",
 "what": "after the carry screen's Back: E02's view",
 "sel": [
@@ -9619,7 +9619,7 @@
 ]
 },
 {
-"t": 9850,
+"t": 9862,
 "kind": "opts",
 "what": "after the carry screen's Back: E02's view",
 "rows": [
@@ -9633,7 +9633,7 @@
 "card": "E02"
 },
 {
-"t": 9862,
+"t": 9874,
 "kind": "cards",
 "what": "after the carry screen's Back: E03's view",
 "sel": [
@@ -9641,7 +9641,7 @@
 ]
 },
 {
-"t": 9862,
+"t": 9874,
 "kind": "opts",
 "what": "after the carry screen's Back: E03's view",
 "rows": [
@@ -9655,7 +9655,7 @@
 "card": "E03"
 },
 {
-"t": 9874,
+"t": 9886,
 "kind": "cards",
 "what": "after the carry screen's Back: E04's view",
 "sel": [
@@ -9663,7 +9663,7 @@
 ]
 },
 {
-"t": 9874,
+"t": 9886,
 "kind": "opts",
 "what": "after the carry screen's Back: E04's view",
 "rows": [
@@ -9678,7 +9678,7 @@
 "card": "E04"
 },
 {
-"t": 9886,
+"t": 9898,
 "kind": "cards",
 "what": "after the carry screen's Back: E05's view",
 "sel": [
@@ -9686,7 +9686,7 @@
 ]
 },
 {
-"t": 9886,
+"t": 9898,
 "kind": "opts",
 "what": "after the carry screen's Back: E05's view",
 "rows": [
@@ -9700,7 +9700,7 @@
 "card": "E05"
 },
 {
-"t": 9898,
+"t": 9910,
 "kind": "cards",
 "what": "after the carry screen's Back: E06's view",
 "sel": [
@@ -9708,7 +9708,7 @@
 ]
 },
 {
-"t": 9898,
+"t": 9910,
 "kind": "opts",
 "what": "after the carry screen's Back: E06's view",
 "rows": [
@@ -9723,7 +9723,7 @@
 "card": "E06"
 },
 {
-"t": 9910,
+"t": 9922,
 "kind": "cards",
 "what": "after the carry screen's Back: E07's view",
 "sel": [
@@ -9731,7 +9731,7 @@
 ]
 },
 {
-"t": 9910,
+"t": 9922,
 "kind": "opts",
 "what": "after the carry screen's Back: E07's view",
 "rows": [
@@ -9745,7 +9745,7 @@
 "card": "E07"
 },
 {
-"t": 9922,
+"t": 9934,
 "kind": "cards",
 "what": "after the carry screen's Back: E08's view",
 "sel": [
@@ -9753,7 +9753,7 @@
 ]
 },
 {
-"t": 9922,
+"t": 9934,
 "kind": "opts",
 "what": "after the carry screen's Back: E08's view",
 "rows": [
@@ -9767,7 +9767,7 @@
 "card": "E08"
 },
 {
-"t": 9934,
+"t": 9946,
 "kind": "cards",
 "what": "after the carry screen's Back: E09's view",
 "sel": [
@@ -9775,7 +9775,7 @@
 ]
 },
 {
-"t": 9934,
+"t": 9946,
 "kind": "opts",
 "what": "after the carry screen's Back: E09's view",
 "rows": [
@@ -9789,7 +9789,7 @@
 "card": "E09"
 },
 {
-"t": 9946,
+"t": 9958,
 "kind": "cards",
 "what": "after the carry screen's Back: E10's view",
 "sel": [
@@ -9797,7 +9797,7 @@
 ]
 },
 {
-"t": 9946,
+"t": 9958,
 "kind": "opts",
 "what": "after the carry screen's Back: E10's view",
 "rows": [
@@ -9811,7 +9811,7 @@
 "card": "E10"
 },
 {
-"t": 9958,
+"t": 9970,
 "kind": "cards",
 "what": "after the carry screen's Back: E11's view",
 "sel": [
@@ -9819,7 +9819,7 @@
 ]
 },
 {
-"t": 9958,
+"t": 9970,
 "kind": "opts",
 "what": "after the carry screen's Back: E11's view",
 "rows": [
@@ -9833,7 +9833,7 @@
 "card": "E11"
 },
 {
-"t": 9970,
+"t": 9982,
 "kind": "cards",
 "what": "after the carry screen's Back: E12's view",
 "sel": [
@@ -9841,7 +9841,7 @@
 ]
 },
 {
-"t": 9970,
+"t": 9982,
 "kind": "opts",
 "what": "after the carry screen's Back: E12's view",
 "rows": [
@@ -9854,7 +9854,7 @@
 "card": "E12"
 },
 {
-"t": 9982,
+"t": 9994,
 "kind": "cards",
 "what": "after the carry screen's Back: P1's view",
 "sel": [
@@ -9862,7 +9862,7 @@
 ]
 },
 {
-"t": 9982,
+"t": 9994,
 "kind": "opts",
 "what": "after the carry screen's Back: P1's view",
 "rows": [
@@ -9876,7 +9876,7 @@
 "card": "P1"
 },
 {
-"t": 10144,
+"t": 10156,
 "kind": "carry",
 "what": "route A's nine",
 "sel": [
@@ -9892,7 +9892,7 @@
 ]
 },
 {
-"t": 10456,
+"t": 10468,
 "kind": "claims",
 "what": "Argue: the picker starts on E01's view",
 "sel": [
@@ -9901,7 +9901,7 @@
 "ev": "E01"
 },
 {
-"t": 10468,
+"t": 10480,
 "kind": "evs",
 "what": "chip E01 at centre",
 "sel": [
@@ -9909,7 +9909,7 @@
 ]
 },
 {
-"t": 10468,
+"t": 10480,
 "kind": "claims",
 "what": "chip E01 at centre: the picker starts on its view 01C",
 "sel": [
@@ -9918,7 +9918,7 @@
 "ev": "E01"
 },
 {
-"t": 10480,
+"t": 10492,
 "kind": "evs",
 "what": "chip E01 at left",
 "sel": [
@@ -9926,7 +9926,7 @@
 ]
 },
 {
-"t": 10480,
+"t": 10492,
 "kind": "claims",
 "what": "chip E01 at left: the picker starts on its view 01C",
 "sel": [
@@ -9935,7 +9935,7 @@
 "ev": "E01"
 },
 {
-"t": 10492,
+"t": 10504,
 "kind": "evs",
 "what": "chip E01 at right",
 "sel": [
@@ -9943,7 +9943,7 @@
 ]
 },
 {
-"t": 10492,
+"t": 10504,
 "kind": "claims",
 "what": "chip E01 at right: the picker starts on its view 01C",
 "sel": [
@@ -9952,7 +9952,7 @@
 "ev": "E01"
 },
 {
-"t": 10504,
+"t": 10516,
 "kind": "evs",
 "what": "chip E01 at top",
 "sel": [
@@ -9960,7 +9960,7 @@
 ]
 },
 {
-"t": 10504,
+"t": 10516,
 "kind": "claims",
 "what": "chip E01 at top: the picker starts on its view 01C",
 "sel": [
@@ -9969,7 +9969,7 @@
 "ev": "E01"
 },
 {
-"t": 10516,
+"t": 10528,
 "kind": "evs",
 "what": "chip E01 at bottom",
 "sel": [
@@ -9977,7 +9977,7 @@
 ]
 },
 {
-"t": 10516,
+"t": 10528,
 "kind": "claims",
 "what": "chip E01 at bottom: the picker starts on its view 01C",
 "sel": [
@@ -9986,7 +9986,7 @@
 "ev": "E01"
 },
 {
-"t": 10528,
+"t": 10540,
 "kind": "claims",
 "what": "E01 claim 01A at centre",
 "sel": [
@@ -9995,7 +9995,7 @@
 "ev": "E01"
 },
 {
-"t": 10540,
+"t": 10552,
 "kind": "claims",
 "what": "E01 claim 01A at left",
 "sel": [
@@ -10004,7 +10004,7 @@
 "ev": "E01"
 },
 {
-"t": 10552,
+"t": 10564,
 "kind": "claims",
 "what": "E01 claim 01A at right",
 "sel": [
@@ -10013,7 +10013,7 @@
 "ev": "E01"
 },
 {
-"t": 10564,
+"t": 10576,
 "kind": "claims",
 "what": "E01 claim 01A at top",
 "sel": [
@@ -10022,7 +10022,7 @@
 "ev": "E01"
 },
 {
-"t": 10576,
+"t": 10588,
 "kind": "claims",
 "what": "E01 claim 01A at bottom",
 "sel": [
@@ -10031,7 +10031,7 @@
 "ev": "E01"
 },
 {
-"t": 10588,
+"t": 10600,
 "kind": "claims",
 "what": "E01 claim 01B at centre",
 "sel": [
@@ -10040,7 +10040,7 @@
 "ev": "E01"
 },
 {
-"t": 10600,
+"t": 10612,
 "kind": "claims",
 "what": "E01 claim 01B at left",
 "sel": [
@@ -10049,7 +10049,7 @@
 "ev": "E01"
 },
 {
-"t": 10612,
+"t": 10624,
 "kind": "claims",
 "what": "E01 claim 01B at right",
 "sel": [
@@ -10058,7 +10058,7 @@
 "ev": "E01"
 },
 {
-"t": 10624,
+"t": 10636,
 "kind": "claims",
 "what": "E01 claim 01B at top",
 "sel": [
@@ -10067,7 +10067,7 @@
 "ev": "E01"
 },
 {
-"t": 10636,
+"t": 10648,
 "kind": "claims",
 "what": "E01 claim 01B at bottom",
 "sel": [
@@ -10076,7 +10076,7 @@
 "ev": "E01"
 },
 {
-"t": 10648,
+"t": 10660,
 "kind": "claims",
 "what": "E01 claim 01C at centre",
 "sel": [
@@ -10085,7 +10085,7 @@
 "ev": "E01"
 },
 {
-"t": 10660,
+"t": 10672,
 "kind": "claims",
 "what": "E01 claim 01C at left",
 "sel": [
@@ -10094,7 +10094,7 @@
 "ev": "E01"
 },
 {
-"t": 10672,
+"t": 10684,
 "kind": "claims",
 "what": "E01 claim 01C at right",
 "sel": [
@@ -10103,7 +10103,7 @@
 "ev": "E01"
 },
 {
-"t": 10684,
+"t": 10696,
 "kind": "claims",
 "what": "E01 claim 01C at top",
 "sel": [
@@ -10112,7 +10112,7 @@
 "ev": "E01"
 },
 {
-"t": 10696,
+"t": 10708,
 "kind": "claims",
 "what": "E01 claim 01C at bottom",
 "sel": [
@@ -10121,7 +10121,7 @@
 "ev": "E01"
 },
 {
-"t": 10708,
+"t": 10720,
 "kind": "claims",
 "what": "E01 claim 01D at centre",
 "sel": [
@@ -10130,7 +10130,7 @@
 "ev": "E01"
 },
 {
-"t": 10720,
+"t": 10732,
 "kind": "claims",
 "what": "E01 claim 01D at left",
 "sel": [
@@ -10139,7 +10139,7 @@
 "ev": "E01"
 },
 {
-"t": 10732,
+"t": 10744,
 "kind": "claims",
 "what": "E01 claim 01D at right",
 "sel": [
@@ -10148,7 +10148,7 @@
 "ev": "E01"
 },
 {
-"t": 10744,
+"t": 10756,
 "kind": "claims",
 "what": "E01 claim 01D at top",
 "sel": [
@@ -10157,7 +10157,7 @@
 "ev": "E01"
 },
 {
-"t": 10756,
+"t": 10768,
 "kind": "claims",
 "what": "E01 claim 01D at bottom",
 "sel": [
@@ -10166,7 +10166,7 @@
 "ev": "E01"
 },
 {
-"t": 10768,
+"t": 10780,
 "kind": "evs",
 "what": "chip E02 at centre",
 "sel": [
@@ -10174,7 +10174,7 @@
 ]
 },
 {
-"t": 10768,
+"t": 10780,
 "kind": "claims",
 "what": "chip E02 at centre: the picker starts on its view 02C",
 "sel": [
@@ -10183,7 +10183,7 @@
 "ev": "E02"
 },
 {
-"t": 10780,
+"t": 10792,
 "kind": "evs",
 "what": "chip E02 at left",
 "sel": [
@@ -10191,7 +10191,7 @@
 ]
 },
 {
-"t": 10780,
+"t": 10792,
 "kind": "claims",
 "what": "chip E02 at left: the picker starts on its view 02C",
 "sel": [
@@ -10200,7 +10200,7 @@
 "ev": "E02"
 },
 {
-"t": 10792,
+"t": 10804,
 "kind": "evs",
 "what": "chip E02 at right",
 "sel": [
@@ -10208,7 +10208,7 @@
 ]
 },
 {
-"t": 10792,
+"t": 10804,
 "kind": "claims",
 "what": "chip E02 at right: the picker starts on its view 02C",
 "sel": [
@@ -10217,7 +10217,7 @@
 "ev": "E02"
 },
 {
-"t": 10804,
+"t": 10816,
 "kind": "evs",
 "what": "chip E02 at top",
 "sel": [
@@ -10225,7 +10225,7 @@
 ]
 },
 {
-"t": 10804,
+"t": 10816,
 "kind": "claims",
 "what": "chip E02 at top: the picker starts on its view 02C",
 "sel": [
@@ -10234,7 +10234,7 @@
 "ev": "E02"
 },
 {
-"t": 10816,
+"t": 10828,
 "kind": "evs",
 "what": "chip E02 at bottom",
 "sel": [
@@ -10242,7 +10242,7 @@
 ]
 },
 {
-"t": 10816,
+"t": 10828,
 "kind": "claims",
 "what": "chip E02 at bottom: the picker starts on its view 02C",
 "sel": [
@@ -10251,7 +10251,7 @@
 "ev": "E02"
 },
 {
-"t": 10828,
+"t": 10840,
 "kind": "claims",
 "what": "E02 claim 02B at centre",
 "sel": [
@@ -10260,7 +10260,7 @@
 "ev": "E02"
 },
 {
-"t": 10840,
+"t": 10852,
 "kind": "claims",
 "what": "E02 claim 02B at left",
 "sel": [
@@ -10269,7 +10269,7 @@
 "ev": "E02"
 },
 {
-"t": 10852,
+"t": 10864,
 "kind": "claims",
 "what": "E02 claim 02B at right",
 "sel": [
@@ -10278,7 +10278,7 @@
 "ev": "E02"
 },
 {
-"t": 10864,
+"t": 10876,
 "kind": "claims",
 "what": "E02 claim 02B at top",
 "sel": [
@@ -10287,7 +10287,7 @@
 "ev": "E02"
 },
 {
-"t": 10876,
+"t": 10888,
 "kind": "claims",
 "what": "E02 claim 02B at bottom",
 "sel": [
@@ -10296,7 +10296,7 @@
 "ev": "E02"
 },
 {
-"t": 10888,
+"t": 10900,
 "kind": "claims",
 "what": "E02 claim 02C at centre",
 "sel": [
@@ -10305,7 +10305,7 @@
 "ev": "E02"
 },
 {
-"t": 10900,
+"t": 10912,
 "kind": "claims",
 "what": "E02 claim 02C at left",
 "sel": [
@@ -10314,7 +10314,7 @@
 "ev": "E02"
 },
 {
-"t": 10912,
+"t": 10924,
 "kind": "claims",
 "what": "E02 claim 02C at right",
 "sel": [
@@ -10323,7 +10323,7 @@
 "ev": "E02"
 },
 {
-"t": 10924,
+"t": 10936,
 "kind": "claims",
 "what": "E02 claim 02C at top",
 "sel": [
@@ -10332,7 +10332,7 @@
 "ev": "E02"
 },
 {
-"t": 10936,
+"t": 10948,
 "kind": "claims",
 "what": "E02 claim 02C at bottom",
 "sel": [
@@ -10341,7 +10341,7 @@
 "ev": "E02"
 },
 {
-"t": 10948,
+"t": 10960,
 "kind": "evs",
 "what": "chip E04 at centre",
 "sel": [
@@ -10349,7 +10349,7 @@
 ]
 },
 {
-"t": 10948,
+"t": 10960,
 "kind": "claims",
 "what": "chip E04 at centre: the picker starts on its view 04B",
 "sel": [
@@ -10358,7 +10358,7 @@
 "ev": "E04"
 },
 {
-"t": 10960,
+"t": 10972,
 "kind": "evs",
 "what": "chip E04 at left",
 "sel": [
@@ -10366,7 +10366,7 @@
 ]
 },
 {
-"t": 10960,
+"t": 10972,
 "kind": "claims",
 "what": "chip E04 at left: the picker starts on its view 04B",
 "sel": [
@@ -10375,7 +10375,7 @@
 "ev": "E04"
 },
 {
-"t": 10972,
+"t": 10984,
 "kind": "evs",
 "what": "chip E04 at right",
 "sel": [
@@ -10383,7 +10383,7 @@
 ]
 },
 {
-"t": 10972,
+"t": 10984,
 "kind": "claims",
 "what": "chip E04 at right: the picker starts on its view 04B",
 "sel": [
@@ -10392,7 +10392,7 @@
 "ev": "E04"
 },
 {
-"t": 10984,
+"t": 10996,
 "kind": "evs",
 "what": "chip E04 at top",
 "sel": [
@@ -10400,7 +10400,7 @@
 ]
 },
 {
-"t": 10984,
+"t": 10996,
 "kind": "claims",
 "what": "chip E04 at top: the picker starts on its view 04B",
 "sel": [
@@ -10409,7 +10409,7 @@
 "ev": "E04"
 },
 {
-"t": 10996,
+"t": 11008,
 "kind": "evs",
 "what": "chip E04 at bottom",
 "sel": [
@@ -10417,7 +10417,7 @@
 ]
 },
 {
-"t": 10996,
+"t": 11008,
 "kind": "claims",
 "what": "chip E04 at bottom: the picker starts on its view 04B",
 "sel": [
@@ -10426,7 +10426,7 @@
 "ev": "E04"
 },
 {
-"t": 11008,
+"t": 11020,
 "kind": "claims",
 "what": "E04 claim 04A at centre",
 "sel": [
@@ -10435,7 +10435,7 @@
 "ev": "E04"
 },
 {
-"t": 11020,
+"t": 11032,
 "kind": "claims",
 "what": "E04 claim 04A at left",
 "sel": [
@@ -10444,7 +10444,7 @@
 "ev": "E04"
 },
 {
-"t": 11032,
+"t": 11044,
 "kind": "claims",
 "what": "E04 claim 04A at right",
 "sel": [
@@ -10453,7 +10453,7 @@
 "ev": "E04"
 },
 {
-"t": 11044,
+"t": 11056,
 "kind": "claims",
 "what": "E04 claim 04A at top",
 "sel": [
@@ -10462,7 +10462,7 @@
 "ev": "E04"
 },
 {
-"t": 11056,
+"t": 11068,
 "kind": "claims",
 "what": "E04 claim 04A at bottom",
 "sel": [
@@ -10471,7 +10471,7 @@
 "ev": "E04"
 },
 {
-"t": 11068,
+"t": 11080,
 "kind": "claims",
 "what": "E04 claim 04B at centre",
 "sel": [
@@ -10480,7 +10480,7 @@
 "ev": "E04"
 },
 {
-"t": 11080,
+"t": 11092,
 "kind": "claims",
 "what": "E04 claim 04B at left",
 "sel": [
@@ -10489,7 +10489,7 @@
 "ev": "E04"
 },
 {
-"t": 11092,
+"t": 11104,
 "kind": "claims",
 "what": "E04 claim 04B at right",
 "sel": [
@@ -10498,7 +10498,7 @@
 "ev": "E04"
 },
 {
-"t": 11104,
+"t": 11116,
 "kind": "claims",
 "what": "E04 claim 04B at top",
 "sel": [
@@ -10507,7 +10507,7 @@
 "ev": "E04"
 },
 {
-"t": 11116,
+"t": 11128,
 "kind": "claims",
 "what": "E04 claim 04B at bottom",
 "sel": [
@@ -10516,7 +10516,7 @@
 "ev": "E04"
 },
 {
-"t": 11128,
+"t": 11140,
 "kind": "claims",
 "what": "E04 claim 04C at centre",
 "sel": [
@@ -10525,7 +10525,7 @@
 "ev": "E04"
 },
 {
-"t": 11140,
+"t": 11152,
 "kind": "claims",
 "what": "E04 claim 04C at left",
 "sel": [
@@ -10534,7 +10534,7 @@
 "ev": "E04"
 },
 {
-"t": 11152,
+"t": 11164,
 "kind": "claims",
 "what": "E04 claim 04C at right",
 "sel": [
@@ -10543,7 +10543,7 @@
 "ev": "E04"
 },
 {
-"t": 11164,
+"t": 11176,
 "kind": "claims",
 "what": "E04 claim 04C at top",
 "sel": [
@@ -10552,7 +10552,7 @@
 "ev": "E04"
 },
 {
-"t": 11176,
+"t": 11188,
 "kind": "claims",
 "what": "E04 claim 04C at bottom",
 "sel": [
@@ -10561,7 +10561,7 @@
 "ev": "E04"
 },
 {
-"t": 11188,
+"t": 11200,
 "kind": "evs",
 "what": "chip E05 at centre",
 "sel": [
@@ -10569,7 +10569,7 @@
 ]
 },
 {
-"t": 11188,
+"t": 11200,
 "kind": "claims",
 "what": "chip E05 at centre: the picker starts on its view 05B",
 "sel": [
@@ -10578,7 +10578,7 @@
 "ev": "E05"
 },
 {
-"t": 11200,
+"t": 11212,
 "kind": "evs",
 "what": "chip E05 at left",
 "sel": [
@@ -10586,7 +10586,7 @@
 ]
 },
 {
-"t": 11200,
+"t": 11212,
 "kind": "claims",
 "what": "chip E05 at left: the picker starts on its view 05B",
 "sel": [
@@ -10595,7 +10595,7 @@
 "ev": "E05"
 },
 {
-"t": 11212,
+"t": 11224,
 "kind": "evs",
 "what": "chip E05 at right",
 "sel": [
@@ -10603,7 +10603,7 @@
 ]
 },
 {
-"t": 11212,
+"t": 11224,
 "kind": "claims",
 "what": "chip E05 at right: the picker starts on its view 05B",
 "sel": [
@@ -10612,7 +10612,7 @@
 "ev": "E05"
 },
 {
-"t": 11224,
+"t": 11236,
 "kind": "evs",
 "what": "chip E05 at top",
 "sel": [
@@ -10620,7 +10620,7 @@
 ]
 },
 {
-"t": 11224,
+"t": 11236,
 "kind": "claims",
 "what": "chip E05 at top: the picker starts on its view 05B",
 "sel": [
@@ -10629,7 +10629,7 @@
 "ev": "E05"
 },
 {
-"t": 11236,
+"t": 11248,
 "kind": "evs",
 "what": "chip E05 at bottom",
 "sel": [
@@ -10637,7 +10637,7 @@
 ]
 },
 {
-"t": 11236,
+"t": 11248,
 "kind": "claims",
 "what": "chip E05 at bottom: the picker starts on its view 05B",
 "sel": [
@@ -10646,7 +10646,7 @@
 "ev": "E05"
 },
 {
-"t": 11248,
+"t": 11260,
 "kind": "claims",
 "what": "E05 claim 05A at centre",
 "sel": [
@@ -10655,7 +10655,7 @@
 "ev": "E05"
 },
 {
-"t": 11260,
+"t": 11272,
 "kind": "claims",
 "what": "E05 claim 05A at left",
 "sel": [
@@ -10664,7 +10664,7 @@
 "ev": "E05"
 },
 {
-"t": 11272,
+"t": 11284,
 "kind": "claims",
 "what": "E05 claim 05A at right",
 "sel": [
@@ -10673,7 +10673,7 @@
 "ev": "E05"
 },
 {
-"t": 11284,
+"t": 11296,
 "kind": "claims",
 "what": "E05 claim 05A at top",
 "sel": [
@@ -10682,7 +10682,7 @@
 "ev": "E05"
 },
 {
-"t": 11296,
+"t": 11308,
 "kind": "claims",
 "what": "E05 claim 05A at bottom",
 "sel": [
@@ -10691,7 +10691,7 @@
 "ev": "E05"
 },
 {
-"t": 11308,
+"t": 11320,
 "kind": "claims",
 "what": "E05 claim 05B at centre",
 "sel": [
@@ -10700,7 +10700,7 @@
 "ev": "E05"
 },
 {
-"t": 11320,
+"t": 11332,
 "kind": "claims",
 "what": "E05 claim 05B at left",
 "sel": [
@@ -10709,7 +10709,7 @@
 "ev": "E05"
 },
 {
-"t": 11332,
+"t": 11344,
 "kind": "claims",
 "what": "E05 claim 05B at right",
 "sel": [
@@ -10718,7 +10718,7 @@
 "ev": "E05"
 },
 {
-"t": 11344,
+"t": 11356,
 "kind": "claims",
 "what": "E05 claim 05B at top",
 "sel": [
@@ -10727,7 +10727,7 @@
 "ev": "E05"
 },
 {
-"t": 11356,
+"t": 11368,
 "kind": "claims",
 "what": "E05 claim 05B at bottom",
 "sel": [
@@ -10736,7 +10736,7 @@
 "ev": "E05"
 },
 {
-"t": 11368,
+"t": 11380,
 "kind": "evs",
 "what": "chip E06 at centre",
 "sel": [
@@ -10744,7 +10744,7 @@
 ]
 },
 {
-"t": 11368,
+"t": 11380,
 "kind": "claims",
 "what": "chip E06 at centre: the picker starts on its view 06A",
 "sel": [
@@ -10753,7 +10753,7 @@
 "ev": "E06"
 },
 {
-"t": 11380,
+"t": 11392,
 "kind": "evs",
 "what": "chip E06 at left",
 "sel": [
@@ -10761,7 +10761,7 @@
 ]
 },
 {
-"t": 11380,
+"t": 11392,
 "kind": "claims",
 "what": "chip E06 at left: the picker starts on its view 06A",
 "sel": [
@@ -10770,7 +10770,7 @@
 "ev": "E06"
 },
 {
-"t": 11392,
+"t": 11404,
 "kind": "evs",
 "what": "chip E06 at right",
 "sel": [
@@ -10778,7 +10778,7 @@
 ]
 },
 {
-"t": 11392,
+"t": 11404,
 "kind": "claims",
 "what": "chip E06 at right: the picker starts on its view 06A",
 "sel": [
@@ -10787,7 +10787,7 @@
 "ev": "E06"
 },
 {
-"t": 11404,
+"t": 11416,
 "kind": "evs",
 "what": "chip E06 at top",
 "sel": [
@@ -10795,7 +10795,7 @@
 ]
 },
 {
-"t": 11404,
+"t": 11416,
 "kind": "claims",
 "what": "chip E06 at top: the picker starts on its view 06A",
 "sel": [
@@ -10804,7 +10804,7 @@
 "ev": "E06"
 },
 {
-"t": 11416,
+"t": 11428,
 "kind": "evs",
 "what": "chip E06 at bottom",
 "sel": [
@@ -10812,7 +10812,7 @@
 ]
 },
 {
-"t": 11416,
+"t": 11428,
 "kind": "claims",
 "what": "chip E06 at bottom: the picker starts on its view 06A",
 "sel": [
@@ -10821,7 +10821,7 @@
 "ev": "E06"
 },
 {
-"t": 11428,
+"t": 11440,
 "kind": "claims",
 "what": "E06 claim 06A at centre",
 "sel": [
@@ -10830,7 +10830,7 @@
 "ev": "E06"
 },
 {
-"t": 11440,
+"t": 11452,
 "kind": "claims",
 "what": "E06 claim 06A at left",
 "sel": [
@@ -10839,7 +10839,7 @@
 "ev": "E06"
 },
 {
-"t": 11452,
+"t": 11464,
 "kind": "claims",
 "what": "E06 claim 06A at right",
 "sel": [
@@ -10848,7 +10848,7 @@
 "ev": "E06"
 },
 {
-"t": 11464,
+"t": 11476,
 "kind": "claims",
 "what": "E06 claim 06A at top",
 "sel": [
@@ -10857,7 +10857,7 @@
 "ev": "E06"
 },
 {
-"t": 11476,
+"t": 11488,
 "kind": "claims",
 "what": "E06 claim 06A at bottom",
 "sel": [
@@ -10866,7 +10866,7 @@
 "ev": "E06"
 },
 {
-"t": 11488,
+"t": 11500,
 "kind": "claims",
 "what": "E06 claim 06B at centre",
 "sel": [
@@ -10875,7 +10875,7 @@
 "ev": "E06"
 },
 {
-"t": 11500,
+"t": 11512,
 "kind": "claims",
 "what": "E06 claim 06B at left",
 "sel": [
@@ -10884,7 +10884,7 @@
 "ev": "E06"
 },
 {
-"t": 11512,
+"t": 11524,
 "kind": "claims",
 "what": "E06 claim 06B at right",
 "sel": [
@@ -10893,7 +10893,7 @@
 "ev": "E06"
 },
 {
-"t": 11524,
+"t": 11536,
 "kind": "claims",
 "what": "E06 claim 06B at top",
 "sel": [
@@ -10902,7 +10902,7 @@
 "ev": "E06"
 },
 {
-"t": 11536,
+"t": 11548,
 "kind": "claims",
 "what": "E06 claim 06B at bottom",
 "sel": [
@@ -10911,7 +10911,7 @@
 "ev": "E06"
 },
 {
-"t": 11548,
+"t": 11560,
 "kind": "claims",
 "what": "E06 claim 06C at centre",
 "sel": [
@@ -10920,7 +10920,7 @@
 "ev": "E06"
 },
 {
-"t": 11560,
+"t": 11572,
 "kind": "claims",
 "what": "E06 claim 06C at left",
 "sel": [
@@ -10929,7 +10929,7 @@
 "ev": "E06"
 },
 {
-"t": 11572,
+"t": 11584,
 "kind": "claims",
 "what": "E06 claim 06C at right",
 "sel": [
@@ -10938,7 +10938,7 @@
 "ev": "E06"
 },
 {
-"t": 11584,
+"t": 11596,
 "kind": "claims",
 "what": "E06 claim 06C at top",
 "sel": [
@@ -10947,7 +10947,7 @@
 "ev": "E06"
 },
 {
-"t": 11596,
+"t": 11608,
 "kind": "claims",
 "what": "E06 claim 06C at bottom",
 "sel": [
@@ -10956,7 +10956,7 @@
 "ev": "E06"
 },
 {
-"t": 11608,
+"t": 11620,
 "kind": "evs",
 "what": "chip E07 at centre",
 "sel": [
@@ -10964,7 +10964,7 @@
 ]
 },
 {
-"t": 11608,
+"t": 11620,
 "kind": "claims",
 "what": "chip E07 at centre: the picker starts on its view 07B",
 "sel": [
@@ -10973,7 +10973,7 @@
 "ev": "E07"
 },
 {
-"t": 11620,
+"t": 11632,
 "kind": "evs",
 "what": "chip E07 at left",
 "sel": [
@@ -10981,7 +10981,7 @@
 ]
 },
 {
-"t": 11620,
+"t": 11632,
 "kind": "claims",
 "what": "chip E07 at left: the picker starts on its view 07B",
 "sel": [
@@ -10990,7 +10990,7 @@
 "ev": "E07"
 },
 {
-"t": 11632,
+"t": 11644,
 "kind": "evs",
 "what": "chip E07 at right",
 "sel": [
@@ -10998,7 +10998,7 @@
 ]
 },
 {
-"t": 11632,
+"t": 11644,
 "kind": "claims",
 "what": "chip E07 at right: the picker starts on its view 07B",
 "sel": [
@@ -11007,7 +11007,7 @@
 "ev": "E07"
 },
 {
-"t": 11644,
+"t": 11656,
 "kind": "evs",
 "what": "chip E07 at top",
 "sel": [
@@ -11015,7 +11015,7 @@
 ]
 },
 {
-"t": 11644,
+"t": 11656,
 "kind": "claims",
 "what": "chip E07 at top: the picker starts on its view 07B",
 "sel": [
@@ -11024,7 +11024,7 @@
 "ev": "E07"
 },
 {
-"t": 11656,
+"t": 11668,
 "kind": "evs",
 "what": "chip E07 at bottom",
 "sel": [
@@ -11032,7 +11032,7 @@
 ]
 },
 {
-"t": 11656,
+"t": 11668,
 "kind": "claims",
 "what": "chip E07 at bottom: the picker starts on its view 07B",
 "sel": [
@@ -11041,7 +11041,7 @@
 "ev": "E07"
 },
 {
-"t": 11668,
+"t": 11680,
 "kind": "claims",
 "what": "E07 claim 07A at centre",
 "sel": [
@@ -11050,7 +11050,7 @@
 "ev": "E07"
 },
 {
-"t": 11680,
+"t": 11692,
 "kind": "claims",
 "what": "E07 claim 07A at left",
 "sel": [
@@ -11059,7 +11059,7 @@
 "ev": "E07"
 },
 {
-"t": 11692,
+"t": 11704,
 "kind": "claims",
 "what": "E07 claim 07A at right",
 "sel": [
@@ -11068,7 +11068,7 @@
 "ev": "E07"
 },
 {
-"t": 11704,
+"t": 11716,
 "kind": "claims",
 "what": "E07 claim 07A at top",
 "sel": [
@@ -11077,7 +11077,7 @@
 "ev": "E07"
 },
 {
-"t": 11716,
+"t": 11728,
 "kind": "claims",
 "what": "E07 claim 07A at bottom",
 "sel": [
@@ -11086,7 +11086,7 @@
 "ev": "E07"
 },
 {
-"t": 11728,
+"t": 11740,
 "kind": "claims",
 "what": "E07 claim 07B at centre",
 "sel": [
@@ -11095,7 +11095,7 @@
 "ev": "E07"
 },
 {
-"t": 11740,
+"t": 11752,
 "kind": "claims",
 "what": "E07 claim 07B at left",
 "sel": [
@@ -11104,7 +11104,7 @@
 "ev": "E07"
 },
 {
-"t": 11752,
+"t": 11764,
 "kind": "claims",
 "what": "E07 claim 07B at right",
 "sel": [
@@ -11113,7 +11113,7 @@
 "ev": "E07"
 },
 {
-"t": 11764,
+"t": 11776,
 "kind": "claims",
 "what": "E07 claim 07B at top",
 "sel": [
@@ -11122,7 +11122,7 @@
 "ev": "E07"
 },
 {
-"t": 11776,
+"t": 11788,
 "kind": "claims",
 "what": "E07 claim 07B at bottom",
 "sel": [
@@ -11131,7 +11131,7 @@
 "ev": "E07"
 },
 {
-"t": 11788,
+"t": 11800,
 "kind": "evs",
 "what": "chip E08 at centre",
 "sel": [
@@ -11139,14 +11139,14 @@
 ]
 },
 {
-"t": 11788,
+"t": 11800,
 "kind": "claims",
 "what": "chip E08 at centre: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11800,
+"t": 11812,
 "kind": "evs",
 "what": "chip E08 at left",
 "sel": [
@@ -11154,14 +11154,14 @@
 ]
 },
 {
-"t": 11800,
+"t": 11812,
 "kind": "claims",
 "what": "chip E08 at left: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11812,
+"t": 11824,
 "kind": "evs",
 "what": "chip E08 at right",
 "sel": [
@@ -11169,14 +11169,14 @@
 ]
 },
 {
-"t": 11812,
+"t": 11824,
 "kind": "claims",
 "what": "chip E08 at right: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11824,
+"t": 11836,
 "kind": "evs",
 "what": "chip E08 at top",
 "sel": [
@@ -11184,14 +11184,14 @@
 ]
 },
 {
-"t": 11824,
+"t": 11836,
 "kind": "claims",
 "what": "chip E08 at top: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11836,
+"t": 11848,
 "kind": "evs",
 "what": "chip E08 at bottom",
 "sel": [
@@ -11199,14 +11199,14 @@
 ]
 },
 {
-"t": 11836,
+"t": 11848,
 "kind": "claims",
 "what": "chip E08 at bottom: the picker starts on its view (none)",
 "sel": [],
 "ev": "E08"
 },
 {
-"t": 11848,
+"t": 11860,
 "kind": "claims",
 "what": "E08 claim 08A at centre",
 "sel": [
@@ -11215,7 +11215,7 @@
 "ev": "E08"
 },
 {
-"t": 11860,
+"t": 11872,
 "kind": "claims",
 "what": "E08 claim 08A at left",
 "sel": [
@@ -11224,7 +11224,7 @@
 "ev": "E08"
 },
 {
-"t": 11872,
+"t": 11884,
 "kind": "claims",
 "what": "E08 claim 08A at right",
 "sel": [
@@ -11233,7 +11233,7 @@
 "ev": "E08"
 },
 {
-"t": 11884,
+"t": 11896,
 "kind": "claims",
 "what": "E08 claim 08A at top",
 "sel": [
@@ -11242,7 +11242,7 @@
 "ev": "E08"
 },
 {
-"t": 11896,
+"t": 11908,
 "kind": "claims",
 "what": "E08 claim 08A at bottom",
 "sel": [
@@ -11251,7 +11251,7 @@
 "ev": "E08"
 },
 {
-"t": 11908,
+"t": 11920,
 "kind": "claims",
 "what": "E08 claim 08B at centre",
 "sel": [
@@ -11260,7 +11260,7 @@
 "ev": "E08"
 },
 {
-"t": 11920,
+"t": 11932,
 "kind": "claims",
 "what": "E08 claim 08B at left",
 "sel": [
@@ -11269,7 +11269,7 @@
 "ev": "E08"
 },
 {
-"t": 11932,
+"t": 11944,
 "kind": "claims",
 "what": "E08 claim 08B at right",
 "sel": [
@@ -11278,7 +11278,7 @@
 "ev": "E08"
 },
 {
-"t": 11944,
+"t": 11956,
 "kind": "claims",
 "what": "E08 claim 08B at top",
 "sel": [
@@ -11287,7 +11287,7 @@
 "ev": "E08"
 },
 {
-"t": 11956,
+"t": 11968,
 "kind": "claims",
 "what": "E08 claim 08B at bottom",
 "sel": [
@@ -11296,7 +11296,7 @@
 "ev": "E08"
 },
 {
-"t": 11968,
+"t": 11980,
 "kind": "evs",
 "what": "chip E10 at centre",
 "sel": [
@@ -11304,7 +11304,7 @@
 ]
 },
 {
-"t": 11968,
+"t": 11980,
 "kind": "claims",
 "what": "chip E10 at centre: the picker starts on its view 10B",
 "sel": [
@@ -11313,7 +11313,7 @@
 "ev": "E10"
 },
 {
-"t": 11980,
+"t": 11992,
 "kind": "evs",
 "what": "chip E10 at left",
 "sel": [
@@ -11321,7 +11321,7 @@
 ]
 },
 {
-"t": 11980,
+"t": 11992,
 "kind": "claims",
 "what": "chip E10 at left: the picker starts on its view 10B",
 "sel": [
@@ -11330,7 +11330,7 @@
 "ev": "E10"
 },
 {
-"t": 11992,
+"t": 12004,
 "kind": "evs",
 "what": "chip E10 at right",
 "sel": [
@@ -11338,7 +11338,7 @@
 ]
 },
 {
-"t": 11992,
+"t": 12004,
 "kind": "claims",
 "what": "chip E10 at right: the picker starts on its view 10B",
 "sel": [
@@ -11347,7 +11347,7 @@
 "ev": "E10"
 },
 {
-"t": 12004,
+"t": 12016,
 "kind": "evs",
 "what": "chip E10 at top",
 "sel": [
@@ -11355,7 +11355,7 @@
 ]
 },
 {
-"t": 12004,
+"t": 12016,
 "kind": "claims",
 "what": "chip E10 at top: the picker starts on its view 10B",
 "sel": [
@@ -11364,7 +11364,7 @@
 "ev": "E10"
 },
 {
-"t": 12016,
+"t": 12028,
 "kind": "evs",
 "what": "chip E10 at bottom",
 "sel": [
@@ -11372,7 +11372,7 @@
 ]
 },
 {
-"t": 12016,
+"t": 12028,
 "kind": "claims",
 "what": "chip E10 at bottom: the picker starts on its view 10B",
 "sel": [
@@ -11381,7 +11381,7 @@
 "ev": "E10"
 },
 {
-"t": 12028,
+"t": 12040,
 "kind": "claims",
 "what": "E10 claim 10A at centre",
 "sel": [
@@ -11390,7 +11390,7 @@
 "ev": "E10"
 },
 {
-"t": 12040,
+"t": 12052,
 "kind": "claims",
 "what": "E10 claim 10A at left",
 "sel": [
@@ -11399,7 +11399,7 @@
 "ev": "E10"
 },
 {
-"t": 12052,
+"t": 12064,
 "kind": "claims",
 "what": "E10 claim 10A at right",
 "sel": [
@@ -11408,7 +11408,7 @@
 "ev": "E10"
 },
 {
-"t": 12064,
+"t": 12076,
 "kind": "claims",
 "what": "E10 claim 10A at top",
 "sel": [
@@ -11417,7 +11417,7 @@
 "ev": "E10"
 },
 {
-"t": 12076,
+"t": 12088,
 "kind": "claims",
 "what": "E10 claim 10A at bottom",
 "sel": [
@@ -11426,7 +11426,7 @@
 "ev": "E10"
 },
 {
-"t": 12088,
+"t": 12100,
 "kind": "claims",
 "what": "E10 claim 10B at centre",
 "sel": [
@@ -11435,7 +11435,7 @@
 "ev": "E10"
 },
 {
-"t": 12100,
+"t": 12112,
 "kind": "claims",
 "what": "E10 claim 10B at left",
 "sel": [
@@ -11444,7 +11444,7 @@
 "ev": "E10"
 },
 {
-"t": 12112,
+"t": 12124,
 "kind": "claims",
 "what": "E10 claim 10B at right",
 "sel": [
@@ -11453,7 +11453,7 @@
 "ev": "E10"
 },
 {
-"t": 12124,
+"t": 12136,
 "kind": "claims",
 "what": "E10 claim 10B at top",
 "sel": [
@@ -11462,7 +11462,7 @@
 "ev": "E10"
 },
 {
-"t": 12136,
+"t": 12148,
 "kind": "claims",
 "what": "E10 claim 10B at bottom",
 "sel": [
@@ -11471,7 +11471,7 @@
 "ev": "E10"
 },
 {
-"t": 12148,
+"t": 12160,
 "kind": "evs",
 "what": "chip E11 at centre",
 "sel": [
@@ -11479,7 +11479,7 @@
 ]
 },
 {
-"t": 12148,
+"t": 12160,
 "kind": "claims",
 "what": "chip E11 at centre: the picker starts on its view 11A",
 "sel": [
@@ -11488,7 +11488,7 @@
 "ev": "E11"
 },
 {
-"t": 12160,
+"t": 12172,
 "kind": "evs",
 "what": "chip E11 at left",
 "sel": [
@@ -11496,7 +11496,7 @@
 ]
 },
 {
-"t": 12160,
+"t": 12172,
 "kind": "claims",
 "what": "chip E11 at left: the picker starts on its view 11A",
 "sel": [
@@ -11505,7 +11505,7 @@
 "ev": "E11"
 },
 {
-"t": 12172,
+"t": 12184,
 "kind": "evs",
 "what": "chip E11 at right",
 "sel": [
@@ -11513,7 +11513,7 @@
 ]
 },
 {
-"t": 12172,
+"t": 12184,
 "kind": "claims",
 "what": "chip E11 at right: the picker starts on its view 11A",
 "sel": [
@@ -11522,7 +11522,7 @@
 "ev": "E11"
 },
 {
-"t": 12184,
+"t": 12196,
 "kind": "evs",
 "what": "chip E11 at top",
 "sel": [
@@ -11530,7 +11530,7 @@
 ]
 },
 {
-"t": 12184,
+"t": 12196,
 "kind": "claims",
 "what": "chip E11 at top: the picker starts on its view 11A",
 "sel": [
@@ -11539,7 +11539,7 @@
 "ev": "E11"
 },
 {
-"t": 12196,
+"t": 12208,
 "kind": "evs",
 "what": "chip E11 at bottom",
 "sel": [
@@ -11547,7 +11547,7 @@
 ]
 },
 {
-"t": 12196,
+"t": 12208,
 "kind": "claims",
 "what": "chip E11 at bottom: the picker starts on its view 11A",
 "sel": [
@@ -11556,7 +11556,7 @@
 "ev": "E11"
 },
 {
-"t": 12208,
+"t": 12220,
 "kind": "claims",
 "what": "E11 claim 11A at centre",
 "sel": [
@@ -11565,7 +11565,7 @@
 "ev": "E11"
 },
 {
-"t": 12220,
+"t": 12232,
 "kind": "claims",
 "what": "E11 claim 11A at left",
 "sel": [
@@ -11574,7 +11574,7 @@
 "ev": "E11"
 },
 {
-"t": 12232,
+"t": 12244,
 "kind": "claims",
 "what": "E11 claim 11A at right",
 "sel": [
@@ -11583,7 +11583,7 @@
 "ev": "E11"
 },
 {
-"t": 12244,
+"t": 12256,
 "kind": "claims",
 "what": "E11 claim 11A at top",
 "sel": [
@@ -11592,7 +11592,7 @@
 "ev": "E11"
 },
 {
-"t": 12256,
+"t": 12268,
 "kind": "claims",
 "what": "E11 claim 11A at bottom",
 "sel": [
@@ -11601,7 +11601,7 @@
 "ev": "E11"
 },
 {
-"t": 12268,
+"t": 12280,
 "kind": "claims",
 "what": "E11 claim 11B at centre",
 "sel": [
@@ -11610,7 +11610,7 @@
 "ev": "E11"
 },
 {
-"t": 12280,
+"t": 12292,
 "kind": "claims",
 "what": "E11 claim 11B at left",
 "sel": [
@@ -11619,7 +11619,7 @@
 "ev": "E11"
 },
 {
-"t": 12292,
+"t": 12304,
 "kind": "claims",
 "what": "E11 claim 11B at right",
 "sel": [
@@ -11628,7 +11628,7 @@
 "ev": "E11"
 },
 {
-"t": 12304,
+"t": 12316,
 "kind": "claims",
 "what": "E11 claim 11B at top",
 "sel": [
@@ -11637,7 +11637,7 @@
 "ev": "E11"
 },
 {
-"t": 12316,
+"t": 12328,
 "kind": "claims",
 "what": "E11 claim 11B at bottom",
 "sel": [
@@ -11646,7 +11646,7 @@
 "ev": "E11"
 },
 {
-"t": 19006,
+"t": 19018,
 "kind": "chain",
 "what": "round 7: his link F1 at centre",
 "sel": [
@@ -11654,7 +11654,7 @@
 ]
 },
 {
-"t": 19018,
+"t": 19030,
 "kind": "chain",
 "what": "round 7: his link F1 at left",
 "sel": [
@@ -11662,7 +11662,7 @@
 ]
 },
 {
-"t": 19030,
+"t": 19042,
 "kind": "chain",
 "what": "round 7: his link F1 at right",
 "sel": [
@@ -11670,7 +11670,7 @@
 ]
 },
 {
-"t": 19042,
+"t": 19054,
 "kind": "chain",
 "what": "round 7: his link F1 at top",
 "sel": [
@@ -11678,7 +11678,7 @@
 ]
 },
 {
-"t": 19054,
+"t": 19066,
 "kind": "chain",
 "what": "round 7: his link F1 at bottom",
 "sel": [
@@ -11686,7 +11686,7 @@
 ]
 },
 {
-"t": 19066,
+"t": 19078,
 "kind": "chain",
 "what": "round 7: his link F2 at centre",
 "sel": [
@@ -11694,7 +11694,7 @@
 ]
 },
 {
-"t": 19078,
+"t": 19090,
 "kind": "chain",
 "what": "round 7: his link F2 at left",
 "sel": [
@@ -11702,7 +11702,7 @@
 ]
 },
 {
-"t": 19090,
+"t": 19102,
 "kind": "chain",
 "what": "round 7: his link F2 at right",
 "sel": [
@@ -11710,7 +11710,7 @@
 ]
 },
 {
-"t": 19102,
+"t": 19114,
 "kind": "chain",
 "what": "round 7: his link F2 at top",
 "sel": [
@@ -11718,7 +11718,7 @@
 ]
 },
 {
-"t": 19114,
+"t": 19126,
 "kind": "chain",
 "what": "round 7: his link F2 at bottom",
 "sel": [

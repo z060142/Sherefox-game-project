@@ -260,7 +260,7 @@ def plan(lo: str, seed: int) -> Plan:
     chooser = RngChooser(DebateRng(gd.CV.ui_debate_seed(seed)))
     s = initial_state(replace(LOADOUTS[lo], warmup="pass_clean"))
     memo = LN.Memo()
-    rec.click("title", gd.TITLE_V2, 40)
+    gd.choose(rec, "old_debate", 40)
     rec.t += 40
     gd.opening(rec)
     n = 0

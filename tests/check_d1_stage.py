@@ -5,7 +5,7 @@
 """The debate stage (v2 stage prototype; docs/flows.md §4.12 stage, docs/ui-contracts.md d1debate stage, docs/data-schema.md
 §3.2), checked headless.
 
-1. The showcase (tests/gen_d1_stage.py, tests/d1_stage.atrec): from the title's second dev chip, every row of the
+1. The showcase (tests/gen_d1_stage.py, tests/d1_stage.atrec): from the title's version row trial, every row of the
    showcase's playlist (steps.arg of the d1show step; the rows d1Stage.showcase keeps) reaches ui#d1debate on its
    row: the line and the name plate (narration: none, narration style), the three slots, who is lit, Cedric's face,
    the light (spot, colour grade), the zoom, and each one-shot (flash, shake, speed lines) exactly on its row; the act

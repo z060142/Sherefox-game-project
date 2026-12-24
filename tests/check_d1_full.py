@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 """Replay the v2 demo D01 full-chapter recordings (tests/gen_d1_full.py) headless: four runs, routes A-D of ch §12,
-each from the title's v2 entry through the story, the warm-up, the real investigation and carry screen, the debate
+each from the title's version row old through the story, the warm-up, the real investigation and carry screen, the debate
 with the route's pinned moves, the ending (S07's lines after it, S08, the result screen, S09, S10, S11) and back to
 the title, then the chapter started again (v2 demo 4.4; docs/flows.md §4.15, tests/README.md). Route A also in en.
 

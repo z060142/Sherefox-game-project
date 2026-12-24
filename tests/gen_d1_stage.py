@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 """Write the stage showcase recording (v2 stage prototype; docs/flows.md §4.12 stage, tests/README.md) for
-tests/check_d1_stage.py: from the title, the second dev chip (開發：演出試作, chapter 102's d1show step), then a click
+tests/check_d1_stage.py: from the title, the version row trial (chapter 102's d1show step), then a click
 per scene row of the showcase's playlist (steps.arg; the rows d1Stage.showcase keeps) and per operation card (a
 playlist entry ops_<step>, d1Ops: it waits for the click), none on a title-card row (the card plays CARD ticks and the
 scene goes on by itself), and the wait after the last row back to the title.
@@ -28,9 +28,8 @@ TESTS = ROOT / "tests"
 sys.path.insert(0, str(TESTS))
 import gen_d1_play as gd  # noqa: E402
 
-TITLE_STAGE = (654, 652)   # Title.dc.html #btn-stage-dev
 CLICK_XY = (900, 400)      # D1Debate #hit (the whole screen while the stage plays)
-FIRST = 24                 # the chip -> the first row (step begins next tick, the player starts 0.05 s later)
+FIRST = 24                 # the row's click -> the first row (step begins next tick, the player starts 0.05 s later)
 READ = 80                  # ticks a row stays before the click
 NEXT = 12                  # click -> the next row shows
 CARD = 132                 # a card row: 1.8 s (108 ticks), then the next row shows by itself
@@ -100,7 +99,7 @@ def ops_beats(marks: list[tuple[dict, int]]) -> dict[str, int]:
 def main() -> int:
     rows = showcase_rows()
     rec = gd.Rec(".")
-    rec.click("title", TITLE_STAGE)
+    gd.choose(rec, "trial")   # the version row trial: chapter 102's d1show step
     t = rec.t + FIRST
     marks: list[tuple[dict, int]] = []
     clicks: dict[str, int] = {}

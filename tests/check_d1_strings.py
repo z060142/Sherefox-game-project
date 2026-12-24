@@ -58,6 +58,8 @@ NOT_DISPLAYED = {
     "BEAT_D01_GIVEUP_1": "same text as SCR_D01_S07_L007, which plays instead (ch §12.0 note; 4.3)",
     "UI_V2_GIVE_UP": "he gives up: S07 L007 / L008 then SYS_D01_WIN play instead (4.3, flows §4.12)",
     "UI_V2_CARRY_COUNT": "the carry screen counts with SCR_D01_S06_L002 ({n} / {max}, S06)",
+    "UI_V2_DEMO_NOTE": "v2-stage version menu: the title's v2 entry shows its kicker, title and UI_V2_MENU_VERSIONS; "
+                       "the note line under it was dropped (docs/ui-contracts.md title version menu)",
     "UI_V2_CRED": "the bars use UI_V2_CRED_PLAYER / UI_V2_CRED_OPP",
     # scene headings (kind heading: the vn never shows a heading; v1 the same)
     "SCR_D01_S01_TITLE": "scene heading",

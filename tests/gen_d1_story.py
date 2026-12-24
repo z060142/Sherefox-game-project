@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 """Write the v2 demo D01 story recordings (M4a: S01 paper, S02 / S03 vn, S04 warm-up; docs/flows.md §4.14,
-tests/README.md), clicked from the title's v2 entry (chapter 101), for tests/check_d1_story.py and tests/check_music.py:
+tests/README.md), clicked from the title's version row old (chapter 101), for tests/check_d1_story.py and tests/check_music.py:
 
 - d1_story_clean.atrec: the warm-up without a mistake (W1, W2, W3), then the investigation; end of the search -> the
   carry screen (the music check's last cue);
@@ -31,8 +31,7 @@ sys.path.insert(0, str(ROOT / "ref" / "src"))
 import gen_d1_play as gd  # noqa: E402
 from sherefox_ref.v2 import warmup as W  # noqa: E402
 
-# board coordinates (1280x720; ui/boards/project/Title, Paper, Vn, D1Warm, D1Inv)
-TITLE_V2 = (404, 643)          # Title #btn-v2 (chapter 101)
+# board coordinates (1280x720; ui/boards/project/Paper, Vn, D1Warm, D1Inv; the title: gen_d1_play.choose)
 PAPER = (640, 360)             # anywhere on the paper
 VN = (640, 300)                # Vn #hit
 WARM_LINE = (640, 600)         # D1Warm #dlg
@@ -60,7 +59,7 @@ class Rec(gd.Rec):
 
 def story(r: Rec, picks: list[str]) -> W.Result:
     """From the title: the D01 entry, the paper, S02, S03, the warm-up with `picks`; ends on the investigation."""
-    r.click("title", TITLE_V2, 40)
+    gd.choose(r, "old", 40)   # the version row old: chapter 101 from its first step
     r.t += 30
     r.see("paper", "D01_OPEN")
     r.marks["paper"] = r.t + 6

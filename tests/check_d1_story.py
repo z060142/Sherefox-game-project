@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 """Replay the v2 demo D01 story recordings (tests/gen_d1_story.py) headless and check M4a (docs/flows.md §4.14,
-docs/ui-contracts.md paper, vn, d1warm): from the title's v2 entry, the S01 paper (headline, dateline, lead, one
+docs/ui-contracts.md paper, vn, d1warm): from the title's version row old, the S01 paper (headline, dateline, lead, one
 page), every line of S02 and S03 in the order of script_d01.csv with its name plate, the vn being the only main
 screen; then the S04 warm-up three ways (clean pass, a pass with two mistakes, a failure with three), each line in
 the reference model's order (ref sherefox_ref.v2.warmup) with its speaker, the point on top and the mistakes count,
