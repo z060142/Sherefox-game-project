@@ -703,7 +703,7 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 - `ronpa_ready`／`ronpa_ready_text`：依 16.7（決勝、他破防、`all`，或 `some` 而站著的決勝節數＋1 ≥ 需要的節數；`none` 與決勝之前一律不亮），文字一律 `UI_V2_RONPA_READY`；`show_ronpa`（舊的鏈長進度）在分段畫面是 false。
 - `stage_scene`：只在進入事態中為 true（兩邊的可信度隱藏）；論戰裡的戲段照常顯示可信度。
 - 戲段的字卡列（`fx` `card`）只播 `ui#cutin` 的字卡，不在對白框重複標題、不等玩家（1.8 秒後自己往下）。
-- 說法列：高 52 px（原 48），標籤列 `top` 32（英文 22），選中時 2 px 的框不再切到標籤；`#cls` 列距 56 px。確認列 `#sum-claim` 寬 400 px（原 290；最長的英文說法 “Clock restarted when the lights died” 36 字放得下）。
+- 說法列：高 52 px（原 48），標籤列 `top` 32（英文 22），選中時 2 px 的框不再切到標籤；`#cls` 列距 56 px。確認列 `#sum-claim` 寬 400 px（原 290；最長的英文說法 “Clock restarted when the lights died” 36 字放得下）。英文時主張面板的狀態籤（`.thc`）10 px、`#th-chip` 從 left 100 起 126 px，“Not yet put forward” 不再壓到 “HIS POSITION”。
 
 本節只列與 d1debate 的差異：下面沒有提到的 port 與 d1debate（含「d1debate 舞台」與 E6／E8 追加）同名、同型別、同意義。每個 `in` port 預設為空（空字串、0、false、`[]`），流圖寫入之前不露出假的內容。
 
