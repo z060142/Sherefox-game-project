@@ -691,3 +691,58 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 - d1carry：確認框不加第二句問句。曾加過 `#c-ask`（`UI_V2_CARRY_LEFT_ASK`），企劃裁定移除：`SCR_D01_S06_L009` 本身已以「確定嗎？」結尾；確認框回到 `#c-k`、`#c-t`、`#c-no`、`#c-yes` 四個元素，按鈕位置不變，d1carry 沒有新增 port。
 - d1end：上方加小標 `#title`（`UI_V2_NEXT_PLACEHOLDER`）；按鈕改為 `UI_V2_BACK_TITLE`（`SCR_D01_S11_L003` 不再顯示）；`SCR_D01_S11_L001`／`L002` 不變。
 - d1book：人物筆記頁的 `UI_V2_NOTES_DESC` 原本就在頁首（不變）。
+
+## d1sdebate（分段論戰畫面，1280×720；分支 `v2-stage`）
+
+依據：字串 `ref/data/d01s_drama/ui_strings_d01.csv` 的 `UI_V2_SEG_*`／`SYS_D01_SEG_*`；引擎介面 `docs/debate-engine-v2.md` §10；何時演什麼 `docs/debate-drama-v2.md`、`ref/routes_acts_lines.md`。板子 `ui/boards/project/D1sDebate.dc.html`（從 `D1Debate.dc.html` 複製）。流圖尚未寫（沿用 d1debate 的產生器，加一個變體開關）。
+
+本節只列與 d1debate 的差異：下面沒有提到的 port 與 d1debate（含「d1debate 舞台」與 E6／E8 追加）同名、同型別、同意義。每個 `in` port 預設為空（空字串、0、false、`[]`），流圖寫入之前不露出假的內容。
+
+拿掉的 port：`ev_list`（由 `ev_table`＋`ev_bag` 取代），以及操作卡 `#ops` 的全部 port：`ops_on`、`ops_stage`、`ops_title`、`ops_t1`～`ops_t4`、`ops_t_note`、`ops_has_t`、`ops_b1`～`ops_b4`、`ops_b_note`、`ops_has_b`、`ops_host`、`ops_tell`、`ops_op`、`ops_result`。
+
+| port | 型別 | 方向 | 意義與上限 |
+|---|---|---|---|
+| `seg_title` | string | in | 這一段的標題（`UI_V2_SEG_N`／`UI_V2_SEG_FINAL` 組好，例「第 1 段　翻案」「決勝　定罪」）；22 px，標頭最醒目的字。空字串時整個段落標頭（標題、主題、段結果、這一段的回合）隱藏，只剩報頭與 `round_text` |
+| `seg_topic` | string | in | `UI_V2_SEG_TOPIC`（「現在談：…」）；標題下一行，中文 13 px、英文 12 px，單行，寬 400 px（中文約 30 字；英文最長的 “Now discussing: Who had the chance when the lights went out” 約 350 px） |
+| `seg_round_text` | string | in | `UI_V2_SEG_ROUND`（「這一段　第 2／3 回合」）；標頭右側第二行，寬 172 px；決勝為空字串（隱藏） |
+| `seg_score` | string | in | `UI_V2_SEG_SCORE`（「已贏 1／2 段」）；標頭右側第一行，兩個圓點之後 |
+| `seg_r1`、`seg_r2` | number | in | 第 1、2 段的結果圓點：0 未判（空心）、1 或 2 贏（綠，`won_thesis`／`won_links`）、3 他守住（紅，`held`） |
+| `thesis_label` | string | in | 這一段他的主張卡的標籤（已在地化）；最多兩行（中文 15 px 約 14 字一行；英文 14 px 約 30 字一行）。空字串時狀態籤不顯示 |
+| `thesis_state` | number | in | 0 還沒提出、1 在他的鏈上、2 被打掉、3 收回手上（`d1sThesisStatus` 的 `unsaid`／`on_chain`／`down`／`back_in_hand`）；右上的狀態籤：0 與 3 為 `UI_V2_SEG_THESIS_UNSAID`（虛線框）、1 為 `UI_V2_SEG_THESIS_ON`（朱紅底）、2 為 `UI_V2_SEG_THESIS_DOWN`（綠底，標籤加刪除線） |
+| `seg_goal` | string | in | 這一段怎麼贏（`UI_V2_SEG_GOAL`），決勝時是論破條件（`UI_V2_SEG_BREAK_ALL`／`SOME`／`NONE`）；12 px、寬 216 px、最多 4 行：中文 68 字（兩行 34 字的上限），英文約 110 字（3 行） |
+| `seg_links` | string | in | `UI_V2_SEG_LINKS`（「這一段站住 1／2 節」）；空字串隱藏（決勝不寫） |
+| `ev_table` | list<struct{id, name: string, sel: bool, exhibit: bool}> | in | 證物欄「桌上」那一組（`d1sTable` 的順序，加上沒有證物的那一列）；`id`、`name`、`sel` 與點擊（`set(pick_ev, item(id))`，選擇中才收）同 `ev_list`；`exhibit` true＝主持人展示的物證，列右側加小籤 `UI_V2_SEG_EXHIBIT` |
+| `ev_bag` | list<struct{id, name: string, sel: bool, src: number}> | in | 「包裡」那一組（`d1sBag`）；欄位與點擊同上（不灰掉，跟桌上的列一樣可點）；`src` 1＝用它會被記下（列右緣金色細線）、2＝會被擋下（朱紅細線）、0＝沒有細線 |
+| `note_text` | string | in | 警督的筆記：待議的一筆（`UI_V2_SEG_NOTE_ITEM`）或空狀態 `UI_V2_SEG_NOTE_EMPTY`（都由流圖寫）；寬 216 px，中文 13 px 最多 3 行（約 48 字）、英文 12 px 最多 4 行 |
+| `note_on` | bool | in | 有待議的一筆：面板改金色底、金框，字改粗體正體（空狀態是淡色斜體） |
+| `warn_text` | string | in | 鎖定前的警告（`UI_V2_SEG_WARN_NOTE`／`WARN_NOTED`／`WARN_PAST`，可接 `UI_V2_SEG_WARN_NOTE_PSYCH`）；空字串隱藏。最多 3 行：中文 14 px 60 字、英文 11 px 190 字 |
+| `warn_kind` | number | in | 1＝會被記下（金色底、深墨字）、2＝會被擋下（朱紅底、淺色字）；左側深色「!」條，整塊輕微脈動。鎖定鈕照常可按 |
+| `ent_on` | bool | in | 進入事態進行中：舞台上方中央的小標 `UI_V2_SEG_ENTRY` 與 `ent_wrong_text` |
+| `ent_wrong_text` | string | in | 「答錯 1／3」（流圖組字；空字串隱藏） |
+| `ent_choose` | bool | in | 三張觀察卡出現（對白框與字幕帶之上）；同時隱藏兩個 ▶ |
+| `ent_c1`、`ent_c2`、`ent_c3` | string | in | 三張卡的字（`ENT_D01_*`，已在地化）；最多中文 16 字（18 px，一行）、英文 60 字（16 px，兩行） |
+| `ent_pick` | number | out | 點了第幾張卡：`set(ent_pick, 1／2／3)`（同 `pick_act` 的做法，每次都送出，同一張連點兩次也送兩次）；鍵盤 1、2、3（`ent_choose` 時） |
+| `res_on` | bool | in | 論戰後的結果（同操作卡的樣子：客廳變暗、奶油色面板）；整個畫面吃掉點擊 |
+| `res_title`、`res_grade`、`res_rounds` | string | in | 勝利／敗北的一行（36 px，單行，約 20 字／英文 40 字）、評價（24 px）、回合數（15 px） |
+| `res_s1`、`res_s2` | string | in | 第 1、2 段的結果一行（例「第 1 段　翻案：狐狸小姐有理（打掉了他的主張）」，`seg_title` 加 `UI_V2_SEG_RESULT_*`）；17 px（英文 16 px），最多兩行；空字串隱藏 |
+| `res_score` | string | in | `UI_V2_SEG_SCORE` |
+| `res_back` | event | out | 「回到標題」鈕（`UI_V2_BACK_TITLE`，與 d1end 同一個鍵）；`res_on` 時 Enter、Space 也送出 |
+
+流圖側的約定：
+- 進入事態時 `phase` 寫 1（舞台淡入、HUD 淡出、`#hit` 照舊：點畫面任何地方＝`skip`，讓警督的台詞往下走）；卡片在 `#hit` 之上，點卡片只送 `ent_pick`，不送 `skip`。`ent_choose` 時 ▶ 由板子隱藏，不必改 `st_wait`。
+- 結果出現時 `phase` 寫 2（不是 1），Enter／Space 才不會同時送 `skip`。
+- 證物的點擊與 `pick_ev` 和 d1debate 相同；包裡的說法不改寫指令（§10.2），只在鎖定前寫 `warn_text`／`warn_kind`。
+
+UI 側（與 d1debate 不同的版面）：
+- **報頭與段落標頭**（12..812 × 6..52）：左側一小塊是報頭（`UI_PAPER_MAST` 15 px、`UI_PAPER_EXTRA` 小籤）上、`round_text`（14 px）下；細直線；`seg_title` 上、`seg_topic` 下；右側 `seg_r1`／`seg_r2` 圓點＋`seg_score` 上、`seg_round_text` 下。報頭在舞台上也留著，所以播放時看得到這一段。
+- **公開紀錄鈕**從報頭旁移到右欄、心理量表下方（824..974 × 274..306，150 px 寬）。
+- **塞德里克**改成半身（右欄 982..1268 × 60..306，圖縮到 286 寬、只露上半），名牌在半身下緣（1000..1250 × 272..306）。
+- **預兆欄**移到右欄下方（824..1084 × 312..556，大小不變）；兩個提示氣泡在它右側（1092..1268，各 176×118，中文 13／18 px 5 行、英文 12／15 px 6 行）。
+- **他的鏈** 98 px 高（56..154）。**說法選擇器** 560×262（12..572 × 158..420）：左側證物欄 240 px 寬，「桌上」標題、桌上各列、「包裡」標題、包裡各列，每列 18 px（不捲動）：任何分法的 10 列加兩個標題、加上空的那一組的「—」一行都放得下；空的一組顯示標題與「—」（不用字串）。右側說法欄 300 px（標題寬 202）。
+- 說法選擇器右側（580..816）：**他的主張**面板（158..314，朱紅左線：`UI_V2_SEG_THESIS`、狀態籤、標籤、`seg_goal`、`seg_links`）與**警督的筆記**（320..420，`UI_V2_SEG_NOTEBOOK`，一直顯示）。
+- **我方可信度**列 32 px（424..456），**我方的鏈** 460..558；浮動數字跟著下移 8 px。
+- **行動列**縮短（692 px）：議論 136、截斷／拆台 各 128、打迷糊仗 150、援護 112；殘局與 §7.5 的提示 300、兩顆鈕各 180。**警告**在行動列與鎖定鈕之間（714..1104 × 622..706），**鎖定鈕** 156 px 寬（1112..1268）。確認列、一行說明位置不變。
+- 舞台（`#stage` 的人物、光、一次性效果、字幕帶、對白框）與 d1debate 相同；`#st-more`、`#st-cap-mark` 各多包一層 `ent_choose | not`。
+- 裝飾或隱形的覆蓋元素（警告、提示氣泡、半身、卡片的外框）都是 `pointer-events: none`；卡片本身與結果面板吃點擊。
+
+靜態字串鍵（新）：`UI_V2_SEG_TABLE`、`UI_V2_SEG_BAG`、`UI_V2_SEG_EXHIBIT`、`UI_V2_SEG_THESIS`、`UI_V2_SEG_THESIS_UNSAID`、`UI_V2_SEG_THESIS_ON`、`UI_V2_SEG_THESIS_DOWN`、`UI_V2_SEG_NOTEBOOK`、`UI_V2_SEG_ENTRY`；沿用：`UI_V2_BACK_TITLE` 與 d1debate 的全部靜態鍵。流圖要組的字（不在板子上）：`UI_V2_SEG_N`、`UI_V2_SEG_FINAL`、`UI_V2_SEG_D01_*`、`UI_V2_SEG_TOPIC`、`UI_V2_SEG_ROUND`、`UI_V2_SEG_GOAL`、`UI_V2_SEG_LINKS`、`UI_V2_SEG_NOTE_EMPTY`、`UI_V2_SEG_NOTE_ITEM`、`UI_V2_SEG_WARN_*`、`UI_V2_SEG_RESULT_*`、`UI_V2_SEG_SCORE`、`UI_V2_SEG_BREAK_*`、`ENT_D01_*`。
