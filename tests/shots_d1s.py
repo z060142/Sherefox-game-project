@@ -157,8 +157,14 @@ def claims_plan(ticks: dict) -> list[tuple[str, str, int]]:
     at, m = tr("1")
     n = next(n for n in range(1, 20) if f"warnB{n}" in m and at.get(m[f"warnB{n}"], P("warn_kind")) == 1.0)
     out.append(("09_noted_claim_no_preview", "1", m[f"warnB{n}"] + 2))
-    for i, (route, rn, sc) in enumerate((("1", 0, "method_open"), ("3", 2, "act1_open"), ("3", 4, "final_open")), 1):
+    for i, (route, rn, sc) in enumerate((("1", 0, "method_open"), ("3", 2, "act1_open"), ("3", None, "final_open")), 1):
         at, m = tr(route)
+        if rn is None:      # the round whose playback opens that stage
+            from sherefox_ref.v2.resolve import debate_start_events
+            rounds = G.forced(route)
+            d = C.LN.staged_debate_steps(G.CH, G.route_picks(route), debate_start_events(rounds[0][0]), rounds,
+                                         [None] * len(rounds))
+            rn = next(j for j, rd in enumerate(d["rounds"], 1) if any(st.scene == sc for st in rd["steps"]))
         t = step_tick(at, m, route, rn, lambda st, sc=sc: st.kind == "scene" and st.scene == sc and st.row == 1)
         if t is None:
             raise SystemExit(f"title card {sc} not in route {route} round {rn}")
