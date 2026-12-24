@@ -6,7 +6,8 @@
 ref/src/sherefox_ref/v2 (docs/debate-engine-v2.md §6).
 
 Usage (from the project root):
-    uv run tests/check_debate_v2.py [--seeds K] [--route NAME ...] [--no-play] [--keep DIR] [--verbose]
+    uv run tests/check_debate_v2.py [--variant d01|d01s] [--seeds K] [--route NAME ...] [--no-play] [--keep DIR]
+                                    [--verbose]
 
 1. regenerates the engine (tools/gen_debate_v2.py),
 2. routes A-D (ref routes.py, read at run time): the forced replays through ref resolve_round give the expected
@@ -20,6 +21,12 @@ Usage (from the project root):
    driver flow and its input table generated), runs them in parallel, and compares per round: every ref State field
    (encoded state map and the list mirrors), the event records, the claim list, the opponent's decision and tell
    for the next round, and at the end the result (grade, truth, reputation items, favour).
+--variant d01s checks the staged engine (flows/d01s_debate_engine.xtflow, docs/debate-engine-v2.md §10.10) the same
+way: the eight routes of ref routes_acts.py (each preceded by a §16.10 entry run), the scripted runs
+(STAGED_SCRIPTED), ref play.play(..., data="d01s") and random-legal-move runs over five carry sets x both entry
+results, adding the §16 state fields, the new event records, d1sClaimSource / d1sTable / d1sBag, the stage outputs
+and the entry steps to the comparison, and printing a coverage table of the staged rules (any item at 0 fails a
+full run).
 Prints PASS / FAIL per route and per run with the first diverging round and field. Exit 0 when all pass.
 Every temporary file lives under one TemporaryDirectory and is removed at the end.
 """
@@ -55,6 +62,11 @@ from sherefox_ref.v2.model import PA, IllegalAction, Loadout, PlayerAction, init
 from sherefox_ref.v2.policy import RngChooser, decide  # noqa: E402
 from sherefox_ref.v2.resolve import resolve_round  # noqa: E402
 from sherefox_ref.v2.rng import DebateRng, Stream  # noqa: E402
+from sherefox_ref.v2 import routes_acts as RA  # noqa: E402
+from sherefox_ref.v2 import entry as EN  # noqa: E402
+from sherefox_ref.v2 import legal as LG  # noqa: E402
+from sherefox_ref.v2.data import load_chapter  # noqa: E402
+from sherefox_ref.v2.resolve import debate_start_events  # noqa: E402
 
 H_PERIOD = 4
 VERBOSE = False
@@ -98,12 +110,21 @@ def rec(*parts) -> str:
     return "|".join(g6(p) for p in parts)
 
 
-def ref_records(events: list, before) -> list[str]:
+def ref_records(events: list, before, after=None) -> list[str]:
     ch = before.ch
     chain = [n.claim for n in before.player_chain]
+    said = list(before.record)
+    if after is not None and before.staged:
+        # staged: a recalled claim's red crack also sees what was said earlier in the same lock
+        said += [r for r in after.record[len(before.record):] if r.use != "recall"]
     out = []
     for e in events:
         k = e["kind"]
+        if k in STAGED_EVENTS:
+            out.append(staged_record(e))
+            if k == "recall_land":
+                chain.append(e["claim"])
+            continue
         if k == "round":
             out.append(rec("round", e["round"]))
         elif k == "player_damage":
@@ -128,7 +149,7 @@ def ref_records(events: list, before) -> list[str]:
             chain.append(e["claim"])
         elif k == "red_crack":
             excl = set(ch.claims[e["claim"]].exclusive)
-            with_ = next((r.claim for r in before.record if r.claim in excl), "")
+            with_ = next((r.claim for r in said if r.claim in excl), "")
             out.append(rec("redCrack", e["claim"], with_))
             out += [rec("redCrackRemoved", c) for c in chain if c in e["removed"]]
             chain = [c for c in chain if c not in e["removed"]]
@@ -186,6 +207,42 @@ def ref_records(events: list, before) -> list[str]:
     return out
 
 
+STAGED_EVENTS = {
+    # ref event kind -> (record kind, fields): §16 (docs/debate-engine-v2.md §10.5)
+    "stage_open": ("stageOpen", ("stage", "issue", "final", "limit", "thesis")),
+    "claim_noted": ("claimNoted", ("claim", "stage", "belongs", "use")),
+    "claim_blocked": ("claimBlocked", ("claim", "stage", "belongs", "use", "reason")),
+    "rebut_void": ("rebutVoid", ()),
+    "recall_land": ("recall", ("claim", "stage", "soph", "crack")),
+    "recall_void": ("recallVoid", ("claim",)),
+    "claim_land": ("claimLand", ("claim", "stage")),
+    "claim_cut": ("claimCut", ("claim", "card", "stage")),
+    "claim_dismantle": ("claimDismantle", ("claim", "card", "stage")),
+    "thesis_void": ("thesisVoid", ("card", "stage")),
+    "retract_card": ("retractCard", ("card", "of")),
+    "card_dropped": ("cardDropped", ("card", "reason", "@where")),
+    "stage_end": ("stageEnd", ("stage", "issue", "result", "won", "thesis_broken", "links", "stages_won")),
+    "keystone_break": ("keystoneBreak", ("claim", "card", "via")),
+    "round_limit": ("roundLimit", ("player_pct", "opp_pct", "ahead")),
+    "entry_start": ("entryStart", ()),
+    "entry_reason": ("entryReason", ("reason",)),
+    "entry_correct": ("entryCorrect", ("reason", "card")),
+    "entry_wrong": ("entryWrong", ("reason", "card", "wrong")),
+    "entry_end": ("entryEnd", ("won", "wrong")),
+}
+
+
+def staged_record(e: dict) -> str:
+    kind, fields = STAGED_EVENTS[e["kind"]]
+    vals = []
+    for f in fields:
+        if f == "@where":  # card_dropped: the stage won, or the claim that landed
+            vals.append(e["stage"] if e["reason"] == "stage_won" else e["claim"])
+        else:
+            vals.append(e[f])
+    return rec(kind, *vals)
+
+
 def opt_idx(lst, x) -> int:
     return lst.index(x) + 1 if x is not None else 0
 
@@ -216,7 +273,29 @@ def ref_view(s) -> dict:
         "flag_hit_player": s.flag_hit_player, "guard_used": s.guard_used, "privates": s.privates,
         "psych_card_uses": s.psych_card_uses, "both_zero": s.both_zero, "last_card_used": s.last_card_used,
         "outcome": s.outcome, "grade": s.grade, "end_reason": s.end_reason,
-    }
+    } | (staged_ref_view(s) if s.staged else {})
+
+
+def staged_ref_view(s) -> dict:
+    return {"player_chain": [(n.claim, n.cracked, n.stage) for n in s.player_chain], "entry": s.entry,
+            "stage": s.stage, "stage_round": s.stage_round, "stage_limit": s.stage_limit,
+            "stage_result": list(s.stage_result), "stage_noted": list(s.stage_noted), "thesis": list(s.thesis),
+            "note": s.note, "stages_won": s.stages_won, "stage_spoke": s.stage_spoke, "pend_down": s.pend_down}
+
+
+def staged_engine_view(m: dict) -> dict:
+    CL = G.CL
+
+    def claim(v):
+        return CL[int(v) - 1] if v else None
+    pcs = sorted((m[f"pc_{G.ck(c)}"], c) for c in CL if m.get(f"pc_{G.ck(c)}", 0) > 0)
+    fin = G.NFIN
+    return {"player_chain": [(c, bool(m[f"pk_{G.ck(c)}"]), int(m[f"pst_{G.ck(c)}"])) for _, c in pcs],
+            "entry": int(m["ent"]), "stage": int(m["stg"]), "stage_round": m["sr"], "stage_limit": m["sl"],
+            "stage_result": [int(m[f"res{i}"]) for i in range(1, fin)],
+            "stage_noted": [claim(m[f"nt{i}"]) for i in range(1, fin + 1)],
+            "thesis": [int(m[f"th{i}"]) for i in range(1, fin + 1)], "note": claim(m["nb"]),
+            "stages_won": m["sw"], "stage_spoke": m["ssp"], "pend_down": bool(m["pdn"])}
 
 
 def engine_view(m: dict) -> dict:
@@ -226,7 +305,7 @@ def engine_view(m: dict) -> dict:
     def card(v):
         return CK[int(v) - 1] if v else None
 
-    def order(prefix, ids, key=lambda x: x):
+    def order(prefix, ids, key=G.kid):
         got = [(m[f"{prefix}_{key(i)}"], i) for i in ids if m.get(f"{prefix}_{key(i)}", 0) > 0]
         return [i for _, i in sorted(got)]
 
@@ -258,7 +337,7 @@ def engine_view(m: dict) -> dict:
         "last_card_used": bool(m["lcu"]),
         "outcome": [None, "win", "loss"][int(m["out"])], "grade": int(m["grade"]) if m["out"] else None,
         "end_reason": G.REASONS[int(m["why"])] or None,
-    }
+    } | (staged_engine_view(m) if G.STAGED else {})
 
 
 def ref_decision(d) -> dict | None:
@@ -301,10 +380,10 @@ def ref_result(s) -> dict:
 
 
 def engine_result(m: dict, lists: dict) -> dict:
-    return {"s08": lists.get("d1EpS08", []), "s09": lists.get("d1EpS09", []), "s10": lists.get("d1EpS10", []),
-            "rep_names": lists.get("d1EpRep", []),
-            "truth": m["truth"], "rep": lists.get("d1Rep", []), "delta": m["rdl"], "after": m["rpa"],
-            "next_hp": m["nhp"], "favour": lists.get("d1Favour", []), "note": G.NOTES[int(m["note"])],
+    return {"s08": lists.get(f"{G.PX}EpS08", []), "s09": lists.get(f"{G.PX}EpS09", []), "s10": lists.get(f"{G.PX}EpS10", []),
+            "rep_names": lists.get(f"{G.PX}EpRep", []),
+            "truth": m["truth"], "rep": lists.get(f"{G.PX}Rep", []), "delta": m["rdl"], "after": m["rpa"],
+            "next_hp": m["nhp"], "favour": lists.get(f"{G.PX}Favour", []), "note": G.NOTES[int(m["note"])],
             "paper": G.PAPERS[int(m["paper"])], "false": m["nfc"], "key_left": m["kl"], "grade": int(m["grade"]),
             "reason": G.REASONS[int(m["why"])], "rounds": m["r"] - 1}
 
@@ -422,28 +501,263 @@ def play_debate(name, loadout, seed) -> Debate:
     return Debate(name, loadout, steps, d0, s0, seed)
 
 
+# --------------------------------------------------------------------------------------------- staged jobs (d01s)
+
+STAGED_CARRY = {  # ref tests/test_v2_acts_play.py CARRY
+    "full": Loadout(("E03", "E04", "E05", "E06", "E07", "E08", "E10", "E11"), ("A01", "A04"), RA.NOTES),
+    "psych": Loadout(("E02", "E03", "E04", "E06", "E08", "E09", "E10", "P1"), ("A02",), ("PN3", "OBS01")),
+    "min": Loadout(("E03", "E08", "E11"), (), ()),
+    "clock": Loadout(("E02", "E03", "E04", "E05", "E06", "E08", "E10", "E12"), ("A01", "A02"), RA.NOTES),
+    "liars": Loadout(("E02", "E04", "E09", "E10", "E11", "E12"), ("A04",), ("PN4",)),
+}
+
+
+def entry_run(ch, result: str, py: random.Random) -> tuple[list, list]:
+    """Picks for the §16.10 entry that end `result` (won with 0..fail_at - 1 wrong picks, lost with fail_at), and
+    the ref steps [(EntryState, events)] after the start and after each pick."""
+    e = ch.acts.entry
+    budget = py.randrange(e.fail_at) if result == "won" else e.fail_at
+    es, ev = EN.start(ch)
+    steps, picks = [(es, ev)], []
+    while es.result is None:
+        right = e.reasons[es.reason][1]
+        last = es.reason == len(e.reasons) - 1
+        wrong = budget > 0 and (py.random() < 0.5 or (result == "lost" and last))
+        card = py.choice([c for c in e.cards if c != right]) if wrong else right
+        budget -= wrong
+        es, ev = EN.answer(ch, es, card)
+        steps.append((es, ev))
+        picks.append(card)
+    if es.result != result:
+        raise SystemExit(f"entry picks {picks} end {es.result}, not {result}")
+    return picks, steps
+
+
+def staged_debate(name, loadout, steps, d0, s0, seed, entry, py) -> Debate:
+    d = Debate(name, loadout, steps, d0, s0, seed)
+    d.entry = entry
+    d.entry_picks, d.entry_steps = entry_run(s0.ch, entry, py)
+    d.start_events = debate_start_events(s0)
+    return d
+
+
+def staged_route_debates(names) -> list[Debate]:
+    ch = load_chapter("d01s")
+    out = []
+    for k, name in enumerate(names):
+        seed = 2000 + k
+        chooser = RngChooser(DebateRng(seed))
+        route = RA.ROUTES[name]
+        s = s0 = initial_state(route.loadout, ch, route.entry)
+        d0 = decide(s, chooser)
+        steps = []
+        for pa, oa, _t in route.rounds:
+            if s.outcome:
+                break
+            s2, ev = resolve_round(s, pa, oa)
+            d = decide(s2, chooser) if not s2.outcome else None
+            steps.append((pa, oa, s, s2, ev, d))
+            s = s2
+        out.append(staged_debate(f"route {name}", route.loadout, steps, d0, s0, seed, route.entry,
+                                 random.Random(seed)))
+    return out
+
+
+# Scripted staged runs for what the eight routes and the seeded runs do not reach (docs/debate-engine-v2.md §10.10):
+# a forced prefix (every move one the AI can produce in that state), then the ref bot against the AI to the end.
+STAGED_SCRIPTED = {
+    # stage 1 won by links (L2 stays on his chain), stage 2 too; in the final stage L2 is dismantled while (c)
+    # fails, re-raised by his 周旋, and cut once he is off guard: the keystone break by a cut
+    "keystone cut": (Loadout(RA.FULL, ("A01", "A04"), RA.NOTES), "won", (
+        (RA.argue("01C"), RA.opp(RA.AT, "F1")), (RA.argue("05A"), RA.opp(RA.PR)), (RA.stall(), RA.opp(RA.AT, "L2")),
+        (RA.argue("03A"), RA.opp(RA.AT, "F2")), (RA.argue("04A"), RA.opp(RA.PR)), (RA.stall(), RA.opp(RA.AT, "L1")),
+        (RA.dismantle("01A", "L2"), RA.opp(RA.PR)), (RA.stall(), RA.opp(RA.AT, "L5")),
+        (RA.argue("08A"), RA.opp(RA.AT, "L4")), (RA.stall(), RA.opp(RA.RE)), (RA.cut("06A"), RA.opp(RA.AT, "L2")))),
+    # both theses cut (L2', L1' enter his hand), the final thesis L5 cut (void at once, L5' enters his hand); he
+    # then plays the three retraction cards in hand order
+    "retractions": (Loadout(RA.FULL, ("A01", "A04"), RA.NOTES), "won", (
+        (RA.stall(), RA.opp(RA.AT, "F1")), (RA.cut("01A"), RA.opp(RA.FO, "L2")), (RA.stall(), RA.opp(RA.AT, "F2")),
+        (RA.cut("11B"), RA.opp(RA.AT, "L1")), (RA.cut("10A"), RA.opp(RA.FO, "L5")), (RA.stall(), RA.opp(RA.AT, "L4")),
+        (RA.argue("04A"), RA.opp(RA.AT, "L2'")), (RA.argue("03A"), RA.opp(RA.FO, "L1'")),
+        (RA.argue("08A"), RA.opp(RA.AT, "L5'")), (RA.stall(), RA.opp(RA.FO, "U1")))),
+}
+
+
+def staged_scripted_debates() -> list[Debate]:
+    ch = load_chapter("d01s")
+    out = []
+    for k, (name, (lo, entry, rounds)) in enumerate(STAGED_SCRIPTED.items()):
+        seed = 3000 + k
+        chooser = RngChooser(DebateRng(seed))
+        s = s0 = initial_state(lo, ch, entry)
+        d = d0 = decide(s, chooser)
+        steps = []
+        for i in range(40):
+            if s.outcome:
+                break
+            if i < len(rounds):
+                pa, oa = rounds[i]
+                if not any(kd == oa.kind and c == oa.card for kd, c, _ in RA.possible_decisions(s)):
+                    raise SystemExit(f"scripted {name}: round {i + 1}: the AI cannot play {oa}")
+            else:
+                pa, oa = P.bot(s, d.tell), None
+            s2, ev = resolve_round(s, pa, oa or d.action)
+            dn = decide(s2, chooser) if not s2.outcome else None
+            steps.append((pa, oa, s, s2, ev, dn))
+            s, d = s2, dn
+        out.append(staged_debate(f"scripted {name}", lo, steps, d0, s0, seed, entry, random.Random(seed)))
+    return out
+
+
+def staged_play_debate(name, loadout, seed, entry) -> Debate:
+    """ref play.play(loadout, seed, data="d01s", entry=entry), replayed with the full states."""
+    ch = load_chapter("d01s")
+    trace = P.play(loadout, seed, data="d01s", entry=entry)
+    chooser = RngChooser(DebateRng(seed))
+    s = s0 = initial_state(loadout, ch, entry)
+    d = d0 = decide(s, chooser)
+    steps = []
+    for i in range(40):
+        if s.outcome:
+            break
+        pa = P.bot(s, d.tell)
+        s2, ev = resolve_round(s, pa, d.action)
+        dn = decide(s2, chooser) if not s2.outcome else None
+        steps.append((pa, None, s, s2, ev, dn))
+        if trace[i + 1]["events"] != ev or trace[i + 1]["player"]["claim"] != pa.claim:
+            raise SystemExit(f"{name}: the check's replay differs from ref play.play at round {i + 1}")
+        s, d = s2, dn
+    if len(steps) != len(trace) - 1:
+        raise SystemExit(f"{name}: replay length {len(steps)} != play.play {len(trace) - 1}")
+    return staged_debate(name, loadout, steps, d0, s0, seed, entry, random.Random(seed * 31 + len(loadout.carried)))
+
+
+def staged_fuzz_debate(name, loadout, seed, entry) -> Debate:
+    """Opponent: ref policy on the debate's streams. Player: a seeded random pick among every command ref accepts
+    (legal.legal_moves: the table and the bag, so noted and blocked plays, every dismantle target, cover, the
+    endgame and §7.5 choices)."""
+    ch = load_chapter("d01s")
+    py = random.Random(seed * 7919 + len(loadout.carried) + (13 if entry == "lost" else 0))
+    chooser = RngChooser(DebateRng(seed))
+    s = s0 = initial_state(loadout, ch, entry)
+    d = d0 = decide(s, chooser)
+    steps = []
+    for _ in range(40):
+        if s.outcome:
+            break
+        moves = LG.legal_moves(s)
+        py.shuffle(moves)
+        for pa in moves:
+            try:
+                s2, ev = resolve_round(s, pa, d.action)
+                break
+            except IllegalAction:
+                continue
+        else:
+            raise SystemExit(f"{name}: no legal action")
+        dn = decide(s2, chooser) if not s2.outcome else None
+        steps.append((pa, None, s, s2, ev, dn))
+        s, d = s2, dn
+    return staged_debate(name, loadout, steps, d0, s0, seed, entry, py)
+
+
+# coverage items no debate can reach, with the reason (docs/debate-engine-v2.md §10.10)
+STAGED_UNREACHABLE = {
+    "his zero inside a stage": "his credibility cannot reach 0 in the 6 counted rounds before the final stage "
+                               "(an exhaustive search over argue / cut sequences ends at 71.64 of 230 at best)",
+}
+
+
+def staged_coverage(debates) -> list[tuple[str, int]]:
+    """Per item: how many debates (ref side) reached it (docs/debate-engine-v2.md §10.10)."""
+    a = load_chapter("d01s").acts
+    items = {k: 0 for k in (
+        "noted claim", "recall", "blocked: notebook full", "blocked: stage past", "stage won by thesis",
+        "stage won by links", "stage held", "break row all (1 link)", "break row some (3 links)",
+        "break row none (final reached, 0 won)", "keystone break by dismantle", "keystone break by cut",
+        "reverse break", "time limit won", "time limit lost", "L1' played", "L2' played", "L5' played",
+        "F3 removed by not_after_claims", "his zero inside a stage", "her zero inside a stage", "entry won",
+        "entry lost")}
+    for d in debates:
+        hit = set()
+        hit.add("entry won" if d.entry == "won" else "entry lost")
+        for pa, oa, before, after, ev, dec in d.steps:
+            for e in ev:
+                k = e["kind"]
+                if k == "claim_noted":
+                    hit.add("noted claim")
+                elif k == "recall_land":
+                    hit.add("recall")
+                elif k == "claim_blocked":
+                    hit.add("blocked: notebook full" if e["reason"] == "notebook_full" else "blocked: stage past")
+                elif k == "stage_end":
+                    hit.add({"won_thesis": "stage won by thesis", "won_links": "stage won by links",
+                             "held": "stage held"}[e["result"]])
+                elif k == "ronpa" and e["via"] == "chain":
+                    hit.add("break row all (1 link)" if before.stages_won >= a.n else "break row some (3 links)")
+                elif k == "keystone_break":
+                    hit.add(f"keystone break by {'dismantle' if e['via'] == 'dismantle' else 'cut'}")
+                elif k == "reverse_ronpa":
+                    hit.add("reverse break")
+                elif k == "round_limit":
+                    hit.add("time limit won" if after.outcome == "win" else "time limit lost")
+                elif k == "opp_attach" and e["card"] in ("L1'", "L2'", "L5'"):
+                    hit.add(f"{e['card']} played")
+                elif k == "card_dropped" and e["reason"] == "not_after" and e["card"] == "F3":
+                    hit.add("F3 removed by not_after_claims")
+                elif k == "endgame" and e["trigger"] == "zero" and not before.in_final():
+                    hit.add("his zero inside a stage")
+                elif k == "debate_over" and e["reason"] == "zero" and not before.in_final():
+                    hit.add("her zero inside a stage")
+            if after.in_final() and after.stages_won == 0:
+                hit.add("break row none (final reached, 0 won)")
+        for h in hit:
+            items[h] += 1
+    return list(items.items())
+
+
 # --------------------------------------------------------------------------------------------- harness
 
-H_COLS = ["op", "kind", "claim", "target", "guard", "oppAct", "oppCard", "carry", "appr", "notes", "warmup", "seed"]
+H_COLS = ["op", "kind", "claim", "target", "guard", "oppAct", "oppCard", "carry", "appr", "notes", "warmup", "seed",
+          "entry", "ecard"]
 H_NUM = ("guard", "seed")
-SNAP_LISTS = G.ENGINE_LISTS
-SNAP_MAPS = ["d1State", "d1ClaimSoph", "d1ClaimCrack", "d1ClaimStand"]
+
+
+def snap_lists() -> list:
+    return G.ENGINE_LISTS
+
+
+def snap_maps() -> list:
+    out = [f"{G.PX}State", f"{G.PX}ClaimSoph", f"{G.PX}ClaimCrack", f"{G.PX}ClaimStand"]
+    return out + ([f"{G.PX}EntryState"] if G.STAGED else [])
+
+
+def snap_smaps() -> list:
+    """string maps (snapshotted into hStr as <row>:%<map>:<key>)"""
+    return [f"{G.PX}ClaimSource"] if G.STAGED else []
 
 
 def harness_rows(debates) -> tuple[list[dict], list[tuple]]:
     # row 0 is idle: a compare's pulse does not fire on the very first evaluation (tick 0)
-    rows, index = [{c: (0 if c in H_NUM else "") for c in H_COLS}], []
+    blank = {c: (0 if c in H_NUM else "") for c in H_COLS}
+    rows, index = [dict(blank)], []
     for d in debates:
         lo = d.loadout
+        if getattr(d, "entry_steps", None) is not None:  # staged: §16.10 進入事態 before the debate
+            rows.append({**blank, "op": "estart", "warmup": lo.warmup, "seed": d.seed})
+            index.append((d, ("e", -1), len(rows) - 1))
+            for j, card in enumerate(d.entry_picks):
+                rows.append({**blank, "op": "eanswer", "ecard": card, "warmup": lo.warmup, "seed": d.seed})
+                index.append((d, ("e", j), len(rows) - 1))
         rows.append({"op": "start", "kind": "", "claim": "", "target": "", "guard": 0, "oppAct": "", "oppCard": "",
                      "carry": ",".join(lo.carried), "appr": ",".join(lo.appraisals), "notes": ",".join(lo.notes),
-                     "warmup": lo.warmup, "seed": d.seed})
+                     "warmup": lo.warmup, "seed": d.seed, "entry": getattr(d, "entry", None) or "", "ecard": ""})
         index.append((d, -1, len(rows) - 1))
         for i, (pa, oa, *_r) in enumerate(d.steps):
             rows.append({"op": "round", "kind": pa.kind.value, "claim": pa.claim or "", "target": pa.target or "",
                          "guard": int(pa.guard), "oppAct": oa.kind.value if oa else "",
                          "oppCard": (oa.card or "") if oa else "", "carry": "", "appr": "", "notes": "",
-                         "warmup": lo.warmup, "seed": d.seed})
+                         "warmup": lo.warmup, "seed": d.seed, "entry": "", "ecard": ""})
             index.append((d, i, len(rows) - 1))
     return rows, index
 
@@ -463,11 +777,12 @@ def driver() -> str:
     for c in H_COLS:
         n(f"c_{c}", "atrium.table.get", table="hIn", column=c, type="number" if c in H_NUM else "string")
         em.edge("row.value", f"c_{c}.row")
-    for sig, c in (("d1CmdKind", "kind"), ("d1CmdClaim", "claim"), ("d1CmdTarget", "target"),
-                   ("d1CmdGuard", "guard"), ("d1OppAct", "oppAct"), ("d1OppCard", "oppCard"),
-                   ("d1Warmup", "warmup"), ("d1Seed", "seed")):
+    for sig, c in ((f"{G.PX}CmdKind", "kind"), (f"{G.PX}CmdClaim", "claim"), (f"{G.PX}CmdTarget", "target"),
+                   (f"{G.PX}CmdGuard", "guard"), (f"{G.PX}OppAct", "oppAct"), (f"{G.PX}OppCard", "oppCard"),
+                   (f"{G.PX}Warmup", "warmup"), (f"{G.PX}Seed", "seed")) + (
+                      ((f"{G.PX}Entry", "entry"), (f"{G.PX}EntryCard", "ecard")) if G.STAGED else ()):
         em.edge(f"c_{c}.value", f"world.{sig}")
-    for op in ("start", "round"):
+    for op in ("start", "round") + (("estart", "eanswer") if G.STAGED else ()):
         n(f"is_{op}", "compare", op="eq")
         em.edge("c_op.value", f"is_{op}.a")
         em.edge(em.const(op), f"is_{op}.b")
@@ -490,7 +805,7 @@ def driver() -> str:
         return f"{nid}.pass"
 
     p0 = gate("g0", "n_start.out", phase(0))
-    for coll, c in (("d1Carry", "carry"), ("d1Appraised", "appr"), ("d1Notes", "notes")):
+    for coll, c in ((f"{G.PX}Carry", "carry"), (f"{G.PX}Appraised", "appr"), (f"{G.PX}Notes", "notes")):
         n(f"clr_{coll}", "atrium.coll.clear", name=coll)
         n(f"add_{coll}", "atrium.coll.addAll", name=coll)
         em.edge(f"c_{c}.value", f"add_{coll}.text")
@@ -499,12 +814,27 @@ def driver() -> str:
     ph1 = phase(1)
     n("mStart", "merge")
     em.edge(gate("g1", "n_start.out", ph1), "mStart.in")
-    em.edge("mStart.out", "world.d1Start")
+    em.edge("mStart.out", f"world.{G.PX}Start")
     n("mLock", "merge")
     em.edge(gate("g2", "n_round.out", ph1), "mLock.in")
-    em.edge("mLock.out", "world.d1Lock")
+    em.edge("mLock.out", f"world.{G.PX}Lock")
+    if G.STAGED:
+        for op, sig in (("estart", "EntryStart"), ("eanswer", "EntryAnswer")):
+            n(f"m_{op}", "merge")
+            em.edge(gate(f"g_{op}", f"n_{op}.out", ph1), f"m_{op}.in")
+            em.edge(f"m_{op}.out", f"world.{G.PX}{sig}")
     ph3 = phase(3)
-    for i, mp in enumerate(SNAP_MAPS):
+    for i, mp in enumerate(snap_smaps()):
+        n(f"xf{i}", "atrium.map.forEach", name=mp)
+        n(f"xk{i}", "format", format="{a}:%" + mp + ":{b}")
+        em.edge("row.value", f"xk{i}.a")
+        em.edge(f"xf{i}.key", f"xk{i}.b")
+        n(f"xs{i}", "atrium.map.set", name="hStr")
+        em.edge(f"xk{i}.out", f"xs{i}.key")
+        em.edge(f"xf{i}.value", f"xs{i}.value")
+        em.edge(f"xf{i}.each", f"xs{i}.trigger")
+        em.edge(ph3, f"xf{i}.trigger")
+    for i, mp in enumerate(snap_maps()):
         n(f"mf{i}", "atrium.map.forEach", name=mp)
         n(f"mk{i}", "format", format="{a}:" + mp + ":{b}")
         em.edge("row.value", f"mk{i}.a")
@@ -514,7 +844,7 @@ def driver() -> str:
         em.edge(f"mf{i}.value", f"ms{i}.value")
         em.edge(f"mf{i}.each", f"ms{i}.trigger")
         em.edge(ph3, f"mf{i}.trigger")
-    for i, coll in enumerate(SNAP_LISTS):
+    for i, coll in enumerate(snap_lists()):
         n(f"lf{i}", "atrium.coll.forEach", name=coll)
         n(f"lk{i}", "format", format="{a}#" + coll + "#{b}")
         em.edge("row.value", f"lk{i}.a")
@@ -543,7 +873,7 @@ def driver() -> str:
 def write_harness(out: Path, rows: list[dict], driver_text: str) -> int:
     (out / "flows").mkdir(parents=True)
     (out / "data").mkdir()
-    shutil.copyfile(G.FLOW, out / "flows" / "d01_debate_engine.xtflow")
+    shutil.copyfile(G.FLOW, out / "flows" / G.FLOW.name)
     (out / "flows" / "driver.xtflow").write_text(driver_text, encoding="utf-8", newline="\n")
     tables = {}
     for name, rel in G.TABLES.items():
@@ -555,11 +885,11 @@ def write_harness(out: Path, rows: list[dict], driver_text: str) -> int:
         "game": 1, "xtatrium": "0.4", "name": "sherefox-d01-debate-harness",
         "stepSeconds": 0.016666666666666666, "gravity": [0, 0], "collisionCategories": [],
         "signals": G.SIGNALS, "input": {"actions": {}, "axes": []},
-        "flows": ["flows/driver.xtflow", "flows/d01_debate_engine.xtflow"],
+        "flows": ["flows/driver.xtflow", f"flows/{G.FLOW.name}"],
         "tables": tables,
         "collections": {**G.COLLECTIONS,
                         "hNum": {"kind": "map", "type": "number", "capacity": 65536},
-                        "hStr": {"kind": "map", "type": "string", "capacity": 8192},
+                        "hStr": {"kind": "map", "type": "string", "capacity": 65536},
                         "hList": {"kind": "list", "type": "string", "capacity": 65536}},
     }
     (out / "game.json").write_text(json.dumps(game, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -580,6 +910,10 @@ def parse_dump(colls: dict) -> tuple[dict, dict]:
         maps.setdefault(int(row), {}).setdefault(mp, {})[key] = e["value"]
     for e in colls["hStr"]["entries"]:
         row, sig = e["key"].split(":", 1)
+        if sig.startswith("%"):
+            mp, key = sig[1:].split(":", 1)
+            maps.setdefault(int(row), {}).setdefault(mp, {})[key] = e["value"]
+            continue
         maps.setdefault(int(row), {}).setdefault("@str", {})[sig] = e["value"]
     lists: dict = {}
     for item in colls["hList"]["items"]:
@@ -596,24 +930,24 @@ def first_diff(want: dict, got: dict) -> str | None:
 
 
 def check_row(s, ev_before, events, dec, m: dict, lists: dict, strs: dict, nums: dict) -> str | None:
-    st = m.get("d1State")
+    st = m.get(f"{G.PX}State")
     if not st:
         return "no state snapshot"
     want, got = ref_view(s), engine_view(st)
-    got["record"] = lists.get("d1Record", [])
+    got["record"] = lists.get(f"{G.PX}Record", [])
     err = first_diff(want, got)
     if err:
         return "state " + err
-    mirrors = {"d1PChain": [n.claim for n in s.player_chain], "d1OChain": [n.card for n in s.opp_chain],
-               "d1Hand": list(s.hand), "d1Knocked": list(s.knocked)}
+    mirrors = {f"{G.PX}PChain": [n.claim for n in s.player_chain], f"{G.PX}OChain": [n.card for n in s.opp_chain],
+               f"{G.PX}Hand": list(s.hand), f"{G.PX}Knocked": list(s.knocked)}
     for coll, v in mirrors.items():
         if lists.get(coll, []) != v:
             return f"list {coll}: expected {v!r}, got {lists.get(coll, [])!r}"
-    if sorted(lists.get("d1Known", [])) != sorted(s.known):
+    if sorted(lists.get(f"{G.PX}Known", [])) != sorted(s.known):
         return f"list d1Known: expected {sorted(s.known)!r}, got {sorted(lists.get('d1Known', []))!r}"
     if events is not None:
-        want_ev = ref_records(events, ev_before)
-        got_ev = lists.get("d1Events", [])
+        want_ev = ref_records(events, ev_before, s if s.staged else None)
+        got_ev = lists.get(f"{G.PX}Events", [])
         if got_ev != want_ev:
             for k in range(max(len(got_ev), len(want_ev))):
                 a = want_ev[k] if k < len(want_ev) else "<none>"
@@ -622,38 +956,118 @@ def check_row(s, ev_before, events, dec, m: dict, lists: dict, strs: dict, nums:
                     return f"event {k + 1}: expected {a!r}, got {b!r}"
     if not s.outcome:
         ids, flags = ref_claims(s)
-        if lists.get("d1ClaimList", []) != ids:
+        if lists.get(f"{G.PX}ClaimList", []) != ids:
             return f"claim list: expected {ids!r}, got {lists.get('d1ClaimList', [])!r}"
         vd = K.void_rows(s)     # E8: refuted claims the picker greys out
-        if lists.get("d1ClaimVoid", []) != vd:
+        if lists.get(f"{G.PX}ClaimVoid", []) != vd:
             return f"void claims: expected {vd!r}, got {lists.get('d1ClaimVoid', [])!r}"
         for cid, (soph, red, stand) in flags.items():
-            g_ = (bool(m["d1ClaimSoph"].get(cid)), bool(m["d1ClaimCrack"].get(cid)),
-                  bool(m["d1ClaimStand"].get(cid)))
+            g_ = (bool(m.get(f"{G.PX}ClaimSoph", {}).get(cid)), bool(m.get(f"{G.PX}ClaimCrack", {}).get(cid)),
+                  bool(m.get(f"{G.PX}ClaimStand", {}).get(cid)))
             if g_ != (soph, red, stand):
                 return f"claim view {cid}: expected soph/crack/standing {(soph, red, stand)}, got {g_}"
         wd, gd = ref_decision(dec), engine_decision(st)
         err = first_diff(wd, gd)
         if err:
             return "decision " + err
-        if strs.get("d1TellAction") != wd["action"]:
+        if strs.get(f"{G.PX}TellAction") != wd["action"]:
             return f"output d1TellAction: expected {wd['action']!r}, got {strs.get('d1TellAction')!r}"
-        if strs.get("d1TellCard") != (wd["tell_card"] or ""):
+        if strs.get(f"{G.PX}TellCard") != (wd["tell_card"] or ""):
             return f"output d1TellCard: expected {wd['tell_card']!r}, got {strs.get('d1TellCard')!r}"
+        if s.staged:
+            err = check_stage_lists(s, m, lists)
+            if err:
+                return err
     else:
         err = first_diff(ref_result(s), engine_result(st, lists))
         if err:
             return "result " + err
-        if strs.get("d1Outcome") != s.outcome or nums.get("d1Grade") != s.grade:
+        if strs.get(f"{G.PX}Outcome") != s.outcome or nums.get(f"{G.PX}Grade") != s.grade:
             return "outputs d1Outcome / d1Grade"
-        if nums.get("d1Privates") != s.privates:
+        if nums.get(f"{G.PX}Privates") != s.privates:
             return "output d1Privates"
         fav = dict(RS.compute(s).favour)
         for w in G.FAV_WHO:
             if nums.get(G.fav_signal(w)) != fav.get(w, 0):
                 return f"output {G.fav_signal(w)}: expected {fav.get(w, 0)}, got {nums.get(G.fav_signal(w))}"
-    if nums.get("d1PlayerHp") != s.player_hp or nums.get("d1Round") != s.round:
+    if nums.get(f"{G.PX}PlayerHp") != s.player_hp or nums.get(f"{G.PX}Round") != s.round:
         return "outputs d1PlayerHp / d1Round"
+    if s.staged:
+        return check_stage_outputs(s, strs, nums)
+    return None
+
+
+def table_bag(s) -> tuple[list, list]:
+    """The §16.3 table and bag for the coming round, as docs/debate-engine-v2.md §10 defines them from ref:
+    everything is on the table in the final stage and in endgame / §7.5 rounds (known.source_of)."""
+    a = s.ch.acts
+    open_all = s.endgame is not None or s.player_locked or s.in_final()
+    table, bag = [], []
+    for e, ed in s.ch.evidence.items():
+        here = open_all or a.ev_stage.get(e, a.final) == s.stage
+        if (ed.on_table or e in s.loadout.carried) and here:
+            table.append(e)
+        if e in s.loadout.carried and not ed.on_table and not here:
+            bag.append(e)
+    return table, bag
+
+
+def check_stage_lists(s, m: dict, lists: dict) -> str | None:
+    src = m.get(f"{G.PX}ClaimSource", {})
+    for cid in G.CL:
+        want = K.source_of(s, PlayerAction(PA.ARGUE, cid))
+        if src.get(cid) != want:
+            return f"claim source {cid}: expected {want!r}, got {src.get(cid)!r}"
+    table, bag = table_bag(s)
+    if lists.get(f"{G.PX}Table", []) != table:
+        return f"list {G.PX}Table: expected {table!r}, got {lists.get(f'{G.PX}Table', [])!r}"
+    if lists.get(f"{G.PX}Bag", []) != bag:
+        return f"list {G.PX}Bag: expected {bag!r}, got {lists.get(f'{G.PX}Bag', [])!r}"
+    return None
+
+
+def check_stage_outputs(s, strs: dict, nums: dict) -> str | None:
+    a = s.ch.acts
+    need = a.break_need.get(s.stages_won)
+    want_n = {"Stage": s.stage, "StageFinal": int(s.in_final()), "StageCount": a.final,
+              "StageRound": s.stage_round + 1, "StageLimit": s.stage_limit, "StagesWon": s.stages_won,
+              "Links": s.links_from(s.stage), "LinksFinal": s.links_from(a.final),
+              "NotedStage": K.claim_stage(s.ch, s.note) if s.note else 0, "BreakNeed": need or 0}
+    want_s = {"StageIssue": a.order[s.stage - 1], "Thesis": a.thesis(s.stage) or "",
+              "ThesisStatus": ["unsaid", "on_chain", "down", "back_in_hand"][s.thesis[s.stage - 1]],
+              "Noted": s.note or "",
+              "BreakRow": "none" if s.stages_won == 0 else "all" if s.stages_won >= a.n else "some"}
+    want_s |= {f"StageResult{i}": G.RESULTS[r] for i, r in enumerate(s.stage_result, 1)}
+    want_s |= {f"StageNoted{i}": c or "" for i, c in enumerate(s.stage_noted, 1)}
+    for k, v in want_n.items():
+        if nums.get(G.PX + k) != v:
+            return f"output {G.PX}{k}: expected {v!r}, got {nums.get(G.PX + k)!r}"
+    for k, v in want_s.items():
+        if strs.get(G.PX + k) != v:
+            return f"output {G.PX}{k}: expected {v!r}, got {strs.get(G.PX + k)!r}"
+    return None
+
+
+def check_entry_row(d, j: int, m: dict, lists: dict, strs: dict, nums: dict) -> str | None:
+    """After the entry start (j = -1) or the j-th answer: ref entry.EntryState and its events."""
+    es, events = d.entry_steps[j + 1]
+    got = m.get(f"{G.PX}EntryState", {})
+    want = {"on": 1, "ri": es.reason, "wr": es.wrong, "res": {None: 0, "won": 1, "lost": 2}[es.result]}
+    err = first_diff(want, got)
+    if err:
+        return "entry state " + err
+    want_ev = [staged_record(e) for e in events]
+    if lists.get(f"{G.PX}Events", []) != want_ev:
+        return f"entry events: expected {want_ev!r}, got {lists.get(f'{G.PX}Events', [])!r}"
+    ent = G.ENTRY
+    reason = ent.reasons[es.reason][0] if es.result is None else 0
+    first = ent.first_limit_on_fail if es.result == "lost" else G.ACTS.limits[0]
+    outs = {"EntryReason": reason, "EntryWrong": es.wrong, "EntryLimit": ent.fail_at, "EntryFirstLimit": first}
+    for k, v in outs.items():
+        if nums.get(G.PX + k) != v:
+            return f"output {G.PX}{k}: expected {v!r}, got {nums.get(G.PX + k)!r}"
+    if strs.get(f"{G.PX}EntryResult") != (es.result or ""):
+        return f"output {G.PX}EntryResult: expected {es.result!r}, got {strs.get(f'{G.PX}EntryResult')!r}"
     return None
 
 
@@ -662,8 +1076,15 @@ def compare(debate: Debate, index, maps, lists) -> tuple[int, str | None]:
     for i, row in rows:
         m, li = maps.get(row, {}), lists.get(row, {})
         strs, nums = m.get("@str", {}), m.get("@num", {})
+        if isinstance(i, tuple):
+            err = check_entry_row(debate, i[1], m, li, strs, nums)
+            if err:
+                return 0, f"entry step {i[1] + 1}: {err}"
+            continue
         if i < 0:
-            err = check_row(debate.start_state, None, None, debate.start_decision, m, li, strs, nums)
+            start_ev = getattr(debate, "start_events", None)
+            err = check_row(debate.start_state, debate.start_state, start_ev, debate.start_decision, m, li, strs,
+                            nums)
             if err:
                 return 0, err
             continue
@@ -672,8 +1093,9 @@ def compare(debate: Debate, index, maps, lists) -> tuple[int, str | None]:
         if err:
             if VERBOSE:
                 nl = chr(10)
-                err += (nl + "      expected events " + json.dumps(ref_records(ev, before), ensure_ascii=False)
-                        + nl + "      engine events   " + json.dumps(li.get("d1Events", []), ensure_ascii=False))
+                err += (nl + "      expected events " + json.dumps(ref_records(ev, before, after if after.staged
+                                                                                      else None), ensure_ascii=False)
+                        + nl + "      engine events   " + json.dumps(li.get(f"{G.PX}Events", []), ensure_ascii=False))
             return i + 1, err
     return len(debate.steps), None
 
@@ -685,7 +1107,12 @@ def main(argv: list[str]) -> int:
     global VERBOSE
     verbose = VERBOSE = "--verbose" in argv
     keep = Path(argv[argv.index("--keep") + 1]) if "--keep" in argv else None
-    names = [argv[i + 1] for i, a in enumerate(argv) if a == "--route"] or list(RT.ROUTES)
+    variant = argv[argv.index("--variant") + 1] if "--variant" in argv else "d01"
+    if variant not in G.VARIANTS:
+        raise SystemExit(f"unknown variant {variant!r} (known: {', '.join(G.VARIANTS)})")
+    G.setup(variant)
+    staged = G.STAGED
+    names = [argv[i + 1] for i, a in enumerate(argv) if a == "--route"] or list(RA.ROUTES if staged else RT.ROUTES)
     t0 = time.perf_counter()
     for path, text in G.generated().items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -693,8 +1120,21 @@ def main(argv: list[str]) -> int:
     n_nodes, n_edges = G.graph_stats()
     drv = driver()
     jobs = []  # (label, seed, debates)
-    jobs.append(("routes", 1, route_debates(names)))
-    if "--no-play" not in argv:
+    if staged:
+        # one harness run per route: a staged snapshot is about 600 map entries per row (hNum holds 65536)
+        for d in staged_route_debates(names) + ([] if "--route" in argv else staged_scripted_debates()):
+            jobs.append((d.name, d.seed, [d]))
+    else:
+        jobs.append(("routes", 1, route_debates(names)))
+    if "--no-play" not in argv and staged:
+        for seed in range(1, seeds + 1):
+            for lname, lo in STAGED_CARRY.items():
+                for entry in ("won", "lost"):
+                    label = f"play seed {seed} loadout {lname} entry {entry}"
+                    jobs.append((label, seed, [staged_play_debate(label, lo, seed, entry)]))
+                    label = f"fuzz seed {seed} loadout {lname} entry {entry}"
+                    jobs.append((label, seed, [staged_fuzz_debate(label, lo, seed, entry)]))
+    elif "--no-play" not in argv:
         for seed in range(1, seeds + 1):
             for lname, lo in loadouts().items():
                 label = f"play seed {seed} loadout {lname}"
@@ -746,7 +1186,7 @@ def main(argv: list[str]) -> int:
         tag = ""
         if d.name.startswith("route "):
             name = d.name.split()[1]
-            rp = RT.replay(name)
+            rp = (RA if staged else RT).replay(name)
             bad = [i for i, p_ in enumerate(rp.producible) if p_ is False]
             tag = f"; ref policy cannot produce rounds {bad}" if bad else ""
         if err:
@@ -774,6 +1214,18 @@ def main(argv: list[str]) -> int:
     full_run = "--route" not in argv and "--no-play" not in argv and seeds >= 4
     print(f"ending lines reached: {len(every) - len(missing)}/{len(every)}"
           + (f" (missing {', '.join(missing)})" if missing else ""))
+    if staged:
+        cov = staged_coverage([d for d, _, _ in results])
+        print("coverage (debates reaching each item):")
+        for item, n in cov:
+            print(f"  {n:4d}  {item}")
+        for item, why in STAGED_UNREACHABLE.items():
+            print(f"  unreachable: {item}: {why}")
+        zero = [item for item, n in cov if n == 0 and item not in STAGED_UNREACHABLE]
+        if zero and full_run:
+            print("FAIL coverage: " + ", ".join(zero))
+            failed += 1
+        return 1 if failed else 0
     if missing and full_run:
         print("FAIL ending coverage")
         failed += 1
