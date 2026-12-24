@@ -10989,6 +10989,24 @@
       "type": "select"
     },
     {
+      "id": "nxSETailC",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "nxSETailN",
+      "type": "select"
+    },
+    {
+      "id": "nxSEV",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "nxSETailN ? d_nxSE : nxSEN"
+      }
+    },
+    {
       "id": "u1_nxSE_125",
       "type": "atrium.map.set",
       "params": {
@@ -39449,11 +39467,43 @@
       "to": "nxSEN.b"
     },
     {
+      "from": "f0.value",
+      "to": "nxSETailC.a"
+    },
+    {
+      "from": "K86.out",
+      "to": "nxSETailC.b"
+    },
+    {
+      "from": "nxSETailC.out",
+      "to": "nxSETailN.cond"
+    },
+    {
+      "from": "K87.out",
+      "to": "nxSETailN.a"
+    },
+    {
+      "from": "K88.out",
+      "to": "nxSETailN.b"
+    },
+    {
+      "from": "nxSETailN.out",
+      "to": "nxSEV.nxSETailN"
+    },
+    {
+      "from": "d_nxSE.value",
+      "to": "nxSEV.d_nxSE"
+    },
+    {
+      "from": "nxSEN.out",
+      "to": "nxSEV.nxSEN"
+    },
+    {
       "from": "K67.out",
       "to": "u1_nxSE_125.key"
     },
     {
-      "from": "nxSEN.out",
+      "from": "nxSEV.value",
       "to": "u1_nxSE_125.value"
     },
     {

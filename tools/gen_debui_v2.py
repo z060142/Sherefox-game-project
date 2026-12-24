@@ -2561,9 +2561,11 @@ def staged_parse(g: Graph, T, setn, sets, parseRaw: str, waitP: str) -> str:
     g.n("rcUsedN", g.mhas("rcUsedH", "u1Used", "rcF1"))
     g.edge(g.when("rcUsedG", rcP, T("rcUsedNew", "!rcUsedN")),
            g.eff("rcUsedSet", "atrium.map.set", "u1Used", key="rcF1", value="rcRecN"))
-    # the record after this one is the stage's end: the round's tail goes first
+    # the record after this one is the stage's end: the round's tail goes first, all of it (a tail step has no record:
+    # it keeps the flag, so a second tail step also comes before the stage's end; found by tests/check_d1s_fuzz.py)
     g.n("nxSEN", g.cmp("nxSEC", "g0", g.k("stageEnd")))
-    setn(parse, "nxSE", "nxSEN")
+    g.n("nxSETailN", g.cmp("nxSETailC", "f0", g.k("")))
+    setn(parse, "nxSE", g.x("nxSEV", "nxSETailN ? d_nxSE : nxSEN"))
     return parse
 
 
