@@ -7,7 +7,7 @@ headless in zh-TW and in English, and check it against the data tables and the r
 
 - the story: the S01 paper, S02, S03, then search_permit's six lines in order with their speakers and name plates,
   then the investigation; the warm-up (d1warm) never shows in chapter 103;
-- the investigation: 2 appraisals (A01, A04), a third refused; W1-W3 on the notes page;
+- the investigation: 2 appraisals (A01, A04), a third refused; the notes page without W1-W3 (as in chapter 101);
 - the carry screen: E01 not listed, the limit 8 (count, full, a ninth refused), Ask Arthur's L011 only with fewer
   than 8 (the first run carries 8, the second 7);
 - the staged debate: its first choosing screen's table and bag equal the reference model's for the loadout handed
@@ -17,7 +17,7 @@ headless in zh-TW and in English, and check it against the data tables and the r
   favour), the S09 paper version and body, S10, S11 and back to the title;
 - 103 -> 101 -> 103 in one session: chapter 101 starts clean after 103 (its warm-up, two appraisals, nothing found,
   no W1-W3, 13 carry rows with the limit 9) and plays to the end; chapter 103 again starts clean (nothing found, two
-  appraisals, only W1-W3 on the notes page).
+  appraisals, an empty notes page).
 
 No `warning:` / `error:` line on stderr; no temp files left; the harness is removed.
 
@@ -125,9 +125,8 @@ class Checker:
         self.eq(f"{px}investigation: nothing found yet", self.get(t, "d1inv.book_new"), 0.0)
         self.eq(f"{px}investigation: no place done", [x.get("done") for x in self.get(t, "d1inv.locs") or []],
                 [False] * 6)
-        # W1-W3 on the notes page from the start (and only them: a clean start)
-        self.eq(f"{px}notes page at the start", [x["name"] for x in self.get(t, "d1book.pnotes") or []],
-                [L[k] for k in OBS_W])
+        # nothing on the notes page yet (a clean start; W1-W3 are granted but, as in chapter 101, not on the page)
+        self.eq(f"{px}notes page at the start", self.get(t, "d1book.pnotes"), [])
         for i, a in enumerate(apprs):
             left = 2 - i - 1
             want = fill(self.lang, "UI_V2_APPRAISE_LEFT", n=left) if left > 0 else L["UI_V2_APPRAISE_NONE"]
@@ -145,7 +144,7 @@ class Checker:
                     (False, L["UI_V2_APPRAISE_NONE"]))
         t = m[px + "notes_page"]
         names = [x["name"] for x in self.get(t, "d1book.pnotes") or []]
-        self.eq(f"{px}notes page: W1-W3 first", names[:3], [L[k] for k in OBS_W])
+        self.eq(f"{px}notes page: no W1-W3", [n for n in names if n in [L[k] for k in OBS_W]], [])
 
     # ---- the carry screen
     def carry(self, px: str, found: list[str], chosen: tuple, asks: list[str], full: bool) -> None:

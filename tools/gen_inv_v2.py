@@ -55,8 +55,9 @@ ASK = ["L008", "L004", "L003", "L006", "L007", "L011", "L012"]
 # v2 demo E6 (V3): what he could pick up if it stays behind (ref model.pickups_for, from ref's data)
 PICKABLE = [e for e in CH.pickup_priority if CH.evidence[e].opponent_use]
 # Chapter 103 (docs/flows.md §4.17; design v2/11_demo_chapter.md §0.3): the same steps with the staged data's numbers.
-# No warm-up: the appraisals are fixed, the warm-up's observations W1-W3 are granted when the investigation begins (on
-# the notes page; not in the debate's notes, which are the hotspots' as in the fixed loadout); the carry screen does
+# No warm-up: the appraisals are fixed, the warm-up's observations W1-W3 are granted when the investigation begins
+# (into i1Notes; as in chapter 101 they are not on the notes page, §4.14, and not in the debate's notes, which are the
+# hotspots' as in the fixed loadout); the carry screen does
 # not list the host's exhibit (not carriable: E01), its limit and Ask Arthur's L011 use the staged carry limit; the
 # carry step writes the staged engine's collections (d1sCarry / d1sAppraised / d1sNotes).
 CHS = load_chapter("d01s")
@@ -64,7 +65,7 @@ CARRY_MAX_S = CHS.carry_limit             # 8
 APPR_LIMIT_S = CHS.appraisal_limit        # 2
 HOST = [e for e in ITEMS if e in CHS.evidence and not CHS.evidence[e].carriable]   # E01
 PICKABLE_S = [e for e in CHS.pickup_priority if CHS.evidence[e].opponent_use and e not in HOST]
-OBS_W = ["W1", "W2", "W3"]                # OBS_D01_W1..W3 (one text each: the name; no description)
+OBS_W = ["W1", "W2", "W3"]                # OBS_D01_W1..W3
 
 
 def item_keys(i: str) -> tuple[str, str, str]:
@@ -75,8 +76,6 @@ def item_keys(i: str) -> tuple[str, str, str]:
         return f"C_D01_{i}_NAME", f"C_D01_{i}_DESC", "UI_V2_TYPE_PSYCH"
     if i.startswith("PN"):
         return f"PN_D01_{i[2:]}_NAME", f"PN_D01_{i[2:]}_TEXT", "UI_V2_TYPE_NOTE"
-    if i in OBS_W:
-        return f"OBS_D01_{i}", "", "UI_V2_TYPE_OBS"
     return f"OBS_D01_{i[3:]}_NAME", f"OBS_D01_{i[3:]}_TEXT", "UI_V2_TYPE_OBS"
 
 
@@ -124,7 +123,7 @@ def tables() -> dict[str, list[dict]]:
                "spots": SEP.join(s["id"] for s in SPOTS if s["scene"] == sid),
                "n": sum(1 for s in SPOTS if s["scene"] == sid)} for sid, bg in SCENES]
     items = []
-    for i in ITEMS + NOTES + OBS_W:
+    for i in ITEMS + NOTES:
         name, text, kind = item_keys(i)
         appr = CH.evidence[i].appraisal if i in CH.evidence and CH.evidence[i].appraisal else ""
         items.append({"id": i, "name": name, "desc": text, "kind": kind, "appr": appr,
@@ -164,7 +163,6 @@ COLLECTIONS = {
     "i1LocDone": {"kind": "map", "type": "bool", "capacity": 8},
     "i1All": {"kind": "list", "type": "string", "capacity": 16},                   # the carry items, data order
     "i1NAll": {"kind": "list", "type": "string", "capacity": 8},
-    "i1NPg": {"kind": "list", "type": "string", "capacity": 8},                    # the notes page's items, in order
     "i1AAll": {"kind": "list", "type": "string", "capacity": 4},
     "i1PsyAll": {"kind": "list", "type": "string", "capacity": 4},
     "i1ClAll": {"kind": "list", "type": "string", "capacity": 40},
@@ -216,8 +214,7 @@ def gen_d01inv() -> Graph:
     for coll in ("i1Seen", "i1Have", "i1Notes", "i1Appr", "i1New", "i1Sel", "i1Said", "i1Here", "i1Book", "i1Opt",
                  "i1PN"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
-    for coll, ids in (("i1Locs", [s for s, _ in SCENES]), ("i1All", ITEMS), ("i1NAll", NOTES),
-                      ("i1NPg", OBS_W + NOTES), ("i1AAll", APPRS),
+    for coll, ids in (("i1Locs", [s for s, _ in SCENES]), ("i1All", ITEMS), ("i1NAll", NOTES), ("i1AAll", APPRS),
                       ("i1PsyAll", [i for i in ITEMS if CH.evidence[i].psych_card]),
                       ("i1ClAll", ["-"] + list(CH.claims) + [CLAIM_END])):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
@@ -447,7 +444,7 @@ def gen_d01inv() -> Graph:
                                     localize=["label"]))
     # notes on people and observations, data order
     g.edge(bk, g.eff("clr_pn", "atrium.coll.clear", "i1PN"))
-    g.node("pnEach", "atrium.coll.forEach", name="i1NPg")
+    g.node("pnEach", "atrium.coll.forEach", name="i1NAll")
     g.edge(bk, "pnEach.trigger")
     g.edge(g.when("pnG", "pnEach.each", g.contains("pnHas", "i1Notes", "pnEach.item")),
            g.eff("pnAdd", "atrium.coll.add", "i1PN", value="pnEach.item"))

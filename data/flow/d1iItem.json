@@ -16,8 +16,5 @@
   {"id": "PN2", "name": "PN_D01_2_NAME", "desc": "PN_D01_2_TEXT", "kind": "UI_V2_TYPE_NOTE", "appr": "", "aprLine": "", "aprResult": ""},
   {"id": "PN3", "name": "PN_D01_3_NAME", "desc": "PN_D01_3_TEXT", "kind": "UI_V2_TYPE_NOTE", "appr": "", "aprLine": "", "aprResult": ""},
   {"id": "PN4", "name": "PN_D01_4_NAME", "desc": "PN_D01_4_TEXT", "kind": "UI_V2_TYPE_NOTE", "appr": "", "aprLine": "", "aprResult": ""},
-  {"id": "OBS01", "name": "OBS_D01_01_NAME", "desc": "OBS_D01_01_TEXT", "kind": "UI_V2_TYPE_OBS", "appr": "", "aprLine": "", "aprResult": ""},
-  {"id": "W1", "name": "OBS_D01_W1", "desc": "", "kind": "UI_V2_TYPE_OBS", "appr": "", "aprLine": "", "aprResult": ""},
-  {"id": "W2", "name": "OBS_D01_W2", "desc": "", "kind": "UI_V2_TYPE_OBS", "appr": "", "aprLine": "", "aprResult": ""},
-  {"id": "W3", "name": "OBS_D01_W3", "desc": "", "kind": "UI_V2_TYPE_OBS", "appr": "", "aprLine": "", "aprResult": ""}
+  {"id": "OBS01", "name": "OBS_D01_01_NAME", "desc": "OBS_D01_01_TEXT", "kind": "UI_V2_TYPE_OBS", "appr": "", "aprLine": "", "aprResult": ""}
 ]
