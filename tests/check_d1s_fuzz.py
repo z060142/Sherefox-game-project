@@ -823,12 +823,30 @@ def check_result(at, o: Obs, head: str) -> list[str]:
     return bad
 
 
-def guard_1614(at, label: str, lo: int, hi: int, notes: list) -> list[str]:
+def where(pl: Plan, t: int) -> str:
+    """The part of seed pl's debate tick t is in: the opening, round n while chosen or played back, the result."""
+    shown = [o.t - OBS for o in pl.obs if o.what == "round shown"]
+    if t >= pl.rec.marks["result"]:
+        return "result"
+    n = sum(1 for x in shown if x <= t)
+    if n == 0:
+        return "opening"
+    return f"R{n} ({'choosing' if t < pl.rec.marks[f'lock{n}'] else 'playback'})"
+
+
+def guard_1614(at, pl: Plan, lo: int, hi: int, notes: list) -> list[str]:
     """Rule 16.14: no removed port in the trace, no stage number / name / round counter in a shown string."""
-    bad = cs.no_stage_words(at, label, lo, hi)
-    present = sorted({k for _, p, _, _ in at.tr.ticks for k in p
-                      if k.startswith(f"{UI}.") and k[len(UI) + 1:] in cs.REMOVED_PORTS})
-    bad += [f"{label}: the removed port {k} exists in the trace" for k in present]
+    tag = f"seed {pl.seed} [{pl.lo}]"
+    bad = []
+    for x in cs.no_stage_words(at, "16.14", lo, hi):     # the removed ports written, STAGE_WORDS, title cards
+        m = re.search(r"t=(\d+)", x)
+        bad.append(f"{tag} {where(pl, int(m.group(1))) if m else ''} {x}")
+    first: dict = {}
+    for t, p, _, _ in at.tr.ticks:
+        for k in p:
+            if k.startswith(f"{UI}.") and k[len(UI) + 1:] in cs.REMOVED_PORTS and k not in first:
+                first[k] = t
+    bad += [f"{tag} {where(pl, t)} 16.14: t={t}: the removed port {k} exists in the trace" for k, t in sorted(first.items())]
     design = {lang: {v for k, v in S[lang].items() if not k.startswith("UI_")} for lang in ("zh-TW", "en")}
     rxs = [STAGE_RE] + counter_res()
     seen = set()
@@ -840,13 +858,13 @@ def guard_1614(at, label: str, lo: int, hi: int, notes: list) -> list[str]:
             if not isinstance(val, str) or not k.startswith((f"{UI}.", "cutin.")) or (k, val) in seen:
                 continue
             m = next((x.search(val) for x in rxs if x.search(val)), None)
-            if not m:
+            if not m or cs.STAGE_WORDS.search(val):       # (STAGE_WORDS: reported by no_stage_words above)
                 continue
             seen.add((k, val))
             if any(val in d for d in design.values()):
-                notes.append(f"{label}: t={t}: design line in {k} matches {m.group(0)!r}: {val!r}")
+                notes.append(f"{tag} {where(pl, t)} 16.14: t={t}: design line in {k} matches {m.group(0)!r}: {val!r}")
             else:
-                bad.append(f"{label}: t={t}: {k} says {m.group(0)!r}: {val!r} (16.14)")
+                bad.append(f"{tag} {where(pl, t)} 16.14: t={t}: {k} says {m.group(0)!r}: {val!r}")
     for k, vals in at.writes.items():        # list ports (lists of rows): their strings too
         if not k.startswith(f"{UI}."):
             continue
@@ -859,7 +877,7 @@ def guard_1614(at, label: str, lo: int, hi: int, notes: list) -> list[str]:
                         m = next((x.search(val) for x in rxs + [cs.STAGE_WORDS] if x.search(val)), None)
                         if m:
                             seen.add((k, val))
-                            bad.append(f"{label}: t={t}: {k}.{f_} says {m.group(0)!r}: {val!r} (16.14)")
+                            bad.append(f"{tag} {where(pl, t)} 16.14: t={t}: {k}.{f_} says {m.group(0)!r}: {val!r}")
     return bad
 
 
@@ -906,7 +924,7 @@ def check(pl: Plan, events: list, err: str, notes: list) -> list[str]:
     vis = at.vis(m["back"] + 20)
     if "title" not in vis or UI in vis:
         bad.append(f"{tag} 回到標題 t={m['back']}: visible {sorted(vis)}")
-    bad += [f"{tag} {x}" for x in guard_1614(at, "16.14", m["begin"], m["back"], notes)]
+    bad += guard_1614(at, pl, m["begin"], m["back"], notes)
     noise = [ln for ln in err.split("\n") if ln.strip() and not ln.startswith("render: off")]
     if noise:
         bad.append(f"{tag} stderr: " + " | ".join(noise[:5]))
