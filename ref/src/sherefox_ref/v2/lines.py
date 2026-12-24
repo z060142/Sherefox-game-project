@@ -1068,11 +1068,23 @@ def press_steps(s: State, memo: Memo) -> list[Step]:
     return out
 
 
+def break_ready(s: State) -> bool:
+    """The staged screen's break-ready banner (UI_V2_RONPA_READY, §16.7) on the choosing screen of round s (the state
+    before it): the final stage, he is off guard this round, no endgame / pending round, the final has a break
+    requirement and one more link reaches it."""
+    need = s.ch.acts.break_need.get(s.stages_won) if s.staged else None
+    return (s.in_final() and s.broken_now() and s.endgame is None and not s.player_locked and need is not None
+            and s.links_from(s.ch.acts.final) + 1 >= need)
+
+
 def advice(s: State) -> tuple[str, tuple]:
     """16.14 (design 1403865): what Arthur says when the player asks him on the choosing screen of round s (the state
-    before it): how a topic is won (UI_V2_SEG_GOAL), in the final stage the break requirement (break_line). Not a
-    playback step and not an engine input."""
+    before it): how a topic is won (UI_V2_SEG_GOAL), in the final stage the break requirement (break_line), or
+    UI_V2_SEG_BREAK_READY instead while the break-ready banner is up (break_ready; design eb46710). Not a playback
+    step and not an engine input."""
     if s.in_final():
+        if break_ready(s):
+            return "UI_V2_SEG_BREAK_READY", ()
         st = break_line(s)
         return st.sys, st.args
     return "UI_V2_SEG_GOAL", ()

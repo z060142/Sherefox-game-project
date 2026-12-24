@@ -407,10 +407,13 @@ def test_advice():
             k, a = LN.advice(s)
             if s.in_final():
                 assert k.startswith("UI_V2_SEG_BREAK_") and (k != "UI_V2_SEG_BREAK_SOME" or dict(a)["n"].isdigit())
+                # design eb46710: while the break-ready banner is up, BREAK_READY replaces BREAK_ALL / BREAK_SOME
+                assert (k == "UI_V2_SEG_BREAK_READY") == LN.break_ready(s), (k, s.round)
             else:
                 assert (k, a) == ("UI_V2_SEG_GOAL", ())
             seen.add(k)
-    assert seen == {"UI_V2_SEG_GOAL", "UI_V2_SEG_BREAK_ALL", "UI_V2_SEG_BREAK_SOME", "UI_V2_SEG_BREAK_NONE"}, seen
+    assert seen == {"UI_V2_SEG_GOAL", "UI_V2_SEG_BREAK_ALL", "UI_V2_SEG_BREAK_SOME", "UI_V2_SEG_BREAK_NONE",
+                    "UI_V2_SEG_BREAK_READY"}, seen
 
 
 def test_police_van_at_four_and_one_rounds_left():

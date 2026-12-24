@@ -13,7 +13,8 @@ the oracle. Static: no CLI run.
 3. strings: every key the tables name exists in strings/zh-TW.csv and strings/en.csv and is not empty;
 4. overrides: each D1S_<id> has acts_strings.csv's text, and <id> keeps its text of BASE (English: or the
    designers' current text);
-5. untouched: every string of BASE keeps its key and its zh-TW; its English is BASE's or the designers' current text
+5. untouched: every string of BASE keeps its key and its zh-TW (ZH_REIMPORTED: the designers' current text); its
+   English is BASE's or the designers' current text
    (source/localization/, the regular files: a re-import of the designers' English, e.g. d5a9646, is allowed); a
    string added since BASE is a staged row or comes from the designers' files; every data/**/*.json of BASE keeps its
    structure (row count and columns) and every flow of BASE still exists;
@@ -55,6 +56,9 @@ BASE = "c510212"
 # else may change. Its five game-side strings
 # (UI_V2_SEG_ENTRY_PROMPT / _ENTRY_WRONG / _NO_EVIDENCE / _RES_WIN / _RES_LOSE) are the designers' since c403928.
 SCREEN_STRINGS: set = set()
+# strings of BASE whose zh-TW the designers changed on purpose (design commit): accepted only as the designers'
+# current text (source/localization/), zh-TW and English. UI_V2_GRADE_LABEL is shared with chapter 101's result card.
+ZH_REIMPORTED = {"UI_V2_GRADE_LABEL": "eb46710"}
 SCREEN_ROWS = {"data/steps.json": lambda r: r.get("chapter") == 103,
                "data/script.json": lambda r: r.get("chapter") == 103,
                "data/bgmCues.json": lambda r: r.get("scene") == "D01_search_permit"}
@@ -310,6 +314,8 @@ def main() -> int:
         def pre_ok(k: str) -> bool:
             """A string of BASE now: same key and zh-TW; English as in BASE or the designers' current text."""
             g = game.get(k)
+            if g is not None and k in ZH_REIMPORTED:
+                return k in design and design[k] == (g["zh-TW"], g["en"])
             return g is not None and g["zh-TW"] == base[k]["zh-TW"] and (
                 g["en"] == base[k]["en"] or (k in design and design[k] == (g["zh-TW"], g["en"])))
         for sid in sorted(over):

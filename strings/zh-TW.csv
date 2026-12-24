@@ -1185,7 +1185,7 @@ SCN_D01S_act3_dismantle_L2_9,鎖、鎖匠下午一個人待在書房！抽屜他
 SCN_D01S_any_07_3,不用道歉！……警督，他是來找我的！昨晚燈滅的時候，他就坐在廚房裡！
 SCN_D01S_any_07_4,瑪莎！妳說出來，會被趕走的……
 SCN_D01S_any_07_5,那也比看著你被抓走好！
-SCN_D01S_any_07_6,（清喉嚨）咳……本、本警督只是眼睛進了灰塵！
+SCN_D01S_any_07_6,（用力揉眼睛）本、本警督只是眼睛進了灰塵！
 SCN_D01S_deflect_full_1,慢著！本警督已經幫妳記了一件，那件都還沒談到呢！一次只記一件！
 SCN_D01S_deflect_full_2,（低聲）筆記本明明還有好多空白頁。
 SCN_D01S_deflect_method_1,停停停！現在談的是筒子怎麼打開的！那個本警督先記著！（在筆記本上記了一筆）
@@ -2228,7 +2228,7 @@ SYS_D01_REFUTED,被駁倒！{name}握有妳不知道的資訊。我方 −15 →
 SYS_D01_REVERSE,逆論破！妳的可信度降到 1。下一回合，妳可以打出自己的最後一張牌：一個能駁倒他鏈上某個謊言的正論。
 SYS_D01_REV_READY,{name}的鏈 {n} 節，涵蓋 {issues}，且妳處於失守。
 SYS_D01_SEG_BLOCKED,被警督擋下，這回合空過。
-SYS_D01_SEG_CHAIN_READY,{name}破防了，論破就趁現在！
+SYS_D01_SEG_CHAIN_READY,{name}再也圓不回來了——論破！
 SYS_D01_SEG_KEY_FINAL,打掉了他的要害論點！不過，光靠這個還逼不了他認。
 SYS_D01_SEG_KEY_STAGE,打掉了他的要害論點！不過，他還沒有要認輸的意思。
 SYS_D01_SEG_KEY_TOPPLE,拆掉了他的要害論點，時機正好——論破！
@@ -3011,7 +3011,7 @@ UI_V2_GRADE_2,論破守成
 UI_V2_GRADE_3,論破後被反擊仍勝
 UI_V2_GRADE_4,未論破而勝
 UI_V2_GRADE_5,論敗
-UI_V2_GRADE_LABEL,勝利等級
+UI_V2_GRADE_LABEL,結果
 UI_V2_GUARD_DOWN,破防
 UI_V2_ISSUE,爭點
 UI_V2_LAST_CARD,最後一張牌
@@ -3075,13 +3075,14 @@ UI_V2_ROUND,第 {n} 回合／{max}
 UI_V2_SEG_BAG,包裡
 UI_V2_SEG_BREAK_ALL,他一亂了陣腳，再接上一節，就能逼他認了。
 UI_V2_SEG_BREAK_NONE,前面幾件事都沒談贏，現在逼不了他認。只能讓在場的人不再信他。
+UI_V2_SEG_BREAK_READY,他已經亂了陣腳。現在接上一節，就能逼他認了。
 UI_V2_SEG_BREAK_SOME,要逼他認，得趁他亂了陣腳時接上一節，而且從現在起要有三節站得住（目前 {n}）。
 UI_V2_SEG_D01_1,翻案
 UI_V2_SEG_D01_2,指認
 UI_V2_SEG_D01_3,定罪
 UI_V2_SEG_D01_TOPIC_1,筒子是怎麼打開的
 UI_V2_SEG_D01_TOPIC_2,燈滅的時候，誰有機會下手
-UI_V2_SEG_D01_TOPIC_3,為什麼是他
+UI_V2_SEG_D01_TOPIC_3,犯人為什麼要拿走附錄
 UI_V2_SEG_ENTRY,進入事態
 UI_V2_SEG_ENTRY_PROMPT,用哪件事頂回去？
 UI_V2_SEG_ENTRY_WRONG,答錯 {n}／{max}

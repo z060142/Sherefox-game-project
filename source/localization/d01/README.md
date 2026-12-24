@@ -20,7 +20,7 @@ All files are UTF-8 (CSV files have a BOM).
 | script_d01.csv | 355 | ID, speaker_zh, speaker_en, zh-TW, en, note. Spoken lines and system lines |
 | evidence_d01.csv | 223 | ID, zh-TW, en, note. Labels and texts shown on cards, chains and lists |
 | strings_d01.json | 578 | `{ID: {"zh-TW", "en"}}`, merge of the two CSVs above |
-| ui_strings_d01.csv | — | written by Sherefox遊戲企劃, not part of this build; not merged into strings_d01.json |
+| ui_strings_d01.csv | — | written by Sherefox遊戲企劃, not part of this build; not merged into strings_d01.json. Byte copy of design 970cdc1 (unchanged since eb46710), the same file as `ref/data/d01s_drama/ui_strings_d01.csv` |
 
 ## ID scheme
 
