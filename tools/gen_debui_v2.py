@@ -2287,11 +2287,13 @@ STAGED_TXT = ["d1sStageIssue", "d1sThesis", "d1sThesisStatus", "d1sStageResult1"
 
 
 def staged_latch(g: Graph, rs: str, frR: str) -> None:
-    """The staged engine's own outputs (debate-engine-v2 §10.3), latched when a round is shown (Ls_<x>; before round
-    1 is shown: empty)."""
+    """The staged engine's own outputs (debate-engine-v2 §10.3), latched when a round is shown and when a stage opens
+    in the playback (the header shows the new stage from its title card on: staged_parse rcOpenG) (Ls_<x>; before
+    round 1 is shown: empty)."""
+    trig = g.merge("lsTrig", rs, "rcOpenG.pass")
     for sig in STAGED_NUM + STAGED_TXT:
         nm = sig[3:]
-        g.latch("Lsr_" + nm, f"world.{sig}", rs)
+        g.latch("Lsr_" + nm, f"world.{sig}", trig)
         g.sel("Ls_" + nm, frR, g.k("" if sig in STAGED_TXT else 0), "Lsr_" + nm)
 
 

@@ -322,7 +322,7 @@ E4（企劃 3689f6d）：拆台失敗的扣血改為「正論打事實 −10，�
 - 兩個引擎由同一支產生器產生（`uv run tools/gen_debate_v2.py`；`setup("d01")`／`setup("d01s")`），規則只寫一次：資料有 `acts` 時才編入分段規則，所以 `d01` 的輸出位元不變。
 - `d01s` 的一切名稱用前綴 `d1s`：訊號（`d1sStart`、`d1sLock`、`d1sCmdKind`…）、集合（`d1sState`、`d1sEvents`、`d1sPChain`…）、表（`d1sClaim`、`d1sCard`…）。兩個引擎不共用任何訊號、集合或表，可同時載入一個遊戲。圖內的具名節點也加前綴：亂數流 `d1s_rs_tendency`、`d1s_rs_clarity`、`d1s_rs_base`、`d1s_rs_slip`、`d1s_rs_decoy`，toggle `d1s_rsFrom`（流的種子＝`d1sSeed × 8 + k`，同 §3.4）。
 - 檔案：`flows/d01s_debate_engine.xtflow`；`data/d01s/` 的 9 張表（§10.8）。資料來源：`load_chapter("d01s")`（`ref/data/d01s_debate.json`＋`d01s_extra.json`）。
-- 已接進 `game.json`（2026-12-24）：`tools/gen_flows.py` `staged_engine_decl` 照抄 `gen_debate_v2.setup("d01s")` 之後的 `SIGNALS`、`COLLECTIONS`、`TABLES`（與 `d01` 引擎的名稱有重複＝產生失敗），`flows` 中排在 `d01_debate_engine` 之後。還沒有任何圖送它的脈衝：遊戲照舊執行。畫面要讀的戲的表見 `docs/data-schema.md` §3.4。
+- 已接進 `game.json`（2026-12-24）：`tools/gen_flows.py` `staged_engine_decl` 照抄 `gen_debate_v2.setup("d01s")` 之後的 `SIGNALS`、`COLLECTIONS`、`TABLES`（與 `d01` 引擎的名稱有重複＝產生失敗），`flows` 中排在 `d01_debate_engine` 之後。分段論戰畫面 `d01s_debate_ui`（`docs/flows.md` §4.16，排在它前面）送它的脈衝與指令（2026-12-24 起，版本選單的「只玩論戰（新：分階段）」）。畫面要讀的戲的表見 `docs/data-schema.md` §3.4。
 
 ### 10.2 輸入訊號
 

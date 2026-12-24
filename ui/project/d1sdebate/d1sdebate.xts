@@ -1273,6 +1273,10 @@
   border-left-color: #b8322a;
 }
 
+:lang(en) .thc {
+  font-size: 10px;
+}
+
 .thc {
   font-family: "Noto Serif", "Noto Sans TC", "Georgia";
   font-size: 11px;

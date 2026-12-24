@@ -602,6 +602,12 @@ that claim selected first to read its warning). The harness copies are removed a
 
 Routes 1 and 5 also run in English. No `warning:` / `error:` line on stderr; nothing left in `%TEMP%`.
 
+Review screenshots: `uv run tests/shots_d1s.py OUT_DIR` (the same recordings; the moments are found in each
+recording's port trace: the entry with its cards, a wrong pick, `method_open`'s title card, choosing in stage 1 and in
+the final stage, an amber and a red warning, a noted round's playback, a stage result scene and its line, stage 2's
+card and the recall, the break, the result overlay, a time-limit ending; zh-TW and English, `--renderer wgpu --msaa
+4`). The harness copies are removed afterwards.
+
 ## Temp-leak check (D01 checks)
 
 The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`) count only what

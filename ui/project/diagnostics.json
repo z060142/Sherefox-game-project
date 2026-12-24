@@ -2155,7 +2155,7 @@
       "message": "anchor: #bg-d01-parlour right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "bg-d01-parlour",
       "source": "D1sDebate.dc.html",
-      "line": 337,
+      "line": 339,
       "col": 0,
       "ui": "d1sdebate",
       "detail": {
@@ -2629,7 +2629,7 @@
       "message": "the board's inline geometry of 309 element(s) is written to their <layout> #id rules (#d1sdebate, #bg-d01-parlour, #sheet, #hud-of, #opp-fig, ...)",
       "element": "",
       "source": "D1sDebate.dc.html",
-      "line": 330,
+      "line": 332,
       "col": 0,
       "ui": "d1sdebate",
       "detail": {

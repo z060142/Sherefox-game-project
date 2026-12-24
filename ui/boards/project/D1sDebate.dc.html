@@ -270,6 +270,8 @@
 
   /* His position this stage. */
   .th { border-left: 4px solid var(--vermilion) }
+  /* English: the state chip ("Not yet put forward") would run into the kicker at 11 px */
+  :lang(en) .thc { font-size: 10px; padding: 0px 4px 0px 4px }
   .thc { display: none; font-family: var(--font-body); font-size: 11px; line-height: 14px; font-weight: 700; padding: 0px 6px 0px 6px;
          white-space: nowrap; border: 1px solid #123a3199; color: #123a31aa; background-color: #f3eedf }
   .th.s0 .thc-u, .th.s3 .thc-u { display: block; border-style: dashed }
@@ -711,7 +713,7 @@
   <div id="thesis" class="hudp paper th" data-xt-bind="class.s0=thesis_state | eq(0); class.s1=thesis_state | eq(1); class.s2=thesis_state | eq(2); class.s3=thesis_state | eq(3)"
        style="position: absolute; left: 580px; top: 158px; width: 236px; height: 156px;">
     <div id="th-k" class="kicker" data-xt-key="UI_V2_SEG_THESIS" style="position: absolute; left: 10px; top: 3px; width: 96px; height: 18px;">他的主張</div>
-    <div id="th-chip" data-xt-bind="display=thesis_label | ne('')" style="position: absolute; left: 106px; top: 4px; width: 120px; height: 16px; display: flex; flex-direction: row; justify-content: flex-end;">
+    <div id="th-chip" data-xt-bind="display=thesis_label | ne('')" style="position: absolute; left: 100px; top: 4px; width: 126px; height: 16px; display: flex; flex-direction: row; justify-content: flex-end;">
       <div id="th-unsaid" class="thc thc-u" data-xt-key="UI_V2_SEG_THESIS_UNSAID" style="height: 16px; flex-shrink: 0;">還沒正式提出</div>
       <div id="th-on" class="thc thc-on" data-xt-key="UI_V2_SEG_THESIS_ON" style="height: 16px; flex-shrink: 0;">已經提出</div>
       <div id="th-down" class="thc thc-down" data-xt-key="UI_V2_SEG_THESIS_DOWN" style="height: 16px; flex-shrink: 0;">已被打掉</div>

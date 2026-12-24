@@ -1945,10 +1945,10 @@
       flex-direction: row;
       height: 16px;
       justify-content: flex-end;
-      left: 106px;
+      left: 100px;
       position: absolute;
       top: 4px;
-      width: 120px;
+      width: 126px;
     }
     /* import: D1sDebate.dc.html:1/1/17/1/0 */
     #th-unsaid {
@@ -3261,6 +3261,12 @@
     }
     .eve {
       padding-left: 8px;
+    }
+    :lang(en) .thc {
+      padding-top: 0px;
+      padding-right: 4px;
+      padding-bottom: 0px;
+      padding-left: 4px;
     }
     .thc {
       display: none;

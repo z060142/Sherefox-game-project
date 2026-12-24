@@ -2250,6 +2250,10 @@
       "type": "select"
     },
     {
+      "id": "lsTrig",
+      "type": "merge"
+    },
+    {
       "id": "Lsr_Stage",
       "type": "filter",
       "params": {
@@ -25936,11 +25940,19 @@
       "to": "frRN.b"
     },
     {
+      "from": "rs.out",
+      "to": "lsTrig.in"
+    },
+    {
+      "from": "rcOpenG.pass",
+      "to": "lsTrig.in"
+    },
+    {
       "from": "world.d1sStage",
       "to": "Lsr_Stage.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_Stage.trigger"
     },
     {
@@ -25960,7 +25972,7 @@
       "to": "Lsr_StageCount.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageCount.trigger"
     },
     {
@@ -25980,7 +25992,7 @@
       "to": "Lsr_StageFinal.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageFinal.trigger"
     },
     {
@@ -26000,7 +26012,7 @@
       "to": "Lsr_StageRound.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageRound.trigger"
     },
     {
@@ -26020,7 +26032,7 @@
       "to": "Lsr_StageLimit.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageLimit.trigger"
     },
     {
@@ -26040,7 +26052,7 @@
       "to": "Lsr_StagesWon.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StagesWon.trigger"
     },
     {
@@ -26060,7 +26072,7 @@
       "to": "Lsr_Links.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_Links.trigger"
     },
     {
@@ -26080,7 +26092,7 @@
       "to": "Lsr_LinksFinal.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_LinksFinal.trigger"
     },
     {
@@ -26100,7 +26112,7 @@
       "to": "Lsr_BreakNeed.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_BreakNeed.trigger"
     },
     {
@@ -26120,7 +26132,7 @@
       "to": "Lsr_NotedStage.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_NotedStage.trigger"
     },
     {
@@ -26140,7 +26152,7 @@
       "to": "Lsr_StageIssue.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageIssue.trigger"
     },
     {
@@ -26160,7 +26172,7 @@
       "to": "Lsr_Thesis.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_Thesis.trigger"
     },
     {
@@ -26180,7 +26192,7 @@
       "to": "Lsr_ThesisStatus.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_ThesisStatus.trigger"
     },
     {
@@ -26200,7 +26212,7 @@
       "to": "Lsr_StageResult1.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageResult1.trigger"
     },
     {
@@ -26220,7 +26232,7 @@
       "to": "Lsr_StageResult2.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_StageResult2.trigger"
     },
     {
@@ -26240,7 +26252,7 @@
       "to": "Lsr_BreakRow.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_BreakRow.trigger"
     },
     {
@@ -26260,7 +26272,7 @@
       "to": "Lsr_Noted.in"
     },
     {
-      "from": "rs.out",
+      "from": "lsTrig.out",
       "to": "Lsr_Noted.trigger"
     },
     {
