@@ -686,6 +686,25 @@ Review screenshots: `uv run tests/shots_d1s_inv.py OUT_DIR` (a hotspot's two ste
 first line and a line of the person on the right, a repeat line, a waiting thought playing, a card with thoughts, the
 private views in the new wording; zh-TW and English, `--renderer wgpu --msaa 4`).
 
+### Chapter 103 against the seeded opponent (the published game)
+
+```
+uv run tests/check_d1s_chapter_bot.py [--gen]
+```
+
+`tests/gen_d1s_chapter_bot.py` writes `tests/d1s_chapter_bot.atrec` and `tests/d1s_chapter_bot_ticks.json`: the game
+itself (header `"game": "."`, run seed 5, no harness, nothing pinned, so it replays on a published copy of the game),
+one run of chapter 103 from the title's row `staged` to the title: the story, the investigation and the carry screen
+exactly as the first run of `tests/gen_d1s_chapter.py` (its `story`, `investigate`, `carry`, `debate`), the staged
+debate planned as the bot run of `tests/gen_d1s_play.py` (`bot_rounds`: the engine's AI on the debate seed the screen
+draws, `check_debate_v2.ui_debate_seed(5)`, no rng draw before the debate step; the player ref `play.bot`), the
+overlay's 繼續 and the ending to the title (`gen_d1_play.epilogue`). The check replays the committed recording in
+zh-TW (`--gen` rewrites it first) and asserts: the recording and ticks file equal what the generator writes now; the
+story, investigation, carry and first choosing screen as `check_d1s_chapter.Checker` checks its first run; the whole
+debate as `check_d1s_play.check_run` checks the bot run (steps, choosing screens, waits, result overlay; on the debate
+seed); the ending (`Checker.ending` on the seeded debate's final state; prints outcome and grade); the last tick shows
+the title; `check_d1_full.check_settled`; no stderr line; nothing left in `%TEMP%`.
+
 ## Temp-leak check (D01 checks)
 
 The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`) count only what
