@@ -264,3 +264,18 @@ def test_doc_condition_table():
     names = {r.scene: r.no for r in DR.index}
     want = {i: (txt, D.dnf_text(D.parse_cond(txt, names))) for i, txt in t["cond_text"].items()}
     assert rows == want
+
+
+def test_fooled_value_is_his_credibility():
+    """SYS_D01_FOOLED ({name}'s rebuttal whiffed, −5 → {hp}) names his credibility after the round, not hers
+    (Step.args: the stall record has no hp field; the screen shows his, docs/flows.md §4.12 E3)."""
+    from sherefox_ref.v2.resolve import resolve_round
+    seen = 0
+    for _, d, rounds, evs in all_debates():
+        for (s, pa, oa), rd in zip(rounds, d["rounds"]):
+            s2, _ = resolve_round(s, pa, oa)
+            for st in rd["steps"]:
+                if st.sys == "SYS_D01_FOOLED":
+                    seen += 1
+                    assert dict(st.args)["hp"] == LN._num(s2.opp_hp)
+    assert seen > 0

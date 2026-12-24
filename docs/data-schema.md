@@ -211,9 +211,11 @@ UTF-8，LF，有標頭：`id,bg,slot_l,slot_c,slot_r,focus,style,note`。每個 
 | `debate_only` | `debateOnly` | number | 0：從該章 idx 0 的列開始（整章）；1：從該章 kind 為 `d1debate` 的列開始，`world.d1Dev` true（固定攜帶組） |
 | `enabled` | `enabled` | bool（CSV 0／1） | false：面板上淡色、標「製作中」，點了什麼都不做 |
 
-目前五列：`staged`（章 103 整章，停用）、`staged_debate`（章 103 只玩論戰，停用）、`old`（章 101 整章）、`old_debate`（章 101 只玩論戰：原本的開發入口 `v2dev`）、`trial`（章 102：原本的 `stagedev`）。
+目前五列：`staged`（章 103 整章，停用：章 103 還沒有 idx 0 的步驟）、`staged_debate`（章 103 只玩論戰，啟用：步驟 `D01S_06`，kind `d1sdebate`，`docs/flows.md` §4.16）、`old`（章 101 整章）、`old_debate`（章 101 只玩論戰：原本的開發入口 `v2dev`）、`trial`（章 102：原本的 `stagedev`）。
 
-**開一列**：把該列的 `enabled` 改成 1，`uv run tools/build_data.py`（再 `xtatrium pack` 不需要：表是遊戲資料，不在 UI 包裡）。`build_data` 檢查：字串鍵存在、數字欄是整數、`debate_only`／`enabled` 為 0 或 1；`enabled` 的列其章要有步驟列，`debate_only` 的還要有 `d1debate` 列，否則建置失敗（所以章 103 還不存在時 `staged`／`staged_debate` 開不起來）。新增一列：CSV 加一行與它的兩個字串（遊戲側字串放 `source/localization/stage_placeholders.csv`），不必改流圖或板子。
+章 103「分段論戰」的步驟（`tools/build_data.py` `STAGED_STEPS`）：目前一列 `D01S_06`（idx 6、kind `d1sdebate`、scene `S07`），由 `flows/d01s_debate_ui.xtflow` 處理。沒有 idx 0，所以整章的列 `staged` 無法啟用而只玩論戰的列可以（`build_versions`：`debate_only` 1 要該章有 `d1debate` 或 `d1sdebate` 的列，`debate_only` 0 要該章有 idx 0 的列）。分段畫面的遊戲側字串（企劃還沒有）在 `source/localization/stage_placeholders.csv`：`UI_V2_SEG_ENTRY_WRONG`（「答錯 {n}／{max}」）、`UI_V2_SEG_ENTRY_PROMPT`（進入事態出示觀察卡時的提示；企劃之後會在他們的表加同一個鍵）、`UI_V2_SEG_NO_EVIDENCE`（「（不憑證物）」）、`UI_V2_SEG_RES_WIN`／`_LOSE`（結果框的標題），英文是草稿。
+
+**開一列**：把該列的 `enabled` 改成 1，`uv run tools/build_data.py`（再 `xtatrium pack` 不需要：表是遊戲資料，不在 UI 包裡）。`build_data` 檢查：字串鍵存在、數字欄是整數、`debate_only`／`enabled` 為 0 或 1；`enabled` 的列其章要有步驟列，`debate_only` 的還要有 `d1debate` 或 `d1sdebate` 列、整章的要有 idx 0 的列，否則建置失敗。新增一列：CSV 加一行與它的兩個字串（遊戲側字串放 `source/localization/stage_placeholders.csv`），不必改流圖或板子。
 
 
 ### 3.4 分段論戰的戲（`d01s`）：`d1sScene`、`d1sSceneRow`、`d1sSceneCond`、`d1sSceneFlag`、`d1sSceneReplace`、`d1sSceneEntry*`

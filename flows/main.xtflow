@@ -262,10 +262,19 @@
       }
     },
     {
+      "id": "verSDebRow",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "steps",
+        "column": "chapter",
+        "filters": "{\"kind\": \"d1sdebate\"}"
+      }
+    },
+    {
       "id": "verRow",
       "type": "atrium.expr",
       "params": {
-        "expr": "verDeb ? verDebRow : verFirst"
+        "expr": "verDeb ? (verDebRow >= 0 ? verDebRow : verSDebRow) : verFirst"
       }
     },
     {
@@ -448,7 +457,8 @@
           "d1carry",
           "d1warm",
           "d1result",
-          "d1end"
+          "d1end",
+          "d1sdebate"
         ],
         "transitions": [
           {
@@ -515,6 +525,11 @@
             "from": "*",
             "on": "to_d1end",
             "to": "d1end"
+          },
+          {
+            "from": "*",
+            "on": "to_d1sdebate",
+            "to": "d1sdebate"
           }
         ]
       }
@@ -799,6 +814,20 @@
       }
     },
     {
+      "id": "isD1sDebTag",
+      "type": "constant",
+      "params": {
+        "value": "d1sdebate"
+      }
+    },
+    {
+      "id": "isD1sDeb",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
       "id": "isDebN",
       "type": "select"
     },
@@ -989,6 +1018,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       }
@@ -1000,6 +1030,7 @@
         "values": [
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -1031,6 +1062,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       }
@@ -1044,6 +1076,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -1073,6 +1106,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       }
@@ -1088,6 +1122,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -1115,6 +1150,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       }
@@ -1132,6 +1168,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -1157,6 +1194,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       }
@@ -1176,6 +1214,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false
@@ -1199,6 +1238,7 @@
           false,
           true,
           false,
+          false,
           false
         ]
       }
@@ -1220,6 +1260,7 @@
           false,
           false,
           true,
+          false,
           false
         ]
       }
@@ -1229,6 +1270,29 @@
       "type": "lookup",
       "params": {
         "values": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "visD1sdebate",
+      "type": "lookup",
+      "params": {
+        "values": [
+          false,
           false,
           false,
           false,
@@ -1468,6 +1532,15 @@
       }
     },
     {
+      "id": "isD1sDebLate",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": false,
+        "repeat": false
+      }
+    },
+    {
       "id": "verListT",
       "type": "timer",
       "params": {
@@ -1617,12 +1690,20 @@
       "to": "verDebRow.value"
     },
     {
+      "from": "verChT.out",
+      "to": "verSDebRow.value"
+    },
+    {
       "from": "verDeb.value",
       "to": "verRow.verDeb"
     },
     {
       "from": "verDebRow.row",
       "to": "verRow.verDebRow"
+    },
+    {
+      "from": "verSDebRow.row",
+      "to": "verRow.verSDebRow"
     },
     {
       "from": "verFirst.row",
@@ -1658,6 +1739,10 @@
     },
     {
       "from": "world.d1ShowEnd",
+      "to": "endBack.setTrue"
+    },
+    {
+      "from": "world.d1sBack",
       "to": "endBack.setTrue"
     },
     {
@@ -1798,6 +1883,10 @@
     },
     {
       "from": "world.d1ShowEnd",
+      "to": "chPickGo.in"
+    },
+    {
+      "from": "world.d1sBack",
       "to": "chPickGo.in"
     },
     {
@@ -2157,6 +2246,22 @@
       "to": "screen.to_d1debate"
     },
     {
+      "from": "kind.value",
+      "to": "isD1sDeb.a"
+    },
+    {
+      "from": "isD1sDebTag.out",
+      "to": "isD1sDeb.b"
+    },
+    {
+      "from": "isD1sDeb.true",
+      "to": "isD1sDebLate.start"
+    },
+    {
+      "from": "isD1sDebLate.tick",
+      "to": "screen.to_d1sdebate"
+    },
+    {
       "from": "isDeb.out",
       "to": "isDebN.cond"
     },
@@ -2322,6 +2427,10 @@
     },
     {
       "from": "world.d1ShowEnd",
+      "to": "screen.to_title"
+    },
+    {
+      "from": "world.d1sBack",
       "to": "screen.to_title"
     },
     {
@@ -2537,6 +2646,14 @@
       "to": "ui#d1end.visible"
     },
     {
+      "from": "screen.index",
+      "to": "visD1sdebate.index"
+    },
+    {
+      "from": "visD1sdebate.out",
+      "to": "ui#d1sdebate.visible"
+    },
+    {
       "from": "isInv.out",
       "to": "bookGate.guard"
     },
@@ -2694,6 +2811,10 @@
     },
     {
       "from": "ui#d1end.settings",
+      "to": "settings.open"
+    },
+    {
+      "from": "ui#d1sdebate.settings",
       "to": "settings.open"
     },
     {

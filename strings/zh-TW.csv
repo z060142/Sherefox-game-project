@@ -2938,6 +2938,8 @@ UI_V2_SEG_D01_TOPIC_1,筒子是怎麼打開的
 UI_V2_SEG_D01_TOPIC_2,燈滅的時候，誰有機會下手
 UI_V2_SEG_D01_TOPIC_3,為什麼是他
 UI_V2_SEG_ENTRY,進入事態
+UI_V2_SEG_ENTRY_PROMPT,用哪件事頂回去？
+UI_V2_SEG_ENTRY_WRONG,答錯 {n}／{max}
 UI_V2_SEG_EXHIBIT,場上的物證
 UI_V2_SEG_FINAL,決勝　{name}
 UI_V2_SEG_GOAL,打掉他的主張，或回合結束時站住兩節
@@ -2946,9 +2948,12 @@ UI_V2_SEG_N,第 {n} 段　{name}
 UI_V2_SEG_NOTEBOOK,警督的筆記
 UI_V2_SEG_NOTE_EMPTY,（還沒記下什麼）
 UI_V2_SEG_NOTE_ITEM,待議：「{claim}」（留到{stage}）
+UI_V2_SEG_NO_EVIDENCE,（不憑證物）
 UI_V2_SEG_RESULT_LOSE,這一段：他守住了
 UI_V2_SEG_RESULT_WIN_CUT,這一段：狐狸小姐有理（打掉了他的主張）
 UI_V2_SEG_RESULT_WIN_LINKS,這一段：狐狸小姐有理（站住兩節）
+UI_V2_SEG_RES_LOSE,論戰敗北
+UI_V2_SEG_RES_WIN,論戰勝利
 UI_V2_SEG_ROUND,這一段　第 {n}／{max} 回合
 UI_V2_SEG_SCORE,已贏 {won}／{total} 段
 UI_V2_SEG_TABLE,桌上

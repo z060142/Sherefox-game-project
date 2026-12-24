@@ -43,6 +43,9 @@ LOC = ROOT / "source" / "localization" / "d01"
 PATTERNS = {
     r"UI_V2_GRADE_[1-5]": "tools/gen_debui_v2.py / gen_end_v2.py: fmt UI_V2_GRADE_{grade}",
     r"REFUTE_D01_[0-9A-Z]+_FACT": "tools/gen_debui_v2.py: SYS_D01_NOW_KNOWN {fact} = fmt {refute line}_FACT",
+    # the staged screen (docs/flows.md §4.16): the stage's name and topic by its number
+    r"UI_V2_SEG_D01_[1-9]": "tools/gen_debui_v2.py staged_ports: fmt UI_V2_SEG_D01_{stage}",
+    r"UI_V2_SEG_D01_TOPIC_[1-9]": "tools/gen_debui_v2.py staged_ports: fmt UI_V2_SEG_D01_TOPIC_{stage}",
 }
 
 # Not displayed, with the reason (E7 / E8 design rulings, docs/d01-string-coverage.md).
@@ -81,12 +84,9 @@ NOT_DISPLAYED = {
 
 
 def staged_pending() -> None:
-    """The staged debate screen's UI and system lines (design d5a9646 ships them in ui_strings_d01.csv; the screen,
-    docs/debate-drama-v2.md, is not built yet), and the version menu's v1 row (source/staging/versions.csv has none).
-    Once a flow or board shows one, this check fails on it ("on NOT_DISPLAYED but referenced"): drop it here."""
-    for k in keys():
-        if k.startswith(("UI_V2_SEG_", "SYS_D01_SEG_")):
-            NOT_DISPLAYED.setdefault(k, "the staged debate screen (d01s) is not built yet (docs/debate-drama-v2.md)")
+    """The version menu's v1 row (source/staging/versions.csv has none). The staged debate screen (docs/flows.md
+    §4.16) shows every UI_V2_SEG_* / SYS_D01_SEG_* key of design d5a9646 (flows/d01s_debate_ui.xtflow and the
+    D1sDebate board): none of them is on NOT_DISPLAYED any more."""
     NOT_DISPLAYED.setdefault("UI_V2_MENU_V1", "the title's version menu has no v1 row (source/staging/versions.csv)")
 
 

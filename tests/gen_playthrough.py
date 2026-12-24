@@ -264,7 +264,6 @@ def title_menu(en: bool = False) -> int:
     return title_menu_rec("title_menu", [
         ("open", 30, click("title", TITLE_V2)),
         ("disabled:staged", MENU_WAIT, click("title", row["staged"])),
-        ("disabled:staged_debate", GAP, click("title", row["staged_debate"])),
         ("stray:entry", GAP, click("title", TITLE_V2)),                  # where the v2 entry is, under the panel
         ("stray:ch1", GAP, click("title", (1150, TITLE_CH[1][1]))),      # Ch.1's entry, outside the panel
         ("close:back", GAP, click("title", MENU_BACK)),
@@ -274,9 +273,10 @@ def title_menu(en: bool = False) -> int:
         ("tab", MENU_WAIT, key("title", KEY_TAB)),                       # -> 返回
         ("close:esc", GAP, key("title", KEY_ESC)),                       # Esc on 返回
         ("open:enter", GAP, key("title", KEY_ENTER)),                    # the focus came back to the v2 entry
-        *[("tab", GAP if i else MENU_WAIT, key("title", KEY_TAB)) for i in range(7)],  # 返回, 3 rows, panel, 返回, row
+        *[("tab", GAP if i else MENU_WAIT, key("title", KEY_TAB)) for i in range(8)],  # 返回, 4 rows, panel, 返回, row
         ("down", GAP, key("title", KEY_DOWN)),
         ("up", GAP, key("title", KEY_UP)),
+        ("down", GAP, key("title", KEY_DOWN)),
         ("choose:old", GAP, key("title", KEY_ENTER)),
     ], en)
 
@@ -293,7 +293,14 @@ def title_menu_trial(en: bool = False) -> int:
                                                 click("title", menu_row_xy(VERSIONS.index("trial"))))], en)
 
 
-TITLE_MENU = {"title_menu": title_menu, "title_menu_debate": title_menu_debate, "title_menu_trial": title_menu_trial}
+def title_menu_staged(en: bool = False) -> int:
+    return title_menu_rec("title_menu_staged", [("open", 30, click("title", TITLE_V2)),
+                                                ("choose:staged_debate", MENU_WAIT,
+                                                 click("title", menu_row_xy(VERSIONS.index("staged_debate"))))], en)
+
+
+TITLE_MENU = {"title_menu": title_menu, "title_menu_debate": title_menu_debate, "title_menu_trial": title_menu_trial,
+              "title_menu_staged": title_menu_staged}
 
 
 def title_menus() -> dict[str, int]:

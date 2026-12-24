@@ -309,7 +309,7 @@ Entry: lost.
 - 塞德里克：（一愣）……狐狸小姐，您這話是什麼意思？ `REACT_D01_FOOLED`
 - Sherefox：塞德里克先生，燈亮了——這下躲不掉了。 `STATE_D01_SHF_SHAKEN`
 - 塞德里克：請問您究竟是來查案論戰，還是專程來扯閒話的？ `REACT_D01_FOGGED`
-- 【系統】塞德里克的反駁落空！−5 → 54，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
+- 【系統】塞德里克的反駁落空！−5 → 156.2，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
 - Sherefox：（豎起兩根手指）第二分鐘，越走越順手了。 `STATE_D01_SHF_HACHIKU_2`
 
 ### Round 7: final 動(定罪), round 2 in the stage; she: dismantle 06A on L2; he: parry
@@ -452,7 +452,7 @@ Entry: won.
 - Sherefox：（低頭瞄了一眼）對了，塞德里克先生，你的鞋跟磨損得滿明顯的呢。 `FOG_D01_3`
 - 塞德里克：（一愣）……狐狸小姐，您這話是什麼意思？ `REACT_D01_FOOLED`
 - 塞德里克：請問您究竟是來查案論戰，還是專程來扯閒話的？ `REACT_D01_FOGGED`
-- 【系統】塞德里克的反駁落空！−5 → 124，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
+- 【系統】塞德里克的反駁落空！−5 → 205，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
 - Sherefox：（豎起兩根手指）第二分鐘，越走越順手了。 `STATE_D01_SHF_HACHIKU_2`
 
 ### Round 4: stage 2 機(指認), round 2 of 3 in the stage; she: argue 02A; he: attack F2
@@ -842,7 +842,7 @@ Entry: won.
 - 塞德里克：（一愣）……狐狸小姐，您這話是什麼意思？ `REACT_D01_FOOLED`
 - Sherefox：塞德里克先生，燈亮了——這下躲不掉了。 `STATE_D01_SHF_SHAKEN`
 - 塞德里克：請問您究竟是來查案論戰，還是專程來扯閒話的？ `REACT_D01_FOGGED`
-- 【系統】塞德里克的反駁落空！−5 → 98，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
+- 【系統】塞德里克的反駁落空！−5 → 190，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
 - Sherefox：（豎起一根手指）第一分鐘，才剛暖身而已。 `STATE_D01_SHF_HACHIKU_1`
 - 亞瑟：很好，這一手妳算準了。 `STATE_D01_ART_HACHIKU`
 
@@ -908,7 +908,7 @@ Entry: won.
 - Sherefox：（望向窗邊）話說回來，塞德里克先生，守靈夜把窗戶留道縫，聽說老規矩是為了讓靈魂離開。不過換個角度想，拿來散散屋裡的煤氣味，倒也滿方便的。 `FOG_D01_1`
 - 塞德里克：（一愣）……狐狸小姐，您這話是什麼意思？ `REACT_D01_FOOLED`
 - 塞德里克：請問您究竟是來查案論戰，還是專程來扯閒話的？ `REACT_D01_FOGGED`
-- 【系統】塞德里克的反駁落空！−5 → 43，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
+- 【系統】塞德里克的反駁落空！−5 → 125.1，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
 - Sherefox：（豎起三根手指）三分鐘到齊，這下勢如破竹！ `STATE_D01_SHF_HACHIKU_3`
 
 ### Round 11: final 動(定罪), round 5 in the stage; she: argue 04A; he: parry
@@ -1398,7 +1398,7 @@ Entry: won.
 - Sherefox：塞德里克先生，你懷錶鏈上的護身符真精緻！那顆藍色玻璃眼珠是在哪挑的？ `FOG_D01_2`
 - 塞德里克：（一愣）……狐狸小姐，您這話是什麼意思？ `REACT_D01_FOOLED`
 - 塞德里克：請問您究竟是來查案論戰，還是專程來扯閒話的？ `REACT_D01_FOGGED`
-- 【系統】塞德里克的反駁落空！−5 → 35，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
+- 【系統】塞德里克的反駁落空！−5 → 180，陷入破防。下回合預兆明示。 `SYS_D01_FOOLED`
 - Sherefox：（豎起一根手指）第一分鐘，才剛暖身而已。 `STATE_D01_SHF_HACHIKU_1`
 
 ### Round 12: final 動(定罪), round 6 in the stage; she: stall; he: attack L3

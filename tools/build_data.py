@@ -444,6 +444,14 @@ VERSIONS_COLUMNS = ["id", "order", "title_key", "note_key", "chapter", "debate_o
 
 
 VERSIONS_DEBATE_KIND = "d1debate"   # a debate_only row enters its chapter's step of this kind (tools/gen_flows.py)
+# the staged D01 (chapter 103): a debate_only row of a chapter without a d1debate step enters its step of this kind
+# (tools/gen_flows.py VERSIONS_STAGED_KIND)
+VERSIONS_STAGED_KIND = "d1sdebate"
+# Chapter 103 「分段論戰」 (docs/data-schema.md §3.3, docs/flows.md §4.16): for now only its debate (kind d1sdebate, the
+# flow d01s_debate_ui), at the idx D01's debate has (6). There is no idx 0, so the whole-chapter row `staged` cannot be
+# enabled (build_versions: its start is missing) while the debate-only row `staged_debate` can.
+STAGED_CHAPTER = 103
+STAGED_STEPS = ((6, VERSIONS_STAGED_KIND, "S07", ""),)
 
 
 def build_versions(strings: dict, steps: list[dict]) -> list[dict]:
@@ -478,8 +486,11 @@ def build_versions(strings: dict, steps: list[dict]) -> list[dict]:
             kinds = {x["kind"] for x in steps if x["chapter"] == nums["chapter"]}
             if not kinds:
                 err(f"{where}: enabled, but chapter {nums['chapter']} has no steps")
-            elif nums["debate_only"] == 1 and VERSIONS_DEBATE_KIND not in kinds:
-                err(f"{where}: enabled and debate_only, but chapter {nums['chapter']} has no {VERSIONS_DEBATE_KIND} step")
+            elif nums["debate_only"] == 1 and not kinds & {VERSIONS_DEBATE_KIND, VERSIONS_STAGED_KIND}:
+                err(f"{where}: enabled and debate_only, but chapter {nums['chapter']} has no {VERSIONS_DEBATE_KIND} "
+                    f"or {VERSIONS_STAGED_KIND} step")
+            elif nums["debate_only"] == 0 and not any(x["idx"] == 0 for x in steps if x["chapter"] == nums["chapter"]):
+                err(f"{where}: enabled, but chapter {nums['chapter']} has no first step (idx 0)")
         out.append({"id": r["id"], "order": nums["order"], "titleKey": r["title_key"], "noteKey": r["note_key"],
                     "chapter": nums["chapter"], "debateOnly": nums["debate_only"], "enabled": nums["enabled"] == 1})
     if len({r["order"] for r in out}) != len(out):
@@ -1905,6 +1916,9 @@ def main() -> int:
                       "arg": arg})
     steps.append({"id": "STG_00", "chapter": STAGE_CHAPTER, "idx": 0, "kind": STAGE_KIND, "sub": "", "scene": "",
                   "arg": ",".join(stage_playlist())})
+    for i, k, scene, arg in STAGED_STEPS:
+        steps.append({"id": f"D01S_{i:02d}", "chapter": STAGED_CHAPTER, "idx": i, "kind": k, "sub": "", "scene": scene,
+                      "arg": arg})
 
     # ---- chapter titles: CHAP_0n_TITLE from the localization package; fallback: the closing-notes line
     # 「案件名稱：…。」 / "Case name: …."

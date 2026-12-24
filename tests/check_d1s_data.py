@@ -50,6 +50,12 @@ from sherefox_ref.v2 import lines as LN  # noqa: E402
 from sherefox_ref.v2.data import load_chapter  # noqa: E402
 
 BASE = "c510212"
+# The staged screen (docs/flows.md §4.16, flows/d01s_debate_ui.xtflow) adds game-side strings of its own
+# (source/localization/stage_placeholders.csv: the designers have none yet) and chapter 103's step (steps.json, rows
+# appended at the end); nothing else may change.
+SCREEN_STRINGS = {"UI_V2_SEG_ENTRY_PROMPT", "UI_V2_SEG_ENTRY_WRONG", "UI_V2_SEG_NO_EVIDENCE", "UI_V2_SEG_RES_LOSE",
+                  "UI_V2_SEG_RES_WIN"}
+SCREEN_ROWS = {"data/steps.json": lambda r: r.get("chapter") == 103}
 DATA = ROOT / "data"
 # the d1Stage encoding (docs/data-schema.md §3.2), written out independently of tools/build_data.py
 FIG = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",
@@ -316,7 +322,7 @@ def main() -> int:
             elif game[k]["en"] != v["en"]:
                 en_changed += 1
         added = set(game) - set(base)
-        stray = sorted(k for k in added - staged_ids
+        stray = sorted(k for k in added - staged_ids - SCREEN_STRINGS
                        if k not in design or design[k] != (game[k]["zh-TW"], game[k]["en"]))
         if stray or not staged_ids <= added:
             bad.append(f"strings added since {BASE} that are neither staged rows nor the designers': {stray[:10]}")
@@ -327,6 +333,11 @@ def main() -> int:
                 bad.append(f"{rel} is gone since {BASE}")
             elif rel.endswith(".json"):
                 old, new = json.loads(git("show", f"{BASE}:{rel}")), json.loads(p.read_bytes())
+                if rel in SCREEN_ROWS and isinstance(new, list) and len(new) > len(old):
+                    extra = new[len(old):]
+                    if not all(SCREEN_ROWS[rel](r) for r in extra):
+                        bad.append(f"{rel}: rows added since {BASE} that are not the staged screen's")
+                    new = new[:len(old)]
                 shape = (lambda rows: (len(rows), [list(r) for r in rows]) if isinstance(rows, list) else type(rows).__name__)
                 if shape(old) != shape(new):
                     bad.append(f"{rel}: row count or columns differ from {BASE}")

@@ -91,16 +91,17 @@ headless). It also checks the game.json `display` block and that the settings su
 ## Title version panel
 
 `uv run tests/check_settings.py` also checks the title's version panel (docs/ui-contracts.md「title：版本選單」). It
-regenerates six recordings (`tests/gen_playthrough.py` `title_menus`): `title_menu.atrec`, `title_menu_debate.atrec`,
-`title_menu_trial.atrec`, and the same with `_en` (first the title's language toggle, so the panel's rows are written
+regenerates eight recordings (`tests/gen_playthrough.py` `title_menus`): `title_menu.atrec`, `title_menu_debate.atrec`,
+`title_menu_trial.atrec`, `title_menu_staged.atrec`, and the same with `_en` (first the title's language toggle, so the panel's rows are written
 again in English), and replays each with `--ports` and with `xtatrium trace --signals world.*`:
 
 | Recording | What it asserts |
 |---|---|
 | (static) | `data/versions.json` has the rows staged, staged_debate, old, old_debate, trial in this order with their chapter, debateOnly and enabled (103/0/off, 103/1/off, 101/0, 101/1, 102/0); `game.json` registers the table; the imported `ui/project/title/title.xt`: the v2 entry emits `menu_open` and shows `UI_V2_TITLE_ENTRY`, `CHAP_D01_TITLE`, `UI_V2_MENU_VERSIONS`; the panel `#v2menu` is `display=menu_on`, `focus-trap`, Esc closes; `#ver-list` repeats `versions`, a row is `disabled=item(enabled) \| not` and sends `set(version, repeat.index)`, its title and note bind `item(title)` / `item(note)`, the tag `UI_V2_MENU_WIP` is `display=item(enabled) \| not`; no `v2dev` / `stagedev`; the chapter entries, settings, quit and the language toggle are disabled while the panel is open |
-| `title_menu`, `title_menu_en` | the rows the panel shows when it opens: the five titles and notes in the language of the moment, enabled false, false, true, true, true (`_en`: written in zh-TW at start, again in English after the toggle); `menu_on` true after each open, false after 返回, Esc on the panel, Esc on 返回 and the chosen row; the title's emits are exactly the opens, the closes, the chosen `version` (and `lang_toggle`): a click on each disabled row, where the v2 entry is, and on Ch.1's place outside the panel sends nothing while the panel stays open; the disabled rows never take the focus; from Enter on the entry the focus goes panel, 返回, rows 2, 3, 4, panel, 返回, row 2 (Tab), row 3 (Down), row 2 (Up); after every close the focus is back on the entry; Enter on `old`: `world.stepRow` changes once, to D01_00, `world.verStart` with it, no `world.d1Dev`; the title is hidden |
+| `title_menu`, `title_menu_en` | the rows the panel shows when it opens: the five titles and notes in the language of the moment, enabled false, true, true, true, true (`_en`: written in zh-TW at start, again in English after the toggle); `menu_on` true after each open, false after 返回, Esc on the panel, Esc on 返回 and the chosen row; the title's emits are exactly the opens, the closes, the chosen `version` (and `lang_toggle`): a click on the disabled row `staged`, where the v2 entry is, and on Ch.1's place outside the panel sends nothing while the panel stays open; the disabled rows never take the focus; from Enter on the entry the focus goes panel, 返回, rows 1, 2, 3, 4, panel, 返回, row 1 (Tab), row 2 (Down), row 1 (Up), row 2 (Down); after every close the focus is back on the entry; Enter on `old`: `world.stepRow` changes once, to D01_00, `world.verStart` with it, no `world.d1Dev`; the title is hidden |
 | `title_menu_debate`, `_en` | the row `old_debate`: `world.stepRow` -> D01_06 (`d1debate`), `world.d1Dev` true, no `world.verStart` |
 | `title_menu_trial`, `_en` | the row `trial`: `world.stepRow` -> STG_00 (`d1show`), `world.verStart` |
+| `title_menu_staged`, `_en` | the row `staged_debate` (enabled since the staged screen, docs/flows.md §4.16): `world.stepRow` -> D01S_06 (`d1sdebate`, chapter 103), `world.d1Dev` true (the fixed loadout), no `world.verStart` |
 
 ## Investigation area arrows
 
@@ -574,6 +575,32 @@ languages; each staged override `D1S_<id>` has acts_strings.csv's text and `<id>
 data table and flow of `BASE` (the commit before the staged data; bump it on a deliberate change) is unchanged;
 `staged_key` / `scene_text_key` resolve every acts_strings.csv id, every `UI_V2_SEG_*` / `SYS_D01_SEG_*` id and every
 scene row to the oracle's staged text (`lines._texts()`). Prints PASS / FAIL per part; no temp files.
+
+## The staged debate screen (d01s)
+
+```
+uv run tests/check_d1s_play.py [--only 1,5] [--no-gen] [--keep]
+```
+
+`tests/gen_d1s_play.py` writes the recordings first (`--no-gen` skips it): `d1s_route1`..`8` (ref `routes_acts`
+routes 1-8 through the harness copies `tests/d1splay_harness<n>`: the opponent's moves pinned through the staged
+engine's `d1sOppAct` / `d1sOppCard`, each preceded by its entry exchange: won with the picks of
+`check_debate_v2.entry_run` on a fixed Python seed, some of them wrong, or lost), `d1s_bot` (the game itself, run seed
+5: the engine's AI on the debate seed the screen draws, played by ref `play.bot`), `d1s_twice` (route 1, back to
+the title, the row `staged_debate` again). The oracle drives the clicks: one click per step that waits (every text
+step and scene row; a title-card row goes on by itself after its 1.8 s), a click on an observation card for each of
+her picks, the round's action / evidence / claim / target / cover and lock (and, where the bag holds another claim,
+that claim selected first to read its warning). The harness copies are removed at the end (`--keep` keeps them).
+
+| Check | What it asserts |
+|---|---|
+| steps | every playback step and scene row from S07 L001 to the last line after the debate equals ref `lines.staged_opening`, `round_steps` (staged, `claim_scenes=False`) and `staged_outro`, in order: speaker, text (the staged key, `tools/d1s_strings.py`), system line with the oracle's values (`Step.args`), scene rows' figures and Cedric's face, title-card rows as `ui#cutin` card_no / card_title; per round the big words and seals (check_d1_play `ref_cutins`) and the tell's lines (`tell_lines` on the debate seed) |
+| choosing | per round just before the lock: `seg_title`, `seg_topic`, `seg_round_text`, `seg_score`, `seg_r1` / `seg_r2`, `thesis_label` / `thesis_state`, `seg_goal` (the break requirement in the final stage), `seg_links`, `note_text` / `note_on`, `ronpa_ready` (§16.7: final stage, off guard, `all` or links + 1 ≥ need), `ev_table` (ids, exhibit, selection) and `ev_bag` (ids, src, selection), the chosen evidence's claims and the selected one, the warning of the claim locked (ref `known.source_of`) and of another bag claim |
+| wait | one advance click, one text step; the ▶ (`st_wait`, exactly one mark on the board) before every click; no step while the entry's cards are offered and no ▶ then (route 1 also sends the advance input there); route 1 round 1: the same text 15 s after its lock without input |
+| result | `res_on`, `res_title`, `res_grade`, `res_rounds`, `res_s1` / `res_s2`, `res_score`, `phase` 2; 回到標題 shows the title again |
+| first tick | the first visible tick of a debate (each recording) and of the second debate of `d1s_twice`: the header, thesis, goal, notebook, warning, lists, playback lines, tell and result overlay are all empty |
+
+Routes 1 and 5 also run in English. No `warning:` / `error:` line on stderr; nothing left in `%TEMP%`.
 
 ## Temp-leak check (D01 checks)
 

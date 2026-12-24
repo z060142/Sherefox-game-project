@@ -128,11 +128,12 @@
      and the kind chip 16 px, so the two lines clear the chip. */
   #clm-kind { top: 4px; height: 18px }
   #clm-iss, #clm-crack, #clm-stand, #clm-note, #clm-extra { height: 16px }
-  #clm-tags { top: 30px; height: 16px; gap: 8px }
+  /* the row is 52 px (a selected row's 2 px border leaves 48): the tag line ends at 48, never clipped */
+  #clm-tags { top: 32px; height: 16px; gap: 8px }
   :lang(en) #clm-kind { top: 2px; height: 16px; line-height: 16px }
   :lang(en) #clm-iss, :lang(en) #clm-crack, :lang(en) #clm-stand, :lang(en) #clm-note, :lang(en) #clm-extra { height: 13px; line-height: 13px }
   :lang(en) #clm-iss { font-size: 10px }
-  :lang(en) #clm-tags { top: 20px; height: 26px; flex-wrap: wrap-reverse; row-gap: 0px }
+  :lang(en) #clm-tags { top: 22px; height: 26px; flex-wrap: wrap-reverse; row-gap: 0px }
   /* the "land a link on a second issue" plate text is longer in English than the plate: smaller, no tracking */
   #ronpa-ready-t { font-size: 13px }
   :lang(en) #ronpa-ready-t { font-size: 11px; letter-spacing: 0px }
@@ -303,6 +304,8 @@
   .ent-k { font-family: var(--font-display); font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: 3px; color: var(--lamp-gold); white-space: nowrap }
   :lang(en) .ent-k { letter-spacing: 0px }
   .ent-w { font-family: var(--font-body); font-size: 14px; line-height: 22px; font-weight: 700; color: #ff9a8f; text-align: right; white-space: nowrap }
+  .ent-p { font-family: var(--font-body); font-size: 15px; line-height: 22px; font-weight: 700; color: var(--paper); white-space: nowrap; overflow: hidden }
+  :lang(en) .ent-p { font-size: 14px }
   .entc { background-color: #f3eedff7; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); box-shadow: 4px 4px 0px 0px #092e2899;
           transition: background-color 120ms linear }
   .entc:hover { background-color: #fff3cf; border-top-color: var(--vermilion) }
@@ -525,11 +528,6 @@
         <div id="st-more" class="st-more" data-xt-bind="display=st_wait" style="position: absolute; left: 0px; top: 0px; width: 40px; height: 16px;">▶</div>
       </div>
     </div>
-    <!-- The entry exchange (説服警督; ui-contracts d1sdebate): its heading and the wrong-answer count, top centre. -->
-    <div id="ent-head" class="ent-h" data-xt-bind="display=ent_on" style="position: absolute; left: 470px; top: 58px; width: 342px; height: 40px;">
-      <div id="ent-k" class="ent-k" data-xt-key="UI_V2_SEG_ENTRY" style="position: absolute; left: 14px; top: 5px; width: 190px; height: 30px;">進入事態</div>
-      <div id="ent-wrong" class="ent-w" data-xt-bind="text=ent_wrong_text; display=ent_wrong_text | ne('')" style="position: absolute; left: 196px; top: 9px; width: 134px; height: 22px;">答錯 1／3</div>
-    </div>
     <div id="st-me" class="st-me scnh" style="position: absolute; left: 12px; top: 56px; width: 446px; height: 34px;">
       <div id="st-me-l" class="cred-l" data-xt-key="UI_V2_CRED_PLAYER" style="position: absolute; left: 10px; top: 6px; width: 140px; height: 20px;">我方可信度</div>
       <div id="st-me-track" class="track" style="position: absolute; left: 154px; top: 9px; width: 190px; height: 14px;">
@@ -571,6 +569,13 @@
       <div id="seg-score" class="seg-score" data-xt-bind="text=seg_score" style="height: 22px; flex-shrink: 0;">已贏 1／2 段</div>
     </div>
     <div id="seg-round" class="seg-round" data-xt-bind="text=seg_round_text; display=seg_round_text | ne('')" style="position: absolute; left: 0px; top: 22px; width: 172px; height: 18px;">這一段　第 2／3 回合</div>
+  </div>
+  <!-- The entry exchange (説服警督; ui-contracts d1sdebate): its heading, what to do while the cards are offered and the
+       wrong-answer count, in the masthead bar where the stage header goes later (no figure's face under it). -->
+  <div id="ent-head" class="ent-h" data-xt-bind="display=ent_on" style="position: absolute; left: 222px; top: 8px; width: 586px; height: 42px;">
+    <div id="ent-k" class="ent-k" data-xt-key="UI_V2_SEG_ENTRY" style="position: absolute; left: 12px; top: 6px; width: 170px; height: 30px;">進入事態</div>
+    <div id="ent-prompt" class="ent-p" data-xt-key="UI_V2_SEG_ENTRY_PROMPT" data-xt-bind="display=ent_choose" style="position: absolute; left: 186px; top: 10px; width: 252px; height: 22px;">用哪件事頂回去？</div>
+    <div id="ent-wrong" class="ent-w" data-xt-bind="text=ent_wrong_text; display=ent_wrong_text | ne('')" style="position: absolute; left: 444px; top: 10px; width: 130px; height: 22px;">答錯 1／3</div>
   </div>
 
   <!-- His credibility (with the guard-down plate) and the three psych gauges. -->
@@ -672,7 +677,7 @@
       <div id="cls" data-xt-repeat="claims" style="width: 294px; display: flex; flex-direction: column; gap: 4px;">
         <div id="clm" class="clm" data-xt-bind="class.soph=item(soph) | eq(1); class.sel=item(sel); class.off=item(ok) | eq(0)"
              data-xt-trigger="click(left):if port(phase) eq 0 set(pick_claim, item(id)); hover:set(hover, item(id)); leave:set(hover, '')"
-             style="position: relative; width: 294px; height: 48px; flex-shrink: 0;">
+             style="position: relative; width: 294px; height: 52px; flex-shrink: 0;">
           <div id="clm-kind" class="clm-kind" data-xt-bind="text=item(kind)" style="position: absolute; left: 6px; width: 72px;">正論</div>
           <div id="clm-t" class="clm-t" data-xt-bind="text=item(label)" style="position: absolute; left: 84px; top: 2px; width: 202px; height: 28px;">鎖匠傍晚就走了</div>
           <div id="clm-tags" style="position: absolute; left: 6px; width: 280px; display: flex; flex-direction: row; overflow: hidden;">
@@ -802,7 +807,7 @@
 
   <!-- The chosen claim / target and the cover note. -->
   <div id="confirm" class="hudp confirm" style="position: absolute; left: 12px; top: 560px; width: 1256px; height: 34px; display: flex; flex-direction: row; gap: 10px; padding: 0px 12px 0px 12px;">
-    <div id="sum-claim" class="sum-t" data-xt-bind="text=sel_claim_text" style="width: 290px; height: 34px; flex-shrink: 0;">鎖匠傍晚就走了</div>
+    <div id="sum-claim" class="sum-t" data-xt-bind="text=sel_claim_text" style="width: 400px; height: 34px; flex-shrink: 0;">鎖匠傍晚就走了</div>
     <div id="sum-arrow" class="sum-a" data-xt-bind="display=sel_target_text | ne('')" style="width: 20px; height: 34px; flex-shrink: 0;">→</div>
     <div id="sum-target" class="sum-t" data-xt-bind="text=sel_target_text; display=sel_target_text | ne('')" style="width: 330px; height: 34px; flex-shrink: 0;"></div>
     <div id="sum-pv" class="sum-pv" data-xt-bind="text=preview_text; display=preview_text | ne('')" style="height: 34px;">預估論證 19.8</div>

@@ -27,3 +27,11 @@ tests/d1fuzz_harnessC/
 tests/d1fuzz_harnessD/
 tests/d1labels_harness/
 tests/d1_labels.atrec
+tests/d1splay_harness1/
+tests/d1splay_harness2/
+tests/d1splay_harness3/
+tests/d1splay_harness4/
+tests/d1splay_harness5/
+tests/d1splay_harness6/
+tests/d1splay_harness7/
+tests/d1splay_harness8/

@@ -682,7 +682,7 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 - **鍵盤**：標題原本的慣例只有 `tabindex` 加預設的鍵盤啟用（Tab／方向鍵移焦點，Enter／Space 觸發點擊）；面板沿用：打開時焦點在面板（`focus-trap`，Tab 只在面板裡繞），Tab／↓／↑ 在「返回」與可選的列之間移動（不能選的列跳過），Enter 選一列。Esc 關面板：key 觸發不會往上傳，所以 `key(Escape)` 寫在面板本身、「返回」與每一列上。關掉後焦點回到 v2 項目。
 - 面板開著時，目錄三章、設定、離開、語言切換與 v2 項目都 `bind:disabled="menu_on"`（遮罩之外的第二道保險，鍵盤也到不了）。
 
-字串鍵：`UI_V2_MENU_VERSIONS`、`UI_V2_MENU_STAGED`、`UI_V2_MENU_STAGED_DEBATE`、`UI_V2_MENU_OLD`、`UI_V2_MENU_TRIAL`（企劃 b80cdc8 的 `localization/d01/ui_strings_d01.csv`，手抄進 `source/localization/stage_placeholders.csv`：整包匯入會蓋掉遊戲改寫過的 D01 文字）、`UI_V2_MENU_OLD_DEBATE`、`UI_V2_MENU_NOTE_*`（五列的說明）、`UI_V2_MENU_WIP`（遊戲側預留列，英文為草稿）、`BTN_BACK`。不再使用但留著：`UI_V2_DEMO_NOTE`、`UI_V2_DEV_DEBATE`、`UI_STG_DEV_CHIP`。
+字串鍵：`UI_V2_MENU_VERSIONS`、`UI_V2_MENU_STAGED`、`UI_V2_MENU_STAGED_DEBATE`、`UI_V2_MENU_OLD`、`UI_V2_MENU_TRIAL`（企劃的 `localization/d01/ui_strings_d01.csv`；設計 d5a9646 的整包匯入〔92a5761〕之後就在 `source/localization/d01/` 裡，不再手抄）、`UI_V2_MENU_OLD_DEBATE`、`UI_V2_MENU_NOTE_*`（五列的說明）、`UI_V2_MENU_WIP`（這三組是遊戲側的，在 `source/localization/stage_placeholders.csv`，英文為草稿）、`BTN_BACK`。不再使用但留著：`UI_V2_DEMO_NOTE`、`UI_V2_DEV_DEBATE`、`UI_STG_DEV_CHIP`。
 
 ### D01 各畫面追加（E8，企劃對 E7 未顯示字串的裁定）
 
@@ -694,7 +694,16 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 
 ## d1sdebate（分段論戰畫面，1280×720；分支 `v2-stage`）
 
-依據：字串 `ref/data/d01s_drama/ui_strings_d01.csv` 的 `UI_V2_SEG_*`／`SYS_D01_SEG_*`；引擎介面 `docs/debate-engine-v2.md` §10；何時演什麼 `docs/debate-drama-v2.md`、`ref/routes_acts_lines.md`。板子 `ui/boards/project/D1sDebate.dc.html`（從 `D1Debate.dc.html` 複製）。流圖尚未寫（沿用 d1debate 的產生器，加一個變體開關）。
+依據：字串 `ref/data/d01s_drama/ui_strings_d01.csv` 的 `UI_V2_SEG_*`／`SYS_D01_SEG_*`；引擎介面 `docs/debate-engine-v2.md` §10；何時演什麼 `docs/debate-drama-v2.md`、`ref/routes_acts_lines.md`。板子 `ui/boards/project/D1sDebate.dc.html`（從 `D1Debate.dc.html` 複製）。流圖 `flows/d01s_debate_ui.xtflow`（`docs/flows.md` §4.16；d1debate 的產生器的變體 `d01s`）。
+
+流圖實作時的修正（2026-12-24）：
+- `ev_table` 的「沒有證物的那一列」：列的 `id` 是 `NOEV`，名稱 `UI_V2_SEG_NO_EVIDENCE`（「（不憑證物）」，遊戲側字串）；抓住他的話在「桌上」的最前。
+- `ent_wrong_text`：「答錯 {n}／{max}」是遊戲側字串 `UI_V2_SEG_ENTRY_WRONG`，進入事態中一直顯示（含 0）。新增靜態文字 `UI_V2_SEG_ENTRY_PROMPT`（「用哪件事頂回去？」，遊戲側字串，企劃之後會加同一個鍵）：`ent_choose` 時顯示。進入事態的標頭（`#ent-head`：小標、提示、答錯次數）從舞台中央上方搬到報頭那一條（`left 222, top 8, 586×42`，段落標頭在進入事態時是空的），不再蓋住站在中間的警督的臉。
+- `res_title`：遊戲側字串 `UI_V2_SEG_RES_WIN`／`_LOSE`；`res_grade` ＝ `UI_V2_GRADE_LABEL`＋全形空白（英文 `": "`）＋`UI_V2_GRADE_<n>`；`res_s<i>` ＝ `UI_V2_SEG_N`＋全形空白（英文 `": "`）＋`UI_V2_SEG_RESULT_*`。
+- `ronpa_ready`／`ronpa_ready_text`：依 16.7（決勝、他破防、`all`，或 `some` 而站著的決勝節數＋1 ≥ 需要的節數；`none` 與決勝之前一律不亮），文字一律 `UI_V2_RONPA_READY`；`show_ronpa`（舊的鏈長進度）在分段畫面是 false。
+- `stage_scene`：只在進入事態中為 true（兩邊的可信度隱藏）；論戰裡的戲段照常顯示可信度。
+- 戲段的字卡列（`fx` `card`）只播 `ui#cutin` 的字卡，不在對白框重複標題、不等玩家（1.8 秒後自己往下）。
+- 說法列：高 52 px（原 48），標籤列 `top` 32（英文 22），選中時 2 px 的框不再切到標籤；`#cls` 列距 56 px。確認列 `#sum-claim` 寬 400 px（原 290；最長的英文說法 “Clock restarted when the lights died” 36 字放得下）。
 
 本節只列與 d1debate 的差異：下面沒有提到的 port 與 d1debate（含「d1debate 舞台」與 E6／E8 追加）同名、同型別、同意義。每個 `in` port 預設為空（空字串、0、false、`[]`），流圖寫入之前不露出假的內容。
 

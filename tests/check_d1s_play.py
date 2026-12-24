@@ -1,0 +1,558 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Replay the staged debate recordings (tests/gen_d1s_play.py) headless and check what the d1sdebate screen shows
+against the oracle (docs/flows.md §4.16, docs/debate-drama-v2.md, ref lines.staged_opening / round_steps /
+staged_outro with claim_scenes=False; tests/README.md):
+
+1. steps: every playback step and scene row, in order, from S07 L001 to the last line after the debate: speaker,
+   text (the staged key: tools/d1s_strings.py), system line with its numbers (the oracle's args), scene rows' figures
+   and Cedric's face, title-card rows as the card (ui#cutin card_no / card_title), the round's big words and seals,
+   the tell's lines;
+2. per round, on the choosing screen just before the lock: the stage header, pips and score, his thesis, the goal /
+   break requirement, the links, the notebook, the picker's table / bag groups with their flags and the claims of the
+   chosen evidence, the warning of the claim about to be locked and of another bag claim (where one exists), the
+   break-ready banner (§16.7);
+3. the wait: one advance click = one text step, a title card and the records with numbers only go on by themselves,
+   the ▶ only when a step waits; no input -> the same text 15 s later; the advance input does nothing while the
+   entry's cards are offered (no ▶ then);
+4. the result overlay (outcome, grade, rounds, stage results, score) and 回到標題 back to the title;
+5. the first visible tick of a debate (and of a second one in the same run) shows nothing of a debate before.
+No `warning:` / `error:` line on stderr. Writes nothing but the regenerated recordings and harness copies.
+
+Usage (from the project root):
+    uv run tests/check_d1s_play.py [--only ROUTE,...] [--no-gen]
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TESTS = ROOT / "tests"
+sys.path.insert(0, str(TESTS))
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "ref" / "src"))
+import check_d1_m3 as M3  # noqa: E402
+import check_d1_play as D1  # noqa: E402
+import check_debate_v2 as CV  # noqa: E402
+import check_playthrough as cp  # noqa: E402
+import d1s_strings as DS  # noqa: E402
+import gen_d1s_play as G  # noqa: E402
+from tempwatch import TempWatch  # noqa: E402
+from xt_cli import compile_game  # noqa: E402
+from sherefox_ref.v2 import known as K  # noqa: E402
+from sherefox_ref.v2 import lines as LN  # noqa: E402
+from sherefox_ref.v2 import routes_acts as RA  # noqa: E402
+from sherefox_ref.v2.model import PA, RES_HELD, RES_WON_LINKS, RES_WON_THESIS  # noqa: E402
+from sherefox_ref.v2.resolve import debate_start_events, resolve_round  # noqa: E402
+
+UI = "d1sdebate"
+S = D1.S
+CH = G.CH
+A = CH.acts
+PEOPLE = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",
+          "艾琳": "irene", "瑪莎": "martha", "布里格斯": "briggs", "": ""}
+FACES = {"鎮定": 0, "不安": 1, "被逼到角落": 2, "動怒": 3, "罪惡感": 4, "": 0}
+COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0}
+
+
+def P(name: str) -> str:
+    return f"{UI}.{name}"
+
+
+def sk(key: str) -> str:
+    """The key the staged screen shows for an oracle string id (scene rows: their own key)."""
+    if not key:
+        return ""
+    if ":" in key:
+        scene, line = key.rsplit(":", 1)
+        return DS.scene_text_key(scene, int(line))
+    return DS.staged_key(key)
+
+
+def val(lang: str, v) -> str:
+    if isinstance(v, tuple):
+        return S[lang]["UI_TAG_SEP"].join(S[lang][sk(x)] for x in v)
+    if isinstance(v, str) and v in S[lang] or isinstance(v, str) and sk(v) in S[lang]:
+        return S[lang][sk(v)]
+    return str(v)
+
+
+NUMBER = re.compile(r"-?\d+(\.\d+)?")
+
+
+def render(lang: str, key: str, args: tuple):
+    """The text of `key` with the oracle's values: (regex, expected numbers). A placeholder the oracle gives no value
+    for matches anything; a number matches within 0.01 (the oracle rounds with Python's round, the screen half up:
+    20.625 -> 20.62 / 20.63)."""
+    if not key:
+        return re.compile("^$"), []
+    tpl = S[lang][sk(key)].replace("{name}", S[lang]["SPK_D01_CEDRIC"])
+    vals = dict(args)
+    rx, nums = "", []
+    for part in re.split(r"(\{[a-z_]+\})", tpl):
+        m = re.fullmatch(r"\{([a-z_]+)\}", part)
+        if not m:
+            rx += re.escape(part)
+        elif m.group(1) not in vals:
+            rx += ".*"
+        elif isinstance(vals[m.group(1)], str) and NUMBER.fullmatch(vals[m.group(1)]):
+            rx += r"(-?\d+(?:\.\d+)?)"
+            nums.append(float(vals[m.group(1)]))
+        else:
+            rx += re.escape(val(lang, vals[m.group(1)]))
+    return re.compile("^" + rx + "$", re.S), nums
+
+
+def text_ok(lang: str, key: str, args: tuple, text: str) -> bool:
+    rx, nums = render(lang, key, args)
+    m = rx.match(text)
+    return bool(m) and all(abs(float(g) - w) <= 0.0101 for g, w in zip(m.groups(), nums))
+
+
+def run(name: str, game: str, ticks: int, lang: str):
+    events, err = D1.run(name, game, ticks, lang)
+    return M3.At(cp.Trace(events), events), err
+
+
+# ------------------------------------------------------------------------------------------------ the steps
+
+def ui_events(at, lo: int, hi: int) -> list[tuple[int, str, dict]]:
+    """('text', ports) at every playback step / scene row with text, ('card', ports) at every title card."""
+    out = []
+    for t, p, v, c in at.tr.ticks:
+        if not lo <= t < hi:
+            continue
+        if "cutin.card_seq" in c:
+            out.append((t, "card", p))
+        if P("line_seq") in c and (p.get(P("speech")) or p.get(P("sys_line"))):
+            out.append((t, "text", p))
+    return out
+
+
+def want_of(st) -> str:
+    return "card" if not G.waits(st) else "text"
+
+
+def step_problem(lang: str, st, kind: str, p: dict) -> str | None:
+    if kind != want_of(st):
+        return f"a {kind} (want a {want_of(st)})"
+    if kind == "card":
+        no, ti = sk(st.line) + "_NO", sk(st.line) + "_TITLE"
+        if (p.get("cutin.card_no"), p.get("cutin.card_title")) != (S[lang][no], S[lang][ti]):
+            return f"card {p.get('cutin.card_no')!r} {p.get('cutin.card_title')!r} (want {no}, {ti})"
+        return None
+    who = S[lang][st.who] if st.who else ""
+    if st.line and p.get(P("speech_who"), "") != who:
+        return f"speaker {p.get(P('speech_who'))!r} (want {st.who or '-'})"
+    if not text_ok(lang, st.line, st.args, p.get(P("speech"), "")):
+        return f"line {p.get(P('speech'))!r} (want {st.line})"
+    if not text_ok(lang, st.sys, st.args, p.get(P("sys_line"), "")):
+        return f"system line {p.get(P('sys_line'))!r} (want {st.sys} {st.args})"
+    if st.kind == "scene":
+        left, center, right, face = st.staging[:4]
+        got = (p.get(P("st_l")), p.get(P("st_c")), p.get(P("st_r")))
+        if got != (PEOPLE[left], PEOPLE[center], PEOPLE[right]):
+            return f"figures {got} (want {left}, {center}, {right})"
+        if right and p.get(P("face")) != float(FACES[face]):
+            return f"face {p.get(P('face'))} (want {face})"
+        COUNT["rows"] += 1
+    return None
+
+
+def check_steps(at, label: str, lang: str, want: list, lo: int, hi: int) -> list[str]:
+    got = ui_events(at, lo, hi)
+    bad = []
+    for i, st in enumerate(want):
+        if i >= len(got):
+            return [f"{label}: step {i + 1} of {len(want)} not shown (want {st.who}:{st.line}|{st.sys})"]
+        t, kind, p = got[i]
+        pr = step_problem(lang, st, kind, p)
+        if pr:
+            return [f"{label}: step {i + 1} of {len(want)} at t={t}: {pr}"]
+        COUNT["cards" if kind == "card" else "steps"] += 1
+    if len(got) > len(want):
+        t, kind, p = got[len(want)]
+        bad.append(f"{label}: {len(got) - len(want)} step(s) more than the oracle's, first at t={t}: {kind} "
+                   f"{p.get(P('speech'))!r} {p.get(P('sys_line'))!r}")
+    return bad
+
+
+def cutins(at, lo: int, hi: int, lang: str) -> list:
+    out = []
+    for t, p, v, c in at.tr.ticks:
+        if lo <= t < hi:
+            if "cutin.big_seq" in c:
+                out.append(("big", p.get("cutin.big")))
+            if "cutin.stamp_seq" in c:
+                out.append(("stamp", p.get("cutin.stamp"), p.get("cutin.stamp_text")))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the choosing screen
+
+def stage_name(lang: str, st: int) -> str:
+    return S[lang][f"UI_V2_SEG_D01_{st}"]
+
+
+def fill(lang: str, key: str, **kw) -> str:
+    out = S[lang][key] if "name" in kw else S[lang][key].replace("{name}", S[lang]["SPK_D01_CEDRIC"])
+    for k, v in kw.items():
+        out = out.replace("{" + k + "}", str(v))
+    return out
+
+
+def header(lang: str, s) -> dict:
+    """The stage header, thesis, goal, links and notebook for the round about to be chosen (ref state s)."""
+    fin = s.in_final()
+    nm = stage_name(lang, s.stage)
+    title = fill(lang, "UI_V2_SEG_FINAL", name=nm) if fin else fill(lang, "UI_V2_SEG_N", n=s.stage, name=nm)
+    codes = {RES_WON_THESIS: 1.0, RES_WON_LINKS: 2.0, RES_HELD: 3.0}
+    need = A.break_need.get(s.stages_won)
+    if fin:
+        goal = (fill(lang, "UI_V2_SEG_BREAK_ALL") if s.stages_won >= A.n else fill(lang, "UI_V2_SEG_BREAK_NONE")
+                if need is None else fill(lang, "UI_V2_SEG_BREAK_SOME", n=s.links_from(A.final)))
+    else:
+        goal = fill(lang, "UI_V2_SEG_GOAL")
+    th = s.stage_thesis()
+    note = s.note
+    if note:
+        nt = fill(lang, "UI_V2_SEG_NOTE_ITEM", claim=S[lang][sk(f"CLM_D01_{note}")],
+                  stage=stage_name(lang, K.claim_stage(CH, note)))
+    else:
+        nt = fill(lang, "UI_V2_SEG_NOTE_EMPTY")
+    ready = (fin and s.broken_now() and s.endgame is None and not s.player_locked and need is not None
+             and s.links_from(A.final) + 1 >= need)
+    out = {
+        "seg_title": title, "seg_topic": fill(lang, "UI_V2_SEG_TOPIC", topic=S[lang][f"UI_V2_SEG_D01_TOPIC_{s.stage}"]),
+        "seg_round_text": "" if fin else fill(lang, "UI_V2_SEG_ROUND", n=s.stage_round + 1, max=s.stage_limit),
+        "seg_score": fill(lang, "UI_V2_SEG_SCORE", won=s.stages_won, total=A.n),
+        "thesis_label": S[lang][f"CARD_D01_{th}"] if th else "",
+        "thesis_state": float(s.thesis[s.stage - 1]),
+        "seg_goal": goal, "seg_links": "" if fin else fill(lang, "UI_V2_SEG_LINKS", n=s.links_from(s.stage)),
+        "note_text": nt, "note_on": bool(note), "ronpa_ready": bool(ready),
+    }
+    for i in range(1, A.n + 1):
+        out[f"seg_r{i}"] = codes.get(s.stage_result[i - 1], 0.0)
+    return out
+
+
+def warning(lang: str, s, act: int, claim: str) -> tuple[str, float]:
+    """The pre-lock warning for `claim` used with action `act` (ref known.source_of)."""
+    if act not in (1, 2, 3):
+        return "", 0.0
+    kind = {1: PA.ARGUE, 2: PA.INTERCEPT, 3: PA.DISMANTLE}[act]
+    from sherefox_ref.v2.model import PlayerAction
+    src = K.source_of(s, PlayerAction(kind, claim))
+    if src == "noted":
+        txt = fill(lang, "UI_V2_SEG_WARN_NOTE", stage=stage_name(lang, K.claim_stage(CH, claim)))
+        if CH.claims[claim].psych_card:
+            txt += fill(lang, "UI_V2_SEG_WARN_NOTE_PSYCH")
+        return txt, 1.0
+    if src == "blocked_noted":
+        return fill(lang, "UI_V2_SEG_WARN_NOTED"), 2.0
+    if src == "blocked_past":
+        return fill(lang, "UI_V2_SEG_WARN_PAST"), 2.0
+    return "", 0.0
+
+
+def lists(s, ev: str, claim: str) -> dict:
+    """ev_table / ev_bag (ids, exhibit, src) and the chosen evidence's claim ids."""
+    table, bag, claims = G.picker(s)
+    from sherefox_ref.v2.model import PlayerAction
+    src = {}
+    for e in bag:
+        c = claims[e][0]
+        x = K.source_of(s, PlayerAction(PA.ARGUE, c))
+        src[e] = 1.0 if x == "noted" else 2.0
+    host = {e for e, ed in CH.evidence.items() if ed.on_table}
+    return {"table": [(e, e in host, e == ev) for e in table], "bag": [(e, src[e], e == ev) for e in bag],
+            "claims": claims.get(ev, [])}
+
+
+def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict) -> list[str]:
+    bad = []
+    t = marks[f"chosen{n}"]
+    want = header(lang, s)
+    for k, v in want.items():
+        got = at.get(t, P(k))
+        if got != v:
+            bad.append(f"{label} R{n}: {k} = {got!r} (want {v!r})")
+    act = G.gd.PA_ACT[pa.kind]
+    claim = f"CATCH:{s.catch_card}" if pa.claim == "CATCH" else pa.claim
+    if claim:
+        wt, wk = warning(lang, s, act, claim)
+        got = (at.get(t, P("warn_text")), at.get(t, P("warn_kind")))
+        if got != (wt, wk):
+            bad.append(f"{label} R{n}: warning {got} (want {(wt, wk)})")
+        COUNT["warn"] += 1
+        ev = G.ev_of(s, claim)
+        lw = lists(s, ev, claim)
+        tab = at.get(t, P("ev_table")) or []
+        bag = at.get(t, P("ev_bag")) or []
+        cls = at.get(t, P("claims")) or []
+        if [(r["id"], r["exhibit"], r["sel"]) for r in tab] != lw["table"]:
+            bad.append(f"{label} R{n}: ev_table {[(r['id'], r['exhibit'], r['sel']) for r in tab]} (want {lw['table']})")
+        if [(r["id"], r["src"], r["sel"]) for r in bag] != lw["bag"]:
+            bad.append(f"{label} R{n}: ev_bag {[(r['id'], r['src'], r['sel']) for r in bag]} (want {lw['bag']})")
+        if [r["id"] for r in cls] != lw["claims"]:
+            bad.append(f"{label} R{n}: claims {[r['id'] for r in cls]} (want {lw['claims']})")
+        sel = [r["id"] for r in cls if r["sel"]]
+        if sel != [claim]:
+            bad.append(f"{label} R{n}: the claim selected {sel} (want {claim})")
+    if f"warnB{n}" in marks:
+        tb, cb = marks[f"warnB{n}"], marks[f"warnBclaim{n}"]
+        wt, wk = warning(lang, s, act, cb)
+        got = (at.get(tb, P("warn_text")), at.get(tb, P("warn_kind")))
+        if got != (wt, wk):
+            bad.append(f"{label} R{n}: warning for the bag claim {cb} {got} (want {(wt, wk)})")
+        COUNT["warnB"] += 1
+    return bad
+
+
+# ------------------------------------------------------------------------------------------------ the wait
+
+MARKS = None
+
+
+def board_marks():
+    """The ▶ of the imported d1sdebate UI with their bind:display chains (check_d1_play.board_marks on d1sdebate)."""
+    src = (ROOT / "ui" / "project" / UI / f"{UI}.xt").read_text(encoding="utf-8")
+    body = src[src.index(f'<div id="{UI}"'):]
+    stack, out = [], []
+    for m in re.finditer(r"<(/?)([\w-]+)((?:[^>\"']|\"[^\"]*\"|'[^']*')*?)(/?)>([^<]*)", body):
+        close, tag, attrs, selfc, text = m.groups()
+        if close:
+            if stack:
+                stack.pop()
+            if not stack:
+                break
+            continue
+        nid = re.search(r'\bid="([^"]*)"', attrs)
+        disp = re.search(r'bind:display="([^"]*)"', attrs)
+        node = (nid.group(1) if nid else tag, disp.group(1) if disp else "")
+        if text.strip() == "▶":
+            out.append((node[0], [d for _, d in stack + [node] if d]))
+        if not selfc:
+            stack.append(node)
+    return out
+
+
+def holds(expr: str, ports: dict) -> bool:
+    neg = False
+    e = expr.strip()
+    if e.endswith("| not"):
+        neg, e = True, e[: -len("| not")].strip()
+    m = re.fullmatch(r"(\w+)\s*(?:\|\s*(eq|ne|gt|lt)\((.*)\))?", e)
+    if not m:
+        raise SystemExit(f"cannot evaluate {expr!r}")
+    port, op, arg = m.groups()
+    v = ports.get(P(port))
+    if op is None:
+        r = bool(v)
+    else:
+        a = arg.strip()
+        w = a[1:-1] if a[:1] in "'\"" else float(a)
+        if isinstance(w, float) and not isinstance(v, (int, float)):
+            v = 0.0 if v is None else v
+        if isinstance(w, str) and v is None:
+            v = ""
+        r = {"eq": v == w, "ne": v != w, "gt": v > w, "lt": v < w}[op]
+    return r != neg
+
+
+def marks_shown(ports: dict) -> list[str]:
+    global MARKS
+    MARKS = MARKS or board_marks()
+    return [mid for mid, exprs in MARKS if all(holds(x, ports) for x in exprs)]
+
+
+def check_wait(at, label: str, clicks: list[int], lo: int, hi: int) -> list[str]:
+    """One text step between two clicks (and before the first), none after the last; the ▶ (st_wait, exactly one
+    mark on the board) just before each click; a title card or a step without text goes on by itself."""
+    bad = []
+    texts = [t for t, k, _ in ui_events(at, lo, hi) if k == "text"]
+    edges = [lo] + clicks + [hi]
+    per = [len([t for t in texts if edges[i] <= t < edges[i + 1]]) for i in range(len(edges) - 1)]
+    if per != [1] * len(clicks) + [0]:
+        i = next((j for j, x in enumerate(per) if x != (1 if j < len(clicks) else 0)), 0)
+        bad.append(f"{label}: text steps between the clicks {per[max(0, i - 2):i + 3]} at click {i + 1} of "
+                   f"{len(clicks)} (want one before each click)")
+    for c in clicks:
+        p = at.ports(c - 1)
+        if p.get(P("st_wait")) is not True:
+            bad.append(f"{label}: no advance mark at tick {c - 1}")
+        elif len(marks_shown(p)) != 1:
+            bad.append(f"{label}: advance marks {marks_shown(p)} at tick {c - 1} (want one)")
+        COUNT["clicks"] += 1
+    return bad
+
+
+# ------------------------------------------------------------------------------------------------ the first tick
+
+def first_tick(at, after: int, label: str) -> list[str]:
+    t = D1.first_shown(at.tr, after, UI)
+    if t is None:
+        return [f"{label}: {UI} never shown after {after}"]
+    bad = []
+    empty = {"seg_title": "", "seg_topic": "", "seg_round_text": "", "seg_score": "", "seg_r1": 0.0, "seg_r2": 0.0,
+             "thesis_label": "", "seg_goal": "", "seg_links": "", "note_text": "", "note_on": False, "warn_text": "",
+             "warn_kind": 0.0, "res_on": False, "res_title": "", "res_grade": "", "res_rounds": "", "res_s1": "",
+             "res_s2": "", "res_score": "", "ent_choose": False, "speech": "", "sys_line": "", "hint": "",
+             "hint2": "", "tell_on": False, "ronpa_ready": False, "float_opp": "", "float_me": "",
+             "ev_table": [], "ev_bag": [], "claims": [], "ochain": [], "pchain": [], "record": []}
+    for k, v in empty.items():
+        got = at.get(t, P(k))
+        if got is None and v in ("", [], 0.0, False):
+            got = v if k not in ("ev_table", "ev_bag", "claims", "ochain", "pchain", "record") else got
+        if got != v:
+            bad.append(f"{label}: first visible tick {t}: {k} = {got!r} (want {v!r})")
+    return bad
+
+
+# ------------------------------------------------------------------------------------------------ one recording
+
+def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: str, picks: list, rounds: list,
+              lang: str, seed: int, first: bool = True) -> list[str]:
+    at, err = run(rec, game, ticks, lang)
+    bad = [f"{label}: stderr: {x}" for x in err.splitlines() if x.startswith(("warning:", "error:"))]
+    memo = LN.Memo(claim_scenes=False)
+    s0 = G.initial_state(RA.ROUTES["1"].loadout if not rounds else rounds[0][0].loadout, CH, entry)
+    opening, res = LN.staged_opening(CH, picks, debate_start_events(s0), memo)
+    if res != entry:
+        bad.append(f"{label}: the picks end {res}")
+    lo = marks["begin"]
+    hi = marks["lock1"] if rounds else marks["end"]
+    bad += check_steps(at, f"{label} opening", lang, opening, lo, hi)
+    bad += check_wait(at, f"{label} opening", marks.get("adv0", []), lo, hi)
+    if first:
+        bad += first_tick(at, lo, label)
+    for t in marks.get("picks", []):      # the cards: no ▶, no step while they are offered
+        p = at.ports(t - 1)
+        if p.get(P("ent_choose")) is not True or p.get(P("st_wait")) or marks_shown(p):
+            bad.append(f"{label}: at the pick t={t}: ent_choose {p.get(P('ent_choose'))}, st_wait "
+                       f"{p.get(P('st_wait'))}, marks {marks_shown(p)}")
+    if "stray" in marks:
+        t = marks["stray"]
+        if any(lo2 for lo2, k, _ in ui_events(at, t, t + 50)) or at.get(t + 30, P("ent_choose")) is not True:
+            bad.append(f"{label}: the advance input at t={t} changed the entry's cards")
+    tells = D1.tells_for(rounds, seed) if rounds else []
+    end = marks["end"]
+    for n, ((s, pa, oa), tl) in enumerate(zip(rounds, tells), start=1):
+        s2, ev = resolve_round(s, pa, oa)
+        hint = LN.tell_lines(s, tl, memo, LN.staged_keys())
+        want = LN.round_steps(s, pa, oa, ev, s2, memo)
+        rl, rh = marks[f"lock{n}"], marks.get(f"lock{n + 1}", end)
+        bad += check_steps(at, f"{label} R{n}", lang, want, rl, rh)
+        bad += check_wait(at, f"{label} R{n}", marks.get(f"adv{n}", []), rl, rh)
+        got_t = [(at.get(marks[f"chosen{n}"], P(w)), at.get(marks[f"chosen{n}"], P(k)))
+                 for w, k in (("hint_who", "hint"), ("hint2_who", "hint2"))]
+        got_t = [x for x in got_t if x[1]]
+        if got_t != [(S[lang][w], S[lang][sk(k)]) for w, k in hint]:
+            bad.append(f"{label} R{n}: tell lines {got_t} (want {hint})")
+        want_cuts = D1.ref_cutins(s, ev)
+        if D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang) != want_cuts:
+            bad.append(f"{label} R{n}: cut-ins {D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang)} (want {want_cuts})")
+        bad += check_choosing(at, label, lang, s, pa, n, marks)
+        if n == G.WAIT_ROUND and label.startswith("route1") and lang == "zh-TW":
+            t0 = marks[f"lock{n}"] + 60
+            a, b = at.ports(t0), at.ports(t0 + 15 * 60)
+            if (a.get(P("speech")), a.get(P("sys_line"))) != (b.get(P("speech")), b.get(P("sys_line"))) or \
+                    not a.get(P("st_wait")):
+                bad.append(f"{label} R{n}: the text changed (or did not wait) without input over 15 s")
+        COUNT["rounds"] += 1
+    final = resolve_round(*rounds[-1])[0] if rounds else None
+    if final is not None and final.outcome:
+        outro = LN.staged_outro(final.outcome, memo)
+        bad += check_steps(at, f"{label} outro", lang, outro, end, marks["result"])
+        bad += check_wait(at, f"{label} outro", marks.get("outro", []), end, marks["result"])
+        t = marks["result"]
+        rw = {"res_on": True, "res_title": S[lang]["UI_V2_SEG_RES_WIN" if final.outcome == "win" else "UI_V2_SEG_RES_LOSE"],
+              "res_rounds": fill(lang, "UI_V2_RESULT_ROUNDS", n=len(rounds)),
+              "res_score": fill(lang, "UI_V2_SEG_SCORE", won=final.stages_won, total=A.n),
+              "phase": 2.0}
+        g = S[lang]["UI_V2_GRADE_LABEL"], S[lang][f"UI_V2_GRADE_{final.grade}"]
+        rw["res_grade"] = f"{g[0]}: {g[1]}" if lang == "en" else f"{g[0]}\u3000{g[1]}"
+        names = {RES_WON_THESIS: "UI_V2_SEG_RESULT_WIN_CUT", RES_WON_LINKS: "UI_V2_SEG_RESULT_WIN_LINKS",
+                 RES_HELD: "UI_V2_SEG_RESULT_LOSE"}
+        for i in range(1, A.n + 1):
+            r = final.stage_result[i - 1]
+            nm = fill(lang, "UI_V2_SEG_N", n=i, name=stage_name(lang, i))
+            rw[f"res_s{i}"] = "" if r not in names else (f"{nm}: {S[lang][names[r]]}" if lang == "en" else
+                                                         f"{nm}\u3000{S[lang][names[r]]}")
+        for k, v in rw.items():
+            if at.get(t, P(k)) != v:
+                bad.append(f"{label}: result {k} = {at.get(t, P(k))!r} (want {v!r})")
+        tb = marks["back"]
+        vis = at.vis(tb + 5)
+        if "title" not in vis or UI in vis:
+            bad.append(f"{label}: 回到標題: visible {sorted(vis)}")
+    return bad
+
+
+class _Tr:
+    """check_d1_play.shown_cutins reads cutin.* only; it needs the trace's ticks."""
+
+    def __init__(self, tr, ui):
+        self.ticks = tr.ticks
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    only = args[args.index("--only") + 1].split(",") if "--only" in args else None
+    tw = TempWatch().__enter__()   # tests/tempwatch.py: only what this run creates counts as a leak
+    bad: list[str] = []
+    try:
+        if "--no-gen" not in args:
+            subprocess.run([sys.executable, str(TESTS / "gen_d1s_play.py")], check=True, cwd=ROOT)
+        compile_game()
+        ticks = json.loads((TESTS / "d1s_ticks.json").read_text(encoding="utf-8"))
+        for route in G.ROUTES:
+            if only and route not in only:
+                continue
+            rt = RA.ROUTES[route]
+            name = f"d1s_route{route}"
+            for lang in (("zh-TW", "en") if route in ("1", "5") else ("zh-TW",)):
+                b = check_run(f"route{route}[{lang}]", name, f"tests/d1splay_harness{route}", ticks[name],
+                              ticks[name + "_marks"], rt.entry, ticks[name + "_entry"], G.forced(route), lang,
+                              CV.ui_debate_seed(1))
+                print(f"{'PASS' if not b else 'FAIL'} route {route} [{lang}] entry {rt.entry} "
+                      f"({len(ticks[name + '_entry'])} picks), {len(G.forced(route))} rounds")
+                bad += b
+        if not only:
+            rounds = G.bot_rounds()
+            b = check_run("bot[zh-TW]", "d1s_bot", ".", ticks["d1s_bot"], ticks["d1s_bot_marks"], "won",
+                          ticks["d1s_bot_entry"], rounds, "zh-TW", G.BOT_DEBATE_SEED)
+            print(f"{'PASS' if not b else 'FAIL'} bot run (seed {G.BOT_SEED}, debate seed {G.BOT_DEBATE_SEED}), "
+                  f"{len(rounds)} rounds")
+            bad += b
+            at, err = run("d1s_twice", "tests/d1splay_harness1", ticks["d1s_twice"], "zh-TW")
+            b = [f"twice: stderr: {x}" for x in err.splitlines() if x.startswith(("warning:", "error:"))]
+            b += first_tick(at, ticks["d1s_twice_marks"]["first_begin"], "twice (first)")
+            b += first_tick(at, ticks["d1s_twice_marks"]["again_begin"], "twice (second)")
+            print(f"{'PASS' if not b else 'FAIL'} a second debate in the same run starts clean")
+            bad += b
+    finally:
+        if "--keep" not in args:
+            import shutil
+            for route in G.ROUTES:
+                shutil.rmtree(G.harness_dir(route), ignore_errors=True)
+    tw.__exit__(None, None, None)
+    if tw.leaks:
+        bad.append("temp: left behind: " + ", ".join(tw.leaks))
+    for x in bad:
+        print("FAIL " + x)
+    print(f"steps {COUNT['steps']} (scene rows {COUNT['rows']}), title cards {COUNT['cards']}, rounds "
+          f"{COUNT['rounds']}, warnings {COUNT['warn']} + bag probes {COUNT['warnB']}, clicks {COUNT['clicks']}")
+    print("ok" if not bad else f"FAILED: {len(bad)} problem(s)")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

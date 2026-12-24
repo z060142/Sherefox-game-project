@@ -365,6 +365,9 @@ D01_CHAPTER = 101        # the v2 demo D01's chapter number in the steps table (
 # a debate_only row of the title's version menu enters its chapter's step of this kind (docs/flows.md §4.1;
 # tools/build_data.py VERSIONS_DEBATE_KIND)
 VERSIONS_DEBATE_KIND = "d1debate"
+# the staged D01 (chapter 103, docs/flows.md §4.16): its debate step's kind; a debate_only row of a chapter without a
+# VERSIONS_DEBATE_KIND step enters this one (tools/build_data.py VERSIONS_STAGED_KIND)
+VERSIONS_STAGED_KIND = "d1sdebate"
 D01_CLOSE_ARG = "D01_CLOSE"   # the D01 closing paper's step arg: main resolves it to D01_CLOSE_<world.d1Paper> (4.4)
 STAGE_KIND = "d1show"   # the stage showcase (chapter 102, the version menu's row `trial`)
 
@@ -637,7 +640,8 @@ def audio_decl() -> dict:
 # debate_ui runs before the engine (its values reach the engine in the same tick, its pulses the next one,
 # docs/debate-engine.md §7.6), result after it.
 FLOW_ORDER = ["main", "settings", "dialogue", "paper", "investigate", "board", "debate_ui", "debate_engine", "debate_warmup",
-              "d01_warmup", "d01_investigate", "d01_debate_ui", "d01_debate_engine", "d01s_debate_engine", "d01_end",
+              "d01_warmup", "d01_investigate", "d01_debate_ui", "d01_debate_engine", "d01s_debate_ui", "d01s_debate_engine",
+              "d01_end",
               "result", "music"]
 
 
@@ -673,7 +677,7 @@ def game_json_text(tables: dict) -> str:
     # D01 engine's (gen_debate_v2 setup("d01s"); nothing drives it yet)
     for name, decl in {**SIGNALS, **gen_debate.SIGNALS, **gen_debui.SIGNALS, **gen_debate_v2.SIGNALS,
                        **gen_debui_v2.SIGNALS, **gen_inv_v2.SIGNALS, **gen_warm_v2.SIGNALS,
-                       **gen_end_v2.SIGNALS, **s_signals}.items():
+                       **gen_end_v2.SIGNALS, **s_signals, **gen_debui_v2.staged_decl()[0]}.items():
         game["signals"][name] = decl
     colls = game.get("collections", {})
     colls.update(gen_debate.COLLECTIONS)
@@ -681,6 +685,7 @@ def game_json_text(tables: dict) -> str:
     colls.update(gen_debui.COLLECTIONS)
     colls.update(gen_debate_v2.COLLECTIONS)
     colls.update(gen_debui_v2.COLLECTIONS)
+    colls.update(gen_debui_v2.staged_decl()[1])
     colls.update(gen_inv_v2.COLLECTIONS)
     colls.update(gen_warm_v2.COLLECTIONS)
     colls.update(gen_end_v2.COLLECTIONS)
@@ -693,7 +698,8 @@ def game_json_text(tables: dict) -> str:
     # the v2 demo's investigation and carry screens (main screens, after d1debate) and its evidence list (a modal
     # overlay, before the settings)
     for ui, after, modal in (("d1inv", gen_debui_v2.UI, False), ("d1carry", "d1inv", False), ("d1warm", "d1carry", False),
-                             ("d1result", "d1warm", False), ("d1end", "d1result", False), ("d1book", "notes", True)):
+                             ("d1result", "d1warm", False), ("d1end", "d1result", False), ("d1sdebate", "d1end", False),
+                             ("d1book", "notes", True)):
         if not any(s["ui"] == ui for s in surfaces):
             at = next(i for i, s in enumerate(surfaces) if s["ui"] == after) + 1
             decl = {"ui": ui, "width": 1280, "height": 720, "visible": False}
@@ -884,6 +890,8 @@ def gen_main() -> Graph:
     # chapter 102's showcase (a d1show step, its version row `trial`): when its scenes are done (world.d1ShowEnd:
     # d01_debate_ui, its scene player done on a d1show step) it goes back to the title like S11's back
     showEnd = "world.d1ShowEnd"
+    # the staged debate's result overlay (d01s_debate_ui, docs/flows.md §4.16): 回到標題 goes back like S11's back
+    sBack = "world.d1sBack"
     g.put("verIdx", "ui#title.version")
     g.tget("verCh", "versions", "chapter", "verIdx", "number")
     g.tget("verDeb", "versions", "debateOnly", "verIdx", "number")
@@ -891,7 +899,8 @@ def gen_main() -> Graph:
     g.tostr("verChT", "verCh")
     g.tfind("verFirst", "steps", "chapter", "verChT", filters={"idx": "0"})
     g.tfind("verDebRow", "steps", "chapter", "verChT", filters={"kind": VERSIONS_DEBATE_KIND})
-    g.x("verRow", "verDeb ? verDebRow : verFirst")
+    g.tfind("verSDebRow", "steps", "chapter", "verChT", filters={"kind": VERSIONS_STAGED_KIND})
+    g.x("verRow", "verDeb ? (verDebRow >= 0 ? verDebRow : verSDebRow) : verFirst")
     g.x("verOk", "verOn && verRow >= 0")
     g.x("verWholeN", "!verDeb")
     g.x("verDebN", "verDeb")
@@ -899,6 +908,7 @@ def gen_main() -> Graph:
     g.toggle("endBack")
     g.edge("ui#d1end.back", "endBack.setTrue")
     g.edge(showEnd, "endBack.setTrue")
+    g.edge(sBack, "endBack.setTrue")
     g.edge("ui#title.chapter.emitted", "endBack.setFalse")
     g.edge(verGo, "endBack.setFalse")
     g.node("entry", "state", initial="ch", states=["ch", "ver"],
@@ -935,7 +945,7 @@ def gen_main() -> Graph:
     g.gate("sameGate")
     g.edge("same.out", "sameGate.guard")
     g.edge("pickGo.out", "sameGate.go")
-    g.edge(g.merge("chPickGo", "pickGo.out", "ui#d1end.back", showEnd), "chPick.trigger")
+    g.edge(g.merge("chPickGo", "pickGo.out", "ui#d1end.back", showEnd, sBack), "chPick.trigger")
     g.edge("chPick.out", "cur.set")
     # A retried debate (A-14) starts without its opening lines (docs/flows.md §4.2): world.debRetrying is true from
     # the retry until the step after it begins (written before the step begins: the toggle's edges come first)
@@ -975,7 +985,7 @@ def gen_main() -> Graph:
     # the title with its end card; warmup and debate steps show the debate; a result step shows the result, then
     # the vn for its scene's lines (world.resultLines).
     screens = ["title", "paper", "vn", "investigate", "board", "debate", "result", "d1debate", "d1inv", "d1carry",
-               "d1warm", "d1result", "d1end"]
+               "d1warm", "d1result", "d1end", "d1sdebate"]
     g.node("screen", "state", initial="title", states=screens,
            transitions=[{"from": "*", "on": "to_" + s, "to": s} for s in screens])
     # A debate / warmup step whose scene has `pre` lines (script.cue) starts on the vn; the debate screen comes with
@@ -990,12 +1000,12 @@ def gen_main() -> Graph:
                            ("isD1Inv", "d1investigate", "d1inv"), ("isD1Car", "d1carry", "d1carry"),
                            ("isD1Deb", "d1debate", None), ("isD1Warm", "d1warmup", "d1warm"),
                            ("isD1Res", "d1result", "vn"), ("isD1Note", "d1notes", "vn"), ("isD1End", "d1end", "d1end"),
-                           ("isD1Show", STAGE_KIND, "d1debate")):
+                           ("isD1Show", STAGE_KIND, "d1debate"), ("isD1sDeb", VERSIONS_STAGED_KIND, "d1sdebate")):
         g.const(name + "Tag", tag)
         g.node(name, "compare", op="eq")
         g.edge("kind.value", name + ".a")
         g.edge(name + "Tag.out", name + ".b")
-        if scr and (scr in D1_LATE or name == "isD1Show"):
+        if scr and (scr in D1_LATE or name in ("isD1Show", "isD1sDeb")):
             # v2 demo E6: a D01 screen whose flow fills its ports when the step begins is shown one tick later, so its
             # first visible frame has them (not the board's defaults or the chapter played before)
             late_start, late_tick = g.timer(name + "Late")
@@ -1028,6 +1038,7 @@ def gen_main() -> Graph:
     g.edge("world.d1ResScreen", "screen.to_d1result")
     g.edge("ui#d1end.back", "screen.to_title")
     g.edge(showEnd, "screen.to_title")
+    g.edge(sBack, "screen.to_title")
     g.edge(g.when("debPreG", "rebegin.out", "debPre_t"), "screen.to_vn")
     g.edge(g.when("debNoPreG", "rebegin.out", "debNoPre_t"), "screen.to_debate")
     g.edge(g.when("d1NoPreG", "rebegin.out", "d1NoPre_t"), "screen.to_d1debate")
@@ -1132,7 +1143,7 @@ def gen_main() -> Graph:
            transitions=[{"from": "closed", "on": "open", "to": "open"}, {"from": "*", "on": "close", "to": "closed"}])
     g.edge("ui#title.open_settings", "settings.open")
     for ui in ("vn", "paper", "investigate", "board", "debate", "result", "evbook", "notes", "d1debate", "d1inv", "d1book",
-               "d1carry", "d1warm", "d1result", "d1end"):
+               "d1carry", "d1warm", "d1result", "d1end", "d1sdebate"):
         g.edge(f"ui#{ui}.settings", "settings.open")
     g.edge("ui#settings.close", "settings.close")
     g.node("settingsVis", "lookup", values=[False, True])
@@ -2350,10 +2361,13 @@ def gen_music() -> Graph:
     g.n("isDebN", g.cmp("isDebC", "world.stepKind", g.k("debate")))
     g.n("isWarmN", g.cmp("isWarmC", "world.stepKind", g.k("warmup")))
     g.n("isD1DebN", g.cmp("isD1DebC", "world.stepKind", g.k("d1debate")))
-    g.x("isDebK", "isDebN || isWarmN || isD1DebN")
+    g.n("isD1sDebN", g.cmp("isD1sDebC", "world.stepKind", g.k(VERSIONS_STAGED_KIND)))
+    g.x("isDebK", "isDebN || isWarmN || isD1DebN || isD1sDebN")
     # the v2 demo's debate: d01_debate_ui's world.bgmD1 (BGM07 at the start, BGM08 / BGM09 / BGM10 by situation,
-    # silence for S07 L007-L008 and the loss; staging bgm_cues_d01.csv README)
-    mom = g.sel("moment", "isDebK_t", g.sel("momDeb", "isD1DebC", "world.bgmD1", "world.bgmDeb"), cur)
+    # silence for S07 L007-L008 and the loss; staging bgm_cues_d01.csv README); the staged debate's world.bgmD1s
+    # (d01s_debate_ui, the same moments)
+    mom = g.sel("moment", "isDebK_t", g.sel("momDeb", "isD1DebC", "world.bgmD1",
+                                            g.sel("momDebS", "isD1sDebC", "world.bgmD1s", "world.bgmDeb")), cur)
     g.edge(mom, "world.bgmMoment")
     mrow = g.tfind("momRow", "flowBgm", "moment", mom)
     g.tget("momBgm", "flowBgm", "bgm", mrow)
@@ -2467,7 +2481,8 @@ def graphs() -> dict:
     import gen_end_v2  # the v2 demo D01 result screen (4.4)
     return {"main": gen_main, "settings": gen_settings, "dialogue": gen_dialogue, "paper": gen_paper, "investigate": gen_investigate,
             "board": gen_board, "debate_ui": gen_debui.gen_debui, "result": gen_debui.gen_result, "music": gen_music,
-            "d01_debate_ui": gen_debui_v2.gen_d01ui, "d01_investigate": gen_inv_v2.gen_d01inv,
+            "d01_debate_ui": gen_debui_v2.gen_d01ui, "d01s_debate_ui": gen_debui_v2.gen_d01sui,
+            "d01_investigate": gen_inv_v2.gen_d01inv,
             "d01_warmup": gen_warm_v2.gen_d01warm, "d01_end": gen_end_v2.gen_d01end}
 
 
@@ -2478,6 +2493,7 @@ def outputs() -> dict[Path, str]:
     tables = flow_tables()
     tables.update(gen_debui.tables())
     tables.update(gen_debui_v2.tables())
+    tables.update(gen_debui_v2.staged_tables())
     import gen_inv_v2
     tables.update(gen_inv_v2.tables())
     for name, rows in tables.items():

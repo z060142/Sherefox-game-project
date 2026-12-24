@@ -18,50 +18,50 @@
   background-color: #123a3166;
 }
 
-/* import: D1sDebate.dc.html:1/1/13/1 */
+/* import: D1sDebate.dc.html:1/1/14/1 */
 #ochain-hint {
   color: #b8322a;
   text-align: right;
   text-transform: none;
 }
 
-/* import: D1sDebate.dc.html:1/1/18/1/0 */
+/* import: D1sDebate.dc.html:1/1/19/1/0 */
 #tell-last-t {
   font-size: 13px;
 }
 
-/* import: D1sDebate.dc.html:1/1/19/3 */
+/* import: D1sDebate.dc.html:1/1/20/3 */
 #me-combo {
   color: #a65432;
 }
 
-/* import: D1sDebate.dc.html:1/1/19/4/0 */
+/* import: D1sDebate.dc.html:1/1/20/4/0 */
 #me-hk-n {
   color: #2f6b3a;
   line-height: 24px;
 }
 
-/* import: D1sDebate.dc.html:1/1/22/5 */
+/* import: D1sDebate.dc.html:1/1/23/5 */
 #sum-armed {
   text-align: right;
 }
 
-/* import: D1sDebate.dc.html:1/1/29/0/5/0/0/2 */
+/* import: D1sDebate.dc.html:1/1/30/0/5/0/0/2 */
 #rec-use {
   line-height: 26px;
 }
 
-/* import: D1sDebate.dc.html:1/1/29/0/5/0/0/3 */
+/* import: D1sDebate.dc.html:1/1/30/0/5/0/0/3 */
 #rec-soph {
   line-height: 26px;
 }
 
-/* import: D1sDebate.dc.html:1/1/29/0/5/0/0/4 */
+/* import: D1sDebate.dc.html:1/1/30/0/5/0/0/4 */
 #rec-crack {
   line-height: 26px;
 }
 
-/* import: D1sDebate.dc.html:1/1/29/0/5/0/0/5 */
+/* import: D1sDebate.dc.html:1/1/30/0/5/0/0/5 */
 #rec-state {
   line-height: 26px;
 }
@@ -1455,6 +1455,19 @@
   color: #ff9a8f;
   text-align: right;
   white-space: nowrap;
+}
+
+.ent-p {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+:lang(en) .ent-p {
+  font-size: 14px;
 }
 
 .entc {

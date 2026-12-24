@@ -833,7 +833,8 @@ def _sys_args(r: dict, recs: list, i: int, sysk: str, s: State, s2: State, claim
     if "hp" in r:
         a["hp"] = _num(r["hp"])
     elif "{hp}" in tpl:
-        a["hp"] = _num(s2.player_hp)
+        # SYS_D01_FOOLED (the stall record: his rebuttal whiffed, −5 → his credibility) is about him
+        a["hp"] = _num(s2.opp_hp if sysk == "SYS_D01_FOOLED" else s2.player_hp)
     if "amount" in r:
         a["dmg"] = _num(r["amount"])
         a["dmg_o"] = _num(r["amount"])

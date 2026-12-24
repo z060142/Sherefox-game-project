@@ -1066,6 +1066,13 @@
     "d1sStageNoted3": {
       "type": "string",
       "initial": ""
+    },
+    "d1sBack": {
+      "type": "pulse"
+    },
+    "bgmD1s": {
+      "type": "string",
+      "initial": ""
     }
   },
   "input": {
@@ -1092,6 +1099,7 @@
     "flows/d01_investigate.xtflow",
     "flows/d01_debate_ui.xtflow",
     "flows/d01_debate_engine.xtflow",
+    "flows/d01s_debate_ui.xtflow",
     "flows/d01s_debate_engine.xtflow",
     "flows/d01_end.xtflow",
     "flows/result.xtflow",
@@ -1174,6 +1182,12 @@
       },
       {
         "ui": "d1end",
+        "width": 1280,
+        "height": 720,
+        "visible": false
+      },
+      {
+        "ui": "d1sdebate",
         "width": 1280,
         "height": 720,
         "visible": false
@@ -1287,6 +1301,15 @@
     "d1sRefute": "data/d01s/d1sRefute.json",
     "d1sEntryCard": "data/d01s/d1sEntryCard.json",
     "d1sEntryReason": "data/d01s/d1sEntryReason.json",
+    "d1suiClaim": "data/flow/d1suiClaim.json",
+    "d1suiCard": "data/flow/d1suiCard.json",
+    "d1suiEv": "data/flow/d1suiEv.json",
+    "d1suiLine": "data/flow/d1suiLine.json",
+    "d1suiBreak": "data/flow/d1suiBreak.json",
+    "d1suiRefute": "data/flow/d1suiRefute.json",
+    "d1suiExcl": "data/flow/d1suiExcl.json",
+    "d1suiCont": "data/flow/d1suiCont.json",
+    "d1suiSwap": "data/flow/d1suiSwap.json",
     "flowCard": "data/flow/flowCard.json",
     "flowSpot": "data/flow/flowSpot.json",
     "flowScene": "data/flow/flowScene.json",
@@ -2282,6 +2305,199 @@
       "kind": "map",
       "type": "number",
       "capacity": 8
+    },
+    "us": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 112
+    },
+    "usS": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usPl": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 48
+    },
+    "usF": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "usN": {
+      "kind": "list",
+      "type": "number",
+      "capacity": 16
+    },
+    "usG": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "usGN": {
+      "kind": "list",
+      "type": "number",
+      "capacity": 16
+    },
+    "usEv": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 24,
+      "unique": true
+    },
+    "usEvSel": {
+      "kind": "map",
+      "type": "bool",
+      "capacity": 24
+    },
+    "usCl": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "usClOk": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 40
+    },
+    "usClSel": {
+      "kind": "map",
+      "type": "bool",
+      "capacity": 16
+    },
+    "usClKind": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "usClCrk": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "usClStd": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "usClXtr": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "usClNote": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 16
+    },
+    "usOSel": {
+      "kind": "map",
+      "type": "bool",
+      "capacity": 16
+    },
+    "usPCr": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 16
+    },
+    "usIss": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 4
+    },
+    "usLkIss": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 4
+    },
+    "usRec": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecId": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecN": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 32
+    },
+    "usRecNT": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecL": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecU": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecS": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecC": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usRecSt": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 32
+    },
+    "usUsed": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 40
+    },
+    "usPv": {
+      "kind": "map",
+      "type": "bool",
+      "capacity": 8
+    },
+    "usNone": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 1
+    },
+    "usD": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 96
+    },
+    "usEvT": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 24,
+      "unique": true
+    },
+    "usEvB": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 24,
+      "unique": true
+    },
+    "usEvX": {
+      "kind": "map",
+      "type": "bool",
+      "capacity": 24
+    },
+    "usEvSrc": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 24
     }
   },
   "audio": {

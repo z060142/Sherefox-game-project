@@ -2938,6 +2938,8 @@ UI_V2_SEG_D01_TOPIC_1,How the tube was opened
 UI_V2_SEG_D01_TOPIC_2,Who had the chance when the lights went out
 UI_V2_SEG_D01_TOPIC_3,Why it was him
 UI_V2_SEG_ENTRY,Setting the Stage
+UI_V2_SEG_ENTRY_PROMPT,Which fact answers him?
+UI_V2_SEG_ENTRY_WRONG,Wrong: {n}/{max}
 UI_V2_SEG_EXHIBIT,Exhibit
 UI_V2_SEG_FINAL,Final: {name}
 UI_V2_SEG_GOAL,"Knock down his position, or have two links standing when the rounds run out"
@@ -2946,9 +2948,12 @@ UI_V2_SEG_N,Part {n}: {name}
 UI_V2_SEG_NOTEBOOK,The Inspector's Notebook
 UI_V2_SEG_NOTE_EMPTY,(Nothing noted yet)
 UI_V2_SEG_NOTE_ITEM,"Held over: ""{claim}"" (for {stage})"
+UI_V2_SEG_NO_EVIDENCE,(No evidence)
 UI_V2_SEG_RESULT_LOSE,This part: he holds his ground
 UI_V2_SEG_RESULT_WIN_CUT,This part goes to Miss Fox (his position is knocked down)
 UI_V2_SEG_RESULT_WIN_LINKS,This part goes to Miss Fox (two links standing)
+UI_V2_SEG_RES_LOSE,Debate lost
+UI_V2_SEG_RES_WIN,Debate won
 UI_V2_SEG_ROUND,This part: round {n} of {max}
 UI_V2_SEG_SCORE,Parts won: {won}/{total}
 UI_V2_SEG_TABLE,On the table
