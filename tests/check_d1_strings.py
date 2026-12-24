@@ -43,8 +43,7 @@ LOC = ROOT / "source" / "localization" / "d01"
 PATTERNS = {
     r"UI_V2_GRADE_[1-5]": "tools/gen_debui_v2.py / gen_end_v2.py: fmt UI_V2_GRADE_{grade}",
     r"REFUTE_D01_[0-9A-Z]+_FACT": "tools/gen_debui_v2.py: SYS_D01_NOW_KNOWN {fact} = fmt {refute line}_FACT",
-    # the staged screen (docs/flows.md §4.16): the stage's name and topic by its number
-    r"UI_V2_SEG_D01_[1-9]": "tools/gen_debui_v2.py staged_ports: fmt UI_V2_SEG_D01_{stage}",
+    # the staged screen (docs/flows.md §4.16): the topic by its stage's number
     r"UI_V2_SEG_D01_TOPIC_[1-9]": "tools/gen_debui_v2.py staged_ports: fmt UI_V2_SEG_D01_TOPIC_{stage}",
 }
 
@@ -80,13 +79,28 @@ NOT_DISPLAYED = {
     "CARD_D01_P05_PUSH": "ruling E8: P05 is only ever his last card (ref model.never_in_hand), never said as 強辯",
     "SCR_D01_S11_L003": "ruling E8: S11's button shows UI_V2_BACK_TITLE",
     "UI_V2_CARRY_LEFT_ASK": "S06 L009 already ends with the same question (design ruling)",
+    # 16.14 (design 1403865, user ruling 2026-12-24): stages are not announced to the player; the design marks these
+    # NOT SHOWN (the stage's number, name, rounds, links and score; the entry's design name)
+    "UI_V2_SEG_ENTRY": "16.14: NOT SHOWN (the entry has no heading; its prompt and wrong-answer count stay)",
+    "UI_V2_SEG_N": "16.14: NOT SHOWN (no stage heading; the header shows the topic, UI_V2_SEG_TOPIC)",
+    "UI_V2_SEG_FINAL": "16.14: NOT SHOWN (no final stage heading)",
+    "UI_V2_SEG_D01_1": "16.14: NOT SHOWN (stage names: the topic UI_V2_SEG_D01_TOPIC_<n> is shown instead)",
+    "UI_V2_SEG_D01_2": "16.14: NOT SHOWN (stage names)",
+    "UI_V2_SEG_D01_3": "16.14: NOT SHOWN (stage names)",
+    "UI_V2_SEG_ROUND": "16.14: NOT SHOWN (no round of a stage; the masthead's round count stays)",
+    "UI_V2_SEG_LINKS": "16.14: NOT SHOWN (no links standing in the stage)",
+    "UI_V2_SEG_SCORE": "16.14: NOT SHOWN (no stages won; the notebook and the result list the topics)",
+    # 16.14: who is right on a topic is said by the host (the result scene) and noted (UI_V2_SEG_NOTE_DONE_*); no
+    # result line or banner plays any more, and no record needs these
+    "UI_V2_SEG_RESULT_WIN_CUT": "16.14: no stage result line (the host says it; the notebook's NOTE_DONE line)",
+    "UI_V2_SEG_RESULT_WIN_LINKS": "16.14: no stage result line (the host says it; the notebook's NOTE_DONE line)",
+    "UI_V2_SEG_RESULT_LOSE": "16.14: no stage result line (the host says it; the notebook's NOTE_DONE line)",
 }
 
 
 def staged_pending() -> None:
     """The version menu's v1 row (source/staging/versions.csv has none). The staged debate screen (docs/flows.md
-    §4.16) shows every UI_V2_SEG_* / SYS_D01_SEG_* key of design d5a9646 (flows/d01s_debate_ui.xtflow and the
-    D1sDebate board): none of them is on NOT_DISPLAYED any more."""
+    §4.16) shows every UI_V2_SEG_* / SYS_D01_SEG_* key of design 1403865 but those 16.14 does not show (above)."""
     NOT_DISPLAYED.setdefault("UI_V2_MENU_V1", "the title's version menu has no v1 row (source/staging/versions.csv)")
 
 

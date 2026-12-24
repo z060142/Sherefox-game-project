@@ -7,20 +7,24 @@ against the oracle (docs/flows.md §4.16, docs/debate-drama-v2.md, ref lines.sta
 staged_outro with the claim scenes on, gen_d1s_play.CLAIM_SCENES; tests/README.md):
 
 1. steps: every playback step and scene row, in order, from S07 L001 to the last line after the debate: speaker,
-   text (the staged key: tools/d1s_strings.py), system line with its numbers (the oracle's args), scene rows' figures
-   and Cedric's face, title-card rows as the card (ui#cutin card_no / card_title), the round's big words and seals,
-   the tell's lines;
-2. per round, on the choosing screen just before the lock: the stage header, pips and score, his thesis, the goal /
-   break requirement, the links, the notebook, the picker's table / bag groups with their flags and the claims of the
-   chosen evidence, the warning of the claim about to be locked and of another bag claim (where one exists), the
-   break-ready banner (§16.7), the damage preview (none for a claim that will be noted or refused), the credibility
-   gauges as whole numbers;
-3. the wait: one advance click = one text step, a title card and the records with numbers only go on by themselves,
-   the ▶ only when a step waits; no input -> the same text 15 s later; the advance input does nothing while the
-   entry's cards are offered (no ▶ then);
-4. the result overlay (outcome, grade, rounds, stage results, score) and 回到標題 back to the title;
+   text (the staged key: tools/d1s_strings.py), system line with its numbers (the oracle's args; whole numbers, no
+   decimal point), scene rows' figures and Cedric's face, the round's big words and seals, the tell's lines; the
+   host's line before a stage's last round (ref lines.press_steps, stage_last_round) after the playback before it;
+   no title card ever (ui#cutin card_seq never changes), no stage result line;
+2. per round, on the choosing screen just before the lock: the topic line (the header's only line; 16.14), his
+   thesis, the notebook (a "done" line per finished topic, the pending claim with its topic), the picker's table /
+   bag groups with their flags and the claims of the chosen evidence, the warning of the claim about to be locked and
+   of another bag claim (where one exists; {topic} filled), the break-ready banner (§16.7), the damage preview (none
+   for a claim that will be noted or refused), the credibility gauges as whole numbers; no advice of Arthur's before
+   the ask button, his advice (ref lines.advice) in his box after it;
+3. the wait: one advance click = one text step, the records with numbers only go on by themselves, the ▶ only when
+   a step waits; no input -> the same text 15 s later; the advance input does nothing while the entry's cards are
+   offered (no ▶ then);
+4. the result overlay (outcome, grade, rounds, one row per topic as the notebook says it) and 回到標題 back to the
+   title;
 5. the first visible tick of a debate (and of a second one in the same run) shows nothing of a debate before; the
-   stage header is there from stage 1's title card on;
+   topic line is there from stage 1's opening scene on; the board declares none of the removed stage ports and no
+   port text of the screen says a stage's number or name (STAGE_WORDS);
 6. coverage: every scene the oracle reaches (the eight routes, the forced key-cut debate and the 360 seeded debates of
    ref/tests/test_v2_drama_lines.py) is played by some checked recording (the coverage routes c1..c5 of
    gen_d1s_play.COVER fill what the routes and the bot run leave).
@@ -65,7 +69,13 @@ A = CH.acts
 PEOPLE = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",
           "艾琳": "irene", "瑪莎": "martha", "布里格斯": "briggs", "": ""}
 FACES = {"鎮定": 0, "不安": 1, "被逼到角落": 2, "動怒": 3, "罪惡感": 4, "": 0}
-COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0, "pv": 0}
+COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0, "pv": 0, "ask": 0, "pview": 0,
+         "press": 0}
+# 16.14: what the screen never says (a stage's number or name, its rounds, the score, the entry's design name), zh-TW
+# and English; designer-owned scene lines are checked too (none says it at design 0bbc7af)
+STAGE_WORDS = re.compile(r"第 ?\d+ ?段|這一段|已贏|決勝|進入事態|翻案|指認|定罪|Part \d|Parts won|This part|Final:|"
+                         r"Setting the Stage|Clearing His Name|Naming the Culprit|Proving It")
+REMOVED_PORTS = ("seg_title", "seg_round_text", "seg_score", "seg_r1", "seg_r2", "seg_goal", "seg_links", "res_score")
 PLAYED: set = set()      # scenes whose rows a passing step check saw
 
 
@@ -131,7 +141,8 @@ def run(name: str, game: str, ticks: int, lang: str):
 # ------------------------------------------------------------------------------------------------ the steps
 
 def ui_events(at, lo: int, hi: int) -> list[tuple[int, str, dict]]:
-    """('text', ports) at every playback step / scene row with text, ('card', ports) at every title card."""
+    """('text', ports) at every playback step / scene row with text, ('card', ports) at every title card (there must
+    be none since 16.14)."""
     out = []
     for t, p, v, c in at.tr.ticks:
         if not lo <= t < hi:
@@ -143,18 +154,16 @@ def ui_events(at, lo: int, hi: int) -> list[tuple[int, str, dict]]:
     return out
 
 
-def want_of(st) -> str:
-    return "card" if not G.waits(st) else "text"
+def decimals(lang: str, key: str, args: tuple, text: str) -> list[str]:
+    """The numbers the oracle fills into `key` as the screen shows them, those with a decimal point (none allowed)."""
+    rx, nums = render(lang, key, args)
+    m = rx.match(text)
+    return [g for g in (m.groups() if m else ()) if "." in g]
 
 
 def step_problem(lang: str, st, kind: str, p: dict) -> str | None:
-    if kind != want_of(st):
-        return f"a {kind} (want a {want_of(st)})"
     if kind == "card":
-        no, ti = sk(st.line) + "_NO", sk(st.line) + "_TITLE"
-        if (p.get("cutin.card_no"), p.get("cutin.card_title")) != (S[lang][no], S[lang][ti]):
-            return f"card {p.get('cutin.card_no')!r} {p.get('cutin.card_title')!r} (want {no}, {ti})"
-        return None
+        return f"a title card {p.get('cutin.card_no')!r} {p.get('cutin.card_title')!r} (16.14: none)"
     who = S[lang][st.who] if st.who else ""
     if st.line and p.get(P("speech_who"), "") != who:
         return f"speaker {p.get(P('speech_who'))!r} (want {st.who or '-'})"
@@ -162,6 +171,11 @@ def step_problem(lang: str, st, kind: str, p: dict) -> str | None:
         return f"line {p.get(P('speech'))!r} (want {st.line})"
     if not text_ok(lang, st.sys, st.args, p.get(P("sys_line"), "")):
         return f"system line {p.get(P('sys_line'))!r} (want {st.sys} {st.args})"
+    dec = decimals(lang, st.sys, st.args, p.get(P("sys_line"), ""))
+    if dec:
+        return f"system line {p.get(P('sys_line'))!r}: decimals {dec} (whole numbers on the staged screen)"
+    if st.sys and any(re.fullmatch(r"\d+", str(v)) for _, v in st.args):
+        COUNT["nums"] += 1
     if st.kind == "scene":
         left, center, right, face = st.staging[:4]
         got = (p.get(P("st_l")), p.get(P("st_c")), p.get(P("st_r")))
@@ -184,7 +198,7 @@ def check_steps(at, label: str, lang: str, want: list, lo: int, hi: int) -> list
         pr = step_problem(lang, st, kind, p)
         if pr:
             return [f"{label}: step {i + 1} of {len(want)} at t={t}: {pr}"]
-        COUNT["cards" if kind == "card" else "steps"] += 1
+        COUNT["steps"] += 1
     if len(got) > len(want):
         t, kind, p = got[len(want)]
         bad.append(f"{label}: {len(got) - len(want)} step(s) more than the oracle's, first at t={t}: {kind} "
@@ -207,8 +221,8 @@ def cutins(at, lo: int, hi: int, lang: str) -> list:
 
 # ------------------------------------------------------------------------------------------------ the choosing screen
 
-def stage_name(lang: str, st: int) -> str:
-    return S[lang][f"UI_V2_SEG_D01_{st}"]
+def topic(lang: str, st: int) -> str:
+    return S[lang][f"UI_V2_SEG_D01_TOPIC_{st}"]
 
 
 def fill(lang: str, key: str, **kw) -> str:
@@ -218,39 +232,53 @@ def fill(lang: str, key: str, **kw) -> str:
     return out
 
 
+def done_line(lang: str, s, i: int) -> str:
+    """Topic i's line once it has ended (16.14: the notebook and the result overlay): who was right on it."""
+    r = s.stage_result[i - 1]
+    if r not in (RES_WON_THESIS, RES_WON_LINKS, RES_HELD):
+        return ""
+    return fill(lang, "UI_V2_SEG_NOTE_DONE_LOSE" if r == RES_HELD else "UI_V2_SEG_NOTE_DONE_WIN", topic=topic(lang, i))
+
+
 def header(lang: str, s) -> dict:
-    """The stage header, thesis, goal, links and notebook for the round about to be chosen (ref state s)."""
+    """The topic line, thesis and notebook for the round about to be chosen (ref state s)."""
     fin = s.in_final()
-    nm = stage_name(lang, s.stage)
-    title = fill(lang, "UI_V2_SEG_FINAL", name=nm) if fin else fill(lang, "UI_V2_SEG_N", n=s.stage, name=nm)
-    codes = {RES_WON_THESIS: 1.0, RES_WON_LINKS: 2.0, RES_HELD: 3.0}
     need = A.break_need.get(s.stages_won)
-    if fin:
-        goal = (fill(lang, "UI_V2_SEG_BREAK_ALL") if s.stages_won >= A.n else fill(lang, "UI_V2_SEG_BREAK_NONE")
-                if need is None else fill(lang, "UI_V2_SEG_BREAK_SOME", n=s.links_from(A.final)))
-    else:
-        goal = fill(lang, "UI_V2_SEG_GOAL")
     th = s.stage_thesis()
     note = s.note
+    done = [done_line(lang, s, i) for i in range(1, A.n + 1)]
     if note:
         nt = fill(lang, "UI_V2_SEG_NOTE_ITEM", claim=S[lang][sk(f"CLM_D01_{note}")],
-                  stage=stage_name(lang, K.claim_stage(CH, note)))
+                  topic=topic(lang, K.claim_stage(CH, note)))
     else:
-        nt = fill(lang, "UI_V2_SEG_NOTE_EMPTY")
+        nt = "" if any(done) else fill(lang, "UI_V2_SEG_NOTE_EMPTY")
     ready = (fin and s.broken_now() and s.endgame is None and not s.player_locked and need is not None
              and s.links_from(A.final) + 1 >= need)
     out = {
-        "seg_title": title, "seg_topic": fill(lang, "UI_V2_SEG_TOPIC", topic=S[lang][f"UI_V2_SEG_D01_TOPIC_{s.stage}"]),
-        "seg_round_text": "" if fin else fill(lang, "UI_V2_SEG_ROUND", n=s.stage_round + 1, max=s.stage_limit),
-        "seg_score": fill(lang, "UI_V2_SEG_SCORE", won=s.stages_won, total=A.n),
+        "seg_topic": fill(lang, "UI_V2_SEG_TOPIC", topic=topic(lang, s.stage)),
         "thesis_label": S[lang][f"CARD_D01_{th}"] if th else "",
         "thesis_state": float(s.thesis[s.stage - 1]),
-        "seg_goal": goal, "seg_links": "" if fin else fill(lang, "UI_V2_SEG_LINKS", n=s.links_from(s.stage)),
         "note_text": nt, "note_on": bool(note), "ronpa_ready": bool(ready),
     }
     for i in range(1, A.n + 1):
-        out[f"seg_r{i}"] = codes.get(s.stage_result[i - 1], 0.0)
+        out[f"note_done{i}"] = done[i - 1]
     return out
+
+
+def advice_text(lang: str, s) -> str:
+    """Arthur's advice when asked (ref lines.advice)."""
+    k, a = LN.advice(s)
+    return fill(lang, k, **dict(a))
+
+
+def advice_slots(hint: list) -> int:
+    """The slot of the tell lines' box his advice takes (staged_ports advSlot): his own line's (the last one), else
+    the first free one."""
+    if len(hint) > 1 and hint[1][0] == "SPK_ARTHUR":
+        return 2
+    if hint and hint[0][0] == "SPK_ARTHUR" or not hint:
+        return 1
+    return 2
 
 
 def warning(lang: str, s, act: int, claim: str) -> tuple[str, float]:
@@ -261,7 +289,7 @@ def warning(lang: str, s, act: int, claim: str) -> tuple[str, float]:
     from sherefox_ref.v2.model import PlayerAction
     src = K.source_of(s, PlayerAction(kind, claim))
     if src == "noted":
-        txt = fill(lang, "UI_V2_SEG_WARN_NOTE", stage=stage_name(lang, K.claim_stage(CH, claim)))
+        txt = fill(lang, "UI_V2_SEG_WARN_NOTE", topic=topic(lang, K.claim_stage(CH, claim)))
         if CH.claims[claim].psych_card:
             txt += fill(lang, "UI_V2_SEG_WARN_NOTE_PSYCH")
         return txt, 1.0
@@ -286,7 +314,7 @@ def lists(s, ev: str, claim: str) -> dict:
             "claims": claims.get(ev, [])}
 
 
-def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict) -> list[str]:
+def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict, views: dict | None = None) -> list[str]:
     bad = []
     t = marks[f"chosen{n}"]
     want = header(lang, s)
@@ -325,6 +353,18 @@ def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict) -> lis
         sel = [r["id"] for r in cls if r["sel"]]
         if sel != [claim]:
             bad.append(f"{label} R{n}: the claim selected {sel} (want {claim})")
+        # the private view (d1PrivNote): the picker starts on it when the evidence is chosen and the action may use it
+        # (in this round's list; for argue not standing), as on chapter 101's screen; no view: nothing chosen
+        if f"evpick{n}" in marks:
+            pv = (views or {}).get(ev)
+            v = next((x for x in K.claim_list(s) if x.id == pv), None)
+            want_pv = [pv] if v is not None and act in (1, 2, 3, 5, 7) and (act != 1 or not v.standing) else []
+            cls_p = at.get(marks[f"evpick{n}"], P("claims")) or []
+            got_pv = [r["id"] for r in cls_p if r["sel"]]
+            if got_pv != want_pv:
+                bad.append(f"{label} R{n}: after choosing {ev} the claim selected {got_pv} (private view "
+                           f"{pv!r}: want {want_pv})")
+            COUNT["pview"] += bool(want_pv)
     if f"warnB{n}" in marks:
         tb, cb = marks[f"warnB{n}"], marks[f"warnBclaim{n}"]
         wt, wk = warning(lang, s, act, cb)
@@ -432,10 +472,10 @@ def first_tick(at, after: int, label: str) -> list[str]:
     if t is None:
         return [f"{label}: {UI} never shown after {after}"]
     bad = []
-    empty = {"seg_title": "", "seg_topic": "", "seg_round_text": "", "seg_score": "", "seg_r1": 0.0, "seg_r2": 0.0,
-             "thesis_label": "", "seg_goal": "", "seg_links": "", "note_text": "", "note_on": False, "warn_text": "",
+    empty = {"seg_topic": "", "thesis_label": "", "note_text": "", "note_done1": "", "note_done2": "",
+             "note_on": False, "warn_text": "",
              "warn_kind": 0.0, "res_on": False, "res_title": "", "res_grade": "", "res_rounds": "", "res_s1": "",
-             "res_s2": "", "res_score": "", "ent_choose": False, "speech": "", "sys_line": "", "hint": "",
+             "res_s2": "", "ent_choose": False, "speech": "", "sys_line": "", "hint": "",
              "hint2": "", "tell_on": False, "ronpa_ready": False, "float_opp": "", "float_me": "",
              "ev_table": [], "ev_bag": [], "claims": [], "ochain": [], "pchain": [], "record": []}
     for k, v in empty.items():
@@ -450,7 +490,7 @@ def first_tick(at, after: int, label: str) -> list[str]:
 # ------------------------------------------------------------------------------------------------ one recording
 
 def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: str, picks: list, rounds: list,
-              lang: str, seed: int, first: bool = True) -> list[str]:
+              lang: str, seed: int, first: bool = True, views: dict | None = None) -> list[str]:
     at, err = run(rec, game, ticks, lang)
     bad = [f"{label}: stderr: {x}" for x in err.splitlines() if x.startswith(("warning:", "error:"))]
     memo = LN.Memo(claim_scenes=G.CLAIM_SCENES)
@@ -461,13 +501,16 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
     lo = marks["begin"]
     hi = marks["lock1"] if rounds else marks["end"]
     bad += check_steps(at, f"{label} opening", lang, opening, lo, hi)
-    # the stage header from stage 1's title card on (method_open; the engine's values are there since d1sStart)
-    tc = [t for t, k, _ in ui_events(at, lo, hi) if k == "card"]
-    if tc and rounds:
-        want_h = header(lang, rounds[0][0])
-        for k in ("seg_title", "seg_topic", "seg_round_text", "seg_score", "seg_r1", "seg_r2"):
-            if at.get(tc[-1] + 2, P(k)) != want_h[k]:
-                bad.append(f"{label}: at stage 1's title card {k} = {at.get(tc[-1] + 2, P(k))!r} (want {want_h[k]!r})")
+    # the topic line from stage 1's opening scene on (method_open; the engine's values are there since d1sStart)
+    shown_open = [st for st in opening if G.shown(st)]
+    tx = [t for t, k, _ in ui_events(at, lo, hi) if k == "text"]
+    j = next((i for i, st in enumerate(shown_open) if st.scene == "method_open"), None)
+    if j is not None and j < len(tx) and rounds:
+        want_t = header(lang, rounds[0][0])["seg_topic"]
+        if at.get(tx[j] + 2, P("seg_topic")) != want_t:
+            bad.append(f"{label}: at stage 1's opening seg_topic = {at.get(tx[j] + 2, P('seg_topic'))!r} "
+                       f"(want {want_t!r})")
+    bad += no_stage_words(at, label, lo, marks["back"])
     bad += check_wait(at, f"{label} opening", marks.get("adv0", []), lo, hi)
     if first:
         bad += first_tick(at, lo, label)
@@ -486,6 +529,10 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
         s2, ev = resolve_round(s, pa, oa)
         hint = LN.tell_lines(s, tl, memo, LN.staged_keys())
         want = LN.round_steps(s, pa, oa, ev, s2, memo)
+        if n < len(rounds):     # the host's line before the next round when it is its stage's last (stage_last_round)
+            press = LN.press_steps(rounds[n][0], memo)
+            want = want + press
+            COUNT["press"] += bool(press)
         rl, rh = marks[f"lock{n}"], marks.get(f"lock{n + 1}", end)
         bad += check_steps(at, f"{label} R{n}", lang, want, rl, rh)
         bad += check_wait(at, f"{label} R{n}", marks.get(f"adv{n}", []), rl, rh)
@@ -493,11 +540,23 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
                  for w, k in (("hint_who", "hint"), ("hint2_who", "hint2"))]
         got_t = [x for x in got_t if x[1]]
         if got_t != [(S[lang][w], S[lang][sk(k)]) for w, k in hint]:
-            bad.append(f"{label} R{n}: tell lines {got_t} (want {hint})")
+            bad.append(f"{label} R{n}: tell lines {got_t} (want {hint}; no advice before the ask button)")
+        if f"ask{n}" in marks:      # Arthur's advice after the button, in his slot of the box
+            ta = marks[f"ask{n}"]
+            slot = advice_slots(hint)
+            wl = [(S[lang][w], S[lang][sk(k)]) for w, k in hint]
+            while len(wl) < slot:
+                wl.append(("", ""))
+            wl[slot - 1] = (S[lang]["SPK_ARTHUR"], advice_text(lang, s))
+            got_a = [(at.get(ta, P(w)) or "", at.get(ta, P(k)) or "") for w, k in (("hint_who", "hint"),
+                                                                                   ("hint2_who", "hint2"))][:len(wl)]
+            if got_a != wl:
+                bad.append(f"{label} R{n}: after 問亞瑟的意見 {got_a} (want {wl})")
+            COUNT["ask"] += 1
         want_cuts = D1.ref_cutins(s, ev)
         if D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang) != want_cuts:
             bad.append(f"{label} R{n}: cut-ins {D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang)} (want {want_cuts})")
-        bad += check_choosing(at, label, lang, s, pa, n, marks)
+        bad += check_choosing(at, label, lang, s, pa, n, marks, views)
         if n == G.WAIT_ROUND and label.startswith("route1") and lang == "zh-TW":
             t0 = marks[f"lock{n}"] + 60
             a, b = at.ports(t0), at.ports(t0 + 15 * 60)
@@ -513,17 +572,11 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
         t = marks["result"]
         rw = {"res_on": True, "res_title": S[lang]["UI_V2_SEG_RES_WIN" if final.outcome == "win" else "UI_V2_SEG_RES_LOSE"],
               "res_rounds": fill(lang, "UI_V2_RESULT_ROUNDS", n=len(rounds)),
-              "res_score": fill(lang, "UI_V2_SEG_SCORE", won=final.stages_won, total=A.n),
               "phase": 2.0}
         g = S[lang]["UI_V2_GRADE_LABEL"], S[lang][f"UI_V2_GRADE_{final.grade}"]
         rw["res_grade"] = f"{g[0]}: {g[1]}" if lang == "en" else f"{g[0]}\u3000{g[1]}"
-        names = {RES_WON_THESIS: "UI_V2_SEG_RESULT_WIN_CUT", RES_WON_LINKS: "UI_V2_SEG_RESULT_WIN_LINKS",
-                 RES_HELD: "UI_V2_SEG_RESULT_LOSE"}
-        for i in range(1, A.n + 1):
-            r = final.stage_result[i - 1]
-            nm = fill(lang, "UI_V2_SEG_N", n=i, name=stage_name(lang, i))
-            rw[f"res_s{i}"] = "" if r not in names else (f"{nm}: {S[lang][names[r]]}" if lang == "en" else
-                                                         f"{nm}\u3000{S[lang][names[r]]}")
+        for i in range(1, A.n + 1):        # one row per topic, as the notebook says it (16.14)
+            rw[f"res_s{i}"] = done_line(lang, final, i)
         for k, v in rw.items():
             if at.get(t, P(k)) != v:
                 bad.append(f"{label}: result {k} = {at.get(t, P(k))!r} (want {v!r})")
@@ -531,6 +584,33 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
         vis = at.vis(tb + 5)
         if "title" not in vis or UI in vis:
             bad.append(f"{label}: 回到標題: visible {sorted(vis)}")
+    return bad
+
+
+def no_stage_words(at, label: str, lo: int, hi: int) -> list[str]:
+    """16.14: no removed stage port is written, no title card shows, and no string port of the screen (or of the cut-in
+    layer) says a stage's number or name, from the debate's first tick to the result's button."""
+    bad, seen = [], set()
+    for t, p, v, c in at.tr.ticks:
+        if not lo <= t < hi:
+            continue
+        for k in c:
+            if k.startswith(f"{UI}.") and k[len(UI) + 1:] in REMOVED_PORTS:
+                bad.append(f"{label}: t={t}: removed port {k} written")
+            if k == "cutin.card_seq":
+                bad.append(f"{label}: t={t}: a title card (cutin.card_seq)")
+            val = p.get(k)
+            if isinstance(val, str) and (k.startswith((f"{UI}.", "cutin.")) and STAGE_WORDS.search(val)
+                                         and (k, val) not in seen):
+                seen.add((k, val))
+                bad.append(f"{label}: t={t}: {k} says {STAGE_WORDS.search(val).group(0)!r}: {val!r}")
+    return bad
+
+
+def board_ports_ok() -> list[str]:
+    """The imported d1sdebate UI declares none of the removed stage ports and no stage words in its own text."""
+    src = (ROOT / "ui" / "project" / UI / f"{UI}.xt").read_text(encoding="utf-8")
+    bad = [f"board: the removed port {x} is still declared" for x in REMOVED_PORTS if re.search(rf"\b{x}\b", src)]
     return bad
 
 
@@ -542,7 +622,7 @@ def reachable() -> set:
     out: set = set()
 
     def add(d):
-        for part in [d["opening"]] + [rd["steps"] for rd in d["rounds"]]:
+        for part in [d["opening"]] + [rd["press"] + rd["steps"] for rd in d["rounds"]]:
             out.update(x.scene for x in part if x.kind == "scene")
     for n in RA.ROUTES:
         add(RL.route_debate(n)[2])
@@ -587,7 +667,7 @@ def main() -> int:
             for lang in (("zh-TW", "en") if route in ("1", "5") else ("zh-TW",)):
                 b = check_run(f"route{route}[{lang}]", name, f"tests/d1splay_harness{route}", ticks[name],
                               ticks[name + "_marks"], G.entry_of(route), ticks[name + "_entry"], G.forced(route), lang,
-                              CV.ui_debate_seed(1))
+                              CV.ui_debate_seed(1), views=G.priv_views(route))
                 print(f"{'PASS' if not b else 'FAIL'} route {route} [{lang}] entry {G.entry_of(route)} "
                       f"({len(ticks[name + '_entry'])} picks), {len(G.forced(route))} rounds"
                       + (f" ({' '.join(map(str, G.COVER[route]))})" if route in G.COVER else ""))
@@ -606,6 +686,7 @@ def main() -> int:
             print(f"{'PASS' if not b else 'FAIL'} a second debate in the same run starts clean")
             bad += b
             bad += coverage()
+            bad += board_ports_ok()
     finally:
         if "--keep" not in args:
             import shutil
@@ -616,9 +697,9 @@ def main() -> int:
         bad.append("temp: left behind: " + ", ".join(tw.leaks))
     for x in bad:
         print("FAIL " + x)
-    print(f"steps {COUNT['steps']} (scene rows {COUNT['rows']}), title cards {COUNT['cards']}, rounds "
-          f"{COUNT['rounds']}, warnings {COUNT['warn']} + bag probes {COUNT['warnB']}, previews {COUNT['pv']}, "
-          f"clicks {COUNT['clicks']}")
+    print(f"steps {COUNT['steps']} (scene rows {COUNT['rows']}), rounds {COUNT['rounds']}, press lines "
+          f"{COUNT['press']}, system lines with whole numbers {COUNT['nums']}, warnings {COUNT['warn']} + bag probes "
+          f"{COUNT['warnB']}, previews {COUNT['pv']}, advice {COUNT['ask']}, private views {COUNT['pview']}, clicks {COUNT['clicks']}")
     print("ok" if not bad else f"FAILED: {len(bad)} problem(s)")
     return 1 if bad else 0
 

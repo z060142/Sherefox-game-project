@@ -22,15 +22,20 @@ DR = D.load()
 
 
 def test_tables_load_and_every_index_scene_has_rows():
-    assert len(DR.index) == 52
+    assert len(DR.index) == 54
     assert DR.unindexed == ("search_permit",)          # bridge_scenes.csv: before the investigation, not a debate scene
     for r in DR.index:
-        assert DR.rows[r.scene][0].line == 1
+        ns = [x.line for x in DR.rows[r.scene]]
+        assert ns[0] >= 1 and ns == sorted(set(ns))
+    # design 0bbc7af (16.14): the three title cards (line 1) were deleted; the other lines keep their numbers
+    for sc in ("method_open", "act1_open", "final_open"):
+        assert DR.rows[sc][0].line == 2
+    assert not [x for rs in DR.rows.values() for x in rs if x.fx == "card"]
 
 
 def test_copies_are_the_design_commit():
     readme = (D.DRAMA_DIR / "README.md").read_text(encoding="utf-8")
-    assert "9d3db8f" in readme
+    assert "0bbc7af" in readme
 
 
 def _broken(edit):
@@ -67,7 +72,15 @@ def _broken(edit):
     ("scene_line_conditions.csv", "method_win,1,", "method_win,12,"),
     ("scene_line_conditions.csv", "method_win,1,stage_claim_broken", "method_win,1,stage_claim_down"),
     ("method_scenes.csv", ",CLM_D01_05A_LINE,", ",CLM_D01_05Z_LINE,"),
-    ("method_scenes.csv", "method_open,,2,塞德里克", "method_open,,2,塞德"),
+    ("method_scenes.csv", "method_open,,3,巴斯克維爾", "method_open,,3,巴斯克"),
+    # 16.14: no title card; lines must rise (a gap is allowed: a deleted row keeps the others' numbers)
+    ("method_scenes.csv", ",,Sherefox,,塞德里克,鎮定,spot_r,,", ",,Sherefox,,塞德里克,鎮定,spot_r,card,"),
+    ("method_scenes.csv", "method_open,,3,", "method_open,,2,"),
+    # stage_last_round: a scene of that event alone, no context terms
+    ("scene_index.csv", "method_press,scene,method_scenes.csv,法,stage_last_round,,,",
+     "method_press,scene,method_scenes.csv,法,stage_last_round,,,opp_off_guard"),
+    ("scene_index.csv", "method_press,scene,method_scenes.csv,法,stage_last_round,",
+     "method_press,scene,method_scenes.csv,法,stage_last_round|stage_open,"),
     ("method_scenes.csv", "method_open,,6,巴斯克維爾,犯人不要插嘴！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,shake,",
      "method_open,,6,巴斯克維爾,犯人不要插嘴！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,boom,"),
     ("method_scenes.csv", "method_open,,3,", "method_open,,4,"),
@@ -279,10 +292,10 @@ def test_stage_end_chain_does_not_cross_into_the_next_stage():
 def test_final_open_rows_by_flag_and_stages_won():
     s = st(stage=3, round=5, stages_won=1)
     rows = [x.line for x in D.play_event(DR, s, ctx(event="stage_open"))[0].rows]
-    assert rows == [1, 2, 3, 8, 9, 11]
+    assert rows == [2, 3, 8, 9, 11]                    # line 1 (the title card) deleted in design 0bbc7af
     s = st(stage=3, round=5, stages_won=2, flags=[0, 3, 0])
     rows = [x.line for x in D.play_event(DR, s, ctx(event="stage_open"))[0].rows]
-    assert rows == [1, 2, 3, 4, 5, 6, 7, 9, 10]
+    assert rows == [2, 3, 4, 5, 6, 7, 9, 10]
 
 
 def test_keystone_scene_conditions_and_do_break():

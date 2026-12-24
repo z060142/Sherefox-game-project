@@ -7,6 +7,8 @@
 * 測試：`ref/tests/test_v2_drama.py`（讀表失敗、文法、選擇規則逐條）、`ref/tests/test_v2_drama_lines.py`（8 條路線＋360 場種子論戰的不變量與覆蓋、`ref/routes_acts_lines.md` 是最新的）。
 * 給企劃看的逐步文字：`ref/routes_acts_lines.md`（`uv run python -m sherefox_ref.v2.routes_acts_lines routes_acts_lines.md`）。
 
+**16.14（使用者裁定 2026-12-24；設計 `1403865` 的字串、`0bbc7af` 的戲段）：階段不對玩家明說。** 段落是我們排節奏用的骨架，對玩家來說就是一場論戰：沒有字卡（三張字卡列已刪，其他行號不變）、沒有段的結果台詞（誰有理由警督在結果戲段裡說，筆記多一行「談過」）、論破條件不是播放的一步（亞瑟的意見，玩家按鈕才說：`lines.advice`）、段的最後一回合開始時警督說一句（事件 `stage_last_round`，§5.5）。下面各節已照這個改。
+
 依據：設計 repo `9d3db8f` 的 `v2/00_core_rules.md` §16（0.7.2）、`v2/22_debate_drama.md`、`v2/11_demo_chapter.md` 0.3、`v2/demo/` 的戲段表。表的複本在 `ref/data/d01s_drama/`（逐位元組，見該處 README）。規則與事件見 `docs/debate-engine-v2.md` §9；畫面原本的播放方式見 `docs/flows.md` §4.12。
 
 ## 1. 輸入的表（`ref/data/d01s_drama/`）
@@ -31,16 +33,16 @@
 |---|---|---|
 | `kind` | `scene`、`prefix` | 1、2 |
 | `stage` | `entry`、`法`、`機`、`final`、`any`（章的 `acts.order` 的爭點名都可用） | 段號：`entry` 0、第 i 段 i、`final` N＋1（D01：3）、`any` −1 |
-| `event` | 下表 | 1～13 |
+| `event` | 下表 | 1～14 |
 | `next` | `scene:<索引裡的戲段>`、`line:<字串>`、`do:land_noted_claim`、`do:break` | 0 無、1 scene、2 line、3 do（do：1 land_noted_claim、2 break） |
 | `once` | 0、1 | |
-| `speaker` | Sherefox、塞德里克、亞瑟、巴斯克維爾、海德太太、布里格斯、瑪莎、艾琳、旁白、空白（字卡） | `SPK_*`（旁白與字卡沒有名牌，寫空字串） |
+| `speaker` | Sherefox、塞德里克、亞瑟、巴斯克維爾、海德太太、布里格斯、瑪莎、艾琳、旁白、空白 | `SPK_*`（旁白沒有名牌，寫空字串） |
 | `left`／`center`／`right` | Sherefox／空白或六位旁人／塞德里克 | |
 | `cedric_face` | 鎮定、不安、動怒、被逼到角落 | |
 | `light` | 空白、`cold`、`spot_c`、`spot_r` | |
-| `fx` | 空白、`card`、`flash`、`shake`、`speed`、`zoom_r` | |
+| `fx` | 空白、`flash`、`shake`、`speed`、`zoom_r`（`card` 在企劃的詞表裡，但 16.14 起分段的戲不能用：讀表時拒絕） | |
 
-另外檢查：索引的戲段在指定的檔裡有行、行號 1..n 連續；`claims`／`card` 是章裡的說法與牌；`existing_id`、`text_id`、`line:` 是存在的字串；逐行條件與換詞指到存在的行；新寫的行都有英文；`drama.excuse_flags` 的旗標名與 §2.3 的表相同（章節資料沒有 `drama` 段時不比對）。`bridge_scenes.csv` 的 `search_permit` 不是論戰的戲（蒐證前播），讀表時檢查、不進索引。
+另外檢查：索引的戲段在指定的檔裡有行、行號從 1 以上遞增（可以不從 1 開始、可以有缺號：企劃刪掉一行時其他行號不變，0bbc7af 的三段開場從第 2 行起）；`stage_last_round` 的列只有這一個事件、是 `scene`、條件不讀回合的值（§2.1 的 Ctx 詞：`stage_won`、`stage_claim_broken`、`topic_closed`、`opp_hp`、`opp_off_guard`、`player_pct?opp_pct`），逐行條件也一樣；`claims`／`card` 是章裡的說法與牌；`existing_id`、`text_id`、`line:` 是存在的字串；逐行條件與換詞指到存在的行；新寫的行都有英文；`drama.excuse_flags` 的旗標名與 §2.3 的表相同（章節資料沒有 `drama` 段時不比對）。`bridge_scenes.csv` 的 `search_permit` 不是論戰的戲（蒐證前播），讀表時檢查、不進索引。
 
 ### 1.1 事件（`event` 欄）與 ref 事件的對應
 
@@ -59,6 +61,7 @@
 | 11 | `claim_noted` | `claim_noted` | claim、stage、belongs |
 | 12 | `claim_refused` | `claim_blocked`（reason `notebook_full`／`past`） | claim、stage、belongs |
 | 13 | `round_limit` | `round_limit` | player_pct、opp_pct |
+| 14 | `stage_last_round` | 沒有 ref 事件：回合開始的狀態（`lines.press_due`：不是決勝、這一回合是這一段的最後一回合、論戰還沒結束） | （沒有；條件不讀 Ctx） |
 
 `recall_land` 不是戲的事件：它由 `do:land_noted_claim` 使用。`keystone_break` 由 `do:break` 使用。
 
@@ -201,7 +204,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 
 ## 5. 一回合的播放（`lines.round_steps` 分段模式）
 
-步驟（`Step`）多兩種：`kind` ＝ `scene`（戲段的一行：`scene`、`row`、`line`＝`existing_id`／換詞後的字串或 `<scene>:<line>`、`who`、`staging`＝left, center, right, 表情, 燈光, fx、`args`＝`{claim}` 的值）與 `pick`（進入事態她出示觀察卡的那一刻，`args` 的 `card`＝卡的字串 `ENT_D01_<n>`；答對時沒有台詞也沒有系統台詞〔畫面上不顯示〕，答錯時 `sys`＝卡的字串，見 §6）。其他步驟同 `docs/flows.md` §4.12（每筆紀錄＝前置步＋主步＋後置步）。`args` 也帶系統台詞的數字（只給 `routes_acts_lines.md` 看；畫面照舊自己填）。
+步驟（`Step`）多兩種：`kind` ＝ `scene`（戲段的一行：`scene`、`row`、`line`＝`existing_id`／換詞後的字串或 `<scene>:<line>`、`who`、`staging`＝left, center, right, 表情, 燈光, fx、`args`＝`{claim}` 的值）與 `pick`（進入事態她出示觀察卡的那一刻，`args` 的 `card`＝卡的字串 `ENT_D01_<n>`；答對時沒有台詞也沒有系統台詞〔畫面上不顯示〕，答錯時 `sys`＝卡的字串，見 §6）。其他步驟同 `docs/flows.md` §4.12（每筆紀錄＝前置步＋主步＋後置步）。`args` 也帶系統台詞的數字（只給 `routes_acts_lines.md` 看；畫面照舊自己填）：可信度與傷害一律是整數（四捨五入、不小於 0，`lines._whole`，同分段畫面的量表）。
 
 回合開始：`dRnd` ← 回合；`dHeld` ← 這回合有 `claim_noted`／`claim_blocked`。
 
@@ -232,10 +235,14 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 
 1. **回合的尾巴**（`HACHIKU_KEEP`、`PSYCH_NOTE`、`PRIVATE`、`COVER_WASTED`）移到 `stage_end` 之前（它們說的是這一回合）。
 2. `thesis_void`、`retract_card`、`card_dropped` 沒有台詞（`method_win` 第 1 行就是改口）。
-3. `stage_end`：前置步＝結果戲段（警督先說出結果），主步系統台詞 `UI_V2_SEG_RESULT_WIN_CUT`／`_WIN_LINKS`／`_LOSE`（9d3db8f：系統說明排在戲的後面），之後才是下一段的開場；結果戲段（`method_win`／`method_lose`／`act1_win_cut`／`act1_win_links`／`act1_lose`）。它們的 `next` 指向下一段的開場，但那時 `dStg` 還是舊段，依規則 6 跳過。
-4. `stage_open`：後置步＝開場戲段（第 1 行是字卡，就是這一段的標題）→ 鏈 `recall`（`noted_claim`）→ `do:land_noted_claim`。決勝開場而沒有提回時，最後加一步論破條件（5）。
-5. 提回的紀錄（`recall_land` 之前可能有紅色裂紋的 `pDmg`、`redCrack`）：`pDmg|contradiction` 播亞瑟 `BEAT_D01_REDCRACK_1`、矛盾的兩句 `EXCL_*_CATCH`／`_SELL`（對象取公開紀錄裡最早的互斥說法，含這回合說的）、`SYS_D01_REDCRACK`，與一般接上相同；`recall_land` 主步 `SYS_D01_SEG_RECALLED`（`{claim}` 全名），後置步：詭辯（非心理牌）`SYS_D01_CRACK`、第一次心理牌 `SYS_D01_PSYCH_NOTE`、私事 `SYS_D01_PRIVATE`（每個說法一次），決勝時再加論破條件。
-6. **論破條件**（決勝開場一次）：贏的段數 ＝ N → `UI_V2_SEG_BREAK_ALL`；`break_need` 沒有值（0 段）→ `UI_V2_SEG_BREAK_NONE`；其他 → `UI_V2_SEG_BREAK_SOME`（`{n}` ＝ 決勝站著的節，含剛提回的）。
+3. `stage_end`：前置步＝結果戲段（警督說出誰有理），主步沒有台詞（16.14：不播 `UI_V2_SEG_RESULT_*`；畫面的筆記多一行 `UI_V2_SEG_NOTE_DONE_*`），之後才是下一段的開場；結果戲段（`method_win`／`method_lose`／`act1_win_cut`／`act1_win_links`／`act1_lose`）。它們的 `next` 指向下一段的開場，但那時 `dStg` 還是舊段，依規則 6 跳過。
+4. `stage_open`：後置步＝開場戲段（16.14 起沒有字卡，從第 2 行起）→ 鏈 `recall`（`noted_claim`）→ `do:land_noted_claim`。論破條件不再加在後面（6）。
+5. 提回的紀錄（`recall_land` 之前可能有紅色裂紋的 `pDmg`、`redCrack`）：`pDmg|contradiction` 播亞瑟 `BEAT_D01_REDCRACK_1`、矛盾的兩句 `EXCL_*_CATCH`／`_SELL`（對象取公開紀錄裡最早的互斥說法，含這回合說的）、`SYS_D01_REDCRACK`，與一般接上相同；`recall_land` 主步 `SYS_D01_SEG_RECALLED`（`{claim}` 全名），後置步：詭辯（非心理牌）`SYS_D01_CRACK`、第一次心理牌 `SYS_D01_PSYCH_NOTE`、私事 `SYS_D01_PRIVATE`（每個說法一次）。
+6. **論破條件**（16.14 起不是播放的一步；`lines.advice`：玩家在決勝的選擇畫面按「問亞瑟的意見」時亞瑟說的話，第 1、2 段時是 `UI_V2_SEG_GOAL`）：贏的段數 ＝ N → `UI_V2_SEG_BREAK_ALL`；`break_need` 沒有值（0 段）→ `UI_V2_SEG_BREAK_NONE`；其他 → `UI_V2_SEG_BREAK_SOME`（`{n}` ＝ 決勝站著的節，含剛提回的）。
+
+### 5.5 段的最後一回合（`lines.press_steps`，事件 14 `stage_last_round`）
+
+一段（不是決勝）的最後一回合開始、玩家選行動之前（`State.stage_round + 1 ＝ stage_limit`、沒有結果；第 1 段進入事態輸了只有 2 回合時是第 2 回合）：以這個事件選戲（`method_press`／`act1_press`，`once`），播在上一回合的播放之後、選擇畫面之前。段在最後一回合之前就結束（主張被打掉）時不播；決勝不播。戲的狀態是上一回合播完的狀態（`dRnd` 還是上一回合的），所以條件不能讀回合的值（§1）。`staged_debate_steps` 的每一回合多一欄 `press`。測試：`ref/tests/test_v2_drama_lines.py::test_stage_last_round_plays_once_per_stage_at_its_last_round`。
 
 ### 5.4 分段模式其他的改變
 
@@ -250,7 +257,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 1. `SCR_D01_S07_L001`（旁白）。L002、L003 不播（章 0.3）。
 2. 進入事態：`entry.start` 的事件（`entry_start` → `entry_open`；`entry_reason` → `entry_reason_<n>`）。每次她出示一張卡：一步 `pick`，接著 `entry.answer` 的事件：答對 `entry_answer_<n>` 再 `entry_reason_<n+1>`；答錯 `entry_wrong` 再 `entry_reason_<n>`（同一理由再問一次）。卡上的字是第三人稱的筆記，不是她說的話（寫手審 release 1）：**答對**時 `pick` 不顯示任何東西，直接接 `entry_answer_<n>`；**答錯**時 `pick` 把卡的字放在系統字幕（`sys`，沒有說話者），再接 `entry_wrong`。測試 `ref/tests/test_v2_drama_lines.py::test_entry_pick_shows_no_line_of_hers`；最後 `entry_end` → `entry_win`／`entry_lose`。（索引裡 `entry_open → entry_reason_1`、`entry_answer_n → entry_reason_n+1`、`entry_answer_3 → entry_win` 的鏈在那一刻條件還不成立〔理由還沒換、結果還沒定〕，依規則 6 跳過，由事件播出：結果相同、不會重播。）
 3. `SCR_D01_S07_L004`（系統）。
-4. 第 1 段開場：`debate_start_events` 的 `stage_open` → `method_open`。`entry_win`／`entry_lose` 的 `next: scene:method_open` 在進入事態時段號不符而跳過，所以 L004 夾在中間（章 0.3 的順序）。
+4. 第 1 段開場：`debate_start_events` 的 `stage_open` → `method_open`（從第 2 行起，沒有字卡）。`entry_win`／`entry_lose` 的 `next: scene:method_open` 在進入事態時段號不符而跳過，所以 L004 夾在中間（章 0.3 的順序）。
 
 ## 7. 結尾
 

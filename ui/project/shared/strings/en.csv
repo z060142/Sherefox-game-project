@@ -1085,14 +1085,11 @@ SCN_D01S_act1_land_12A_3,"That's odd, then. Why is the one by the corridor empty
 SCN_D01S_act1_land_12A_4,"Who still counts candles in this day and age? If my aunt cares to keep these customs, that is her affair. I am not obliged to join in."
 SCN_D01S_act1_land_12A_5,...They were your uncle's customs.
 SCN_D01S_act1_lose_1,"Have you finished? Then it stands that I was here all night. No objections, I trust."
-SCN_D01S_act1_lose_2,"This Inspector said so from the start! On this matter, Mr Cedric has it!"
+SCN_D01S_act1_lose_2,This Inspector said so from the start! Mr Cedric was there the whole time!
 SCN_D01S_act1_lose_3,"Eileen looks at Sherefox, then lowers her head again."
 SCN_D01S_act1_lose_4,(Quietly) She has something to say. We need to give her a chance to say it.
-SCN_D01S_act1_lose_5,"Next matter, and the last! Why did the culprit take the codicil!"
+SCN_D01S_act1_lose_5,"Then you tell me, Miss Fox! Why did the culprit take the codicil!"
 SCN_D01S_act1_lose_6,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
-SCN_D01S_act1_open_1,Part 2: Naming the Culprit
-SCN_D01S_act1_open_1_NO,Part 2
-SCN_D01S_act1_open_1_TITLE,Naming the Culprit
 SCN_D01S_act1_open_2,"(Looks around the room) You were all here last night. I sat in that very chair at my uncle's side, when the lights went out and when they came back."
 SCN_D01S_act1_open_3,"Quite right! When this Inspector arrived, there he was, sitting in it! That's what I call cast-iron proof!"
 SCN_D01S_act1_open_4,"Inspector, by the time you arrived, hadn't the lights been back on for ages?"
@@ -1101,19 +1098,20 @@ SCN_D01S_act1_open_6,"My aunt was here as well. You will put in a word for me, w
 SCN_D01S_act1_open_7,I was watching my husband. Who was sitting beside me... I did not notice.
 SCN_D01S_act1_open_8,"(His smile stops for a moment) ...Naturally. At a time like that, who would?"
 SCN_D01S_act1_open_9,(Swaps in some other items) That's everything to do with the seats and the lights.
+SCN_D01S_act1_press_1,"(Looks at Cedric, then at the chair) So? Was he sitting there the whole time or wasn't he!"
 SCN_D01S_act1_win_cut_1,"Very well, it was a candle. I got up once to replace a candle and it slipped my mind. That is all."
 SCN_D01S_act1_win_cut_2,"First it was a drink, now it's a candle. You won't tell me next that I remembered it wrong, will you?"
 SCN_D01S_act1_win_cut_3,Now wait just a minute. Didn't you say you never took one step away?
 SCN_D01S_act1_win_cut_4,"Inspector, there is no law against leaving one's seat to replace a candle. And besides, what would I gain by taking the codicil?"
-SCN_D01S_act1_win_cut_5,"Hold on, Mr Cedric. This Inspector hasn't said we're moving on yet."
-SCN_D01S_act1_win_cut_6,"(Scores a thick line in his notebook) On this matter, Miss Fox has it! Next matter, and the last! Why did the culprit take the codicil!"
+SCN_D01S_act1_win_cut_5,"Hold on, Mr Cedric. This Inspector hasn't finished writing."
+SCN_D01S_act1_win_cut_6,"(Scores a thick line in his notebook) Left his seat! ...Right, now this Inspector will do the asking! Why did the culprit take the codicil!"
 SCN_D01S_act1_win_cut_7,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 SCN_D01S_act1_win_links_1,You haven't answered a single thing I've said yet.
 SCN_D01S_act1_win_links_2,I am under no obligation to account for every oddity in this house.
 SCN_D01S_act1_win_links_3,Cedric. Were you truly sitting there all last night?
 SCN_D01S_act1_win_links_4,"(Avoids her eyes) ...Of course, Aunt. I was here the whole time."
 SCN_D01S_act1_win_links_5,And what would I gain by taking the codicil?
-SCN_D01S_act1_win_links_6,"That's the next matter! ...On this one, it sounds to me like Miss Fox has it. Next matter, and the last! Why did the culprit take the codicil!"
+SCN_D01S_act1_win_links_6,"(Scratches his head) That's true... No, wait, Miss Fox has a point too! Go on, then! Why did the culprit take the codicil!"
 SCN_D01S_act1_win_links_7,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 SCN_D01S_act3_dismantle_L2_1,"Mr Cedric, there's something you said that we've left sitting here all this while. You told us that tube could be opened without a key."
 SCN_D01S_act3_dismantle_L2_10,"Briggs didn't even know that key existed. But somebody said ""only my uncle"" before Mrs Hyde had breathed a word about it."
@@ -1136,7 +1134,7 @@ SCN_D01S_deflect_method_1,"Stop, stop, stop! We're on how the tube was opened! T
 SCN_D01S_deflect_method_2,"There is no need to rush, Miss Fox."
 SCN_D01S_deflect_opp_1,Stop! We're on who had the chance to do it! That can wait! (Makes a note in his notebook)
 SCN_D01S_deflect_opp_2,"Quite right, Inspector. One thing at a time, please."
-SCN_D01S_deflect_past_1,We've finished with that one! This is the matter we're on now!
+SCN_D01S_deflect_past_1,We've been over that already! Don't go round in circles!
 SCN_D01S_deflect_past_2,"Do let us not go backwards, Miss Fox."
 SCN_D01S_entry_answer_1_1,"You've got a man, yes. But where's the codicil? You searched him from head to toe and didn't find so much as a scrap of paper."
 SCN_D01S_entry_answer_1_2,(Flips through his notebook) ...Th-that only means we haven't found it yet!
@@ -1198,14 +1196,11 @@ SCN_D01S_final_land_10A_4,What can a few backwards words prove? One cannot even 
 SCN_D01S_final_land_10B_2,"(In a small voice) ...Yes, miss. The day before yesterday, Master Cedric stood in the doorway all afternoon, until I'd finished tidying and he left."
 SCN_D01S_final_land_10B_3,Must I report to the housemaid before I stand about in my own home?
 SCN_D01S_final_land_10B_4,Cedric. Eileen is only telling us what she saw.
-SCN_D01S_final_open_1,Final: Proving It
 SCN_D01S_final_open_10,"Then please explain to us why this time you had to, Mr Cedric."
 SCN_D01S_final_open_11,Good question! That happens to be exactly what I was coming to.
 SCN_D01S_final_open_12,"(Quietly) So far, the Inspector has been on his side all the way."
 SCN_D01S_final_open_13,"(Quietly) Then from now on, we'll just have to pull him over to ours!"
-SCN_D01S_final_open_1_NO,Final
-SCN_D01S_final_open_1_TITLE,Proving It
-SCN_D01S_final_open_2,"The police van will be here any moment! This is the last matter, so anything on the table is fair game!"
+SCN_D01S_final_open_2,"The police van will be here any moment! Say everything you've got, and yes, what we've been over counts too!"
 SCN_D01S_final_open_3,(Sets out everything left in the bag) That's all of it. The rest is up to you.
 SCN_D01S_final_open_4,Cedric. You said just now that only your uncle could have opened that tube.
 SCN_D01S_final_open_5,"...I meant that it was Uncle's tube, Aunt."
@@ -1232,29 +1227,27 @@ SCN_D01S_method_land_06A_4,"I believe you, Mr Briggs."
 SCN_D01S_method_land_W1A_1,"Whoever opened the tube took the trouble to lock it again afterwards. If the lock had been rigged all along, why bother?"
 SCN_D01S_method_land_W1A_2,"(Peers at the tube from both sides) ...Well, I'll be. It is locked. How did this Inspector miss that?"
 SCN_D01S_method_land_W1A_3,Who can say what goes on in a thief's mind?
-SCN_D01S_method_lose_1,"On this matter, Mr Cedric has it! Those handcuffs stay on!"
+SCN_D01S_method_lose_1,Mr Cedric is the one making sense! Those handcuffs stay on!
 SCN_D01S_method_lose_2,(Hangs his head) ...I knew it. Nobody was ever going to believe me.
 SCN_D01S_method_lose_3,"Inspector, the detective has not finished."
 SCN_D01S_method_lose_4,"You are worn out, Aunt. Leave this sort of thing to the Inspector."
-SCN_D01S_method_lose_5,"This Inspector said one matter at a time, and that's how it'll be done! Next matter! When the lights went out, who had the chance to do it!"
-SCN_D01S_method_open_1,Part 1: Clearing His Name
-SCN_D01S_method_open_1_NO,Part 1
-SCN_D01S_method_open_1_TITLE,Clearing His Name
+SCN_D01S_method_lose_5,"This Inspector said he'd hear her out, and hear her out he will! Go on, then! When the lights went out, who had the chance to do it!"
 SCN_D01S_method_open_2,"It is quite simple. The locksmith was alone with the tube in the afternoon, and by nightfall it was empty. Does that really call for any other explanation?"
 SCN_D01S_method_open_3,You hear that! Exactly what this Inspector was thinking!
 SCN_D01S_method_open_4,(Quietly) That's the part that worries me most.
 SCN_D01S_method_open_5,I never! I mended that lock good and proper!
 SCN_D01S_method_open_6,The culprit will not interrupt!
 SCN_D01S_method_open_7,"And here's the evidence! One brass tube, cleaned out!"
-SCN_D01S_method_open_8,"(Sets things on the table) I've put out everything of ours that bears on this, too."
+SCN_D01S_method_open_8,"(Sets things on the table) I've put out everything of ours that has to do with the tube, too."
+SCN_D01S_method_press_1,(His pencil stops over the notebook) So? Was it the locksmith or wasn't it? What is this Inspector supposed to write!
 SCN_D01S_method_win_1,"...All I meant was that the locksmith ""might"" have tampered with it."
 SCN_D01S_method_win_2,"(Scratches his head) Keys, locks, work orders... The more this Inspector hears, the less it sounds like the locksmith."
-SCN_D01S_method_win_3,"On this matter, Miss Fox has it! You there, loosen the locksmith's handcuffs! ...Loosen them, mind! That's all!"
+SCN_D01S_method_win_3,"Miss Fox has a point! You there, loosen the locksmith's handcuffs! ...Loosen them, mind! That's all!"
 SCN_D01S_method_win_4,"(Rubbing his wrists) Thank you, miss... Thank you, truly!"
 SCN_D01S_method_win_5,"At the very back of the room, Martha quietly lets out her breath."
 SCN_D01S_method_win_6,How touching. And did the codicil grow legs and walk away?
 SCN_D01S_method_win_7,Of course not. Whoever took it was in this house last night.
-SCN_D01S_method_win_8,"Next matter! When the lights went out, who had the chance to do it!"
+SCN_D01S_method_win_8,"In this house last night...? Then when the lights went out, who had the chance to do it!"
 SCN_D01S_recall_1,"(Flips through his notebook) Hold on, a while ago Miss Fox said... ""{claim}"". Have I got that right? Good, now you may say it!"
 SCN_D01S_recall_2,"Inspector, you really did write it down."
 SCN_D01S_search_permit_1,"Inspector. Until the police van comes, please allow the detective to look over the house."
@@ -2171,9 +2164,9 @@ SYS_D01_REFUTED,Refuted! {name} knew something you didn't. You −15 → {hp}. T
 SYS_D01_REVERSE,Reverse Break! Your Credibility drops to 1. Next round you can play your own last card: a sound claim that refutes one of the lies on his chain.
 SYS_D01_REV_READY,"{name}'s chain is {n} links long, covers {issues}, and you are on the back foot."
 SYS_D01_SEG_BLOCKED,The Inspector cuts it off. The round is wasted.
-SYS_D01_SEG_CHAIN_READY,"{name}'s guard is down, and every condition for a Break is met!"
-SYS_D01_SEG_KEY_FINAL,"You knocked out his keystone point, but the conditions for a Break aren't met yet."
-SYS_D01_SEG_KEY_STAGE,"You knocked out his keystone point! A Break has to wait for the final stage, though."
+SYS_D01_SEG_CHAIN_READY,{name}'s guard is down. Now is the time to Break him!
+SYS_D01_SEG_KEY_FINAL,"You knocked out his keystone point! That alone won't make him own up, though."
+SYS_D01_SEG_KEY_STAGE,"You knocked out his keystone point! He isn't ready to give in yet, though."
 SYS_D01_SEG_KEY_TOPPLE,You knocked down his keystone point at just the right moment—Break!
 SYS_D01_SEG_NOTED,"The Inspector notes ""{claim}"". Nothing links this round."
 SYS_D01_SEG_RECALLED,"The Inspector brings up ""{claim}"" from his notes. It links at once."
@@ -2929,9 +2922,9 @@ UI_V2_RONPA_READY,His guard is down. Land a link this round to break him!
 UI_V2_RONPA_READY_ISSUE,His guard is down. Land a link on a second issue this round to break him!
 UI_V2_ROUND,Round {n} / {max}
 UI_V2_SEG_BAG,In the bag
-UI_V2_SEG_BREAK_ALL,To break him: land 1 link while he is off guard
-UI_V2_SEG_BREAK_NONE,"No part was won, so he cannot be broken. Wear his credibility down to zero instead."
-UI_V2_SEG_BREAK_SOME,"To break him: land a link while he is off guard, with 3 links standing from the final part (now {n})"
+UI_V2_SEG_BREAK_ALL,"The moment he loses his footing, one more point and he will have to own up."
+UI_V2_SEG_BREAK_NONE,"We won none of the earlier matters, so he cannot be made to own up now. All we can do is make the room stop believing him."
+UI_V2_SEG_BREAK_SOME,"To make him own up, land a point while he has lost his footing, with three points standing from here on (now {n})."
 UI_V2_SEG_D01_1,Clearing His Name
 UI_V2_SEG_D01_2,Naming the Culprit
 UI_V2_SEG_D01_3,Proving It
@@ -2943,16 +2936,18 @@ UI_V2_SEG_ENTRY_PROMPT,Which fact answers him?
 UI_V2_SEG_ENTRY_WRONG,Wrong: {n}/{max}
 UI_V2_SEG_EXHIBIT,Exhibit
 UI_V2_SEG_FINAL,Final: {name}
-UI_V2_SEG_GOAL,"Knock down his position, or have two links standing when the rounds run out"
+UI_V2_SEG_GOAL,"Knock down that claim of his, or keep two of our points standing, and the Inspector will come round to us."
 UI_V2_SEG_LINKS,Links standing this part: {n}/2
 UI_V2_SEG_N,Part {n}: {name}
 UI_V2_SEG_NOTEBOOK,The Inspector's Notebook
+UI_V2_SEG_NOTE_DONE_LOSE,Settled: {topic} (he held his ground)
+UI_V2_SEG_NOTE_DONE_WIN,Settled: {topic} (Miss Fox has the better of it)
 UI_V2_SEG_NOTE_EMPTY,(Nothing noted yet)
-UI_V2_SEG_NOTE_ITEM,"Held over: ""{claim}"" (for {stage})"
+UI_V2_SEG_NOTE_ITEM,"Held over: ""{claim}"" (for ""{topic}"")"
 UI_V2_SEG_NO_EVIDENCE,(No evidence)
-UI_V2_SEG_RESULT_LOSE,This part: he holds his ground
-UI_V2_SEG_RESULT_WIN_CUT,This part goes to Miss Fox (his position is knocked down)
-UI_V2_SEG_RESULT_WIN_LINKS,This part goes to Miss Fox (two links standing)
+UI_V2_SEG_RESULT_LOSE,This matter: he holds his ground
+UI_V2_SEG_RESULT_WIN_CUT,This matter goes to Miss Fox (his claim is knocked down)
+UI_V2_SEG_RESULT_WIN_LINKS,This matter goes to Miss Fox (two points standing)
 UI_V2_SEG_RES_LOSE,Debate lost
 UI_V2_SEG_RES_WIN,Debate won
 UI_V2_SEG_ROUND,This part: round {n} of {max}
@@ -2963,10 +2958,10 @@ UI_V2_SEG_THESIS_DOWN,Knocked down
 UI_V2_SEG_THESIS_ON,Put forward
 UI_V2_SEG_THESIS_UNSAID,Not yet put forward
 UI_V2_SEG_TOPIC,Now discussing: {topic}
-UI_V2_SEG_WARN_NOTE,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when we reach ""{stage}""."
+UI_V2_SEG_WARN_NOTE,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when the talk turns to ""{topic}""."
 UI_V2_SEG_WARN_NOTED,"The Inspector already has one item held over. He will not note another, and this round will be wasted."
 UI_V2_SEG_WARN_NOTE_PSYCH,"A noted argument will not shake him when it is brought up. For that effect, play it once it is on the table."
-UI_V2_SEG_WARN_PAST,That matter is closed for now. Raising it will not link and the round will be wasted; it can be used again in the final part.
+UI_V2_SEG_WARN_PAST,That matter is closed for now. Raising it will not link and the round is wasted. It can be used again once the Inspector lets both sides lay everything out.
 UI_V2_SEIZE,Seize His Words
 UI_V2_SEIZE_DESC,He just let something slip. No evidence needed; this round only.
 UI_V2_SHISHOU_HINT,On the back foot: read him right once to steady yourself.

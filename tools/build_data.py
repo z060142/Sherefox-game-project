@@ -825,23 +825,18 @@ def build_staged(strings: dict) -> tuple[dict, str, list[str]]:
     by_no = {r.no: r for r in dr.index}
     for fr in ft["row"]:
         ir = by_no[fr["scene"]]
-        x = dr.rows[ir.scene][fr["line"] - 1]
+        x = next(r for r in dr.rows[ir.scene] if r.line == fr["line"])   # numbers may start above 1 (0bbc7af)
         where = f"{ir.file} {x.ident}"
         c = stage_codes({"speaker": x.speaker, "left": x.left, "center": x.center, "right": x.right,
                          "cedric_face": x.face, "light": x.light, "fx": x.fx}, where, unknown.append)
         if c["who"] != fr["who"]:
             unknown.append(f"{where}: speaker {x.speaker!r} is {fr['who']!r} in drama.py, {c['who']!r} in d1Stage")
-        text = SS.scene_text_key(ir.scene, x.line, over)
-        card_no = card_title = ""
-        if c["card"]:
-            if x.existing_id:
-                unknown.append(f"{where}: a title card with an existing_id ({x.existing_id})")
-            card_no, card_title = text + "_NO", text + "_TITLE"
+        text = SS.scene_text_key(ir.scene, x.line, over)     # no title cards since 16.14 (drama.build rejects them)
         scene_rows.append({**fr, "sceneName": ir.scene, "text": text,
                            "swapText": "|".join(sk(k) for k in fr["swap_key"].split("|")) if fr["swap_key"] else "",
                            "style": c["style"], "slot_l": c["slot_l"], "slot_c": c["slot_c"], "slot_r": c["slot_r"],
                            "faceCode": c["face"], "focus": c["focus"],
-                           **{k: c[k] for k in STAGE_WORD_COLUMNS}, "cardNo": card_no, "cardTitle": card_title})
+                           **{k: c[k] for k in STAGE_WORD_COLUMNS if k != "card"}})
     if unknown:
         err("staged scene rows use staging the d1Stage encoding does not know (tools/build_data.py STAGE_*): "
             + "; ".join(unknown))
@@ -2119,7 +2114,7 @@ KEY_COLUMNS = {
     "d1Ops": ["stage", "title", "t1", "t2", "t3", "t4", "tNote", "b1", "b2", "b3", "b4", "bNote", "host", "tell", "op",
               "result"],
     "versions": ["titleKey", "noteKey"],
-    "d1sScene": ["nextKey"], "d1sSceneRow": ["who", "text", "cardNo", "cardTitle"], "d1sSceneReplace": ["text"],
+    "d1sScene": ["nextKey"], "d1sSceneRow": ["who", "text"], "d1sSceneReplace": ["text"],
     "d1sSceneEntryReason": ["answerKey"], "d1sSceneEntryCard": ["key"],
 }
 # Engravings the paper board knows (ui#paper.picture; docs/ui-contracts.md paper). "" = no picture.
@@ -2392,6 +2387,8 @@ def sync_ui_strings(strings: dict) -> None:
                     continue   # an expanded template key of M4c (atrium.textf fills the canonical key now)
                 if row[0] in STALE_KEYS:
                     continue
+                if row[0].startswith("SCN_D01S_"):
+                    continue   # a staged scene row's key the drama data no longer has (generated: tools/d1s_strings.py)
                 merged.setdefault(row[0], {l: "" for l in LANGS})[lang] = row[1]
                 ui_only.add(row[0])
     for lang in LANGS:

@@ -6,12 +6,17 @@
 (tests/gen_d1s_play.py), zh-TW and English, wgpu with msaa 4: the moments are found in each recording's port trace.
 
 Usage (from the project root):
-    uv run tests/shots_d1s.py OUT_DIR [--claims]
+    uv run tests/shots_d1s.py OUT_DIR [--claims | --nolabels]
 
 --claims: the claim-level scenes instead (docs/debate-drama-v2.md §5.1): a land, a cut and the dismantle scene, an
 earlier stage's scene kept for the final stage, an excuse coming back (act1_03A_callback), the recall with its land
 scene, the do:break scene's end (the Break), the time limit's ending with whole-number credibility, a noted claim's
-choosing screen without a damage preview, the three stage title cards, a wrong entry pick in the system caption.
+choosing screen without a damage preview, a wrong entry pick in the system caption.
+
+--nolabels: 16.14 (stages are not announced): the entry with its cards, the first choosing screen of each topic (the
+topic line, the notebook's done lines), a stage change (the Inspector's line, no title card), the host's line before
+a stage's last round, a noted-claim warning ({topic}), Arthur's advice after 問亞瑟的意見 (a stage and the final), the
+result overlay (a win and a loss), the time limit's ending.
 """
 
 from __future__ import annotations
@@ -53,8 +58,6 @@ def plan(ticks: dict) -> list[tuple[str, str, int]]:
         return at, ticks[name + "_marks"]
     at, m = tr("1")
     out.append(("01_entry_cards", "1", m["picks"][0] - 5))
-    t = first(at, m["begin"], lambda p, c: "cutin.card_seq" in c)
-    out.append(("03_method_open_card", "1", t + 45))
     out.append(("04_choosing_stage1", "1", m["chosen1"]))
     fin = next(n for n, (s, _, _) in enumerate(G.forced("1"), start=1) if s.in_final())
     out.append(("09_choosing_final", "1", m[f"chosen{fin}"]))
@@ -78,13 +81,7 @@ def plan(ticks: dict) -> list[tuple[str, str, int]]:
                 if pa.claim and C.K.source_of(s, pa) == "noted")
     t = first(at, m[f"lock{held}"] + 1, lambda p, c: P("line_seq") in c and p.get(P("speech_who")) == zh["SPK_INSPECTOR_BASKERVILLE"])
     out.append(("06_noted_playback", "3", t + 20))
-    res = first(at, m["begin"], lambda p, c: P("sys_line") in c and p[P("sys_line")].startswith(zh["UI_V2_SEG_RESULT_WIN_CUT"][:4]))
-    prev = max(tt for tt, k, _ in C.ui_events(at, m["begin"], res) if k == "text")
-    out.append(("07a_stage_result_scene", "3", prev + 20))
-    out.append(("07b_stage_result_line", "3", res + 20))
-    rec = first(at, res, lambda p, c: P("line_seq") in c and zh["SCN_D01S_recall_1"].split("{")[0] in p.get(P("speech"), ""))
-    card = first(at, res, lambda p, c: "cutin.card_seq" in c)
-    out.append(("08a_stage2_card", "3", card + 45))
+    rec = first(at, m["begin"], lambda p, c: P("line_seq") in c and zh["SCN_D01S_recall_1"].split("{")[0] in p.get(P("speech"), ""))
     out.append(("08b_recall", "3", rec + 20))
     # a refused pick (red warning): the first chosen moment with warn_kind 2
     for route in G.ROUTES:
@@ -157,18 +154,6 @@ def claims_plan(ticks: dict) -> list[tuple[str, str, int]]:
     at, m = tr("1")
     n = next(n for n in range(1, 20) if f"warnB{n}" in m and at.get(m[f"warnB{n}"], P("warn_kind")) == 1.0)
     out.append(("09_noted_claim_no_preview", "1", m[f"warnB{n}"] + 2))
-    for i, (route, rn, sc) in enumerate((("1", 0, "method_open"), ("3", 2, "act1_open"), ("3", None, "final_open")), 1):
-        at, m = tr(route)
-        if rn is None:      # the round whose playback opens that stage
-            from sherefox_ref.v2.resolve import debate_start_events
-            rounds = G.forced(route)
-            d = C.LN.staged_debate_steps(G.CH, G.route_picks(route), debate_start_events(rounds[0][0]), rounds,
-                                         [None] * len(rounds))
-            rn = next(j for j, rd in enumerate(d["rounds"], 1) if any(st.scene == sc for st in rd["steps"]))
-        t = step_tick(at, m, route, rn, lambda st, sc=sc: st.kind == "scene" and st.scene == sc and st.row == 1)
-        if t is None:
-            raise SystemExit(f"title card {sc} not in route {route} round {rn}")
-        out.append((f"10{'abc'[i - 1]}_title_card_{sc}", route, t + 45))
     # a wrong entry pick: the card's text in the system caption
     for route in G.ROUTES:
         at, m = tr(route)
@@ -179,6 +164,72 @@ def claims_plan(ticks: dict) -> list[tuple[str, str, int]]:
     return out
 
 
+def nolabels_plan(ticks: dict) -> list[tuple[str, str, int]]:
+    """(shot name, route, tick) for --nolabels (16.14)."""
+    out = []
+    cache: dict = {}
+
+    def tr(route):
+        if route not in cache:
+            name = f"d1s_route{route}"
+            cache[route] = (C.run(name, f"tests/d1splay_harness{route}", ticks[name], "zh-TW")[0],
+                            ticks[name + "_marks"])
+        return cache[route]
+    zh = C.S["zh-TW"]
+    at, m = tr("1")
+    out.append(("01_entry_cards", "1", m["picks"][0] - 5))
+    # the first choosing screen of each topic: the first route that reaches it (stage 2 / the final: done lines)
+    for stg in (1, 2, 3):
+        for route in G.ROUTES:
+            n = next((n for n, (s, _, _) in enumerate(G.forced(route), start=1) if s.stage == stg), None)
+            if n is not None:
+                out.append((f"02_choosing_topic{stg}", route, tr(route)[1][f"chosen{n}"]))
+                break
+    # a stage change: the Inspector's question that opens the next topic (method_win / method_lose's last line)
+    for route in G.ROUTES:
+        at, m = tr(route)
+        for rn in range(1, len(G.forced(route)) + 1):
+            t = step_tick(at, m, route, rn, lambda st: st.kind == "scene" and st.scene in ("method_win", "method_lose")
+                          and st.who == "SPK_INSPECTOR_BASKERVILLE" and st.row >= 5)
+            if t is not None:
+                out.append(("03_stage_change_inspector", route, t + 25))
+                break
+        else:
+            continue
+        break
+    # the host's line before a stage's last round (stage_last_round): its text step in the window before that round
+    for sc in ("method_press", "act1_press"):
+        for route in G.ROUTES:
+            at, m = tr(route)
+            t = first(at, m["begin"], lambda p, c: P("line_seq") in c and p.get(P("speech")) == zh[C.sk(f"{sc}:1")])
+            if t is not None:
+                out.append((f"04_{sc}", route, t + 25))
+                break
+    # a noted-claim warning (amber, {topic})
+    at, m = tr("1")
+    n = next(n for n in range(1, 20) if f"warnB{n}" in m and at.get(m[f"warnB{n}"], P("warn_kind")) == 1.0)
+    out.append(("05_noted_warning", "1", m[f"warnB{n}"] + 2))
+    # Arthur's advice after the button: a stage round and a final round (route 1)
+    out.append(("06a_advice_stage", "1", m["ask1"] + 6))
+    fin = next(n for n, (s, _, _) in enumerate(G.forced("1"), start=1) if s.in_final())
+    out.append(("06b_advice_final", "1", m[f"ask{fin}"] + 6))
+    # the result overlay: a win and a loss
+    won = {"won": None, "lost": None}
+    for route in G.ROUTES:
+        rounds = G.forced(route)
+        final = C.resolve_round(*rounds[-1])[0]
+        k = "won" if final.outcome == "win" else "lost"
+        if won[k] is None and final.outcome:
+            won[k] = route
+            out.append((f"07_result_{'win' if k == 'won' else 'loss'}", route, tr(route)[1]["result"] + 5))
+    # the time limit's ending (route 6)
+    at, m = tr("6")
+    t = first(at, m[f"lock{len(G.forced('6'))}"], lambda p, c: P("line_seq") in c and
+              p.get(P("speech")) == zh[C.sk("timeout_win:1")])
+    out.append(("08_time_limit", "6", t + 20))
+    return out
+
+
 def main() -> int:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -186,7 +237,8 @@ def main() -> int:
     try:
         subprocess.run([sys.executable, str(TESTS / "gen_d1s_play.py")], check=True, cwd=ROOT)
         ticks = json.loads((TESTS / "d1s_ticks.json").read_text(encoding="utf-8"))
-        shots = claims_plan(ticks) if "--claims" in sys.argv else plan(ticks)
+        shots = (claims_plan(ticks) if "--claims" in sys.argv else nolabels_plan(ticks) if "--nolabels" in sys.argv
+                 else plan(ticks))
         by_route: dict[str, list[tuple[str, int]]] = {}
         for name, route, t in shots:
             by_route.setdefault(route, []).append((name, t))

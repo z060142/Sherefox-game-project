@@ -36,6 +36,7 @@ Speakers are string keys (``SPK_*``); a staging beat has no name plate (``""``).
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -784,7 +785,8 @@ def nobreak_staged(s: State, recs: list, s2: State) -> bool:
 
 
 def break_line(s2: State) -> Step:
-    """The final stage's break requirement (§16.11, UI_V2_SEG_BREAK_*), shown once when the final stage opens."""
+    """The final stage's break requirement (UI_V2_SEG_BREAK_*): since 16.14 no playback step; Arthur's advice when the
+    player asks him on the choosing screen of a final-stage round (advice)."""
     a = s2.ch.acts
     if s2.stages_won >= a.n:
         return Step(sys="UI_V2_SEG_BREAK_ALL")
@@ -820,6 +822,12 @@ def _num(x: float) -> str:
     return f"{max(0.0, round(x, 2)):.2f}".rstrip("0").rstrip(".")
 
 
+def _whole(x: float) -> str:
+    """A credibility / damage number in a staged system line: a whole number, rounded half up, never below 0 (as the
+    staged screen's gauges)."""
+    return str(max(0, math.floor(x + 0.5)))
+
+
 def _sys_args(r: dict, recs: list, i: int, sysk: str, s: State, s2: State, claim: str | None) -> tuple:
     """Staged only: the values of the system line's placeholders that the records give (for the generated
     route text; the screen fills them itself, docs/flows.md §4.12). Values are string ids or literal numbers."""
@@ -829,25 +837,25 @@ def _sys_args(r: dict, recs: list, i: int, sysk: str, s: State, s2: State, claim
     k = r["k"]
     nx = recs[i + 1] if i + 1 < len(recs) else {}
     ch = s.ch
-    a: dict = {"name": "SPK_D01_CEDRIC", "hp_p": _num(s2.player_hp), "hp_o": _num(s2.opp_hp), "c": str(s2.cracks)}
+    a: dict = {"name": "SPK_D01_CEDRIC", "hp_p": _whole(s2.player_hp), "hp_o": _whole(s2.opp_hp), "c": str(s2.cracks)}
     if "hp" in r:
-        a["hp"] = _num(r["hp"])
+        a["hp"] = _whole(r["hp"])
     elif "{hp}" in tpl:
         # SYS_D01_FOOLED (the stall record: his rebuttal whiffed, −5 → his credibility) is about him
-        a["hp"] = _num(s2.opp_hp if sysk == "SYS_D01_FOOLED" else s2.player_hp)
+        a["hp"] = _whole(s2.opp_hp if sysk == "SYS_D01_FOOLED" else s2.player_hp)
     if "amount" in r:
-        a["dmg"] = _num(r["amount"])
-        a["dmg_o"] = _num(r["amount"])
+        a["dmg"] = _whole(r["amount"])
+        a["dmg_o"] = _whole(r["amount"])
     if k == "pAttach" and nx.get("k") == "oDmg":
-        a["dmg"] = _num(nx["amount"])
+        a["dmg"] = _whole(nx["amount"])
         cl = r["claim"]
         iss = ch.cards[cl.split(":")[1]].issue if K.is_catch(cl) else ch.claims[cl].issue
         a["issue"] = f"ISSUE_D01_{ISSUE_KEY[iss]}"
     if k == "oHeal":
-        a["hp_before"], a["hp_after"] = _num(r["before"]), _num(r["after"])
+        a["hp_before"], a["hp_after"] = _whole(r["before"]), _whole(r["after"])
     pd = next((x for x in recs if x["k"] == "oDmg" and x["cause"] == "argument"), None)
     if pd is not None:
-        a["dmg_p"] = _num(pd["amount"])
+        a["dmg_p"] = _whole(pd["amount"])
     if k in ("noted", "refused", "recall"):
         a["claim"] = f"CLM_D01_{r['claim']}"
     elif claim and not K.is_catch(claim):
@@ -959,13 +967,14 @@ class _Staged:
             if self.tail_at is None:
                 self.tail_at = self.count
             # the host announces the result in the scene; the system line follows (design 9d3db8f)
+            # 16.14 (design 1403865): only the host says who is right (the scene); no result line, the notebook
+            # gets a "done" line instead (UI_V2_SEG_NOTE_DONE_*, the screen's notebook, not a step)
             pre = self.steps_of(self.play("stage_end", stage_won=r["won"], thesis_broken=r["thesis_broken"]))
-            sysk = SEG_RESULT[r["result"]]
         elif k == "stageOpen":
-            post = self.steps_of(self.play("stage_open"))   # its card row is the title (SPEC-QUESTION D10)
+            # the opening scene (no title card since 16.14); the final stage's break requirement is no step any
+            # more: Arthur says it when asked (break_line, the screen's ask-Arthur button)
+            post = self.steps_of(self.play("stage_open"))
             self.in_recall = bool(self.recalled)
-            if r["final"] and not self.recalled:       # SPEC-QUESTION D12
-                post.append(break_line(self.s2))
         elif k == "recall":                            # SPEC-QUESTION D14: the lines of a claim said now
             sysk = "SYS_D01_SEG_RECALLED"
             c = self.s.ch.claims[r["claim"]]
@@ -977,8 +986,6 @@ class _Staged:
             if c.private and r["claim"] not in self.memo.privates:
                 self.memo.privates.add(r["claim"])
                 post.append(Step(sys="SYS_D01_PRIVATE", args=_private_args(self.s.ch, r["claim"])))
-            if ds.stage == self.s.ch.acts.final:
-                post.append(break_line(self.s2))
         elif k == "roundLimit":
             plays = self.play("round_limit")
             post = self.steps_of(plays)
@@ -1004,6 +1011,50 @@ class _Staged:
 
     def done(self) -> None:
         self.ds.held = 0
+
+
+def press_due(s: State) -> bool:
+    """16.14 (design 0bbc7af): round s (the state before it) is the last round of a stage that is not the final, and
+    the debate goes on: the drama event stage_last_round, before the player chooses."""
+    return (s.ch.acts is not None and not s.outcome and not s.in_final() and s.stage_limit > 0
+            and s.stage_round + 1 == s.stage_limit)
+
+
+def press_steps(s: State, memo: Memo) -> list[Step]:
+    """The host's line when the last round of a stage begins (event stage_last_round: method_press / act1_press,
+    once each), before the choosing screen of round s; [] when it is not due or no scene plays. The rows of a
+    stage_last_round scene cannot read the round's context (drama.build checks): the scene plays before the round is
+    shown, with the drama state of the playback before it."""
+    if not press_due(s):
+        return []
+    from . import drama as D
+    dr = D.load()
+    if memo.drama is None:
+        memo.drama = D.new_state(dr)
+    ds = memo.drama
+    out: list[Step] = []
+    for p in D.play_event(dr, ds, D.Ctx("stage_last_round"), claim_scenes=memo.claim_scenes):
+        if p.kind != "scene":
+            continue
+        rows = [Step(x.who, x.key or x.ident, kind="scene", scene=x.scene, row=x.line, staging=x.staging, args=x.args)
+                for x in p.rows]
+        for x in rows:
+            if x.line:
+                D.note_line(ds, key=x.line)
+        if rows:
+            D.note_line(ds, scene=p.scene)
+        out += rows
+    return out
+
+
+def advice(s: State) -> tuple[str, tuple]:
+    """16.14 (design 1403865): what Arthur says when the player asks him on the choosing screen of round s (the state
+    before it): how a topic is won (UI_V2_SEG_GOAL), in the final stage the break requirement (break_line). Not a
+    playback step and not an engine input."""
+    if s.in_final():
+        st = break_line(s)
+        return st.sys, st.args
+    return "UI_V2_SEG_GOAL", ()
 
 
 def entry_card_key(card: str) -> str:
@@ -1076,8 +1127,9 @@ def staged_outro(outcome: str, memo: Memo) -> list[Step]:
 
 def staged_debate_steps(ch, picks, start_events: list, rounds: list, tells: list, keys: set | None = None,
                         claim_scenes: bool = True) -> dict:
-    """The whole staged debate in one list per part: {'entry': 'won'/'lost', 'opening': [Step], 'rounds': [{'tell':
-    [(speaker, key)], 'steps': [Step]}], 'outro': [Step]}. `rounds` = [(state before, pa, oa)] (as debate_steps),
+    """The whole staged debate in one list per part: {'entry': 'won'/'lost', 'opening': [Step], 'rounds': [{'press':
+    [Step] (the host's line before the stage's last round is chosen, press_steps), 'tell': [(speaker, key)], 'steps':
+    [Step]}], 'outro': [Step]}. `rounds` = [(state before, pa, oa)] (as debate_steps),
     `start_events` = debate_start_events of the first state. `claim_scenes` False: no claim-level scene (events
     claim_land / claim_cut / claim_dismantle, kind prefix), as if the index had no such rows; the structural scenes
     (entry, stage openings and ends, noted / refused, recall, endings) still play."""
@@ -1089,7 +1141,8 @@ def staged_debate_steps(ch, picks, start_events: list, rounds: list, tells: list
     s2 = None
     for (s, pa, oa), tl in zip(rounds, tells):
         s2, ev = resolve_round(s, pa, oa)
+        press = press_steps(s, memo)
         tell = tell_lines(s, tl, memo, keys)
-        out.append({"tell": tell, "steps": round_steps(s, pa, oa, ev, s2, memo, keys)})
+        out.append({"press": press, "tell": tell, "steps": round_steps(s, pa, oa, ev, s2, memo, keys)})
     outro_steps = staged_outro(s2.outcome, memo) if s2 is not None and s2.outcome else []
     return {"entry": result, "opening": opening, "rounds": out, "outro": outro_steps, "memo": memo}

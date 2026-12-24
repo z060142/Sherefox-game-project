@@ -51,8 +51,11 @@ class DramaDataError(ValueError):
 # ------------------------------------------------------------------------------------------------ vocabulary
 
 # event codes (the flow's numbers; 22_debate_drama.md 「播放條件用固定的詞」, design 9d3db8f)
+# stage_last_round (design 0bbc7af, 16.14): the last round of a stage (not the final) begins, before the player
+# chooses (lines.press_steps); no ref event: the playback starts it from the state
 EVENTS = ("entry_start", "entry_reason", "entry_correct", "entry_wrong", "entry_end", "stage_open", "stage_end",
-          "claim_land", "claim_cut", "claim_dismantle", "claim_noted", "claim_refused", "round_limit")
+          "claim_land", "claim_cut", "claim_dismantle", "claim_noted", "claim_refused", "round_limit",
+          "stage_last_round")
 EVENT_CODE = {e: i + 1 for i, e in enumerate(EVENTS)}
 CLAIM_EVENTS = ("claim_land", "claim_cut", "claim_dismantle")
 KINDS = ("scene", "prefix")
@@ -65,13 +68,15 @@ SH, CE, AR = "SPK_SHEREFOX", "SPK_D01_CEDRIC", "SPK_ARTHUR"
 SPEAKERS = {
     "Sherefox": SH, "塞德里克": CE, "亞瑟": AR, "巴斯克維爾": "SPK_INSPECTOR_BASKERVILLE",
     "海德太太": "SPK_MRS_HYDE", "布里格斯": "SPK_BRIGGS", "瑪莎": "SPK_MARTHA", "艾琳": "SPK_IRENE",
-    "旁白": "", "": "",     # narration and the title card: no name plate
+    "旁白": "", "": "",     # narration: no name plate
 }
 LEFT = ("Sherefox",)
 CENTER = ("", "亞瑟", "巴斯克維爾", "布里格斯", "海德太太", "瑪莎", "艾琳")
 RIGHT = ("塞德里克",)
 FACES = ("鎮定", "不安", "動怒", "被逼到角落")
 LIGHTS = ("", "cold", "spot_c", "spot_r")
+# "card" (a title card) is in the designers' word list but no staged scene may use it since 16.14 (stages are not
+# announced to the player; design 0bbc7af removed the three cards): the loader rejects it (build)
 FXS = ("", "card", "flash", "shake", "speed", "zoom_r")
 
 SCENE_HEADER = ["scene", "condition", "line", "speaker", "zh-TW", "existing_id", "left", "center", "right",
@@ -397,6 +402,14 @@ def load(directory: str | None = None) -> Drama:
     return build(Path(directory) if directory else DRAMA_DIR, ch, frozenset(package_strings()))
 
 
+CTX_TERMS = {T_STAGE_WON, T_STAGE_CLAIM_BROKEN, T_TOPIC_CLOSED, T_OPP_HP, T_OPP_OFF_GUARD, T_PCT}
+
+
+def _ctx_terms(c: Cond) -> bool:
+    """Whether a condition reads a value of the event's context (Ctx), not only the drama state."""
+    return any(t.code in CTX_TERMS for cl in c.dnf for t, _ in cl)
+
+
 def build(d: Path, ch, package_keys: frozenset) -> Drama:
     """Parse and validate the drama tables in directory `d` against chapter `ch` (staged) and the package keys."""
     a = ch.acts
@@ -443,6 +456,11 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
                 raise DramaDataError(f"{w}: unknown action do:{na}")
         if r["once"] not in ("0", "1"):
             raise DramaDataError(f"{w}: once {r['once']!r}")
+        # stage_last_round plays before the round is shown: its rows cannot ask the round's context (lines.press_steps)
+        if "stage_last_round" in evs and (len(evs) > 1 or r["kind"] != "scene"
+                                          or _ctx_terms(parse_cond(r["requires"], names, w))):
+            raise DramaDataError(f"{w}: a stage_last_round scene is a scene of that event alone, without "
+                                 f"context terms in requires")
         if r["kind"] == "prefix" and not set(evs) <= set(CLAIM_EVENTS):
             raise DramaDataError(f"{w}: a prefix goes before a claim's scene; event {r['event']!r}")
         index.append(IndexRow(i, r["scene"], r["kind"], r["file"], r["stage"], stage_of[r["stage"]], evs, claims,
@@ -490,6 +508,8 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
                             ("light", LIGHTS), ("fx", FXS)):
                 if r[col] not in ok:
                     raise DramaDataError(f"{w}: unknown {col} {r[col]!r}")
+            if r["fx"] == "card":
+                raise DramaDataError(f"{w}: a title card (fx card): stages are not announced to the player (16.14)")
             if r["existing_id"] and r["existing_id"] not in keys:
                 raise DramaDataError(f"{w}: existing_id {r['existing_id']!r} is no string")
             e = en.get((sc, n), "")
@@ -497,9 +517,12 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
                 sc, n, r["speaker"], SPEAKERS[r["speaker"]], r["zh-TW"], e, r["existing_id"], r["left"],
                 r["center"], r["right"], r["cedric_face"], r["light"], r["fx"], r["line_condition"],
                 conds.get((sc, n), TRUE), tuple(swaps.get((sc, n), ()))))
+    # line numbers rise and start at 1 or later: a row the designers delete keeps the others' numbers (design
+    # 0bbc7af: the title cards, line 1 of method_open / act1_open / final_open), so a scene may start at 2 or have a gap
     for sc, rs in rows.items():
-        if [x.line for x in rs] != list(range(1, len(rs) + 1)):
-            raise DramaDataError(f"{file_of[sc]} {sc}: lines are not 1..{len(rs)} in order")
+        ns = [x.line for x in rs]
+        if ns[0] < 1 or any(b <= a for a, b in zip(ns, ns[1:])):
+            raise DramaDataError(f"{file_of[sc]} {sc}: line numbers {ns} do not rise from 1 or more")
     for r in index:
         if r.scene not in rows:
             raise DramaDataError(f"scene_index.csv {r.scene}: no rows in {r.file}")
@@ -509,6 +532,9 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
         sc, n = key
         if not any(x.line == n for x in rows.get(sc, ())):
             raise DramaDataError(f"line condition / swap {key} points at a missing line")
+    for r in index:
+        if "stage_last_round" in r.events and any(_ctx_terms(conds[k]) for k in conds if k[0] == r.scene):
+            raise DramaDataError(f"{r.scene}: a stage_last_round scene's line condition reads the round's context")
     for (sc, n) in en:
         if not any(x.line == n for x in rows.get(sc, ())):
             raise DramaDataError(f"scenes_en.csv {sc}:{n} points at a missing line")
@@ -771,7 +797,7 @@ def rows_of(dr: Drama, scene: str, ds: DramaState, ctx: Ctx, claim: str = "", sk
     row's string, {claim} is the recalled / noted claim's short label."""
     out = []
     for x in dr.rows[scene]:
-        if skip_first and x.line == 1:
+        if skip_first and x is dr.rows[scene][0]:     # the scene's first row (its number may be above 1)
             continue
         if not holds(x.cond, ds, ctx, dr):
             continue

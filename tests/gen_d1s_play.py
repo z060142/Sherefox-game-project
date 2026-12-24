@@ -7,8 +7,9 @@
 Every recording starts at the title, chooses the version row staged_debate (chapter 103, the fixed loadout of ref
 routes_acts route 1) and plays the staged debate on the d1sdebate screen: S07 L001, the entry exchange (a click per
 text step, a click on an observation card for each of her picks), S07 L004 and the first stage's opening, the rounds
-(action, evidence, claim, target, cover, lock; a click per text step of the playback, ref lines.round_steps with
-the claim scenes on, CLAIM_SCENES), the lines after the debate and the result overlay's 回到標題:
+(action, evidence, claim, target, cover; 問亞瑟的意見 (ASK_XY) after the choice; lock; a click per text step of the
+playback, ref lines.round_steps with the claim scenes on, CLAIM_SCENES; the host's line before a stage's last round,
+ref lines.press_steps), the lines after the debate and the result overlay's 回到標題:
 
 - tests/d1s_route<n>.atrec (tests/d1splay_harness<n>), n = 1..8: ref routes_acts route n, the opponent's moves pinned
   by the harness (the engine's d1sOppAct / d1sOppCard test hook), preceded by its entry (won or lost as the route
@@ -62,11 +63,11 @@ GUARD_XY = (648, 664)
 LOCK_XY = (1190, 664)
 SKIP_XY = gd.SKIP_XY          # #hit during the playback
 CARD_XY = {1: (300, 420), 2: (640, 420), 3: (980, 420)}     # #ent-1..3 (ent_choose)
+ASK_XY = (1180, 327)          # #btn-ask (問亞瑟的意見, while choosing; 16.14)
 RES_BACK_XY = (640, 554)      # #res-back on #res-card
 EV_X = 138
 CLAIM_X = 415
 ADV_GAP = gd.ADV_GAP          # between clicks on text steps (gen_d1_play: a cut-in alone is at most 102 ticks)
-CARD_WAIT = 120               # a title-card row goes on by itself after 1.8 s (108 ticks)
 CHOOSE_GAP = 60               # the last step before the cards -> the click on a card
 ROUND_TAIL = gd.ROUND_TAIL
 # check_d1s_play check_wait: route 1's round 1 is left alone this long after its lock
@@ -118,8 +119,8 @@ def picker(s) -> tuple[list[str], list[str], dict[str, list[str]]]:
 
 
 def waits(st) -> bool:
-    """A playback step that waits for the advance click (a title-card row goes on by itself)."""
-    return not (st.kind == "scene" and st.staging and st.staging[5] == "card")
+    """A playback step that waits for the advance click: every shown step (no title cards since 16.14)."""
+    return True
 
 
 def shown(st) -> bool:
@@ -129,18 +130,11 @@ def shown(st) -> bool:
 
 class Rec(gd.Rec):
     def steps(self, steps: list, key: str) -> None:
-        """One click per waiting step (marks `key`: the click ticks); a title card adds its time first."""
-        extra = 0
+        """One click per shown step (marks `key`: the click ticks)."""
         for st in steps:
-            if not shown(st):
-                continue
-            if not waits(st):
-                extra += CARD_WAIT
-                continue
-            self.click(UI, SKIP_XY, ADV_GAP + extra)
-            extra = 0
-            self.marks.setdefault(key, []).append(self.t)
-        self.t += extra
+            if shown(st) and waits(st):
+                self.click(UI, SKIP_XY, ADV_GAP)
+                self.marks.setdefault(key, []).append(self.t)
 
     def staged_round(self, s, pa, n: int, steps: list, gap_hold: int = 0) -> None:
         act = gd.PA_ACT[pa.kind]
@@ -157,6 +151,7 @@ class Rec(gd.Rec):
                 self.marks[f"warnBclaim{n}"] = claims[other][0]
             xy = (EV_X, table_y(table.index(ev))) if ev in table else (EV_X, bag_y(len(table), bag.index(ev)))
             self.click(UI, xy)
+            self.marks[f"evpick{n}"] = self.t + 4     # the private view preselects its claim here (check_d1s_play)
             self.click(UI, (CLAIM_X, claim_y(claims[ev].index(claim))))
         chain = [nd.card for nd in s.opp_chain]
         if pa.target in chain:
@@ -164,6 +159,8 @@ class Rec(gd.Rec):
         if pa.guard:
             self.click(UI, GUARD_XY)
         self.marks[f"chosen{n}"] = self.t + 4
+        self.click(UI, ASK_XY)              # Arthur's advice (not an engine input): check_d1s_play reads it here
+        self.marks[f"ask{n}"] = self.t + 4
         self.click(UI, LOCK_XY)
         self.marks[f"lock{n}"] = self.t
         self.t += gap_hold
@@ -206,6 +203,11 @@ def staged_play(rec: Rec, loadout, entry: str, picks: list[str], rounds: list, h
     rec.t += 60
     tells = []
     for n, (s, pa, oa) in enumerate(rounds, start=1):
+        # the host's line when the stage's last round begins (stage_last_round), after the playback before it
+        press = LN.press_steps(s, memo)
+        if press:
+            rec.steps(press, f"adv{n - 1}")
+            rec.t += ROUND_TAIL
         s2, ev = resolve_round(s, pa, oa)
         steps = LN.round_steps(s, pa, oa, ev, s2, memo)
         rec.staged_round(s, pa, n, steps, (holds or {}).get(n, 0))
@@ -291,6 +293,12 @@ def build_harness(route: str) -> None:
         {"from": "row.row", "to": "act.row"}, {"from": "row.row", "to": "card.row"},
         {"from": "act.value", "to": "world.d1sOppAct"}, {"from": "card.value", "to": "world.d1sOppCard"},
     ]
+    for i, (e, c) in enumerate(sorted(priv_views(route).items())):      # the private views (route 1)
+        nodes += [{"id": f"pvK{i}", "type": "constant", "params": {"value": e}},
+                  {"id": f"pvV{i}", "type": "constant", "params": {"value": c}},
+                  {"id": f"pvSet{i}", "type": "atrium.map.set", "params": {"name": "d1PrivNote"}}]
+        edges += [{"from": f"pvK{i}.out", "to": f"pvSet{i}.key"}, {"from": f"pvV{i}.out", "to": f"pvSet{i}.value"},
+                  {"from": "world.d1sStart", "to": f"pvSet{i}.trigger"}]
     for coll, items in (("d1sCarry", lo.carried), ("d1sAppraised", lo.appraisals), ("d1sNotes", lo.notes)):
         nodes.append({"id": f"k_{coll}", "type": "constant", "params": {"value": ",".join(items)}})
         nodes.append({"id": f"clr_{coll}", "type": "atrium.coll.clear", "params": {"name": coll}})
@@ -304,6 +312,20 @@ def build_harness(route: str) -> None:
     flows.insert(flows.index("flows/d01s_debate_engine.xtflow"), "flows/d1stest.xtflow")
     (out / "game.json").write_text(json.dumps(game, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
                                    newline="\n")
+
+
+def priv_views(route: str) -> dict[str, str]:
+    """Private views (d1PrivNote: evidence -> claim, as the investigation's evidence list writes them) the harness of
+    route 1 writes when the debate starts (d1sStart, after the debate-only row cleared them): for each evidence the
+    route argues with, the first claim it uses with it (so the picker preselects it, docs/flows.md §4.16). Other
+    routes: none (nothing is preselected)."""
+    if route != "1":
+        return {}
+    out: dict[str, str] = {}
+    for s, pa, _ in forced(route):
+        if pa.claim and pa.claim != "CATCH":
+            out.setdefault(ev_of(s, pa.claim), pa.claim)
+    return {e: c for e, c in out.items() if e != "NOEV"}
 
 
 # the entry of each route: its result, the Python seed of the picks (check_debate_v2.entry_run)

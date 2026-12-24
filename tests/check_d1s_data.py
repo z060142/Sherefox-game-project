@@ -68,7 +68,7 @@ GRADE = {"cold": 1, "warm": 2}
 ZOOM = {"zoom_l": 1, "zoom_c": 2, "zoom_r": 3}
 ONESHOT = ("flash", "shake", "speed", "card")
 STAGING_COLS = ("style", "slot_l", "slot_c", "slot_r", "faceCode", "focus", "spot", "grade", "flash", "shake", "speed",
-                "zoom", "card")
+                "zoom")       # no card column: no title cards since 16.14 (drama.build rejects fx card)
 
 
 LOC = ROOT / "source" / "localization"
@@ -119,7 +119,7 @@ def encode(x) -> dict:
         focus = {figs["left"]: 1, figs["center"]: 2, figs["right"]: 3}.get(who_fig, 0)
     out = {"style": int(x.speaker == "旁白"), "slot_l": figs["left"], "slot_c": figs["center"],
            "slot_r": figs["right"], "faceCode": FACE[x.face], "focus": focus,
-           "spot": 0, "grade": 0, "flash": 0, "shake": 0, "speed": 0, "zoom": 0, "card": 0}
+           "spot": 0, "grade": 0, "flash": 0, "shake": 0, "speed": 0, "zoom": 0}
     for w in x.light.split():
         if w in SPOT:
             out["spot"] = SPOT[w]
@@ -129,7 +129,7 @@ def encode(x) -> dict:
         if w in ZOOM:
             out["zoom"] = ZOOM[w]
         else:
-            assert w in ONESHOT, w
+            assert w in ONESHOT and w != "card", w
             out[w] = 1
     return out
 
@@ -158,13 +158,12 @@ def check_tables(dr, over, bad: list) -> None:
     compared = 0
     for r in rows:
         ir = by_no[r["scene"]]
-        x = dr.rows[ir.scene][r["line"] - 1]
+        x = next(y for y in dr.rows[ir.scene] if y.line == r["line"])     # numbers may start above 1
         want = {"sceneName": ir.scene, "text": SS.scene_text_key(ir.scene, x.line, over),
                 "swapText": "|".join(SS.staged_key(k, over) for k in r["swap_key"].split("|")) if r["swap_key"] else ""}
         want.update(encode(x))
-        card = want["card"] == 1
-        want["cardNo"] = want["text"] + "_NO" if card else ""
-        want["cardTitle"] = want["text"] + "_TITLE" if card else ""
+        if "card" in r or "cardNo" in r:
+            bad.append(f"d1sSceneRow {x.ident}: a title-card column (none since 16.14)")
         for k, v in want.items():
             if r[k] != v:
                 bad.append(f"d1sSceneRow {x.ident}.{k}: {r[k]!r} (want {v!r})")
@@ -227,7 +226,7 @@ def referenced_keys() -> dict:
         add(r["next_line"], "d1sScene.next_line")
         add(r["nextKey"], "d1sScene.nextKey")
     for r in table("d1sSceneRow"):
-        for col in ("who", "key", "text", "cardNo", "cardTitle"):
+        for col in ("who", "key", "text"):
             add(r[col], f"d1sSceneRow {r['ident']}.{col}")
         for col in ("swap_key", "swapText"):
             for k in r[col].split("|"):

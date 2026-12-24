@@ -130,6 +130,11 @@ EXTRAS = [
 # ---------------------------------------------------------------------------------------------- tables
 
 
+def WN(expr: str) -> str:
+    """The staged screen's whole number: rounded half up, never below 0 (its gauges and system lines)."""
+    return f"max(0, round({expr}))"
+
+
 def R2(expr: str) -> str:
     """An expression rounded to two decimals (the chapter's §12 tables: 103.49, 82.8, 43.31)."""
     return f"round(({expr}) * 100) / 100"
@@ -567,8 +572,9 @@ def gen_d01ui() -> Graph:
     for coll, items in (("d1Carry", DEV.carried), ("d1Appraised", DEV.appraisals), ("d1Notes", DEV.notes)):
         g.edge(dev, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
         g.edge(dev, add_all(g, f"add_{coll}", coll, g.k(",".join(items))))
-    if not STAGED:      # staged: no carry step yet, so no private view
-        g.edge(dev, g.eff("clr_d1PrivNote", "atrium.map.clear", "d1PrivNote"))
+    # the debate-only row has no investigation, so no private view (d1PrivNote: the investigation's, not renamed; the
+    # whole chapter keeps the player's, which the picker preselects as in chapter 101)
+    g.edge(dev, g.eff("clr_d1PrivNote", "atrium.map.clear", "d1PrivNote"))
     g.x("stSoon", "now + 0.1")
     setn(start, "stAt", "stSoon")
     # E6 (V1): from debGo on the screen is busy (the opening plays next), at full credibility on both sides
@@ -1448,7 +1454,9 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     # values: hp after (pDmg / oDmg n3, lastStand n4), damage n1 / n3, the values of oHeal, the gauge's name, ...
     # v2 demo 4.4: every credibility and damage number is shown the way the chapter's §12 tables write it: at most two
     # decimals (R2: round(x * 100) / 100; the framework prints the shortest form), never below 0
-    g.x("vHp", f"{R2('max(0, k_lastStand ? n4 : k_oAttach ? d_hpM : k_stall ? d_hpO : n3)')}")
+    # staged: whole numbers (rounded half up, never below 0), as its gauges (WN)
+    RN = WN if STAGED else R2
+    g.x("vHp", f"{RN('max(0, k_lastStand ? n4 : k_oAttach ? d_hpM : k_stall ? d_hpO : n3)')}")
     g.x("vPct", "round(gn5 / L_OppMax * 100)")
     g.x("vRmN", "d_rmN + 1")
     # E7: {n} of CHAIN_READY / NOBREAK (her chain), REV_READY (his), LASTCARD_REMOVE (the records); {issues}
@@ -1460,11 +1468,11 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     myIss = issues_text(g, T, "piss", "d1PChain", "d1uiClaim")
     opIss = issues_text(g, T, "oiss", "d1OChain", "d1uiCard")
     issues = g.sel("vIss", g.b("vIssB", "k_reverseRonpa"), opIss, myIss)
-    g.x("vHpO", R2("max(0, k_pDmg && c_last_card ? gn5 : d_hpO)"))
-    g.x("vDmg", R2("k_pAttach ? n3 : n1"))
-    g.x("vN1", R2("max(0, n1)"))
-    g.x("vN2", R2("max(0, n2)"))
-    g.x("vPatD", R2("d_patD"))
+    g.x("vHpO", RN("max(0, k_pDmg && c_last_card ? gn5 : d_hpO)"))
+    g.x("vDmg", RN("k_pAttach ? n3 : n1"))
+    g.x("vN1", RN("max(0, n1)"))
+    g.x("vN2", RN("max(0, n2)"))
+    g.x("vPatD", RN("d_patD"))
     value = ssel(g, "vVal", [(g.cmp("xPC3", "f1", g.k("P")), g.k("UI_V2_GAUGE_PRESSURE")),
                              (g.cmp("xGC3", "f1", g.k("G")), g.k("UI_V2_GAUGE_GUILT"))], g.k("UI_V2_GAUGE_ANGER"))
     node = g.sel("vNode", g.b("vNodeB", "k_lastStand"), "f2Label", "tgtLabel")
@@ -1768,10 +1776,11 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
                                                                value=g.k(1)))
     g.edge(g.when("ownG", r2T, T("ownOnG", "ownIdx > 0")),
            g.eff("ownCount", "atrium.map.set", "u1", key="tcNKey", value=g.x("tcNext", "tcN + 1")))
-    g.edge(g.text("hintT", "s_hintK"), f"{P}.hint")
-    g.edge(g.text("hintWT", "s_hintW"), f"{P}.hint_who")
-    g.edge(g.text("hint2T", "s_hint2K"), f"{P}.hint2")
-    g.edge(g.text("hint2WT", "s_hint2W"), f"{P}.hint2_who")
+    for nm, src, port in (("hintT", "s_hintK", "hint"), ("hintWT", "s_hintW", "hint_who"),
+                          ("hint2T", "s_hint2K", "hint2"), ("hint2WT", "s_hint2W", "hint2_who")):
+        t = g.text(nm, src)
+        if not STAGED:      # staged: with Arthur's advice when asked (staged_ports)
+            g.edge(t, f"{P}.{port}")
     g.edge(g.textf("dyingT", key="UI_V2_DEATH_THROE", n=g.k(M.DYING_DMG)), f"{P}.dying_text")
     # the choice
     g.edge(g.b("canDisB", g.x("canDis", "ocN > 0 && !frRN")), f"{P}.can_dismantle")
@@ -1860,16 +1869,16 @@ def debate_stage(g: Graph, T, sets, sw: dict, who: str, line: str, showP: str, r
         g.edge(g.when(f"st{nm}Sc", scShow, T(f"st{nm}ScOk", f"sw_{nm} == 1")), f"st{nm}Seq.increment")
         g.edge(g.when(f"st{nm}Db", showP, T(f"st{nm}DbOk", f"ov_{nm} == 1")), f"st{nm}Seq.increment")
         g.edge(f"st{nm}Seq.value", f"{P}.st_{nm}_seq")
-    # the act title card (ui#cutin card / card_no / card_title / card_seq): a scene row with fx card
+    # the act title card (ui#cutin card / card_no / card_title / card_seq): a scene row with fx card (the showcase's
+    # d1Stage only: the staged debate has no title cards since 16.14)
+    if STAGED:
+        return
     cardP = g.when("stCardG", scShow, T("stCardOk", "sw_card == 1"))
     g.edge(g.text("stCardNoT", g.latch("stCardNoL", sw["cardNo"], cardP)), "ui#cutin.card_no")
     g.edge(g.text("stCardTiT", g.latch("stCardTiL", sw["cardTitle"], cardP)), "ui#cutin.card_title")
     g.counter("stCardSeq", initial=0)
     g.edge(cardP, "stCardSeq.increment")
-    if STAGED:
-        g.edge(g.x("stCardSeqOut", f"stCardSeq == 0 ? 0 : stCardSeq + {SEQ_BASE}"), "ui#cutin.card_seq")
-    else:
-        g.edge("stCardSeq.value", "ui#cutin.card_seq")
+    g.edge("stCardSeq.value", "ui#cutin.card_seq")
 
 
 def e8_ports(g: Graph, T) -> None:
@@ -1969,9 +1978,11 @@ STAGED_KINDS = ("stageOpen", "claimNoted", "claimBlocked", "rebutVoid", "recall"
                 "claimCut", "claimDismantle", "thesisVoid", "retractCard", "cardDropped", "stageEnd",
                 "keystoneBreak", "roundLimit", "entryStart", "entryReason", "entryCorrect", "entryWrong", "entryEnd")
 CLAIM_EVENT_CODES = (8, 9, 10)
+# stage_last_round (design 0bbc7af, 16.14; ref lines.press_steps): the host's line when the last round of a stage that is
+# not the final begins, before the choosing screen; no record starts it: the press run (u1 prs) after the playback
+EV_PRESS = 14
+EV_LAST = 14
 DRAMA_KEYS = ("dStg", "dRsn", "dEnt", "dSw", "dNote", "dRnd", "dHeld", "dScR")
-SEG_RESULT = {"won_thesis": "UI_V2_SEG_RESULT_WIN_CUT", "won_links": "UI_V2_SEG_RESULT_WIN_LINKS",
-              "held": "UI_V2_SEG_RESULT_LOSE"}
 # the playback's own steps (u1.intro): 1 S07 L004, 2 S07 L001 (narration), 3 her pick (entry), 10.. the win outro,
 # 20.. the loss outro (ref lines.staged_opening / staged_outro)
 INTRO_L004, INTRO_L001, INTRO_PICK, INTRO_WIN, INTRO_LOSS = 1, 2, 3, 10, 20
@@ -2010,7 +2021,7 @@ def staged_keys_of() -> tuple[tuple, tuple]:
     if not STAGED:
         return (), ()
     return (("seq", "held", "zPre", "zPost", "zGo", "zPh", "zS", "zM", "zE", "zL", "zDisp", "inRec", "nxSE", "tmo",
-             "eon", "ew", "epk", "ansAt", "rsHold", "zCS1", "zLR"),
+             "eon", "ew", "epk", "ansAt", "rsHold", "zCS1", "zLR", "prs", "adv"),
             ("rcl",))
 
 
@@ -2024,7 +2035,7 @@ def drama_data() -> dict:
 
 def claim_level(row: dict) -> bool:
     """ref drama.claim_level on a d1sScene row (events = bits of the event codes)."""
-    codes = {c for c in range(1, 14) if row["events"] >> c & 1}
+    codes = {c for c in range(1, EV_LAST + 1) if row["events"] >> c & 1}
     return row["kind"] == 2 or codes <= set(CLAIM_EVENT_CODES)
 
 
@@ -2089,8 +2100,8 @@ def staged_start(g: Graph, T, setn, sets, stT: str) -> None:
 def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     """The drama's scene player (docs/debate-drama-v2.md §4): a record's scene run (u1 zGo) picks the prefix and the
     main scene for the record's event (zk<n>: the index row's candidacy; the chain-head rule; the claim events' one
-    scene a round), then plays their rows one a click (a row whose line condition fails is skipped; a title-card row
-    shows the card for CARD_SECS and goes on by itself), follows `next` (scene: when its stage, once and condition hold
+    scene a round; the press run's stage_last_round), then plays their rows one a click (a row whose line condition
+    fails is skipped), follows `next` (scene: when its stage, once and condition hold
     now; do:land_noted_claim: the recalled claim's line, there being no land version without the claim scenes), marks
     dP<n>, sets the excuse flags (dF<i>) of the lines and scenes it plays, and gives the playback back (pb 2 before
     the record's main step, 6 after it). Returns sw (the row's columns), scShow, scLineP, scCardLine."""
@@ -2122,7 +2133,8 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     g.x("zx_pp", "zw_php / L_PlayerMax")
     g.x("zx_op", "zw_ohp / L_OppMax")
     # the round record: the looked-ahead claim event (staged_lookahead); a recall's land version: the recalled claim
-    g.x("zEv", "k_round ? zLaEv : " + " : ".join(f"k_{k} ? {c}" for k, c in EV_CODE.items()) + " : 0")
+    g.x("zEv", f"d_prs == 1 ? {EV_PRESS} : k_round ? zLaEv : "
+               + " : ".join(f"k_{k} ? {c}" for k, c in EV_CODE.items()) + " : 0")
     zClaim = g.sel("zClaim", T("zClaimOn", "k_claimNoted || k_claimBlocked"), g.fmt("zClF1", "{a}", "f1"),
                    g.sel("zClaimR", "kc_round", "zLaClaim",
                          g.sel("zClaimL", T("zClaimLOn", "d_zLR == 1"), "s_rcl", g.k(""))))
@@ -2138,7 +2150,7 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
             g.x(f"zk{no}", "0")
             g.x(f"zo{no}", "0")
             continue
-        codes = [c for c in range(1, 14) if r["events"] >> c & 1]
+        codes = [c for c in range(1, EV_LAST + 1) if r["events"] >> c & 1]
         parts = ["(" + " || ".join(f"zEv == {c}" for c in codes) + ")"]
         stg = "1" if r["stage"] == -1 else f"dz_dStg == {r['stage']}"
         once = f"dz_dP{no} == 0" if r["once"] else "1"
@@ -2206,7 +2218,7 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     mark(runP, "zMk0", "zFirst")
     # the round's claim scene (not a prefix alone): it replaces the exchange's default lines (u1 zCS1, d1suiRepl) and
     # it is the round's one land / cut scene (dScR, drama._mark)
-    clmRun = g.when("zClmRunG", runP, T("zClmRun", "k_round && zMain >= 0"))
+    clmRun = g.when("zClmRunG", runP, T("zClmRun", "k_round && zMain >= 0 && d_prs == 0"))
     setn(clmRun, "zCS1", g.x("zCS1New", "zMain + 1"))
     g.edge(clmRun, g.eff("zScRSet", "atrium.map.set", "usD", key=g.k("dScR"), value="dz_dRnd"))
     # a round_limit scene replaces UI_V2_TIME_UP (drama.EVENT_REPLACED, d1sSceneReplace)
@@ -2270,15 +2282,19 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     done = g.merge("zDone", noRun, lineEnd, runEnd)
     for k, v in (("sc", 0), ("sNx", 0), ("zL", 0), ("zLR", 0)):
         setn(done, k, g.k(v))
-    setn(done, "pb", g.x("zBack", "d_zPh == 1 ? 2 : 6"))
+    setn(done, "pb", g.x("zBack", "d_zPh == 1 ? 2 : d_zPh == 3 ? 0 : 6"))
+    # the press run (zPh 3, staged_end): the round is shown after it (HOLD later, as after the playback)
+    prsEnd = g.when("zPrsEndG", done, T("zPrsEnd", "d_zPh == 3"))
+    setn(prsEnd, "prs", g.k(0))
+    setn(prsEnd, "rsAt", "endSoon")
     # ---- the row shown: its columns (the recalled claim's line: Sherefox on the playback's stage)
     sr = g.p("d_sr")
     sw = {}
-    for col in ("who", "text", "key", "slot_l", "slot_c", "slot_r", "cardNo", "cardTitle", "swap_claim"):
+    for col in ("who", "text", "key", "slot_l", "slot_c", "slot_r", "swap_claim"):
         sw[col] = g.tget("sw_" + col, "d1sSceneRow", col, sr)
     for col, src in (("face", "faceCode"), ("focus", "focus"), ("style", "style"), ("spot", "spot"),
                      ("grade", "grade"), ("zoom", "zoom"), ("flash", "flash"), ("shake", "shake"), ("speed", "speed"),
-                     ("card", "card"), ("fill", "claim_fill")):
+                     ("fill", "claim_fill")):
         sw[col] = g.tget("sw_" + col, "d1sSceneRow", src, sr, "number")
     g.n("zLN", g.cmp("zLC", g.p("d_zL"), g.k(1)))
     g.tget("zRclLine", "d1uiClaim", "line", g.tfind("zRclRow", "d1uiClaim", "id", "s_rcl"))
@@ -2286,7 +2302,6 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     g.tget("zSwapK", "d1suiSwap", "text", g.tfind("zSwapRow", "d1suiSwap", "id", g.fmt("zSwapId", "{a}:{b}", sr, zClaim)))
     g.x("zSwapOn", "zSwapRow >= 0")
     txt = g.sel("zTxtSw", "zSwapOn_t", "zSwapK", sw["text"])
-    txt = g.sel("zTxtCard", T("zIsCard", "sw_card == 1"), g.k(""), txt)
     sw["text"] = g.sel("zTxt", "zLC", "zRclLine", txt)
     sw["who"] = g.sel("zWho", "zLC", g.k("SPK_SHEREFOX"), sw["who"])
     for col, dv in (("slot_l", g.k("sherefox")), ("slot_c", "s_cen"), ("slot_r", g.k("cedric"))):
@@ -2299,11 +2314,8 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     g.n("zClaimHasN", g.cmp("zClaimHas", zClaim, g.k(""), "ne"))
     sw["fillKey"] = g.sel("zFillK", "zClaimHas", "zFillEv", "zFillNote")
     show = stage("scShowG", "d_sShow == 1", "sShow")
-    cardP = g.when("scCardG", show, T("scCardOk", "sw_card == 1 && !zLN"))
-    setn(cardP, "sAt", g.x("scCardEnd", f"now + {CARD_SECS}"))
-    lineP = g.when("scLineG", show, T("scLineOk", "sw_card == 0 || zLN"))
-    # a title card goes on by itself (its words are the card; no line after it)
-    setn(stage("scCardOutG", "d_sc == 1 && d_sAt > 0 && now >= d_sAt", "sAt"), "sNx", g.k(1))
+    # every row is a line (no title cards since 16.14: drama.build rejects fx card)
+    lineP = g.when("scLineG", show, T("scLineOk", "d_sc == 1"))
     setn(g.when("scSkipG", f"{P}.skip", T("scSkipOk", "d_sc == 1 && d_sAt == 0 && d_sNx == 0 && d_sShow == 0")),
          "sNx", g.k(1))
     # the excuse flags of the lines a row says (its own string id: the row's key, the recalled claim's line)
@@ -2434,11 +2446,10 @@ def extras_list() -> list:
             out += [("xRcR", "pre", "k_pDmg && c_contradiction && d_inRec", AR, "BEAT_D01_REDCRACK_1"),
                     ("xRxC", "pre", "k_pDmg && c_contradiction && d_inRec && rxHas", CE, "@rxCatchK"),
                     ("xRxS", "pre", "k_pDmg && c_contradiction && d_inRec && rxHas", SH, "@rxSellK")]
-    out += [("xSgB", "post", "k_stageOpen && n3 == 1 && !d_inRec", None, "@brkKey"),
-            ("xRcK", "post", "k_recall && n3 == 1 && !rcPsych", None, "SYS_D01_CRACK"),
+    # 16.14: the final stage's break requirement is no step (Arthur's advice when asked: staged_ports)
+    out += [("xRcK", "post", "k_recall && n3 == 1 && !rcPsych", None, "SYS_D01_CRACK"),
             ("xRcP", "post", "k_recall && rcPsych && !d_psn", None, "SYS_D01_PSYCH_NOTE"),
-            ("xRcV", "post", "k_recall && rcPriv && !rcPvDone", None, "SYS_D01_PRIVATE"),
-            ("xRcB", "post", "k_recall && wFinal", None, "@brkKey")]
+            ("xRcV", "post", "k_recall && rcPriv && !rcPvDone", None, "SYS_D01_PRIVATE")]
     return out
 
 
@@ -2469,14 +2480,7 @@ def staged_extras_values(g: Graph, T) -> None:
     # the recalled claim's contradiction pair: the earliest record entry it contradicts (ref lines.excl_other on s2)
     g.tfind("rxRow", "d1uiExcl", "id", "s_rcl")
     excl_pick(g, T, "rx", "rxRow")
-    # the final stage's break requirement (ref lines.break_line, after the round: the engine's outputs)
-    g.put("wBreakRow", "world.d1sBreakRow")
-    ssel(g, "brkKey", [(g.cmp("brkAll", "wBreakRow", g.k("all")), g.k("UI_V2_SEG_BREAK_ALL")),
-                       (g.cmp("brkNone", "wBreakRow", g.k("none")), g.k("UI_V2_SEG_BREAK_NONE"))],
-         g.k("UI_V2_SEG_BREAK_SOME"))
-    # the stage's result (stageEnd f3) and the keystone lines (§5.4): the stage the round was in (latched)
-    ssel(g, "segResK", [(g.cmp(f"segRes{i}", "f3", g.k(w)), g.k(k)) for i, (w, k) in enumerate(SEG_RESULT.items())],
-         g.k(""))
+    # the keystone lines (§5.4): the stage the round was in (latched)
     g.x("inFinal", "Ls_StageFinal == 1")
     g.sel("segKeyK", "inFinal_t", g.k("SYS_D01_SEG_KEY_FINAL"), g.k("SYS_D01_SEG_KEY_STAGE"))
     g.n("brokeN", g.contains("brokeC", "d1Events", g.fmt("brokeF", "keystoneBreak|{a}|{b}|dismantle", "s_claim", "f2")))
@@ -2575,7 +2579,7 @@ def staged_speech(g: Graph, T, MN, SH: str) -> list:
 
 
 def staged_sys_first(g: Graph, T, MN) -> list:
-    """The staged main system lines: the outro's system lines, noted / refused, the stage's result, the recall."""
+    """The staged main system lines: the outro's system lines, noted / refused, the recall."""
     spk = LN.script_speakers()
     out = []
     for base, keys in ((INTRO_WIN, LN.WIN_LINES), (INTRO_LOSS, LN.LOSS_LINES)):
@@ -2585,7 +2589,7 @@ def staged_sys_first(g: Graph, T, MN) -> list:
     # a wrong pick in the entry: the card's text as the system caption, no speaker (ref lines.staged_opening)
     out.append((MN("syI3", f"d_intro == {INTRO_PICK}"), "@pickKey"))
     out += [(MN("sgNt", "k_claimNoted"), "SYS_D01_SEG_NOTED"), (MN("sgBl", "k_claimBlocked"), "SYS_D01_SEG_BLOCKED"),
-            (MN("sgEnd", "k_stageEnd"), "@segResK"), (MN("sgRc", "k_recall"), "SYS_D01_SEG_RECALLED")]
+            (MN("sgRc", "k_recall"), "SYS_D01_SEG_RECALLED")]      # stageEnd: no line since 16.14 (the host says it)
     return out
 
 
@@ -2623,14 +2627,25 @@ def staged_end(g: Graph, T, setn, sets, endT: str, stage) -> None:
     ansT = stage("ansG", "d_ansAt > 0 && now >= d_ansAt", "ansAt")
     for k, v in (("ev", 0), ("pb", 1)):
         setn(ansT, k, g.k(v))
+    # PRESS HOOK (16.14, design 0bbc7af; ref lines.press_due / press_steps): the round about to be shown is the last
+    # round of a stage that is not the final (the engine's values after the playback: d1sStageRound = the round of the
+    # stage, d1sStageLimit its limit) -> the press run plays the event stage_last_round (method_press / act1_press,
+    # once each) before the round is shown (staged_player zPrsEnd shows it); otherwise the round is shown at once
+    g.put("wPrsR", "world.d1sStageRound")
+    g.put("wPrsL", "world.d1sStageLimit")
+    g.put("wPrsF", "world.d1sStageFinal")
+    g.x("prsDue", "wPrsF == 0 && wPrsL > 0 && wPrsR == wPrsL")
     e5 = at("eRound1", f"d_seq == {SEQ_OPEN}")
     for k, v in (("seq", SEQ_DEBATE), ("pb", 0), ("intro", 0)):
         setn(e5, k, g.k(v))
-    setn(e5, "rsAt", "endSoon")
     e6 = at("eRound", f"d_seq == {SEQ_DEBATE} && !outOver")
     for k, v in (("pb", 0), ("intro", 0)):
         setn(e6, k, g.k(v))
-    setn(e6, "rsAt", "endSoon")
+    e56 = g.merge("eRoundAny", e5, e6)
+    setn(g.when("eShowG", e56, T("eShowOn", "!prsDue")), "rsAt", "endSoon")
+    prsGo = g.when("ePrsG", e56, "prsDue_t")
+    for k, v in (("prs", 1), ("zGo", 1), ("zPh", 3)):
+        setn(prsGo, k, g.k(v))
     g.n("ovWonN", g.cmp("ovWon", "world.d1Outcome", g.k("win")))
     e7 = at("eOutro", f"d_seq == {SEQ_DEBATE} && outOver")
     for k, v in (("seq", SEQ_OUTRO), ("ev", 999), ("pb", 2), ("sub", 0)):
@@ -2683,33 +2698,14 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     """The d1sdebate ports d1debate does not have (ui-contracts d1sdebate): the stage header, his thesis and the
     stage's goal, the inspector's notebook, the pre-lock warning, the break-ready banner by §16.7, the entry exchange
     and the result overlay. Everything before round 1 is shown is empty (E6 V1)."""
-    fin = CH.acts.final
-    # ---- header (the round being chosen; latched)
+    # ---- header (16.14: no stage number, name, pips, score or round of the stage; one line: the topic)
     g.x("sgStageOk", "!frRN && Ls_Stage >= 1")
-    g.x("sgHeadOk", "!frSN && Ls_Stage >= 1")       # the stage header (title, topic, pips and score, round)
+    g.x("sgHeadOk", "!frSN && Ls_Stage >= 1")       # the topic line, from stage 1's opening on
     g.x("sgStageI", "max(1, Ls_Stage)")      # a key that exists before round 1 too (no warning)
-    g.text("sgName", g.fmt("sgNameK", "UI_V2_SEG_D01_{a}", "sgStageI"))
-    title = g.sel("sgTitleF", "inFinal_t", g.textf("sgFinT", key="UI_V2_SEG_FINAL", name="sgName"),
-                  g.textf("sgNT", key="UI_V2_SEG_N", n="Ls_Stage", name="sgName"))
-    g.edge(g.sel("sgTitleOut", "sgHeadOk_t", title, g.k("")), f"{P}.seg_title")
     g.text("sgTopicN", g.fmt("sgTopicK", "UI_V2_SEG_D01_TOPIC_{a}", "sgStageI"))
     g.edge(g.sel("sgTopicOut", "sgHeadOk_t", g.textf("sgTopicT", key="UI_V2_SEG_TOPIC", topic="sgTopicN"), g.k("")),
            f"{P}.seg_topic")
-    g.edge(g.sel("sgRoundHOut", T("sgRoundHOn", "sgHeadOk && !inFinal"),
-                 g.textf("sgRoundHT", key="UI_V2_SEG_ROUND", n="Ls_StageRound", max="Ls_StageLimit"), g.k("")),
-           f"{P}.seg_round_text")
-    g.x("sgRoundOn", "sgStageOk && !inFinal")      # the links standing (from round 1 on)
-    g.edge(g.sel("sgScoreOut", "sgHeadOk_t",
-                 g.textf("sgScoreT", key="UI_V2_SEG_SCORE", won="Ls_StagesWon", total=g.k(CH.acts.n)), g.k("")),
-           f"{P}.seg_score")
-    words = {"won_thesis": 1, "won_links": 2, "held": 3}
-    for i in range(1, CH.acts.n + 1):
-        code = "0"
-        for w, c in words.items():
-            g.n(f"sgR{i}{c}", g.cmp(f"sgR{i}{c}C", f"Ls_StageResult{i}", g.k(w)))
-            code = f"sgR{i}{c} ? {c} : ({code})"
-        g.edge(g.x(f"sgR{i}", code), f"{P}.seg_r{i}")
-    # ---- his thesis, the goal, the links standing
+    # ---- his thesis (16.14: the card and its state only; the goal and the links standing are not shown)
     g.tget("thLabel", "d1uiCard", "label", g.tfind("thRow", "d1uiCard", "id", "Ls_Thesis"))
     g.n("thHasN", g.cmp("thHas", "Ls_Thesis", g.k(""), "ne"))
     g.edge(g.text("thLabelT", g.sel("thLabelK", T("thOn", "sgStageOk && thHasN"), "thLabel", g.k(""))),
@@ -2719,25 +2715,49 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
         g.n(f"thS{c}", g.cmp(f"thS{c}C", "Ls_ThesisStatus", g.k(w)))
         st = f"thS{c} ? {c} : ({st})"
     g.edge(g.x("thState", st), f"{P}.thesis_state")
+    # ---- Arthur's advice (16.14, ref lines.advice): how a topic is won, in the final stage the break requirement;
+    # only when the player asks him (ask, while choosing; not an engine input): his line in the tell lines' box, in
+    # the slot of the round's own line of his (the last one), else the first free one, until the next round is shown
     g.n("brAllN", g.cmp("brAllC", "Ls_BreakRow", g.k("all")))
     g.n("brNoneN", g.cmp("brNoneC", "Ls_BreakRow", g.k("none")))
     goalBreak = ssel(g, "goalBrK", [("brAllC", g.text("goalAllT", g.k("UI_V2_SEG_BREAK_ALL"))),
                                     ("brNoneC", g.text("goalNoneT", g.k("UI_V2_SEG_BREAK_NONE")))],
                      g.textf("goalSomeT", key="UI_V2_SEG_BREAK_SOME", n="Ls_LinksFinal"))
-    goal = g.sel("goalSel", "inFinal_t", goalBreak, g.text("goalT", g.k("UI_V2_SEG_GOAL")))
-    g.edge(g.sel("goalOut", "sgStageOk_t", goal, g.k("")), f"{P}.seg_goal")
-    g.edge(g.sel("linksOut", "sgRoundOn_t", g.textf("linksT", key="UI_V2_SEG_LINKS", n="Ls_Links"), g.k("")),
-           f"{P}.seg_links")
-    # ---- the notebook: the pending noted claim and the stage it waits for
+    advice = g.sel("goalSel", "inFinal_t", goalBreak, g.text("goalT", g.k("UI_V2_SEG_GOAL")))
+    askP = g.when("askG", f"{P}.ask", T("askOn", "d_ph == 1 && !frRN"))
+    g.n("h1ArN", g.cmp("h1ArC", "s_hintW", g.k("SPK_ARTHUR")))
+    g.n("h2ArN", g.cmp("h2ArC", "s_hint2W", g.k("SPK_ARTHUR")))
+    g.n("h1EmN", g.cmp("h1EmC", "s_hintK", g.k("")))
+    setn(askP, "adv", g.x("advSlot", "h2ArN ? 2 : h1ArN ? 1 : h1EmN ? 1 : 2"))
+    setn("rs.out", "adv", g.k(0))
+    g.text("advWho", g.k("SPK_ARTHUR"))
+    for n, port in ((1, "hint"), (2, "hint2")):
+        T(f"adv{n}On", f"d_adv == {n}")
+        g.edge(g.sel(f"adv{n}T", f"adv{n}On_t", advice, f"{port}T.text"), f"{P}.{port}")
+        g.edge(g.sel(f"adv{n}W", f"adv{n}On_t", "advWho.text", f"{port}WT.text"), f"{P}.{port}_who")
+    # ---- the notebook (16.14): a "done" line per finished topic (who is right, UI_V2_SEG_NOTE_DONE_*; kept to the
+    # end), then the pending noted claim and the topic it waits for; the empty-state text when there is neither
+    dones = []
+    for i in range(1, CH.acts.n + 1):
+        g.n(f"ndHas{i}N", g.cmp(f"ndHas{i}", f"Ls_StageResult{i}", g.k(""), "ne"))
+        g.n(f"ndHeld{i}N", g.cmp(f"ndHeld{i}", f"Ls_StageResult{i}", g.k("held")))
+        g.text(f"ndTopic{i}", g.k(f"UI_V2_SEG_D01_TOPIC_{i}"))
+        done = g.sel(f"ndSel{i}", f"ndHeld{i}", g.textf(f"ndLose{i}", key="UI_V2_SEG_NOTE_DONE_LOSE", topic=f"ndTopic{i}"),
+                     g.textf(f"ndWin{i}", key="UI_V2_SEG_NOTE_DONE_WIN", topic=f"ndTopic{i}"))
+        g.edge(g.sel(f"ndOut{i}", T(f"ndOn{i}", f"!frRN && ndHas{i}N"), done, g.k("")), f"{P}.note_done{i}")
+        dones.append(f"ndHas{i}N")
     g.tget("ntLabel", "d1uiClaim", "label", g.tfind("ntRow", "d1uiClaim", "id", "Ls_Noted"))
     g.n("ntHasN", g.cmp("ntHas", "Ls_Noted", g.k(""), "ne"))
     g.text("ntLabelT", "ntLabel")
-    g.text("ntStage", g.fmt("ntStageK", "UI_V2_SEG_D01_{a}", g.x("ntStageI", "max(1, Ls_NotedStage)")))
-    item = g.textf("ntItemT", key="UI_V2_SEG_NOTE_ITEM", claim="ntLabelT", stage="ntStage")
-    note = g.sel("ntSel", "ntHas", item, g.text("ntEmptyT", g.k("UI_V2_SEG_NOTE_EMPTY")))
+    g.text("ntTopic", g.fmt("ntTopicK", "UI_V2_SEG_D01_TOPIC_{a}", g.x("ntStageI", "max(1, Ls_NotedStage)")))
+    item = g.textf("ntItemT", key="UI_V2_SEG_NOTE_ITEM", claim="ntLabelT", topic="ntTopic")
+    T("ntNone", " && ".join(f"!{d}" for d in dones))
+    note = g.sel("ntSel", "ntHas", item, g.sel("ntEmptySel", "ntNone_t", g.text("ntEmptyT", g.k("UI_V2_SEG_NOTE_EMPTY")),
+                                                g.k("")))
     g.edge(g.sel("ntOut", T("ntShow", "!frRN"), note, g.k("")), f"{P}.note_text")
     g.edge(g.b("ntOnB", g.x("ntOnV", "!frRN && ntHasN")), f"{P}.note_on")
-    # ---- the pre-lock warning (d1sClaimSource of the chosen claim; argue / cut / dismantle while choosing)
+    # ---- the pre-lock warning (d1sClaimSource of the chosen claim; argue / cut / dismantle while choosing); {topic}:
+    # the topic of the claim's stage (16.14)
     g.mget("wnSrc", "d1sClaimSource", "s_claim")
     for w in ("noted", "blocked_noted", "blocked_past"):
         g.n(f"wn_{w}", g.cmp(f"wn_{w}C", "wnSrc", g.k(w)))
@@ -2745,8 +2765,8 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     g.x("wnKind", "!wnOn ? 0 : wn_noted ? 1 : (wn_blocked_noted || wn_blocked_past) ? 2 : 0")
     g.edge("wnKind", f"{P}.warn_kind")
     g.tget("wnStageN", "d1sClaim", "stage", g.tfind("wnRow", "d1sClaim", "id", "s_claim"), "number")
-    g.text("wnStage", g.fmt("wnStageK", "UI_V2_SEG_D01_{a}", g.x("wnStageI", "max(1, wnStageN)")))
-    note_w = g.textf("wnNoteT", key="UI_V2_SEG_WARN_NOTE", stage="wnStage")
+    g.text("wnTopic", g.fmt("wnTopicK", "UI_V2_SEG_D01_TOPIC_{a}", g.x("wnStageI", "max(1, wnStageN)")))
+    note_w = g.textf("wnNoteT", key="UI_V2_SEG_WARN_NOTE", topic="wnTopic")
     g.tget("wnPsy", "d1uiClaim", "psych", "scRow", "number")
     note_w = g.sel("wnNoteSel", T("wnPsyOn", "wnPsy == 1"),
                    g.fmt("wnNotePsy", "{a}{b}", note_w, g.text("wnPsyT", g.k("UI_V2_SEG_WARN_NOTE_PSYCH"))), note_w)
@@ -2797,20 +2817,16 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     g.edge(g.sel("resGradeOut", "resOn_t", gr, g.k("")), f"{P}.res_grade")
     g.edge(g.sel("resRoundsOut", "resOn_t", g.textf("resRoundsT", key="UI_V2_RESULT_ROUNDS", n="L_Round"), g.k("")),
            f"{P}.res_rounds")
+    # one row per topic (16.14): who was right on it, as the notebook says it (UI_V2_SEG_NOTE_DONE_*); no number,
+    # no stage name, no score
     for i in range(1, CH.acts.n + 1):
         g.put(f"wRes{i}", f"world.d1sStageResult{i}")
-        g.text(f"resS{i}Name", g.k(f"UI_V2_SEG_D01_{i}"))
-        nm = g.textf(f"resS{i}N", key="UI_V2_SEG_N", n=g.k(i), name=f"resS{i}Name")
-        rk = ssel(g, f"resS{i}K", [(g.cmp(f"resS{i}C{j}", f"wRes{i}", g.k(w)), g.k(k))
-                                   for j, (w, k) in enumerate(SEG_RESULT.items())], g.k(""))
-        g.text(f"resS{i}R", rk)
-        line = g.sel(f"resS{i}F", "langEnC", g.fmt(f"resS{i}En", "{a}: {b}", nm, f"resS{i}R"),
-                     g.fmt(f"resS{i}Zh", "{a}\u3000{b}", nm, f"resS{i}R"))
+        g.n(f"resS{i}HeldN", g.cmp(f"resS{i}Held", f"wRes{i}", g.k("held")))
+        line = g.sel(f"resS{i}F", f"resS{i}Held",
+                     g.textf(f"resS{i}L", key="UI_V2_SEG_NOTE_DONE_LOSE", topic=f"ndTopic{i}"),
+                     g.textf(f"resS{i}W", key="UI_V2_SEG_NOTE_DONE_WIN", topic=f"ndTopic{i}"))
         g.n(f"resS{i}HasN", g.cmp(f"resS{i}Has", f"wRes{i}", g.k(""), "ne"))
         g.edge(g.sel(f"resS{i}Out", T(f"resS{i}On", f"resOn && resS{i}HasN"), line, g.k("")), f"{P}.res_s{i}")
-    g.put("wSw", "world.d1sStagesWon")
-    g.edge(g.sel("resScoreOut", "resOn_t", g.textf("resScoreT", key="UI_V2_SEG_SCORE", won="wSw", total=g.k(CH.acts.n)),
-                 g.k("")), f"{P}.res_score")
     # the button: 回到標題 in the debate-only row (world.d1Dev), 繼續 in the whole chapter (docs/flows.md §4.17: the
     # step ends, the result step follows)
     g.edge(g.text("resBackT", g.sel("resBackK", "world.d1Dev", g.k("UI_V2_BACK_TITLE"), g.k("BTN_RES_CONTINUE"))),

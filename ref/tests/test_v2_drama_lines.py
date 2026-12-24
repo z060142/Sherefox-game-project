@@ -51,9 +51,17 @@ def plays(steps):
     return [p for p in out if p[0]]
 
 
+def scene_row(scene, line):
+    """A scene's row by its line number (numbers may start above 1 or have gaps: design 0bbc7af)."""
+    return next(r for r in DR.rows[scene] if r.line == line)
+
+
 def check_step(x):
+    # 16.14: no title card, no stage result line, no break requirement step (Arthur's advice when asked)
+    assert x.staging[5:6] != ("card",), x
+    assert not x.sys.startswith(("UI_V2_SEG_RESULT_", "UI_V2_SEG_BREAK_")), x
     if x.kind == "scene":
-        row = DR.rows[x.scene][x.row - 1]
+        row = scene_row(x.scene, x.row)
         assert x.line == row.ident or x.line in KEYS, x
         assert x.line == row.ident or x.line == row.existing_id or any(t == x.line for _, t in row.swaps), x
         assert x.staging == row.staging
@@ -65,6 +73,8 @@ def check_step(x):
             assert not k[:1].isalpha() or k in KEYS or k.startswith("SPK_"), x
 
 
+PRESS = {1: "method_press", 2: "act1_press"}     # stage -> its stage_last_round scene (scene_index.csv)
+PRESSED: collections.Counter = collections.Counter()   # (stage, its limit, the round of the stage) -> press plays
 RESULT_SCENES = {"method_win", "method_lose", "act1_win_cut", "act1_win_links", "act1_lose"}
 OPEN_SCENES = {"act1_open", "final_open"}
 BREAK_SCENES = {r.scene for r in DR.index if r.next_kind == "do" and r.next_arg == "break"}
@@ -79,6 +89,19 @@ def check_debate(out, rounds, evs, label, claim_scenes=True):
     for x in out["opening"] + out["outro"]:
         check_step(x)
     for i, (rd, ev) in enumerate(zip(out["rounds"], evs), 1):
+        # the host's line before the stage's last round is chosen (stage_last_round): its stage's press scene,
+        # once per debate, only when that round is the stage's last
+        s_now = rounds[i - 1][0]
+        for x in rd["press"]:
+            check_step(x)
+        pn = [p[0] for p in plays(rd["press"])]
+        if pn:
+            assert LN.press_due(s_now) and pn == [PRESS[s_now.stage]], (label, i, pn)
+            PRESSED[(s_now.stage, s_now.stage_limit, s_now.stage_round + 1)] += 1
+        else:
+            assert not LN.press_due(s_now) or once[PRESS[s_now.stage]], (label, i)
+        for sc in pn:
+            once[sc] += 1
         kinds = [e["kind"] for e in ev]
         ps = plays(rd["steps"])
         names = [p[0] for p in ps]
@@ -119,13 +142,12 @@ def check_debate(out, rounds, evs, label, claim_scenes=True):
                 assert LN._card_line(KEYS, rr["card"], "RETRACT") not in spoken, (label, i)
                 assert any(x.sys == "SYS_D01_STALL_HEAL" for x in rd["steps"]) or \
                     any(e["kind"] == "heal_void" for e in ev)
-        # stage end: the result scene, then the result system line, then the next opening
+        # stage end: the result scene (no result line since 16.14), then the next opening
         if "stage_end" in kinds:
             st_ = rd["steps"]
-            res = next(j for j, x in enumerate(st_) if x.sys.startswith("UI_V2_SEG_RESULT_"))
             last_res = max(j for j, x in enumerate(st_) if x.scene in RESULT_SCENES)
             first_open = min((j for j, x in enumerate(st_) if x.scene in OPEN_SCENES), default=len(st_))
-            assert last_res < res < first_open, (label, i)
+            assert last_res < first_open, (label, i)
         # an earlier stage's claim scene in the final stage
         s_before = rounds[i - 1][0]
         for n in names:
@@ -277,7 +299,7 @@ def test_fooled_value_is_his_credibility():
             for st in rd["steps"]:
                 if st.sys == "SYS_D01_FOOLED":
                     seen += 1
-                    assert dict(st.args)["hp"] == LN._num(s2.opp_hp)
+                    assert dict(st.args)["hp"] == LN._whole(s2.opp_hp)
     assert seen > 0
 
 
@@ -334,3 +356,50 @@ def test_excuse_flags_follow_played_lines():
                 assert dd["memo"].drama.flags[i] == first_round(dd, evs, f), (label, on, f.name)
                 n += dd["memo"].drama.flags[i] > 0
     assert n > 0
+
+
+def test_stage_last_round_plays_once_per_stage_at_its_last_round():
+    """Design 0bbc7af (16.14): method_press / act1_press play when the last round of stage 1 / 2 begins, before the
+    player chooses, once per debate each (check_debate: exactly then); stage 1 with 2 rounds (entry lost) at its round
+    2, with 3 rounds at round 3; never in the final stage; not when the stage ended before its last round."""
+    deb = all_debates()
+    assert {k for k in PRESSED} == {(1, 2, 2), (1, 3, 3), (2, 3, 3)}, PRESSED
+    early = 0
+    for label, d, rounds, evs in deb:
+        names = [p[0] for rd in d["rounds"] for p in plays(rd["press"])]
+        assert len(names) == len(set(names)), label
+        for st, sc in PRESS.items():
+            reached_last = any(s.stage == st and LN.press_due(s) for s, _, _ in rounds)
+            assert (sc in names) == reached_last, (label, sc)
+            if not reached_last and any(s.stage > st for s, _, _ in rounds):
+                early += 1          # the stage ended early (its thesis knocked down): no press
+    assert early > 0
+
+
+def test_system_line_numbers_are_whole():
+    """Staged system lines show credibility and damage as whole numbers (half up, never below 0), like the gauges."""
+    import re
+    seen = 0
+    for _, d, _, _ in all_debates():
+        for rd in d["rounds"]:
+            for st in rd["steps"]:
+                for k, v in st.args:
+                    if isinstance(v, str) and re.fullmatch(r"-?[\d.]+", v):
+                        assert re.fullmatch(r"\d+", v), (st, k, v)
+                        seen += 1
+    assert seen > 0
+    assert (LN._whole(137.38), LN._whole(20.5), LN._whole(20.49), LN._whole(-3.2)) == ("137", "21", "20", "0")
+
+
+def test_advice():
+    """16.14: Arthur's advice (the ask-Arthur button): the goal in stages 1..N, the break requirement in the final."""
+    seen = set()
+    for _, d, rounds, _ in all_debates():
+        for s, _, _ in rounds:
+            k, a = LN.advice(s)
+            if s.in_final():
+                assert k.startswith("UI_V2_SEG_BREAK_") and (k != "UI_V2_SEG_BREAK_SOME" or dict(a)["n"].isdigit())
+            else:
+                assert (k, a) == ("UI_V2_SEG_GOAL", ())
+            seen.add(k)
+    assert seen == {"UI_V2_SEG_GOAL", "UI_V2_SEG_BREAK_ALL", "UI_V2_SEG_BREAK_SOME", "UI_V2_SEG_BREAK_NONE"}, seen

@@ -1,5 +1,5 @@
 [
-{"idx":0,"flag":"excuse_candle","lines":"CARD_D01_L1_RETRACT|CARD_D01_L1R_PUSH|CUT_D01_03A_L1","scenes":"act1_win_cut","sceneNos":"23","readConds":"10","readScenes":"act1_03A_callback","readRows":"","readBy":"03A"},
-{"idx":1,"flag":"excuse_only_uncle","lines":"CARD_D01_L2_DOWN","scenes":"","sceneNos":"","readConds":"22|23","readScenes":"","readRows":"37:4|37:5|37:6|37:7|37:8","readBy":"final_open"},
-{"idx":2,"flag":"excuse_unknown_codicil","lines":"","scenes":"act1_win_cut|act1_win_links|act1_lose","sceneNos":"23|24|25","readConds":"","readScenes":"","readRows":"","readBy":"10B"}
+{"idx":0,"flag":"excuse_candle","lines":"CARD_D01_L1_RETRACT|CARD_D01_L1R_PUSH|CUT_D01_03A_L1","scenes":"act1_win_cut","sceneNos":"25","readConds":"10","readScenes":"act1_03A_callback","readRows":"","readBy":"03A"},
+{"idx":1,"flag":"excuse_only_uncle","lines":"CARD_D01_L2_DOWN","scenes":"","sceneNos":"","readConds":"22|23","readScenes":"","readRows":"39:4|39:5|39:6|39:7|39:8","readBy":"final_open"},
+{"idx":2,"flag":"excuse_unknown_codicil","lines":"","scenes":"act1_win_cut|act1_win_links|act1_lose","sceneNos":"25|26|27","readConds":"","readScenes":"","readRows":"","readBy":"10B"}
 ]

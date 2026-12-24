@@ -17,6 +17,8 @@
   .round { font-family: var(--font-display); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--copper); white-space: nowrap }
   /* The stage header: the title is the most prominent text of the bar. */
   .seg-t { font-family: var(--font-display); font-size: 22px; line-height: 26px; font-weight: 700; color: var(--ink-deep); white-space: nowrap }
+  .seg-main { font-family: var(--font-display); font-size: 22px; line-height: 30px; font-weight: 700; color: var(--ink-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  :lang(en) .seg-main { font-size: 17px }
   .seg-topic { font-family: var(--font-body); font-size: 13px; line-height: 18px; color: var(--ink); white-space: nowrap }
   :lang(en) .seg-topic { font-size: 12px }
   .seg-score { font-family: var(--font-display); font-size: 13px; line-height: 22px; font-weight: 700; color: var(--ink-deep); white-space: nowrap }
@@ -94,8 +96,13 @@
   .likely { display: none; font-family: var(--font-body); font-size: 11px; line-height: 14px; color: #9a5a14; text-align: center; white-space: nowrap }
   .cand.star .likely { display: block }
   .slash { font-family: var(--font-display); font-size: 20px; line-height: 44px; color: var(--copper); text-align: center }
-  .hint-t { font-family: var(--font-body); font-size: 13px; line-height: 18px; color: var(--ink-deep); line-clamp: 5 }
-  :lang(en) .hint-t { font-size: 12px; line-height: 15px; line-clamp: 6 }
+  .hint-t { font-family: var(--font-body); font-size: 13px; line-height: 18px; color: var(--ink-deep); line-clamp: 4 }
+  :lang(en) .hint-t { font-size: 11px; line-height: 13px; line-clamp: 6 }
+  .ask { background-color: #092e28d9; border: 1px solid #000000; transition: background-color 120ms linear }
+  .ask:hover { background-color: #123a31 }
+  .ask-t { font-family: var(--font-display); font-size: 14px; line-height: 30px; font-weight: 700; color: var(--paper); white-space: nowrap; text-align: center }
+  :lang(en) .ask-t { font-size: 13px }
+  .ask-k { font-family: var(--font-body); font-size: 11px; line-height: 30px; color: #f3eedf99; text-align: right }
   .gesture { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-style: italic; color: var(--ink); line-clamp: 2 }
   .dying-t { font-family: var(--font-display); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--vermilion); line-clamp: 2 }
 
@@ -285,8 +292,10 @@
 
   /* The Inspector's notebook (always shown while choosing; a pending note on amber). */
   .nb { background-color: #e3d9c2eb; border-top: 3px solid var(--copper); border-bottom: 1px solid var(--ink); box-shadow: 3px 3px 0px 0px #092e2859 }
-  .nb-t { font-family: var(--font-body); font-size: 13px; line-height: 19px; font-style: italic; color: #123a31aa; line-clamp: 3 }
-  :lang(en) .nb-t { font-size: 12px; line-height: 16px; line-clamp: 4 }
+  .nb-t { font-family: var(--font-body); font-size: 13px; line-height: 19px; font-style: italic; color: #123a31aa; line-clamp: 3; height: 57px }
+  :lang(en) .nb-t { font-size: 12px; line-height: 16px; line-clamp: 4; height: 64px }
+  .nb-d { font-family: var(--font-body); font-size: 13px; line-height: 19px; color: var(--ink-deep); line-clamp: 2; height: 38px }
+  :lang(en) .nb-d { font-size: 12px; line-height: 16px; line-clamp: 3; height: 48px }
   .nb.on { background-color: #fff0c8f2; border-top-color: var(--lamp-gold); box-shadow: 0px 0px 0px 2px #e0a050, 3px 3px 0px 0px #092e2859 }
   .nb.on .nb-t { font-style: normal; font-weight: 700; color: var(--ink-deep) }
 
@@ -330,8 +339,8 @@
   :lang(en) .bbtn-t { letter-spacing: 0px }
 </style></helmet>
 <div id="d1sdebate" data-xt-uiscale="fit" tabindex="0" autofocus key-activation="none"
-     data-xt-port='round_text:string in = ""; opp_name:string in = ""; opp_cred:string in = ""; hp_me:number in = 0; hp_me_max:number in = 0; hp_opp:number in = 0; hp_opp_max:number in = 0; face:number in = 0; band_p:number in = 0; band_g:number in = 0; band_a:number in = 0; combo_text:string in = ""; hachiku:number in = 0; hachiku_text:string in = ""; guard_down:bool in = false; shisshu:bool in = false; ronpa_text:string in = ""; ronpa_ready:bool in = false; ronpa_ready_text:string in = ""; show_ronpa:bool in = false; tell_on:bool in = false; tell_head:string in = ""; tell_card:string in = ""; tell_partial:bool in = false; tell_clear:bool in = false; tell_a:number in = -1; tell_b:number in = -1; tell_star:number in = -1; tell_gesture:string in = ""; dying:bool in = false; dying_text:string in = ""; ochain_title:string in = ""; ochain:list&lt;struct{id: string, label: string, issue: string, sel: bool}&gt; in = []; pchain:list&lt;struct{id: string, label: string, issue: string, crack: number}&gt; in = []; ev_table:list&lt;struct{id: string, name: string, sel: bool, exhibit: bool}&gt; in = []; ev_bag:list&lt;struct{id: string, name: string, sel: bool, src: number}&gt; in = []; claims:list&lt;struct{id: string, label: string, issue: string, kind: string, soph: number, crack: string, stand: string, extra: string, note: string, ok: number, sel: bool}&gt; in = []; record:list&lt;struct{n: string, label: string, use: string, soph: string, crack: string, state: string}&gt; in = []; mode:number in = 0; phase:number in = 0; act:number in = 0; can_dismantle:bool in = false; guard_ok:bool in = false; guard_armed:bool in = false; guard_left:bool in = false; sel_claim_text:string in = ""; sel_target_text:string in = ""; need_target:bool in = false; can_lock:bool in = false; picker_on:bool in = false; hint_who:string in = ""; hint:string in = ""; hint2_who:string in = ""; hint2:string in = ""; speech_who:string in = ""; speech:string in = ""; sys_line:string in = ""; line_seq:number in = 0; float_opp:string in = ""; float_me:string in = ""; float_opp_seq:number in = 0; float_me_seq:number in = 0; shatter_seq:number in = 0; preview_text:string in = ""; crack_cost_text:string in = ""; desc_text:string in = ""; guard_left_text:string in = ""; tell_possible:string in = ""; record_cracks:string in = ""; st_l:string in = ""; st_c:string in = ""; st_r:string in = ""; st_l_out:string in = ""; st_c_out:string in = ""; st_r_out:string in = ""; st_l_out_seq:number in = 0; st_c_out_seq:number in = 0; st_r_out_seq:number in = 0; st_focus:number in = 0; st_style:number in = 0; st_spot:number in = 0; st_grade:number in = 0; st_zoom:number in = 0; st_flash_seq:number in = 0; st_shake_seq:number in = 0; st_speed_seq:number in = 0; stage_scene:bool in = false; opp_push_seq:number in = 0; st_wait:bool in = false; seg_title:string in = ""; seg_topic:string in = ""; seg_round_text:string in = ""; seg_score:string in = ""; seg_r1:number in = 0; seg_r2:number in = 0; thesis_label:string in = ""; thesis_state:number in = 0; seg_goal:string in = ""; seg_links:string in = ""; note_text:string in = ""; note_on:bool in = false; warn_text:string in = ""; warn_kind:number in = 0; ent_on:bool in = false; ent_wrong_text:string in = ""; ent_choose:bool in = false; ent_c1:string in = ""; ent_c2:string in = ""; ent_c3:string in = ""; res_on:bool in = false; res_title:string in = ""; res_grade:string in = ""; res_rounds:string in = ""; res_s1:string in = ""; res_s2:string in = ""; res_score:string in = ""; res_back_text:string in = ""; hover:string out = ""; pick_act:number out = 0; pick_ev:string out = ""; pick_claim:string out = ""; pick_target:string out = ""; guard:event out; lock:event out; skip:event out; ent_pick:number out = 0; res_back:event out; settings:event out'
-     data-xt-trigger="show:play(intro); port(float_opp_seq):play(float-opp); port(float_me_seq):play(float-me); port(line_seq):play(line-in); port(shatter_seq):play(shatter); port(face):play(face-in); port(st_shake_seq):play(st-shake); port(st_speed_seq):play(st-speed); port(st_flash_seq):play(st-flash); port(st_l):play(st-in-l); port(st_c):play(st-in-c); port(st_r):play(st-in-r); port(st_l_out_seq):play(st-out-l); port(st_c_out_seq):play(st-out-c); port(st_r_out_seq):play(st-out-r); port(opp_push_seq):play(opp-push); key(1):if port(phase) eq 0 set(pick_act, 1); if port(ent_choose) eq true set(ent_pick, 1); key(2):if port(phase) eq 0 set(pick_act, 2); if port(ent_choose) eq true set(ent_pick, 2); key(3):if port(phase) eq 0 set(pick_act, 3); if port(ent_choose) eq true set(ent_pick, 3); key(4):if port(phase) eq 0 set(pick_act, 4); key(V):if port(phase) eq 0 emit(guard); key(R):state(Open, toggle, target=#record); key(Enter):if port(phase) eq 0 and port(can_lock) eq true emit(lock); if port(phase) eq 1 emit(skip); if port(res_on) eq true emit(res_back); key(Space):if port(phase) eq 1 emit(skip); if port(res_on) eq true emit(res_back); key(Escape):emit(settings); key(F1):emit(settings)"
+     data-xt-port='round_text:string in = ""; opp_name:string in = ""; opp_cred:string in = ""; hp_me:number in = 0; hp_me_max:number in = 0; hp_opp:number in = 0; hp_opp_max:number in = 0; face:number in = 0; band_p:number in = 0; band_g:number in = 0; band_a:number in = 0; combo_text:string in = ""; hachiku:number in = 0; hachiku_text:string in = ""; guard_down:bool in = false; shisshu:bool in = false; ronpa_text:string in = ""; ronpa_ready:bool in = false; ronpa_ready_text:string in = ""; show_ronpa:bool in = false; tell_on:bool in = false; tell_head:string in = ""; tell_card:string in = ""; tell_partial:bool in = false; tell_clear:bool in = false; tell_a:number in = -1; tell_b:number in = -1; tell_star:number in = -1; tell_gesture:string in = ""; dying:bool in = false; dying_text:string in = ""; ochain_title:string in = ""; ochain:list&lt;struct{id: string, label: string, issue: string, sel: bool}&gt; in = []; pchain:list&lt;struct{id: string, label: string, issue: string, crack: number}&gt; in = []; ev_table:list&lt;struct{id: string, name: string, sel: bool, exhibit: bool}&gt; in = []; ev_bag:list&lt;struct{id: string, name: string, sel: bool, src: number}&gt; in = []; claims:list&lt;struct{id: string, label: string, issue: string, kind: string, soph: number, crack: string, stand: string, extra: string, note: string, ok: number, sel: bool}&gt; in = []; record:list&lt;struct{n: string, label: string, use: string, soph: string, crack: string, state: string}&gt; in = []; mode:number in = 0; phase:number in = 0; act:number in = 0; can_dismantle:bool in = false; guard_ok:bool in = false; guard_armed:bool in = false; guard_left:bool in = false; sel_claim_text:string in = ""; sel_target_text:string in = ""; need_target:bool in = false; can_lock:bool in = false; picker_on:bool in = false; hint_who:string in = ""; hint:string in = ""; hint2_who:string in = ""; hint2:string in = ""; speech_who:string in = ""; speech:string in = ""; sys_line:string in = ""; line_seq:number in = 0; float_opp:string in = ""; float_me:string in = ""; float_opp_seq:number in = 0; float_me_seq:number in = 0; shatter_seq:number in = 0; preview_text:string in = ""; crack_cost_text:string in = ""; desc_text:string in = ""; guard_left_text:string in = ""; tell_possible:string in = ""; record_cracks:string in = ""; st_l:string in = ""; st_c:string in = ""; st_r:string in = ""; st_l_out:string in = ""; st_c_out:string in = ""; st_r_out:string in = ""; st_l_out_seq:number in = 0; st_c_out_seq:number in = 0; st_r_out_seq:number in = 0; st_focus:number in = 0; st_style:number in = 0; st_spot:number in = 0; st_grade:number in = 0; st_zoom:number in = 0; st_flash_seq:number in = 0; st_shake_seq:number in = 0; st_speed_seq:number in = 0; stage_scene:bool in = false; opp_push_seq:number in = 0; st_wait:bool in = false; seg_topic:string in = ""; thesis_label:string in = ""; thesis_state:number in = 0; note_done1:string in = ""; note_done2:string in = ""; note_text:string in = ""; note_on:bool in = false; warn_text:string in = ""; warn_kind:number in = 0; ent_on:bool in = false; ent_wrong_text:string in = ""; ent_choose:bool in = false; ent_c1:string in = ""; ent_c2:string in = ""; ent_c3:string in = ""; res_on:bool in = false; res_title:string in = ""; res_grade:string in = ""; res_rounds:string in = ""; res_s1:string in = ""; res_s2:string in = ""; res_back_text:string in = ""; hover:string out = ""; pick_act:number out = 0; pick_ev:string out = ""; pick_claim:string out = ""; pick_target:string out = ""; guard:event out; lock:event out; skip:event out; ent_pick:number out = 0; res_back:event out; ask:event out; settings:event out'
+     data-xt-trigger="show:play(intro); port(float_opp_seq):play(float-opp); port(float_me_seq):play(float-me); port(line_seq):play(line-in); port(shatter_seq):play(shatter); port(face):play(face-in); port(st_shake_seq):play(st-shake); port(st_speed_seq):play(st-speed); port(st_flash_seq):play(st-flash); port(st_l):play(st-in-l); port(st_c):play(st-in-c); port(st_r):play(st-in-r); port(st_l_out_seq):play(st-out-l); port(st_c_out_seq):play(st-out-c); port(st_r_out_seq):play(st-out-r); port(opp_push_seq):play(opp-push); key(1):if port(phase) eq 0 set(pick_act, 1); if port(ent_choose) eq true set(ent_pick, 1); key(2):if port(phase) eq 0 set(pick_act, 2); if port(ent_choose) eq true set(ent_pick, 2); key(3):if port(phase) eq 0 set(pick_act, 3); if port(ent_choose) eq true set(ent_pick, 3); key(4):if port(phase) eq 0 set(pick_act, 4); key(V):if port(phase) eq 0 emit(guard); key(A):if port(phase) eq 0 emit(ask); key(R):state(Open, toggle, target=#record); key(Enter):if port(phase) eq 0 and port(can_lock) eq true emit(lock); if port(phase) eq 1 emit(skip); if port(res_on) eq true emit(res_back); key(Space):if port(phase) eq 1 emit(skip); if port(res_on) eq true emit(res_back); key(Escape):emit(settings); key(F1):emit(settings)"
      style="position: relative; width: 1280px; height: 720px; overflow: hidden;
             background-color: #092e28; font-family: var(--font-body); color: #123a31;">
 
@@ -548,8 +557,8 @@
     <div id="opp-name" class="opp-name" data-xt-bind="text=opp_name" style="position: absolute; left: 0px; top: 0px; width: 250px; height: 34px;">塞德里克</div>
   </div>
 
-  <!-- Masthead and stage header (ui-contracts d1sdebate): the paper's name, the Extra plate and the round on the left;
-       the stage title (the most prominent text) over the topic; this stage's round and the stage results on the right.
+  <!-- Masthead and topic line (ui-contracts d1sdebate): the paper's name, the Extra plate and the round on the left; what
+       is being discussed now as the header's main line (16.14: no stage number, name, results or round of a stage).
        The public record button moved to the right column, below the gauges. -->
   <div id="mast-bg" style="position: absolute; left: 12px; top: 6px; width: 800px; height: 46px; background-color: #f3eedfe6; box-shadow: 3px 3px 0px 0px #092e2859;"></div>
   <div id="mast" style="position: absolute; left: 20px; top: 8px; width: 190px; height: 42px;">
@@ -559,24 +568,14 @@
     </div>
     <div id="round" class="round" data-xt-bind="text=round_text" style="position: absolute; left: 0px; top: 22px; width: 190px; height: 20px;">第 3 回合／16</div>
   </div>
-  <div id="mast-rule" data-xt-bind="display=seg_title | ne('')" style="position: absolute; left: 216px; top: 12px; width: 1px; height: 34px; background-color: #123a3166;"></div>
-  <div id="seg-head" data-xt-bind="display=seg_title | ne('')" style="position: absolute; left: 226px; top: 7px; width: 400px; height: 44px;">
-    <div id="seg-title" class="seg-t" data-xt-bind="text=seg_title" style="position: absolute; left: 0px; top: 0px; width: 400px; height: 26px;">第 1 段　翻案</div>
-    <div id="seg-topic" class="seg-topic" data-xt-bind="text=seg_topic" style="position: absolute; left: 0px; top: 26px; width: 400px; height: 18px;">現在談：筒子是怎麼打開的</div>
+  <div id="mast-rule" data-xt-bind="display=seg_topic | ne('')" style="position: absolute; left: 216px; top: 12px; width: 1px; height: 34px; background-color: #123a3166;"></div>
+  <div id="seg-head" data-xt-bind="display=seg_topic | ne('')" style="position: absolute; left: 226px; top: 7px; width: 580px; height: 44px;">
+    <div id="seg-topic" class="seg-main" data-xt-bind="text=seg_topic" style="position: absolute; left: 0px; top: 7px; width: 580px; height: 30px;">現在談：筒子是怎麼打開的</div>
   </div>
-  <div id="seg-side" data-xt-bind="display=seg_title | ne('')" style="position: absolute; left: 632px; top: 8px; width: 172px; height: 42px;">
-    <div id="seg-res" style="position: absolute; left: 0px; top: 0px; width: 172px; height: 22px; display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 6px;">
-      <div id="seg-r1" class="pip" data-xt-bind="class.won=seg_r1 | between(1, 2); class.held=seg_r1 | eq(3)" style="width: 12px; height: 12px; flex-shrink: 0;"></div>
-      <div id="seg-r2" class="pip" data-xt-bind="class.won=seg_r2 | between(1, 2); class.held=seg_r2 | eq(3)" style="width: 12px; height: 12px; flex-shrink: 0;"></div>
-      <div id="seg-score" class="seg-score" data-xt-bind="text=seg_score" style="height: 22px; flex-shrink: 0;">已贏 1／2 段</div>
-    </div>
-    <div id="seg-round" class="seg-round" data-xt-bind="text=seg_round_text; display=seg_round_text | ne('')" style="position: absolute; left: 0px; top: 22px; width: 172px; height: 18px;">這一段　第 2／3 回合</div>
-  </div>
-  <!-- The entry exchange (説服警督; ui-contracts d1sdebate): its heading, what to do while the cards are offered and the
-       wrong-answer count, in the masthead bar where the stage header goes later (no figure's face under it). -->
+  <!-- The entry exchange (説服警督; ui-contracts d1sdebate): what to do while the cards are offered and the wrong-answer
+       count, in the masthead bar where the topic line goes later (no figure's face under it; no heading: 16.14). -->
   <div id="ent-head" class="ent-h" data-xt-bind="display=ent_on" style="position: absolute; left: 222px; top: 8px; width: 586px; height: 42px;">
-    <div id="ent-k" class="ent-k" data-xt-key="UI_V2_SEG_ENTRY" style="position: absolute; left: 12px; top: 6px; width: 170px; height: 30px;">進入事態</div>
-    <div id="ent-prompt" class="ent-p" data-xt-key="UI_V2_SEG_ENTRY_PROMPT" data-xt-bind="display=ent_choose" style="position: absolute; left: 186px; top: 10px; width: 252px; height: 22px;">用哪件事頂回去？</div>
+    <div id="ent-prompt" class="ent-p" data-xt-key="UI_V2_SEG_ENTRY_PROMPT" data-xt-bind="display=ent_choose" style="position: absolute; left: 16px; top: 10px; width: 420px; height: 22px;">用哪件事頂回去？</div>
     <div id="ent-wrong" class="ent-w" data-xt-bind="text=ent_wrong_text; display=ent_wrong_text | ne('')" style="position: absolute; left: 444px; top: 10px; width: 130px; height: 22px;">答錯 1／3</div>
   </div>
 
@@ -697,21 +696,27 @@
   <!-- The tell's lines (v2 demo E5: his own tell line on a clear tell, Arthur's hint, the endgame's beat and his
        dying-gasp line; up to two, in order): right of the tell panel, below the bust, while choosing. -->
   <div id="hint-wrap" class="hudp" data-xt-bind="display=phase | eq(0)" style="position: absolute; left: 1092px; top: 312px; width: 176px; height: 244px; pointer-events: none;">
+  <!-- 16.14: ask Arthur (click or A, while choosing): his advice (how this topic is won; in the final stage what a
+       Break needs) shows as his line in the box below until the next round. -->
+  <div id="btn-ask" class="bbtn ask" data-xt-trigger="click(left):if port(phase) eq 0 emit(ask)" style="position: absolute; left: 0px; top: 0px; width: 176px; height: 30px; pointer-events: auto;">
+    <div id="btn-ask-t" class="ask-t" data-xt-key="UI_V2_CARRY_ASK_ARTHUR" style="position: absolute; left: 4px; top: 0px; width: 150px; height: 30px;">問亞瑟的意見</div>
+    <div id="btn-ask-k" class="ask-k" style="position: absolute; left: 154px; top: 0px; width: 18px; height: 30px;">A</div>
+  </div>
   <div id="hint-box" class="bubble" data-xt-bind="display=hint | ne('')"
-       style="position: absolute; left: 0px; top: 0px; width: 176px; height: 118px;">
+       style="position: absolute; left: 0px; top: 36px; width: 176px; height: 101px;">
     <div id="hint-who" class="kicker" data-xt-bind="text=hint_who" style="position: absolute; left: 8px; top: 3px; width: 160px; height: 18px;">塞德里克</div>
-    <div id="hint-text" class="hint-t" data-xt-bind="text=hint" style="position: absolute; left: 8px; top: 22px; width: 160px; height: 92px;">我受夠這場鬧劇了。</div>
+    <div id="hint-text" class="hint-t" data-xt-bind="text=hint" style="position: absolute; left: 8px; top: 20px; width: 160px; height: 78px;">我受夠這場鬧劇了。</div>
   </div>
   <div id="hint2-box" class="bubble" data-xt-bind="display=hint2 | ne('')"
-       style="position: absolute; left: 0px; top: 126px; width: 176px; height: 118px;">
+       style="position: absolute; left: 0px; top: 143px; width: 176px; height: 101px;">
     <div id="hint2-who" class="kicker" data-xt-bind="text=hint2_who" style="position: absolute; left: 8px; top: 3px; width: 160px; height: 18px;">亞瑟</div>
-    <div id="hint2-text" class="hint-t" data-xt-bind="text=hint2" style="position: absolute; left: 8px; top: 22px; width: 160px; height: 92px;">他摘手套了——準備接住。</div>
+    <div id="hint2-text" class="hint-t" data-xt-bind="text=hint2" style="position: absolute; left: 8px; top: 20px; width: 160px; height: 78px;">他摘手套了——準備接住。</div>
   </div>
   </div>
-  <!-- His position this stage (ui-contracts d1sdebate): right of the claim picker, under the end of his chain: the card, its
-       status, how to win the stage (in the final stage the break requirement) and the links standing this stage. -->
+  <!-- His position on the topic (ui-contracts d1sdebate): right of the claim picker, under the end of his chain: the card
+       and its status only (16.14: how to win it is Arthur's advice, when asked). -->
   <div id="thesis" class="hudp paper th" data-xt-bind="class.s0=thesis_state | eq(0); class.s1=thesis_state | eq(1); class.s2=thesis_state | eq(2); class.s3=thesis_state | eq(3)"
-       style="position: absolute; left: 580px; top: 158px; width: 236px; height: 156px;">
+       style="position: absolute; left: 580px; top: 158px; width: 236px; height: 68px;">
     <div id="th-k" class="kicker" data-xt-key="UI_V2_SEG_THESIS" style="position: absolute; left: 10px; top: 3px; width: 96px; height: 18px;">他的主張</div>
     <div id="th-chip" data-xt-bind="display=thesis_label | ne('')" style="position: absolute; left: 100px; top: 4px; width: 126px; height: 16px; display: flex; flex-direction: row; justify-content: flex-end;">
       <div id="th-unsaid" class="thc thc-u" data-xt-key="UI_V2_SEG_THESIS_UNSAID" style="height: 16px; flex-shrink: 0;">還沒正式提出</div>
@@ -719,13 +724,16 @@
       <div id="th-down" class="thc thc-down" data-xt-key="UI_V2_SEG_THESIS_DOWN" style="height: 16px; flex-shrink: 0;">已被打掉</div>
     </div>
     <div id="th-label" class="th-label" data-xt-bind="text=thesis_label" style="position: absolute; left: 10px; top: 23px; width: 216px; height: 38px;">鎖匠下午單獨碰過筒子</div>
-    <div id="th-goal" class="th-goal" data-xt-bind="text=seg_goal" style="position: absolute; left: 10px; top: 63px; width: 216px; height: 64px;">打掉他的主張，或回合結束時站住兩節</div>
-    <div id="th-links" class="th-links" data-xt-bind="text=seg_links; display=seg_links | ne('')" style="position: absolute; left: 10px; top: 131px; width: 216px; height: 18px;">這一段站住 1／2 節</div>
   </div>
-  <!-- The Inspector's notebook: the one pending claim, or the empty-state text (note_on: a pending note, emphasised). -->
-  <div id="notebook" class="hudp nb" data-xt-bind="class.on=note_on" style="position: absolute; left: 580px; top: 320px; width: 236px; height: 100px;">
+  <!-- The Inspector's notebook (16.14): a line per finished topic (who was right; note_done1 / 2, kept to the end), then
+       the one pending claim, or the empty-state text when there is neither (note_on: a pending note, emphasised). -->
+  <div id="notebook" class="hudp nb" data-xt-bind="class.on=note_on" style="position: absolute; left: 580px; top: 232px; width: 236px; height: 214px;">
     <div id="nb-k" class="kicker nb-k" data-xt-key="UI_V2_SEG_NOTEBOOK" style="position: absolute; left: 10px; top: 4px; width: 216px; height: 18px;">警督的筆記</div>
-    <div id="nb-text" class="nb-t" data-xt-bind="text=note_text" style="position: absolute; left: 10px; top: 25px; width: 216px; height: 68px;">待議：「燈滅前，你的椅子就空了」（留到指認）</div>
+    <div id="nb-list" style="position: absolute; left: 10px; top: 25px; width: 216px; height: 182px; display: flex; flex-direction: column; gap: 4px;">
+      <div id="nb-d1" class="nb-d" data-xt-bind="text=note_done1; display=note_done1 | ne('')" style="width: 216px; flex-shrink: 0;">談過：筒子是怎麼打開的（狐狸小姐有理）</div>
+      <div id="nb-d2" class="nb-d" data-xt-bind="text=note_done2; display=note_done2 | ne('')" style="width: 216px; flex-shrink: 0;">談過：燈滅的時候，誰有機會下手（他守住了）</div>
+      <div id="nb-text" class="nb-t" data-xt-bind="text=note_text; display=note_text | ne('')" style="width: 216px; flex-shrink: 0;">待議：「燈滅前，你的椅子就空了」（談到「為什麼是他」時再提）</div>
+    </div>
   </div>
 
   <!-- The tell: what he is about to say, clear / unclear, his possible moves (the likelier one starred), the gesture.
@@ -947,9 +955,8 @@
       <div id="res-rule" class="res-rule" style="position: absolute; left: 40px; top: 94px; width: 760px; height: 3px;"></div>
       <div id="res-grade" class="res-grade" data-xt-bind="text=res_grade" style="position: absolute; left: 40px; top: 112px; width: 760px; height: 34px;">評價　A</div>
       <div id="res-rounds" class="res-rounds" data-xt-bind="text=res_rounds" style="position: absolute; left: 40px; top: 150px; width: 760px; height: 24px;">11 回合</div>
-      <div id="res-s1" class="res-s" data-xt-bind="text=res_s1; display=res_s1 | ne('')" style="position: absolute; left: 70px; top: 200px; width: 700px; height: 56px;">第 1 段　翻案：狐狸小姐有理（打掉了他的主張）</div>
-      <div id="res-s2" class="res-s" data-xt-bind="text=res_s2; display=res_s2 | ne('')" style="position: absolute; left: 70px; top: 266px; width: 700px; height: 56px;">第 2 段　指認：狐狸小姐有理（站住兩節）</div>
-      <div id="res-score" class="res-score" data-xt-bind="text=res_score" style="position: absolute; left: 40px; top: 344px; width: 760px; height: 32px;">已贏 2／2 段</div>
+      <div id="res-s1" class="res-s" data-xt-bind="text=res_s1; display=res_s1 | ne('')" style="position: absolute; left: 70px; top: 210px; width: 700px; height: 56px;">談過：筒子是怎麼打開的（狐狸小姐有理）</div>
+      <div id="res-s2" class="res-s" data-xt-bind="text=res_s2; display=res_s2 | ne('')" style="position: absolute; left: 70px; top: 290px; width: 700px; height: 56px;">談過：燈滅的時候，誰有機會下手（他守住了）</div>
       <div id="res-back" class="bbtn res-btn" data-xt-trigger="click(left):emit(res_back)" style="position: absolute; left: 300px; top: 430px; width: 240px; height: 48px;">
         <div id="res-back-t" class="bbtn-t res-btn-t" data-xt-bind="text=res_back_text" style="position: absolute; left: 4px; top: 0px; width: 232px; height: 48px;">回到標題</div>
       </div>

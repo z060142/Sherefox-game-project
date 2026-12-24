@@ -16,9 +16,8 @@ Rows (``source`` column):
   ``acts``      an acts_strings.csv id the game does not have, under its own id;
   ``override``  an acts_strings.csv id the game has with another text, under ``D1S_<id>``;
   ``scene``     a scene row without an existing_id: ``SCN_D01S_<scene>_<line>`` (zh-TW from the scene file, English
-                from scenes_en.csv; a row without English gets the zh-TW and a note);
-  ``card``      a title-card row (fx ``card``) split for the stage's card (d1Stage cardNo / cardTitle):
-                ``..._NO`` / ``..._TITLE`` (zh-TW split at the full-width space, English at ``": "``).
+                from scenes_en.csv; a row without English gets the zh-TW and a note).
+There are no title-card rows since 16.14 (design 0bbc7af; drama.build rejects fx ``card``).
 """
 
 from __future__ import annotations
@@ -40,13 +39,10 @@ COLUMNS = ["ID", "zh-TW", "en", "source", "note"]
 OVERRIDE_PREFIX = "D1S_"
 SCENE_PREFIX = "SCN_D01S_"
 UI_PREFIXES = ("UI_V2_SEG_", "SYS_D01_SEG_")
-CARD_FX = "card"
-CARD_SEP_ZH = "\u3000"
-CARD_SEP_EN = ": "
 
 
 class StagedStringError(ValueError):
-    """The design tables cannot be turned into staged strings (a key clash, a card text without its separator)."""
+    """The design tables cannot be turned into staged strings (a key clash)."""
 
 
 def scene_key(scene: str, line: int) -> str:
@@ -90,15 +86,6 @@ def build_rows(game: dict) -> tuple[list[dict], list[str]]:
                 no_en.append(x.ident)
             key = scene_key(sc, x.line)
             add(key, x.text, en, "scene", note)
-            if x.fx == CARD_FX:
-                zh_no, sep, zh_title = x.text.partition(CARD_SEP_ZH)
-                en_no, sep2, en_title = en.partition(CARD_SEP_EN)
-                if not sep or not zh_title or CARD_SEP_ZH in zh_title:
-                    raise StagedStringError(f"{x.ident}: a title card's zh-TW is '<number>\u3000<title>': {x.text!r}")
-                if not sep2 or not en_title:
-                    raise StagedStringError(f"{x.ident}: a title card's English is '<number>: <title>': {en!r}")
-                add(key + "_NO", zh_no, en_no, "card")
-                add(key + "_TITLE", zh_title, en_title, "card")
     return rows, no_en
 
 
@@ -136,8 +123,7 @@ def staged_key(sid: str, over=None) -> str:
 
 def scene_text_key(scene: str, line: int, over=None) -> str:
     """The key of the text of scene row `scene`:`line` (any scene file, the bridge scene included)."""
-    rows = drama().rows[scene]
-    x = rows[line - 1]
+    x = next(r for r in drama().rows[scene] if r.line == line)
     if x.line != line:
         raise KeyError(f"{scene}:{line}")
     return staged_key(x.existing_id, over) if x.existing_id else scene_key(scene, line)
