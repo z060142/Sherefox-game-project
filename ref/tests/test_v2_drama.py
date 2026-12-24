@@ -30,7 +30,7 @@ def test_tables_load_and_every_index_scene_has_rows():
 
 def test_copies_are_the_design_commit():
     readme = (D.DRAMA_DIR / "README.md").read_text(encoding="utf-8")
-    assert "d479073" in readme
+    assert "9d3db8f" in readme
 
 
 def _broken(edit):
@@ -47,7 +47,7 @@ def _broken(edit):
 
 
 @pytest.mark.parametrize("edit", [
-    ("scene_index.csv", "method_land_W1A,scene,method_scenes.csv,法,claim_land,", "method_land_W1A,scene,method_scenes.csv,法,claim_landed,"),
+    ("scene_index.csv", "method_land_W1A,scene,method_scenes.csv,any,claim_land,", "method_land_W1A,scene,method_scenes.csv,any,claim_landed,"),
     ("scene_index.csv", ",,,reason=1,,0", ",,,reason_is=1,,0"),
     ("scene_index.csv", "stage_won&stage_claim_broken", "stage_won&&stage_claim_broken"),
     ("scene_index.csv", "opp_hp<=50%", "opp_hp<=50"),
@@ -56,7 +56,7 @@ def _broken(edit):
     ("scene_index.csv", "scene:method_open,1", "act:method_open,1"),
     ("scene_index.csv", "do:break", "do:dance"),
     ("scene_index.csv", "scene:recall,1", "scene:recal,1"),
-    ("scene_index.csv", "method_land_W1A,scene,method_scenes.csv,法", "method_land_W1A,scene,method_scenes.csv,手"),
+    ("scene_index.csv", "method_land_W1A,scene,method_scenes.csv,any", "method_land_W1A,scene,method_scenes.csv,手"),
     ("scene_index.csv", "method_land_W1A,scene,", "method_land_W1A,beat,"),
     ("scene_index.csv", ",claim_cut,06A,L2,", ",claim_cut,06Z,L2,"),
     ("scene_index.csv", ",claim_cut,06A,L2,", ",claim_cut,06A,L9,"),
@@ -160,10 +160,62 @@ def test_first_match_in_index_order_and_once():
 
 
 def test_stage_filter():
+    s = st(stage=3, round=9)
+    assert names(D.play_event(DR, s, ctx(event="claim_cut", claim="06A", card="L2"))) == []   # method_cut_*: 法 only
     s = st(stage=1, round=1)
-    assert names(D.play_event(DR, s, ctx(claim="04A"))) == []         # act1_04A is a 機 scene
-    s = st(stage=2, round=1)
+    assert names(D.play_event(DR, s, ctx(event="stage_open"))) == ["method_open"]
+
+
+def test_earlier_stage_scenes_can_play_in_the_final_stage():
+    """9d3db8f: the land scenes of stages 1 and 2 and act1_cut_* have stage any; once and one per round unchanged."""
+    s = st(stage=3, round=9)
     assert names(D.play_event(DR, s, ctx(claim="04A"))) == ["act1_04A"]
+    assert names(D.play_event(DR, s, ctx(claim="W1A"))) == []                  # one per round
+    s.round = 10
+    assert names(D.play_event(DR, s, ctx(claim="W1A"))) == ["method_land_W1A"]
+    s.round = 11
+    assert names(D.play_event(DR, s, ctx(event="claim_cut", claim="11B", card="L1"))) == ["act1_cut_11"]
+    s.round = 12
+    assert names(D.play_event(DR, s, ctx(claim="04A"))) == []                  # once
+
+
+def test_land_11_not_after_he_admitted_leaving_his_seat():
+    for cut in ("act1_cut_11", "act1_cut_03A", "act1_cut_12A"):
+        s = st(stage=3, round=9)
+        s.played[DR.by_name[cut].no] = 1
+        assert names(D.play_event(DR, s, ctx(claim="11A"))) == []
+    s = st(stage=3, round=9)
+    assert names(D.play_event(DR, s, ctx(claim="11A"))) == ["act1_land_11"]
+
+
+def test_keystone_scene_on_a_cut_too():
+    s = st(stage=3, round=8, stages_won=1)
+    plays = D.play_event(DR, s, ctx(event="claim_cut", claim="01A", card="L2", off_guard=True), broke=True)
+    assert names(plays) == ["act3_dismantle_L2"] and plays[-1] == D.Play("do", key="break", ok=True)
+
+
+def test_switch_off_leaves_out_claim_level_scenes_only():
+    s = st(stage=2, round=5, flags=[2, 0, 0])
+    assert D.play_event(DR, s, ctx(event="claim_cut", claim="03A", card="L1"), claim_scenes=False) == []
+    s = st(stage=2, round=3, note=DR.claims.index("11B") + 1)
+    plays = D.play_event(DR, s, ctx(event="stage_open"), recalled="11B", claim_scenes=False)
+    assert names(plays) == ["act1_open", "recall"] and plays[-1] == D.Play("claim_line", key="11B")
+    assert {r.scene for r in DR.index if D.claim_level(r)} == \
+        {r.scene for r in DR.index if r.kind == "prefix" or set(r.events) <= set(D.CLAIM_EVENTS)}
+
+
+def test_retraction_card_strings():
+    assert D.retract_loc("L1'") == {"label": "CARD_D01_L1R", "state": "CARD_D01_L1_RETRACT",
+                                    "push": "CARD_D01_L1R_PUSH", "down": "CARD_D01_L1R_DOWN"}
+
+
+def test_retraction_card_strings_without_loc(monkeypatch):
+    """An older chapter data copy (no retract.loc): the conventional keys when they are strings, else the parent's."""
+    monkeypatch.setattr(D, "_retract_data", lambda: {"L2'": {"id": "L2'", "parent": "L2"}})
+    assert D.retract_loc("L2'") == {"label": "CARD_D01_L2R", "state": "CARD_D01_L2_RETRACT",
+                                    "push": "CARD_D01_L2R_PUSH", "down": "CARD_D01_L2R_DOWN"}
+    assert D.retract_loc("L2'", keys=frozenset()) == {"label": "CARD_D01_L2", "state": "CARD_D01_L2_RETRACT",
+                                                      "push": "CARD_D01_L2_RETRACT", "down": ""}
 
 
 def test_one_land_or_cut_scene_per_round():
@@ -222,6 +274,15 @@ def test_stage_end_chain_does_not_cross_into_the_next_stage():
     plays = D.play_event(DR, s, ctx(event="stage_end", stage_won=True, thesis_broken=True))
     assert names(plays) == ["method_win"]                                # act1_open plays at stage_open
     assert [x.line for x in plays[0].rows] == [1, 3, 4, 5, 6, 7, 8]       # line 2 only when won by links
+
+
+def test_final_open_rows_by_flag_and_stages_won():
+    s = st(stage=3, round=5, stages_won=1)
+    rows = [x.line for x in D.play_event(DR, s, ctx(event="stage_open"))[0].rows]
+    assert rows == [1, 2, 3, 8, 9, 11]
+    s = st(stage=3, round=5, stages_won=2, flags=[0, 3, 0])
+    rows = [x.line for x in D.play_event(DR, s, ctx(event="stage_open"))[0].rows]
+    assert rows == [1, 2, 3, 4, 5, 6, 7, 9, 10]
 
 
 def test_keystone_scene_conditions_and_do_break():

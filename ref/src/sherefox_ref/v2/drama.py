@@ -25,7 +25,7 @@ Grammar (``requires`` and the line conditions)::
             | reason=<int> | stages_won<op><int> | opp_hp<op><int>% | player_pct<op>opp_pct
     op     := '>=' | '<=' | '>' | '<' | '='
 
-An empty condition is true. ``reason`` is not in the design's word list but entry_scenes use it (SPEC-QUESTION D1).
+An empty condition is true. ``reason=<n>``: the reason the host is asking (in the design's word list since 9d3db8f).
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ class DramaDataError(ValueError):
 
 # ------------------------------------------------------------------------------------------------ vocabulary
 
-# event codes (the flow's numbers; 22_debate_drama.md 「播放條件用固定的詞」, design d479073)
+# event codes (the flow's numbers; 22_debate_drama.md 「播放條件用固定的詞」, design 9d3db8f)
 EVENTS = ("entry_start", "entry_reason", "entry_correct", "entry_wrong", "entry_end", "stage_open", "stage_end",
           "claim_land", "claim_cut", "claim_dismantle", "claim_noted", "claim_refused", "round_limit")
 EVENT_CODE = {e: i + 1 for i, e in enumerate(EVENTS)}
@@ -111,13 +111,14 @@ class Flag:
     scenes: tuple = ()
 
 
-# drama.excuse_flags, set_when (design d479073):
+# drama.excuse_flags, set_when (design 9d3db8f):
 #   excuse_candle: "L1' (CARD_D01_L1_RETRACT) spoken", "act1_win_cut played", "CUT_D01_03A_L1 played (03A or 12A cuts
-#     L1)". CARD_D01_L1_RETRACT is also the line of his 周旋 re-raising L1 (the same excuse in his mouth).
+#     L1)". CARD_D01_L1_RETRACT is also the line of his 周旋 re-raising L1 (the same excuse in his mouth); L1' said
+#     with 強辯 (CARD_D01_L1R_PUSH, design 9d3db8f) is L1' spoken too (SPEC-QUESTION D8b).
 #   excuse_only_uncle: "CARD_D01_L2_DOWN played".
 #   excuse_unknown_codicil: "always: the last line of act1_win_cut, act1_win_links and act1_lose" (never read).
 FLAGS = (
-    Flag("excuse_candle", ("CARD_D01_L1_RETRACT", "CUT_D01_03A_L1"), ("act1_win_cut",)),
+    Flag("excuse_candle", ("CARD_D01_L1_RETRACT", "CARD_D01_L1R_PUSH", "CUT_D01_03A_L1"), ("act1_win_cut",)),
     Flag("excuse_only_uncle", ("CARD_D01_L2_DOWN",), ()),
     Flag("excuse_unknown_codicil", (), ("act1_win_cut", "act1_win_links", "act1_lose")),
 )
@@ -519,6 +520,10 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
     data_flags = _data_flags()
     if data_flags is not None and set(data_flags) != set(FLAG_INDEX):
         raise DramaDataError(f"drama.excuse_flags {sorted(data_flags)} != the flag table {sorted(FLAG_INDEX)}")
+    for cid in _retract_data():
+        for part, k in retract_loc(cid, keys).items():
+            if k and k not in keys:
+                raise DramaDataError(f"retraction card {cid}: {part} string {k!r} is missing")
     for f in FLAGS:
         for k in f.lines:
             if k not in keys:
@@ -528,6 +533,39 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
                 raise DramaDataError(f"flag {f.name}: {sc} is not in the index")
     return Drama(tuple(index), {r.scene: r for r in index}, {k: tuple(v) for k, v in rows.items()}, strings, ui,
                  tuple(sc for sc in rows if sc not in names), keys, tuple(ch.claims), stage_of)
+
+
+@lru_cache(maxsize=None)
+def _retract_data() -> dict:
+    """retraction card id -> its data `retract` entry (from the chapter data copy)."""
+    try:
+        d = json.loads(DEBATE_JSON.read_text(encoding="utf-8"))
+    except OSError:
+        return {}
+    out = {}
+    for c in d.get("opponent", {}).get("cards", ()):
+        rt = c.get("retract")
+        if rt:
+            out[rt["id"]] = {"parent": c["id"], **rt}
+    return out
+
+
+def retract_loc(card: str, keys=None) -> dict:
+    """The strings of a retraction card X' (§16.6): label, state (立論), push (強辯), down (knocked down). From the data's
+    `retract.loc` (design 9d3db8f); without it (an older data copy), the same conventional keys CARD_D01_XR(_SHORT /
+    _PUSH / _DOWN) when they are strings, else X's: its label, its 改口 line for both 立論 and 強辯, no down line."""
+    rt = _retract_data().get(card, {})
+    loc = rt.get("loc")
+    if loc:
+        return {k: loc.get(k, "") for k in ("label", "state", "push", "down")}
+    parent = rt.get("parent", card.rstrip("'"))
+    keys = load().keys if keys is None else keys
+    conv = f"CARD_D01_{parent}R"
+    state = f"CARD_D01_{parent}_RETRACT"
+    return {"label": conv if conv in keys else f"CARD_D01_{parent}",
+            "state": state,
+            "push": f"{conv}_PUSH" if f"{conv}_PUSH" in keys else state,
+            "down": f"{conv}_DOWN" if f"{conv}_DOWN" in keys else ""}
 
 
 def _data_flags():
@@ -701,10 +739,18 @@ def stage_matches(r: IndexRow, ds: DramaState) -> bool:
     return r.stage_no == ANY_STAGE or r.stage_no == ds.stage
 
 
-def candidates(dr: Drama, ds: DramaState, ctx: Ctx) -> list[IndexRow]:
-    """Index rows that may play for the event, in index order (rule 1 of the selection)."""
+def claim_level(r: IndexRow) -> bool:
+    """A claim-level scene: a prefix, or a scene started only by claim_land / claim_cut / claim_dismantle."""
+    return r.kind == "prefix" or set(r.events) <= set(CLAIM_EVENTS)
+
+
+def candidates(dr: Drama, ds: DramaState, ctx: Ctx, claim_scenes: bool = True) -> list[IndexRow]:
+    """Index rows that may play for the event, in index order (rule 1 of the selection). `claim_scenes` False:
+    claim-level rows are left out, as if the index had none."""
     out = []
     for r in dr.index:
+        if not claim_scenes and claim_level(r):
+            continue
         if ctx.event not in r.events or not stage_matches(r, ds):
             continue
         if r.claims and ctx.claim not in r.claims:
@@ -750,13 +796,13 @@ def _mark(ds: DramaState, r: IndexRow, ctx: Ctx) -> None:
 
 
 def play_event(dr: Drama, ds: DramaState, ctx: Ctx, recalled: str = "", broke: bool = False,
-               strings: dict | None = None) -> list[Play]:
+               strings: dict | None = None, claim_scenes: bool = True) -> list[Play]:
     """The plays one event starts (selection rules in docs/debate-drama-v2.md §4). `recalled` = the claim the
     round's recall_land lands (for do:land_noted_claim), `broke` = the round has a keystone_break (do:break)."""
     out: list[Play] = []
-    cands = candidates(dr, ds, ctx)
-    # a scene that is the `next` of another candidate plays after it, never in its place (SPEC-QUESTION D3: the
-    # index lists `recall` before `final_open`; read as the chain final_open -> recall)
+    cands = candidates(dr, ds, ctx, claim_scenes)
+    # a scene that is the `next` of another candidate plays after it, never in its place (22_debate_drama.md at
+    # 9d3db8f: "被別人的 next 指到的場景不參加上一條的比較": opening -> recall -> the claim's land version)
     targets = {r.next_arg for r in cands if r.next_kind == "scene"}
     cands = [r for r in cands if r.scene not in targets]
     pre = next((r for r in cands if r.kind == "prefix"), None)
@@ -767,11 +813,11 @@ def play_event(dr: Drama, ds: DramaState, ctx: Ctx, recalled: str = "", broke: b
         out.append(Play("scene", pre.scene, rows_of(dr, pre.scene, ds, ctx, ctx.claim, strings=strings)))
         _mark(ds, pre, ctx)
     if sc is not None:
-        _chain(dr, ds, ctx, sc, out, recalled, broke, strings, set())
+        _chain(dr, ds, ctx, sc, out, recalled, broke, strings, set(), claim_scenes)
     return out
 
 
-def _chain(dr, ds, ctx, r: IndexRow, out, recalled, broke, strings, seen) -> None:
+def _chain(dr, ds, ctx, r: IndexRow, out, recalled, broke, strings, seen, claim_scenes=True) -> None:
     if r.scene in seen:
         raise DramaDataError(f"next chain loops at {r.scene}")
     seen.add(r.scene)
@@ -782,27 +828,29 @@ def _chain(dr, ds, ctx, r: IndexRow, out, recalled, broke, strings, seen) -> Non
         # SPEC-QUESTION D2: a chained scene plays only if its stage, once and requires hold now; the entry and
         # stage-change chains are skipped that way and their scenes come with their own events
         t = dr.by_name[r.next_arg]
-        if stage_matches(t, ds) and not (t.once and ds.played[t.no]) and holds(t.requires, ds, ctx, dr):
-            _chain(dr, ds, ctx, t, out, recalled, broke, strings, seen)
+        if (stage_matches(t, ds) and not (t.once and ds.played[t.no]) and holds(t.requires, ds, ctx, dr)
+                and (claim_scenes or not claim_level(t))):
+            _chain(dr, ds, ctx, t, out, recalled, broke, strings, seen, claim_scenes)
     elif r.next_kind == "line":
         out.append(Play("line", key=r.next_arg))
     elif r.next_kind == "do" and r.next_arg == "break":
         out.append(Play("do", key="break", ok=broke))  # SPEC-QUESTION D4: the rules break; the scene does not
     elif r.next_kind == "do" and r.next_arg == "land_noted_claim":
         if recalled:
-            out += land_noted(dr, ds, ctx, recalled, strings)
+            out += land_noted(dr, ds, ctx, recalled, strings, claim_scenes)
 
 
-def land_scene(dr: Drama, ds: DramaState, ctx: Ctx, claim: str) -> IndexRow | None:
+def land_scene(dr: Drama, ds: DramaState, ctx: Ctx, claim: str, claim_scenes: bool = True) -> IndexRow | None:
     """The land version of `claim`'s scene that may play now (stage, once, requires), first in index order."""
     c2 = replace(ctx, event="claim_land", claim=claim, card="")
-    return next((r for r in candidates(dr, ds, c2) if r.kind == "scene"), None)
+    return next((r for r in candidates(dr, ds, c2, claim_scenes) if r.kind == "scene"), None)
 
 
-def land_noted(dr: Drama, ds: DramaState, ctx: Ctx, claim: str, strings: dict | None = None) -> list[Play]:
+def land_noted(dr: Drama, ds: DramaState, ctx: Ctx, claim: str, strings: dict | None = None,
+               claim_scenes: bool = True) -> list[Play]:
     """do:land_noted_claim (22_debate_drama.md): the claim's land scene from its second row (the claim's line was
     said when it was noted), else the claim's own line."""
-    r = land_scene(dr, ds, ctx, claim)
+    r = land_scene(dr, ds, ctx, claim, claim_scenes)
     if r is None:
         return [Play("claim_line", key=claim)]
     c2 = replace(ctx, event="claim_land", claim=claim, card="")

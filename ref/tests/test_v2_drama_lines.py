@@ -22,8 +22,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import drama_sim as S  # noqa: E402
 
 from sherefox_ref.v2 import drama as D  # noqa: E402
+from sherefox_ref.v2 import lines as LN  # noqa: E402
 from sherefox_ref.v2 import routes_acts_lines as RL  # noqa: E402
-from sherefox_ref.v2.routes_acts import ROUTES  # noqa: E402
+from sherefox_ref.v2 import routes_acts as RA  # noqa: E402
+from sherefox_ref.v2.model import Loadout  # noqa: E402
+from sherefox_ref.v2.routes_acts import FULL, ROUTES, Route  # noqa: E402
 
 DR = D.load()
 KEYS = DR.keys
@@ -62,7 +65,14 @@ def check_step(x):
             assert not k[:1].isalpha() or k in KEYS or k.startswith("SPK_"), x
 
 
-def check_debate(out, rounds, evs, label):
+RESULT_SCENES = {"method_win", "method_lose", "act1_win_cut", "act1_win_links", "act1_lose"}
+OPEN_SCENES = {"act1_open", "final_open"}
+BREAK_SCENES = {r.scene for r in DR.index if r.next_kind == "do" and r.next_arg == "break"}
+EARLY_FILES = ("method_scenes.csv", "act1_scenes.csv")
+SPECIAL: collections.Counter = collections.Counter()   # what the follow-up items need to have been seen
+
+
+def check_debate(out, rounds, evs, label, claim_scenes=True):
     once = collections.Counter()
     for sc, _ in plays(out["opening"]):
         once[sc] += 1
@@ -99,6 +109,31 @@ def check_debate(out, rounds, evs, label):
             assert not any(x.sys == "UI_V2_TIME_UP" for x in rd["steps"])
         if "act3_dismantle_L2" in names:
             assert "keystone_break" in kinds
+            SPECIAL["act3 on a cut" if "claim_cut" in kinds else "act3 on a dismantle"] += 1
+        # a do:break scene: his 周旋 / retraction line of the round does not play (system lines do)
+        if set(names) & BREAK_SCENES:
+            rr = next((e for e in ev if e["kind"] == "reraise"), None)
+            if rr is not None:
+                SPECIAL["break scene with a re-raise"] += 1
+                spoken = {x.line for x in rd["steps"] if x.kind != "scene"}
+                assert LN._card_line(KEYS, rr["card"], "RETRACT") not in spoken, (label, i)
+                assert any(x.sys == "SYS_D01_STALL_HEAL" for x in rd["steps"]) or \
+                    any(e["kind"] == "heal_void" for e in ev)
+        # stage end: the result scene, then the result system line, then the next opening
+        if "stage_end" in kinds:
+            st_ = rd["steps"]
+            res = next(j for j, x in enumerate(st_) if x.sys.startswith("UI_V2_SEG_RESULT_"))
+            last_res = max(j for j, x in enumerate(st_) if x.scene in RESULT_SCENES)
+            first_open = min((j for j, x in enumerate(st_) if x.scene in OPEN_SCENES), default=len(st_))
+            assert last_res < res < first_open, (label, i)
+        # an earlier stage's claim scene in the final stage
+        s_before = rounds[i - 1][0]
+        for n in names:
+            r = DR.by_name[n]
+            if s_before.in_final() and n in CLAIM_SCENES and r.file in EARLY_FILES and n not in recall_land:
+                SPECIAL["earlier-stage scene in the final"] += 1
+        if not claim_scenes:
+            assert not [n for n in names if D.claim_level(DR.by_name[n])], (label, i, names)
         kb = next((e for e in ev if e["kind"] == "keystone_break"), None)
         if kb and kb["via"] == "dismantle" and kb["card"] == "L2" and kb["claim"] in ("01A", "06A"):
             assert "act3_dismantle_L2" in names or i > 1, (label, i, names)
@@ -107,7 +142,8 @@ def check_debate(out, rounds, evs, label):
             assert n <= 1, (label, sc, n)
     last = rounds[-1][0] if rounds else None
     assert bool(out["outro"]) == bool(out["rounds"])
-    REACHED.update(set(once))
+    if claim_scenes:
+        REACHED.update(set(once))
     return last
 
 
@@ -117,10 +153,26 @@ def route_rounds(name):
     return d, rounds, rp.events[1:]
 
 
+# A forced debate (as routes_acts.py) for the keystone scene on a cut (design 9d3db8f): stage 1 held with L2 never
+# said, stage 2 won by cutting L1, then 01A cuts L2 in the final stage while he is off guard. His AI does not produce
+# rounds 3 and 6 (it forces the thesis in the stage's last round), so no seeded debate reaches this.
+KEY_CUT = Route("key-cut", "the keystone cut in the final stage", Loadout(FULL, ("A01", "A04"), RA.NOTES), "won", (
+    (RA.stall(), RA.opp(RA.AT, "F1"), None), (RA.stall(), RA.opp(RA.PR), None), (RA.stall(), RA.opp(RA.RE), None),
+    (RA.stall(), RA.opp(RA.AT, "F2"), None), (RA.cut("11B"), RA.opp(RA.AT, "L1"), None),
+    (RA.cut("01A"), RA.opp(RA.AT, "L2"), None), (RA.end_cut("04B"), RA.opp(RA.LAST, "K1"), None)))
+
+
+def forced(route):
+    rp = RA.replay(route)
+    rounds = [(rp.states[i - 1], route.rounds[i - 1][0], route.rounds[i - 1][1]) for i in range(1, len(rp.states))]
+    d = LN.staged_debate_steps(S.CH, RL.PICKS[route.entry], rp.events[0], rounds, [None] * len(rounds))
+    return d, rounds, rp.events[1:]
+
+
 @functools.lru_cache(maxsize=None)
 def all_debates():
     """Every test debate once: (label, steps, rounds, events); REACHED counts the debates reaching each scene."""
-    out = [(f"route {n}", *route_rounds(n)) for n in ROUTES]
+    out = [(f"route {n}", *route_rounds(n)) for n in ROUTES] + [("forced key-cut", *forced(KEY_CUT))]
     for player in PLAYERS:
         for carry in S.CARRY:
             for seed in range(SEEDS):
@@ -137,8 +189,48 @@ def test_routes(name):
 
 def test_seeded_debates():
     deb = all_debates()
-    assert len(deb) - len(ROUTES) >= 300
+    assert len(deb) - len(ROUTES) - 1 >= 300
     assert {d["entry"] for _, d, _, _ in deb} == {"won", "lost"}
+
+
+def test_follow_up_items_are_exercised():
+    """Design 9d3db8f: a scene of an earlier stage plays in the final stage, the keystone scene on a dismantle and on
+    a cut, and a break scene in a round where he parries (his re-raise line is not played)."""
+    all_debates()
+    assert SPECIAL["earlier-stage scene in the final"] > 0
+    assert SPECIAL["act3 on a dismantle"] > 0 and SPECIAL["act3 on a cut"] > 0, SPECIAL
+    assert SPECIAL["break scene with a re-raise"] > 0, SPECIAL
+
+
+def test_switch_off_plays_no_claim_level_scene_and_changes_nothing_else():
+    """claim_scenes=False: no claim-level scene; the structural scenes are the same per round; a round in which the
+    switch-on playback has no claim-level scene plays the same steps apart from scene rows (their line conditions
+    may read played: of a claim scene) and the cut openers' turn."""
+    cases = [(n, None) for n in ROUTES] + [(c, s) for c in S.CARRY for s in range(6)]
+    for carry, seed in cases:
+        if seed is None:
+            r, rp, _ = RL.route_debate(carry)
+            rounds = [(rp.states[i - 1], r.rounds[i - 1][0], r.rounds[i - 1][1]) for i in range(1, len(rp.states))]
+            tells = [None if k is None else RL.tell(*k) for k in rp.tells[1:]]
+            args = (RL.PICKS[r.entry], rp.events[0], rounds, tells)
+            evs = rp.events[1:]
+        else:
+            picks, start, rounds, tells, evs = S.debate(carry, seed, "seeker")
+            args = (picks, start, rounds, tells)
+        on = LN.staged_debate_steps(S.CH, *args)
+        off = LN.staged_debate_steps(S.CH, *args, claim_scenes=False)
+        check_debate(off, rounds, evs, f"off {carry} {seed}", claim_scenes=False)
+        assert off["opening"] == on["opening"] and off["outro"] == on["outro"]
+        for a, b in zip(on["rounds"], off["rounds"]):
+            sa = [p[0] for p in plays(a["steps"]) if not D.claim_level(DR.by_name[p[0]])]
+            sb = [p[0] for p in plays(b["steps"])]
+            # with the switch on, a recall's land scene replaces the claim's line
+            assert [n for n in sa] == sb, (carry, seed, sa, sb)
+            if not any(D.claim_level(DR.by_name[p[0]]) for p in plays(a["steps"])):
+                # the cut openers take turns per debate, so a scene that held one shifts the later turns
+                def plain(st):
+                    return [x for x in st if x.kind != "scene" and not x.line.startswith("SHF_D01_CUT_OPEN_")]
+                assert plain(a["steps"]) == plain(b["steps"])
 
 
 def test_every_scene_is_reached():
