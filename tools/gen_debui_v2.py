@@ -2668,7 +2668,13 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     g.put("wSw", "world.d1sStagesWon")
     g.edge(g.sel("resScoreOut", "resOn_t", g.textf("resScoreT", key="UI_V2_SEG_SCORE", won="wSw", total=g.k(CH.acts.n)),
                  g.k("")), f"{P}.res_score")
+    # the button: 回到標題 in the debate-only row (world.d1Dev), 繼續 in the whole chapter (docs/flows.md §4.17: the
+    # step ends, the result step follows)
+    g.edge(g.text("resBackT", g.sel("resBackK", "world.d1Dev", g.k("UI_V2_BACK_TITLE"), g.k("BTN_RES_CONTINUE"))),
+           f"{P}.res_back_text")
     back = g.when("resBackG", f"{P}.res_back", "resOn_t")
-    g.edge(back, "world.d1sBack")
+    g.edge(g.when("resBackDev", back, "world.d1Dev"), "world.d1sBack")
+    g.n("resDevN", "world.d1Dev")
+    g.edge(g.when("resNextG", back, T("resNextOn", "!resDevN")), "world.stepDone")
     for k, v in (("seq", 0), ("ph", 0)):
         setn(back, k, g.k(v))

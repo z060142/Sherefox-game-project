@@ -24268,7 +24268,67 @@
       "type": "select"
     },
     {
+      "id": "K483",
+      "type": "constant",
+      "params": {
+        "value": "UI_V2_BACK_TITLE"
+      }
+    },
+    {
+      "id": "K484",
+      "type": "constant",
+      "params": {
+        "value": "BTN_RES_CONTINUE"
+      }
+    },
+    {
+      "id": "resBackK",
+      "type": "select"
+    },
+    {
+      "id": "resBackT",
+      "type": "atrium.text"
+    },
+    {
       "id": "resBackG",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "resBackDev",
+      "type": "state",
+      "params": {
+        "states": [
+          "a",
+          "b"
+        ],
+        "initial": "a",
+        "transitions": [
+          {
+            "from": "a",
+            "on": "go",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "on": "go",
+            "to": "a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "resDevN",
+      "type": "select"
+    },
+    {
+      "id": "resNextOn",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "!resDevN"
+      }
+    },
+    {
+      "id": "resNextG",
       "type": "atrium.gate"
     },
     {
@@ -56496,6 +56556,26 @@
       "to": "ui#d1sdebate.res_score"
     },
     {
+      "from": "world.d1Dev",
+      "to": "resBackK.cond"
+    },
+    {
+      "from": "K483.out",
+      "to": "resBackK.a"
+    },
+    {
+      "from": "K484.out",
+      "to": "resBackK.b"
+    },
+    {
+      "from": "resBackK.out",
+      "to": "resBackT.key"
+    },
+    {
+      "from": "resBackT.text",
+      "to": "ui#d1sdebate.res_back_text"
+    },
+    {
       "from": "resOn.value",
       "to": "resBackG.cond"
     },
@@ -56504,8 +56584,44 @@
       "to": "resBackG.trigger"
     },
     {
+      "from": "world.d1Dev",
+      "to": "resBackDev.guard"
+    },
+    {
       "from": "resBackG.pass",
+      "to": "resBackDev.go"
+    },
+    {
+      "from": "resBackDev.changed",
       "to": "world.d1sBack"
+    },
+    {
+      "from": "world.d1Dev",
+      "to": "resDevN.cond"
+    },
+    {
+      "from": "K83.out",
+      "to": "resDevN.a"
+    },
+    {
+      "from": "K84.out",
+      "to": "resDevN.b"
+    },
+    {
+      "from": "resDevN.out",
+      "to": "resNextOn.resDevN"
+    },
+    {
+      "from": "resNextOn.value",
+      "to": "resNextG.cond"
+    },
+    {
+      "from": "resBackG.pass",
+      "to": "resNextG.trigger"
+    },
+    {
+      "from": "resNextG.pass",
+      "to": "world.stepDone"
     },
     {
       "from": "K55.out",
