@@ -20,6 +20,11 @@ Choices this module makes where resolve.py alone would accept more (each a rule,
 - 援護 is part of a normal-round command only (§5.3); resolve.py ignores it in the other rounds.
 - Actions without a claim or target carry none (resolve.py ignores what they carry).
 A claim with a red crack, a 詭辯 or a claim his link does not break is legal: the cost is the rule's (§3.4, §6.4).
+
+Staged data (§16.3): the picker still offers the bag (the screen does not grey it out), so legal_moves is the same
+set; legal_moves_with_source pairs each command with its §16.3 source (known.source_of: table / noted /
+blocked_noted / blocked_past / no_claim) so the screen can warn before the lock ("the inspector will note it" /
+"already discussed" / "the notebook already holds one").
 """
 
 from __future__ import annotations
@@ -55,6 +60,11 @@ def legal_moves(s: State) -> list[PlayerAction]:
         out.append(PlayerAction(PA.STALL, guard=g))
     order = {k: i for i, k in enumerate((PA.ARGUE, PA.INTERCEPT, PA.DISMANTLE, PA.STALL))}
     return sorted(out, key=lambda pa: (order[pa.kind], pa.guard))
+
+
+def legal_moves_with_source(s: State) -> list[tuple[PlayerAction, str]]:
+    """legal_moves(s), each with its §16.3 source (resolve_round judges the command the same way)."""
+    return [(pa, K.source_of(s, pa)) for pa in legal_moves(s)]
 
 
 def is_legal(s: State, pa: PlayerAction) -> bool:

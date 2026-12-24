@@ -1,0 +1,203 @@
+{
+  "format": "sherefox-debate-extra/1",
+  "id": "d01_cedric_acts",
+  "source": "v2/00_core_rules.md §16 (0.7.1), v2/20_act_rules.md, v2/demo/debate_data_acts.json",
+  "note": "Chapter fields that d01s_debate.json (= v2/demo/debate_data_acts.json at b80cdc8) lacks, for the staged debate (00_core_rules.md §16). Same kinds as d01_extra.json. Every block says where it comes from; blocks copied unchanged from d01_extra.json say so: the staged variant changes only what §16, 20_act_rules.md and the acts data change. The round limit is not here: it is acts.round_limit of the data file.",
+  "numbers": {
+    "ref": "as d01_extra.json (11_demo_chapter.md §0.1, §12); 20_act_rules.md changes none of these. max_rounds is omitted: the staged data's acts.round_limit (§16.2: 3N+10) replaces it",
+    "player_max_hp": 140,
+    "reputation_start": 50,
+    "inspector_favour_start": 3,
+    "ronpa_issues": 2,
+    "tell_clarity": {
+      "clear": 40,
+      "vague": 60
+    }
+  },
+  "psych_events": {
+    "ref": "as d01_extra.json (§10); the acts data's personality block is identical to d01_debate.json's",
+    "lie_down_proper": [
+      20,
+      10,
+      0
+    ],
+    "lie_down_soph": [
+      12,
+      0,
+      12
+    ],
+    "fact_down_soph": [
+      5,
+      0,
+      20
+    ],
+    "own_rebut_whiff": [
+      8,
+      0,
+      12
+    ],
+    "stalled": [
+      0,
+      0,
+      15
+    ],
+    "hit_player": [
+      -10,
+      0,
+      -8
+    ],
+    "few_options": [
+      -10,
+      0,
+      0
+    ]
+  },
+  "claim_psych": {
+    "ref": "as d01_extra.json (§5.2, §10); the new claim W1A has no psych",
+    "02C": {
+      "kind": "heart_knot",
+      "once": true
+    },
+    "08B": {
+      "kind": "heart_knot",
+      "once": true
+    },
+    "03B": {
+      "kind": "weakness",
+      "once": true
+    },
+    "09A": {
+      "kind": "private",
+      "once": false
+    },
+    "P1A": {
+      "kind": "weakness",
+      "once": false
+    },
+    "P1B": {
+      "kind": "weakness",
+      "once": false
+    }
+  },
+  "private_favour": {
+    "ref": "as d01_extra.json (§5.2 私事)",
+    "09A": {
+      "who": "mrs_hyde",
+      "delta": -1
+    }
+  },
+  "continuations": {
+    "ref": "as d01_extra.json (§8 承接表); equal to the acts data's `links` block",
+    "pairs": [
+      [
+        "05A",
+        "01C",
+        false
+      ],
+      [
+        "02A",
+        "03A",
+        true
+      ],
+      [
+        "02A",
+        "04B",
+        true
+      ],
+      [
+        "02C",
+        "08B",
+        false
+      ],
+      [
+        "10A",
+        "08A",
+        true
+      ],
+      [
+        "09A",
+        "10A",
+        true
+      ],
+      [
+        "11A",
+        "11B",
+        false
+      ]
+    ]
+  },
+  "refute_lines": {
+    "ref": "as d01_extra.json (§6.6)",
+    "REFUTE_D01_05B": {
+      "claim": "05B",
+      "via": "E06",
+      "reveals": "said:工作單寫明以萬用鑰匙校試"
+    },
+    "REFUTE_D01_01D": {
+      "claim": "01D",
+      "via": "E05",
+      "reveals": "said:鎖匠身上有萬用鑰匙圈"
+    },
+    "REFUTE_D01_06B": {
+      "claim": "06B",
+      "via": "E07",
+      "reveals": "said:鎖匠昨晚回來過"
+    }
+  },
+  "behavior": {
+    "ref": "tendencies, rule ③ ratio, rage split, unfav order as d01_extra.json (§11). play_order transcribed from the acts data's opponent.behavior.play_order with the slot names of d01_extra.json ('pickups except the one kept as last card' = @pickups, 're-raised cards' = @reraised)",
+    "tendencies": [
+      {
+        "rule": 2,
+        "when": "player_soph_last_round",
+        "action": "rebut"
+      },
+      {
+        "rule": 1,
+        "when": "own_lie_knocked_last_round",
+        "action": "parry"
+      },
+      {
+        "rule": 4,
+        "when": "hit_player_last_round",
+        "action": "attack"
+      }
+    ],
+    "rule3_hp_ratio": 0.5,
+    "rage_split": {
+      "force": 60,
+      "rebut": 40
+    },
+    "play_order": [
+      "F1",
+      "L2",
+      "F2",
+      "L1",
+      "L5",
+      "F3",
+      "L3",
+      "L4",
+      "@pickups",
+      "@reraised"
+    ],
+    "unfav_order": [
+      "U1",
+      "U2"
+    ],
+    "unfav_order_ref": "not in the chapter (§6.3 lists U1 then U2); SPEC-QUESTION"
+  },
+  "last_card_order": {
+    "ref": "as d01_extra.json (§6.5)",
+    "order": [
+      "@pickup",
+      "K1"
+    ]
+  },
+  "warmup": {
+    "ref": "20_act_rules.md 示範關: the warm-up debate before the investigation is removed and appraisals are fixed at 2; the only outcome is 'pass' (no inspector favour change)",
+    "pass": {
+      "inspector": 0,
+      "appraisal_limit": 2
+    }
+  }
+}

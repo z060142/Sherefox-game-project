@@ -231,3 +231,81 @@ E4（企劃 3689f6d）：拆台失敗的扣血改為「正論打事實 −10，�
 2. E1：模糊預兆時他不開口，而「會說」的那張是不利事實（正常的牌已用完，或困獸待打的不利事實）：照他開口時的樣子只顯示前半句（「欲言又止」）。這是保守讀法（論點框與他開口時一樣，不洩漏開不開口），但 §15 說「欲言又止」只出現在他真的立論的回合，兩者在這個情形衝突，待企劃確認。
 3. E1：「說溜嘴的判定只在他真的立論時進行」的「立論」照原本的口誤規則讀成立論或強辯（開口）；若企劃的意思是只有立論，強辯時不再口誤。
 4. E2：論戰的亂數用每個抽籤一條流（§3.4），種子由一個論戰種子導出；設計只說「每次遊玩一個種子」，這是實作上的分法。
+
+## 9. 分段論戰（staged；ref 資料集 `d01s`，00_core_rules §16，規則 0.7.1）
+
+狀態：ref 已完成（分支 `v2-stage-ref`），引擎尚未產生。給 `tools/gen_debate_v2.py` 的作者：分段規則只在章節資料有 `acts` 時生效（ref `Chapter.acts`；`load_chapter("d01s")`＝`ref/data/d01s_debate.json`＋`d01s_extra.json`），`d01` 的行為、四條路線與 golden trace 位元不變。判準照舊是 ref：`resolve.py`（`_held`、`_stage_step`、`_end_stage`、`_open_stage`、`_recall`、`_thesis_hit`、`_key_ok`、`_break_links_ok`）、`policy.py`、`known.source_of`、`entry.py`。逐條對照設計的 SPEC-QUESTION 標在原始碼。
+
+### 9.1 新的狀態（ref `State` 欄位 → 建議的 `d1State` 鍵）
+
+全部是數字或小列舉，鍵集合固定（每段的欄位以段號 1..N＋1 編，N＋1＝決勝；D01 是 N＝2）。
+
+| ref 欄位 | 建議鍵 | 編碼 |
+|---|---|---|
+| `entry` | `ent` | 0 不適用／1 進入事態成功／2 失敗（§16.10，只影響第 1 段上限） |
+| `stage` | `stg` | 目前的段 1..N，N＋1＝決勝 |
+| `stage_round` | `sr` | 這一段已打完的回合數（段內第幾回合＝`sr`＋1）。進入殘局的那一回合不算，殘局那一回合算（§16.2）；決勝也照數（只供顯示） |
+| `stage_limit` | `sl` | 這一段的回合上限；決勝 0（無上限） |
+| `stage_result[i]` | `res<i>`（i＝1..N） | 0 未判、1 玩家贏（打掉主張）、2 玩家贏（站住兩節）、3 對手守住 |
+| `thesis[i]` | `th<i>`（i＝1..N＋1） | 該段主張的位置：0 沒打出過、1 在他鏈上、2 被打掉（作廢或在被打下的牌裡）、3 周旋收回後又在他手上 |
+| `stage_noted[i]` | `nt<i>` | 第 i 段裡記下的說法（說法索引＋1，0＝無；畫面「主持人的筆記」） |
+| `note` | `note` | 筆記上待議的那一筆（整場同時最多一筆，0.7.1） |
+| `stages_won` | `sw` | 贏的段數 |
+| `stage_spoke` | `ssp` | 他在這一段開口（立論／強辯）的次數（§16.5「第一次開口」） |
+| `pend_down` | `pdn` | 進殘局那一回合主張被打掉，殘局後補判（§16.2） |
+| `PNode.stage` | `pst_<說法>` | 玩家鏈上每一節是在哪一段接上的（提回的節＝提回時開的那一段） |
+
+由這些推得、不另存：段內站著的節數 `links_from(i)`＝`pst_* == i` 且在鏈上的節數；決勝的節數＝`links_from(N＋1)`。
+
+卡：改口牌（`L1'`、`L2'`、`L5'`）是 ref `Chapter.cards` 裡 `retract_of` 非空的謊言卡（爭點同原牌、不是要害、`frames` 同原牌），破解清單是資料 `retract.breakable_by`。卡 id 有撇號，產生鍵名時要換字（例：`hd_L2r`）。開場時不在他手上。
+
+### 9.2 事件（`resolve_round` 的新種類；欄位順序即建議的 `d1Events` 欄位）
+
+| ref 事件 | 欄位 | 何時 |
+|---|---|---|
+| `stage_open` | stage、issue、final、limit、thesis | 一段開始（第 1 段由 `debate_start_events` 給，在第 1 回合之前；其餘在結束上一段的那次 lock 裡） |
+| `claim_noted` | claim、stage（記下時的段）、belongs（說法所屬的段）、use（argue／intercept／dismantle） | 拿包裡屬於後面階段的、筆記上沒有待議 |
+| `claim_blocked` | claim、stage、belongs、use、reason（`notebook_full`／`past`） | 筆記上已有一筆，或屬於已談過的段 |
+| `rebut_void` | — | 記下／擋下的回合他反駁：沒有對象，什麼都不發生 |
+| `recall_land` | claim、stage、soph、crack | 提回的節接上（前面可能有 `red_crack`、`player_damage`〔contradiction〕；之後可能有 `card_dropped`） |
+| `claim_land` | claim、stage | 回合內玩家的節接上（緊接在 `player_attach`／`opp_damage` 之後；決勝也發） |
+| `claim_cut` | claim、card、stage | 截斷成功（在 `intercept` 之後） |
+| `claim_dismantle` | claim、card、stage | 拆台成功（在 `dismantle` 之前，與 `opp_damage` 同段） |
+| `thesis_void` | card、stage | 主張作廢：段的主張在段結束時（打掉主張而贏），決勝主張在被打掉的當下 |
+| `retract_card` | card、of | 改口牌進他手上（緊接在 `thesis_void` 之後） |
+| `card_dropped` | card、reason（`stage_won`／`not_after`）、stage 或 claim | 贏段移除 `dropped_if_act_won` 的牌；`not_after_claims` 的說法站上鏈後移除那張牌 |
+| `stage_end` | stage、issue、result（`won_thesis`／`won_links`／`held`）、won、thesis_broken、links、stages_won | 段結束 |
+| `keystone_break` | claim、card、via（`cut`／`dismantle`） | 抓漏洞成立（緊接在 `ronpa` 之前；`ronpa` 的 via 仍是 `keystone`） |
+| `round_limit` | player_pct、opp_pct、ahead（`player`／`opponent`／`level`） | 時限到了（在 `debate_over` 之前；只在分段模式發） |
+
+既有事件的意義不變。進入事態（`entry.py`，不是 `resolve_round`）：`entry_start`、`entry_reason|reason`、`entry_correct|reason|card`、`entry_wrong|reason|card|wrong`、`entry_end|won|wrong`（名稱＝`scene_index.csv` 的 `event`）。
+
+### 9.3 一次 lock 裡的順序（進入點）
+
+1. **進入事態**在論戰之前，自成一段（`entry.answer` 一次一張觀察卡）；結果只決定 `initial_state(..., entry="won"/"lost")` 的 `sl`（失敗＝`on_fail.act_round_limit_first`）。
+2. `round` 紀錄。
+3. 判定來源（`known.source_of`，下一回合的選擇器旁要顯示的同一個函式）：`noted`／`blocked_noted`／`blocked_past` → 記下回合（`_held`）：玩家的行動是「沒有效果的周旋」；他的立論／強辯照常接上並造成論證（`hit_player`、破竹歸零）、周旋照常回復與重提、反駁 `rebut_void`；之後照常做心理與態勢。`table`／`no_claim` → 一般回合；殘局與 §7.5 回合不受 §16.3 限制。
+4. 一般回合結算（同 §4）。截斷／拆台打掉牌時：這一段的主張 → 本回合記「主張被打掉」；決勝的主張 → 當下作廢＋改口牌進手。決勝才判抓漏洞（拆台：回合開始時 (a)(b)(c)；截斷：(b)(c)）、論破（依贏的段數：全贏 1 節、贏 1 段要決勝站著的節 ≥ 3、0 段不能；不看爭點數）與逆論破（照 7.3）。
+5. 本回合接上的說法若在某張牌的 `not_after_claims` 裡 → 那張牌離開他的手（`card_dropped`）。
+6. 規則 ③。
+7. **段的判定**（`_stage_step`，只在論戰未結束時）：這回合進了殘局（或 §7.5 回合）→ 不算回合，主張被打掉的記在 `pdn`；否則 `sr`＋1，然後依序：主張被打掉（本回合或 `pdn`）→ 贏（打掉主張）；`sr` 到上限 → 本段站著的節 ≥ `win_by_standing_links` 贏（站住兩節）否則守住；其他 → 繼續。段結束：`thesis_void`／`retract_card`／`card_dropped`、`stage_end`，接著**開下一段**：`stage_open`，若筆記上待議的說法屬於這一段 → **提回**（`recall_land`：接上、不加連擊、沒有論證、心理作用不生效、算說過〔公開紀錄 use＝`recall`、紅色裂痕、私事、心理牌次數〕、詭辯帶裂紋；本身不觸發論破，也不能打掉主張）。
+8. 整場回合上限（`round ≥ round_limit`）：殘局或 §7.5 回合待打時不判（0.7.1：殘局打完再分勝負，模擬是直接收場）；否則 `round_limit` 事件，玩家百分比**高於**對手才贏（等級四）。
+9. 下一回合開始的衰退與可抓的卡（不變）。
+
+勝利等級：決勝裡贏的段數為 0 時，任何勝利最高等級四（段裡的認罪不受限）。
+
+### 9.4 對手 AI 與抽籤順序（分段模式）
+
+**沒有新增的流，也沒有新增、刪除或搬動的抽籤。** 五條流、順序、`seed × 8 + k` 都同 §3.4：1 傾向 percent、2 清晰度 weighted、3 基本行動 weighted、4 口誤 percent、5 誘餌 uniform。改變的是「哪些牌算數」，所以既有抽籤的條件與 n 會不同：
+
+- 牌的可用性（`model.stage_playable`）：第 i 段只有該段主張、爭點屬於該段的事實牌（有利／不利）與撿來的牌；其他段的主張、他其他的謊言、改口牌都不能打。決勝全開。凡是「他能不能開口」「手上有沒有不利事實（口誤、困獸）」「一般的牌」都只看可用的牌。
+- 沒有可用的牌：立論／強辯不在可用行動裡（原本手牌用完的規則）。**怒氣中**沒有可用的牌時，抽籤 3 改為在反駁與周旋間照基本權重選（`weighted(反駁 35, 周旋 20)`，n＝55，原本怒氣是 `weighted(強辯 60, 反駁 40)`），預兆仍因怒氣強制明示。
+- 出牌（不抽籤）：困獸／口誤照舊優先；否則這一段第一次開口打這一段的有利事實（依出牌順序的第一張）；否則主張還沒打過就打主張；否則照出牌順序。決勝的出牌順序是資料 `play_order_by_act` 決勝那一欄（依第 1 段勝負選 won／lost），沒列到的牌（剩下的 F1／F2、改口牌…）依手牌順序排在最後。
+- **強制主張**：這一段的最後一回合（`sr`＋1 ≥ `sl`）主張還沒打過而且在手上，而到抽籤 4 為止的決定不是「開口說主張」→ 行動改為立論、牌為主張（`dfo`＝`thesis`）。這發生在抽籤 4 之後、抽籤 5 之前：抽籤 1～4 照常抽（條件、n 都不受影響），誘餌的候選是「立論以外的可用行動」，預兆照改過的行動與牌產生。
+- 每條流每次決定仍最多抽一次（`ref/tests/test_v2_acts_rules.py::test_draw_contract_unchanged_in_staged_mode`）。
+
+### 9.5 驗證素材
+
+- `ref/src/sherefox_ref/v2/routes_acts.py`：8 條強制對手的整場重播（`ref/routes_acts.md` 是產生的逐回合表；每一手都是 AI 做得出來的）。
+- `ref/tests/test_v2_acts_play.py`：`play.play(..., data="d01s")` 300 個種子×5 組攜帶，另有隨機合法行動玩家（會拿包裡的），每回合檢查不變量。
+- `ref/tests/test_v2_acts_sim_traces.py`：企劃的 11 場對照紀錄（設計 repo `da641c6` 的 `v2/sim/traces/acts_0_7_1.json`）。

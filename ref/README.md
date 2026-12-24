@@ -28,5 +28,10 @@ on Windows or `curl -LsSf https://astral.sh/uv/install.sh | sh` elsewhere. Then:
 - `tests/test_tags.py` — data tags == the design 標籤值 tables; route chains, decoys, breakers, targets.
 - `src/sherefox_ref/trace.py` — golden traces of the recommended routes.
 
+`src/sherefox_ref/v2/` is the v2 (D01) model. `load_chapter("d01s")` loads the staged debate
+(00_core_rules §16): `entry.py` (進入事態), `routes_acts.py` (forced whole-debate replays; `uv run python -m
+sherefox_ref.v2.routes_acts` writes `routes_acts.md`), `tests/test_v2_acts_*.py`, and the designers' traces in
+`tests/data/` (`uv run python tests/acts_sim_traces.py` prints the comparison).
+
 Every place where the design text is silent or contradictory is marked `SPEC-QUESTION`
 in the source.

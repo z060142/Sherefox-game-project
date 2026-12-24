@@ -46,7 +46,8 @@ def compute(s: State) -> Result:
     for r in s.record:
         if not r.true and r.claim not in false_claims:
             false_claims.append(r.claim)  # SPEC-QUESTION: each distinct false claim once
-    key_left = tuple(e.id for e in ch.evidence.values() if e.key and e.id not in s.loadout.carried)
+    # §16.3: a host exhibit (staged data) is never carried and never "left behind"
+    key_left = tuple(e.id for e in ch.evidence.values() if e.key and e.id not in s.loadout.carried and not e.on_table)
     truth = 100 - TRUTH_FALSE_CLAIM * len(false_claims) - TRUTH_DENIAL * s.denials - TRUTH_KEY_LEFT * len(key_left)
     truth = max(0, truth)
 

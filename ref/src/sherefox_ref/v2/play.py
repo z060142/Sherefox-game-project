@@ -1,19 +1,25 @@
 """Seeded full-policy play: the opponent policy draws from the debate's random streams
 (rng.DebateRng, the port of XTAtrium's atrium.rng.stream) seeded by the debate seed; the
-player is a simple deterministic bot (no randomness) that reads only the tell."""
+player is a simple deterministic bot (no randomness) that reads only the tell.
+
+Staged data (``data="d01s"``): the bot plays from the table only (§16.3: claims whose source is "table"), and
+the trace starts with the first stage's opening events."""
 
 from __future__ import annotations
 
 from . import known as K
-from .model import CATCH, OA, PA, Clarity, Loadout, PlayerAction, State, initial_state
+from .data import load_chapter
+from .model import CATCH, OA, PA, SRC_TABLE, Clarity, Loadout, PlayerAction, State, initial_state
 from .policy import RngChooser, decide
 from .rng import DebateRng
-from .resolve import resolve_round
+from .resolve import debate_start_events, resolve_round
 
 
 def bot(s: State, t) -> PlayerAction:
     ch = s.ch
     views = K.claim_list(s)
+    if s.staged and not (s.player_locked or s.endgame):
+        views = [v for v in views if K.source_of(s, PlayerAction(PA.ARGUE, v.id)) == SRC_TABLE]
     proper = [v for v in views if v.available and not v.soph and not v.red_crack]
     if s.player_locked:
         for n in s.opp_chain:
@@ -47,17 +53,26 @@ def bot(s: State, t) -> PlayerAction:
     return PlayerAction(PA.STALL)
 
 
-def play(loadout: Loadout, seed: int, max_rounds: int = 40) -> list[dict]:
-    """Play one debate to the end; returns a JSON-able trace."""
+def play(loadout: Loadout, seed: int, max_rounds: int = 40, data: str = "d01", entry: str | None = None,
+         states: list | None = None) -> list[dict]:
+    """Play one debate to the end; returns a JSON-able trace. `states`, if given, receives the state before the
+    first round and after every round."""
     chooser = RngChooser(DebateRng(seed))
-    s = initial_state(loadout)
+    s = initial_state(loadout, load_chapter(data), entry)
+    if states is not None:
+        states.append(s)
     trace = []
+    start = debate_start_events(s)
+    if start:
+        trace.append({"start": start})
     for _ in range(max_rounds):
         if s.outcome:
             break
         d = decide(s, chooser)
         pa = bot(s, d.tell)
         s, ev = resolve_round(s, pa, d.action)
+        if states is not None:
+            states.append(s)
         trace.append({
             "tell": None if d.tell is None else {
                 "clarity": d.tell.clarity.value, "shown": [a.value for a in d.tell.shown],
