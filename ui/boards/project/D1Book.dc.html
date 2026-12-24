@@ -50,6 +50,12 @@
   .remark-t { font-family: var(--font-body); font-size: 15px; line-height: 23px; color: var(--ink-deep) }
   :lang(en) .remark-t { font-size: 14px; line-height: 20px }
 
+  /* Chapter 103: her thoughts on the card. */
+  .spk2 { font-family: var(--font-body); font-size: 13px; line-height: 18px; letter-spacing: 2px; font-weight: 700; color: var(--vermilion) }
+  .thoughts { background-color: #fbf3e6; border-left: 3px solid var(--vermilion) }
+  .thought-t { font-family: var(--font-body); font-size: 15px; line-height: 22px; color: var(--ink-deep) }
+  :lang(en) .thought-t { font-size: 13px; line-height: 19px }
+
   /* Private view: one of the evidence's claims as a note (or none). */
   .opt { background-color: #fbf8ef; border: 1px solid #123a3166; border-left: 4px solid #123a3166; transition: background-color 120ms linear }
   .opt:hover { background-color: #fff3cf }
@@ -67,7 +73,7 @@
   .empty { font-family: var(--font-body); font-size: 15px; line-height: 24px; font-style: italic; color: #123a3199 }
 </style></helmet>
 <div id="d1book" data-xt-uiscale="fit" tabindex="0" autofocus key-activation="none"
-     data-xt-port='tab:number in = 0; cards:list&lt;struct{id: string, name: string, psy: bool, sel: bool, mark: string, isnew: bool}&gt; in = []; has_sel:bool in = false; sel_kind:string in = ""; sel_name:string in = ""; sel_desc:string in = ""; appraisable:bool in = false; appraised:bool in = false; can_appraise:bool in = false; appr_left:string in = ""; sel_result:string in = ""; remark_speaker:string in = ""; remark:string in = ""; remark_seq:number in = 0; opts:list&lt;struct{id: string, label: string, sel: bool}&gt; in = []; pnotes:list&lt;struct{kind: string, name: string, text: string}&gt; in = []; pick_tab:number out = 0; pick_card:string out = ""; pick_opt:string out = ""; appraise:event out; close:event out; settings:event out'
+     data-xt-port='tab:number in = 0; cards:list&lt;struct{id: string, name: string, psy: bool, sel: bool, mark: string, isnew: bool}&gt; in = []; has_sel:bool in = false; sel_kind:string in = ""; sel_name:string in = ""; sel_desc:string in = ""; appraisable:bool in = false; appraised:bool in = false; can_appraise:bool in = false; appr_left:string in = ""; sel_result:string in = ""; remark_speaker:string in = ""; remark:string in = ""; remark_seq:number in = 0; remark_more:bool in = false; thoughts_on:bool in = false; thoughts_dy:number in = 0; thought1:string in = ""; thought2:string in = ""; thought3:string in = ""; opts:list&lt;struct{id: string, label: string, sel: bool}&gt; in = []; pnotes:list&lt;struct{kind: string, name: string, text: string}&gt; in = []; pick_tab:number out = 0; pick_card:string out = ""; pick_opt:string out = ""; appraise:event out; remark_next:event out; close:event out; settings:event out'
      data-xt-trigger="show:play(in); key(Escape):emit(close); key(Tab):emit(close); key(Backspace):emit(close); key(F1):emit(settings)"
      style="position: relative; width: 1280px; height: 720px; overflow: hidden;">
 
@@ -117,11 +123,27 @@
             <div id="res-t" class="res-t" data-xt-bind="text=sel_result" style="position: absolute; left: 12px; top: 25px; width: 692px; height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">鎖完好；用原配鑰匙開；鎖芯無油</div>
           </div>
         </div>
-        <div id="remark" class="remark" data-xt-bind="display=remark | ne('')" data-xt-trigger="port(remark_seq):play(rm-in)"
+        <div id="remark" class="remark" data-xt-bind="display=remark | ne('')" data-xt-trigger="port(remark_seq):play(rm-in); click(left):if port(remark_more) eq true emit(remark_next)"
              data-xt-timeline="rm-in: 0 opacity 0, 260ms ease-out opacity 1"
-             style="position: absolute; left: 0px; top: 224px; width: 716px; height: 120px;">
+             style="position: absolute; left: 0px; top: 224px; width: 716px;">
           <div id="remark-spk" class="spk" data-xt-bind="text=remark_speaker" style="position: absolute; left: 12px; top: 6px; width: 692px; height: 18px;">亞瑟</div>
           <div id="remark-t" class="remark-t" data-xt-bind="text=remark" style="position: absolute; left: 12px; top: 26px; width: 692px; height: 92px;">「鎖芯完好，一道撬痕也沒有。」</div>
+          <!-- Chapter 103: her line follows Arthur's appraisal; a click on the box (the mark blinks) shows it. -->
+          <svg id="remark-more" viewBox="0 0 14 10" data-xt-bind="display=remark_more"
+               data-xt-timeline="idle loop: 0 opacity 1, 600ms ease-in-out opacity 0.25, 1200ms ease-in-out opacity 1"
+               style="position: absolute; right: 12px; bottom: 8px; width: 14px; height: 10px;">
+            <polygon id="Tri" points="0,0 14,0 7,10" fill="#a65432"/>
+          </svg>
+        </div>
+        <!-- Chapter 103 (docs/flows.md §4.18): her thoughts on this item so far, in the remark's place (moved up under
+             the description when the item has no appraisal row: thoughts_dy -58). -->
+        <div id="thoughts" class="thoughts" data-xt-bind="display=thoughts_on; translate-y=thoughts_dy"
+             style="position: absolute; left: 0px; top: 224px; width: 716px;
+                    display: flex; flex-direction: column; gap: 2px; padding: 6px 12px 6px 12px;">
+          <div id="th-spk" class="spk2" data-xt-key="SPK_SHEREFOX" style="width: 692px; height: 18px; flex-shrink: 0;">Sherefox</div>
+          <div id="th-1" class="thought-t" data-xt-bind="text=thought1; display=thought1 | ne('')" style="width: 692px; flex-shrink: 0;">咦？裡面空了，卻還好好地鎖回去？是鎖被動過手腳嗎……還是，布里格斯根本沒有東西打得開它？</div>
+          <div id="th-2" class="thought-t" data-xt-bind="text=thought2; display=thought2 | ne('')" style="width: 692px; flex-shrink: 0;">真鑰匙打開的，裡面連一滴油都沒有。那麼，萬用鑰匙就……</div>
+          <div id="th-3" class="thought-t" data-xt-bind="text=thought3; display=thought3 | ne('')" style="width: 692px; flex-shrink: 0;"></div>
         </div>
         <div id="pv-k" class="kicker" data-xt-key="UI_V2_PRIVATE_VIEW" style="position: absolute; left: 0px; top: 352px; width: 716px; height: 20px;">私下的看法</div>
         <div id="opts" data-xt-repeat="opts" style="position: absolute; left: 0px; top: 374px; width: 716px; height: 174px; display: flex; flex-direction: column; gap: 4px;">

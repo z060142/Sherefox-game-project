@@ -18,12 +18,19 @@
     remark_speaker: string in = ""
     remark: string in = ""
     remark_seq: number in = 0
+    remark_more: bool in = false
+    thoughts_on: bool in = false
+    thoughts_dy: number in = 0
+    thought1: string in = ""
+    thought2: string in = ""
+    thought3: string in = ""
     opts: list<struct{id: string, label: string, sel: bool}> in = []
     pnotes: list<struct{kind: string, name: string, text: string}> in = []
     pick_tab: number out = 0
     pick_card: string out = ""
     pick_opt: string out = ""
     appraise: event out
+    remark_next: event out
     close: event out
     settings: event out
   </ports>
@@ -64,9 +71,18 @@
                 <div id="res-t" class="res-t s-6ce107" bind:text="sel_result">鎖完好；用原配鑰匙開；鎖芯無油</div>
               </div>
             </div>
-            <div id="remark" class="remark" on:port(remark_seq)="play(rm-in)" bind:display="remark | ne('')">
+            <div id="remark" class="remark" on:port(remark_seq)="play(rm-in)" on:click(left)="if port(remark_more) eq true emit(remark_next)" bind:display="remark | ne('')">
               <div id="remark-spk" class="spk" bind:text="remark_speaker">亞瑟</div>
               <div id="remark-t" class="remark-t" bind:text="remark">「鎖芯完好，一道撬痕也沒有。」</div>
+              <svg id="remark-more" bind:display="remark_more" viewBox="0 0 14 10">
+                <polygon id="Tri" points="0,0 14,0 7,10" fill="#a65432"/>
+              </svg>
+            </div>
+            <div id="thoughts" class="thoughts" bind:display="thoughts_on" bind:translate-y="thoughts_dy">
+              <div id="th-spk" class="spk2">@SPK_SHEREFOX</div>
+              <div id="th-1" class="thought-t" bind:text="thought1" bind:display="thought1 | ne('')">咦？裡面空了，卻還好好地鎖回去？是鎖被動過手腳嗎……還是，布里格斯根本沒有東西打得開它？</div>
+              <div id="th-2" class="thought-t" bind:text="thought2" bind:display="thought2 | ne('')">真鑰匙打開的，裡面連一滴油都沒有。那麼，萬用鑰匙就……</div>
+              <div id="th-3" class="thought-t" bind:text="thought3" bind:display="thought3 | ne('')"/>
             </div>
             <div id="pv-k" class="kicker">@UI_V2_PRIVATE_VIEW</div>
             <repeat id="opts" port="opts">
@@ -312,7 +328,6 @@
     }
     /* import: D1Book.dc.html:1/1/4/1/4 */
     #remark {
-      height: 120px;
       left: 0px;
       position: absolute;
       top: 224px;
@@ -334,7 +349,50 @@
       top: 26px;
       width: 692px;
     }
+    /* import: D1Book.dc.html:1/1/4/1/4/2 */
+    #remark-more {
+      bottom: 8px;
+      height: 10px;
+      position: absolute;
+      right: 12px;
+      width: 14px;
+    }
     /* import: D1Book.dc.html:1/1/4/1/5 */
+    #thoughts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      left: 0px;
+      padding-bottom: 6px;
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-top: 6px;
+      position: absolute;
+      top: 224px;
+      width: 716px;
+    }
+    /* import: D1Book.dc.html:1/1/4/1/5/0 */
+    #th-spk {
+      flex-shrink: 0;
+      height: 18px;
+      width: 692px;
+    }
+    /* import: D1Book.dc.html:1/1/4/1/5/1 */
+    #th-1 {
+      flex-shrink: 0;
+      width: 692px;
+    }
+    /* import: D1Book.dc.html:1/1/4/1/5/2 */
+    #th-2 {
+      flex-shrink: 0;
+      width: 692px;
+    }
+    /* import: D1Book.dc.html:1/1/4/1/5/3 */
+    #th-3 {
+      flex-shrink: 0;
+      width: 692px;
+    }
+    /* import: D1Book.dc.html:1/1/4/1/6 */
     #pv-k {
       height: 20px;
       left: 0px;
@@ -342,7 +400,7 @@
       top: 352px;
       width: 716px;
     }
-    /* import: D1Book.dc.html:1/1/4/1/6 */
+    /* import: D1Book.dc.html:1/1/4/1/7 */
     #opts {
       display: flex;
       flex-direction: column;
@@ -353,14 +411,14 @@
       top: 374px;
       width: 716px;
     }
-    /* import: D1Book.dc.html:1/1/4/1/6/0 */
+    /* import: D1Book.dc.html:1/1/4/1/7/0 */
     #opt {
       flex-shrink: 0;
       height: 30px;
       position: relative;
       width: 716px;
     }
-    /* import: D1Book.dc.html:1/1/4/1/6/0/0 */
+    /* import: D1Book.dc.html:1/1/4/1/7/0/0 */
     #opt-t {
       height: 28px;
       left: 12px;
@@ -436,6 +494,19 @@
   <style src="../shared/base.xts"/>
   <style src="d1book.xts"/>
   <timelines>
+    @timeline idle {
+      #remark-more {
+        0ms {
+          opacity: 1;
+        }
+        600ms ease-in-out {
+          opacity: 0.25;
+        }
+        1200ms ease-in-out {
+          opacity: 1;
+        }
+      }
+    }
     @timeline in {
       #book {
         0ms {

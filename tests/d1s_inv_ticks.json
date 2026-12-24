@@ -1,0 +1,2706 @@
+{
+ "inv1": {
+  "ticks": 5616,
+  "marks": {
+   "inv": 1192,
+   "inv_done": 5110,
+   "end": 5576
+  },
+  "exp": [
+   {
+    "t": 1242,
+    "kind": "pop",
+    "label": "HS08:1",
+    "title": "HS_D01_08_NAME",
+    "body": "HS_D01_08_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_08_ART",
+    "line2": "",
+    "got": [
+     "E01"
+    ],
+    "note": false
+   },
+   {
+    "t": 1254,
+    "kind": "pop",
+    "label": "HS08:2",
+    "title": "HS_D01_08_NAME",
+    "body": "HS_D01_08_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_08_ART",
+    "line2": "INV_D01S_E01_FOUND",
+    "got": [
+     "E01"
+    ],
+    "note": false
+   },
+   {
+    "t": 1282,
+    "kind": "pop",
+    "label": "HS09:1",
+    "title": "HS_D01_09_NAME",
+    "body": "HS_D01_09_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_09_ART",
+    "line2": "",
+    "got": [
+     "E02"
+    ],
+    "note": false
+   },
+   {
+    "t": 1294,
+    "kind": "pop",
+    "label": "HS09:2",
+    "title": "HS_D01_09_NAME",
+    "body": "HS_D01_09_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_09_ART",
+    "line2": "INV_D01S_E02_FOUND",
+    "got": [
+     "E02"
+    ],
+    "note": false
+   },
+   {
+    "t": 1322,
+    "kind": "pop",
+    "label": "HS10:1",
+    "title": "HS_D01_10_NAME",
+    "body": "HS_D01_10_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_10_ART",
+    "line2": "",
+    "got": [
+     "E03"
+    ],
+    "note": false
+   },
+   {
+    "t": 1334,
+    "kind": "pop",
+    "label": "HS10:2",
+    "title": "HS_D01_10_NAME",
+    "body": "HS_D01_10_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_10_ART",
+    "line2": "INV_D01S_E03_FOUND",
+    "got": [
+     "E03"
+    ],
+    "note": false
+   },
+   {
+    "t": 1362,
+    "kind": "pop",
+    "label": "HS11:1",
+    "title": "HS_D01_11_NAME",
+    "body": "HS_D01_11_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_11_ART",
+    "line2": "",
+    "got": [
+     "E10"
+    ],
+    "note": false
+   },
+   {
+    "t": 1374,
+    "kind": "pop",
+    "label": "HS11:2",
+    "title": "HS_D01_11_NAME",
+    "body": "HS_D01_11_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_11_ART",
+    "line2": "INV_D01S_E10_FOUND",
+    "got": [
+     "E10"
+    ],
+    "note": false
+   },
+   {
+    "t": 1402,
+    "kind": "pop",
+    "label": "HS12:1",
+    "title": "HS_D01_12_NAME",
+    "body": "HS_D01_12_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_12_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1414,
+    "kind": "pop",
+    "label": "HS12:2",
+    "title": "HS_D01_12_NAME",
+    "body": "HS_D01_12_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_12_ART",
+    "line2": "INV_D01S_HS12_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1442,
+    "kind": "pop",
+    "label": "HS14:1",
+    "title": "HS_D01_14_NAME",
+    "body": "HS_D01_14_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_14_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1454,
+    "kind": "pop",
+    "label": "HS14:2",
+    "title": "HS_D01_14_NAME",
+    "body": "HS_D01_14_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_14_ART",
+    "line2": "INV_D01S_HS14_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1500,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_1",
+    "row": "TLK_D01S_talk_study_door_1"
+   },
+   {
+    "t": 1530,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_2",
+    "row": "TLK_D01S_talk_study_door_2"
+   },
+   {
+    "t": 1560,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_3",
+    "row": "TLK_D01S_talk_study_door_3"
+   },
+   {
+    "t": 1590,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_4",
+    "row": "TLK_D01S_talk_study_door_4"
+   },
+   {
+    "t": 1620,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_5",
+    "row": "TLK_D01S_talk_study_door_5"
+   },
+   {
+    "t": 1650,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_6",
+    "row": "TLK_D01S_talk_study_door_6"
+   },
+   {
+    "t": 1680,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_7",
+    "row": "TLK_D01S_talk_study_door_7"
+   },
+   {
+    "t": 1710,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_8",
+    "row": "TLK_D01S_talk_study_door_8"
+   },
+   {
+    "t": 1740,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_9",
+    "row": "TLK_D01S_talk_study_door_9"
+   },
+   {
+    "t": 1770,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_10",
+    "row": "TLK_D01S_talk_study_door_10"
+   },
+   {
+    "t": 1800,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_11",
+    "row": "TLK_D01S_talk_study_door_11"
+   },
+   {
+    "t": 1830,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_12",
+    "row": "TLK_D01S_talk_study_door_12"
+   },
+   {
+    "t": 1844,
+    "kind": "back",
+    "label": "HS13:back",
+    "new": 0,
+    "have_n": 4
+   },
+   {
+    "t": 1858,
+    "kind": "pop",
+    "label": "pend:E03_PN4",
+    "title": "HS_D01_13_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E03_PN4",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 1870,
+    "kind": "pop",
+    "label": "pend:E10_PN4",
+    "title": "E_D01_10_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E10_PN4",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1926,
+    "kind": "pop",
+    "label": "HS19:1",
+    "title": "HS_D01_19_NAME",
+    "body": "HS_D01_19_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_19_ART",
+    "line2": "",
+    "got": [
+     "P1"
+    ],
+    "note": false
+   },
+   {
+    "t": 1938,
+    "kind": "pop",
+    "label": "HS19:2",
+    "title": "HS_D01_19_NAME",
+    "body": "HS_D01_19_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_19_ART",
+    "line2": "INV_D01S_P1_FOUND",
+    "got": [
+     "P1"
+    ],
+    "note": false
+   },
+   {
+    "t": 1966,
+    "kind": "pop",
+    "label": "HS20:1",
+    "title": "HS_D01_20_NAME",
+    "body": "HS_D01_20_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_20_ART",
+    "line2": "",
+    "got": [
+     "E09"
+    ],
+    "note": false
+   },
+   {
+    "t": 1978,
+    "kind": "pop",
+    "label": "HS20:2",
+    "title": "HS_D01_20_NAME",
+    "body": "HS_D01_20_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_20_ART",
+    "line2": "INV_D01S_E09_FOUND",
+    "got": [
+     "E09"
+    ],
+    "note": false
+   },
+   {
+    "t": 2006,
+    "kind": "pop",
+    "label": "HS21:1",
+    "title": "HS_D01_21_NAME",
+    "body": "HS_D01_21_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_21_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2018,
+    "kind": "pop",
+    "label": "HS21:2",
+    "title": "HS_D01_21_NAME",
+    "body": "HS_D01_21_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_21_ART",
+    "line2": "INV_D01S_HS21_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2076,
+    "kind": "pop",
+    "label": "HS01:1",
+    "title": "HS_D01_01_NAME",
+    "body": "HS_D01_01_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_01_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2088,
+    "kind": "pop",
+    "label": "HS01:2",
+    "title": "HS_D01_01_NAME",
+    "body": "HS_D01_01_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_01_ART",
+    "line2": "INV_D01S_HS01_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2116,
+    "kind": "pop",
+    "label": "HS04:1",
+    "title": "HS_D01_04_NAME",
+    "body": "HS_D01_04_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_04_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2128,
+    "kind": "pop",
+    "label": "HS04:2",
+    "title": "HS_D01_04_NAME",
+    "body": "HS_D01_04_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_04_ART",
+    "line2": "INV_D01S_HS04_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2156,
+    "kind": "pop",
+    "label": "HS06:1",
+    "title": "HS_D01_06_NAME",
+    "body": "HS_D01_06_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_06_ART",
+    "line2": "",
+    "got": [
+     "E12"
+    ],
+    "note": false
+   },
+   {
+    "t": 2168,
+    "kind": "pop",
+    "label": "HS06:2",
+    "title": "HS_D01_06_NAME",
+    "body": "HS_D01_06_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_06_ART",
+    "line2": "INV_D01S_E12_FOUND",
+    "got": [
+     "E12"
+    ],
+    "note": false
+   },
+   {
+    "t": 2196,
+    "kind": "pop",
+    "label": "HS07:1",
+    "title": "HS_D01_07_NAME",
+    "body": "HS_D01_07_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_07_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2208,
+    "kind": "pop",
+    "label": "HS07:2",
+    "title": "HS_D01_07_NAME",
+    "body": "HS_D01_07_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_07_ART",
+    "line2": "INV_D01S_HS07_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2254,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_1",
+    "row": "TLK_D01S_talk_irene_1"
+   },
+   {
+    "t": 2284,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_2",
+    "row": "TLK_D01S_talk_irene_2"
+   },
+   {
+    "t": 2314,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_3",
+    "row": "TLK_D01S_talk_irene_3"
+   },
+   {
+    "t": 2344,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_4",
+    "row": "TLK_D01S_talk_irene_4"
+   },
+   {
+    "t": 2374,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_5",
+    "row": "TLK_D01S_talk_irene_5"
+   },
+   {
+    "t": 2404,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_6",
+    "row": "TLK_D01S_talk_irene_6"
+   },
+   {
+    "t": 2434,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_7",
+    "row": "TLK_D01S_talk_irene_7"
+   },
+   {
+    "t": 2464,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_8",
+    "row": "TLK_D01S_talk_irene_8"
+   },
+   {
+    "t": 2494,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_9",
+    "row": "TLK_D01S_talk_irene_9"
+   },
+   {
+    "t": 2524,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_10",
+    "row": "TLK_D01S_talk_irene_10"
+   },
+   {
+    "t": 2554,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_11",
+    "row": "TLK_D01S_talk_irene_11"
+   },
+   {
+    "t": 2584,
+    "kind": "vn",
+    "label": "HS02:TLK_D01S_talk_irene_12",
+    "row": "TLK_D01S_talk_irene_12"
+   },
+   {
+    "t": 2598,
+    "kind": "back",
+    "label": "HS02:back",
+    "new": 1,
+    "have_n": 8
+   },
+   {
+    "t": 2612,
+    "kind": "pop",
+    "label": "pend:E11_FOUND",
+    "title": "HS_D01_02_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E11_FOUND",
+    "line2": "",
+    "got": [
+     "E11"
+    ],
+    "note": false
+   },
+   {
+    "t": 2656,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_1",
+    "row": "TLK_D01S_talk_cedric_1"
+   },
+   {
+    "t": 2686,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_2",
+    "row": "TLK_D01S_talk_cedric_2"
+   },
+   {
+    "t": 2716,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_3",
+    "row": "TLK_D01S_talk_cedric_3"
+   },
+   {
+    "t": 2746,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_4",
+    "row": "TLK_D01S_talk_cedric_4"
+   },
+   {
+    "t": 2776,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_5",
+    "row": "TLK_D01S_talk_cedric_5"
+   },
+   {
+    "t": 2806,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_6",
+    "row": "TLK_D01S_talk_cedric_6"
+   },
+   {
+    "t": 2836,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_7",
+    "row": "TLK_D01S_talk_cedric_7"
+   },
+   {
+    "t": 2866,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_8",
+    "row": "TLK_D01S_talk_cedric_8"
+   },
+   {
+    "t": 2896,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_9",
+    "row": "TLK_D01S_talk_cedric_9"
+   },
+   {
+    "t": 2926,
+    "kind": "vn",
+    "label": "HS03:TLK_D01S_talk_cedric_10",
+    "row": "TLK_D01S_talk_cedric_10"
+   },
+   {
+    "t": 2940,
+    "kind": "back",
+    "label": "HS03:back",
+    "new": 0,
+    "have_n": 8
+   },
+   {
+    "t": 2954,
+    "kind": "pop",
+    "label": "pend:got",
+    "title": "HS_D01_03_NAME",
+    "body": "",
+    "spk": "",
+    "line": "",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 2998,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_1",
+    "row": "TLK_D01S_talk_mrs_hyde_1"
+   },
+   {
+    "t": 3028,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_2",
+    "row": "TLK_D01S_talk_mrs_hyde_2"
+   },
+   {
+    "t": 3058,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_3",
+    "row": "TLK_D01S_talk_mrs_hyde_3"
+   },
+   {
+    "t": 3088,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_4",
+    "row": "TLK_D01S_talk_mrs_hyde_4"
+   },
+   {
+    "t": 3118,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_5",
+    "row": "TLK_D01S_talk_mrs_hyde_5"
+   },
+   {
+    "t": 3148,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_6",
+    "row": "TLK_D01S_talk_mrs_hyde_6"
+   },
+   {
+    "t": 3178,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_7",
+    "row": "TLK_D01S_talk_mrs_hyde_7"
+   },
+   {
+    "t": 3208,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_8",
+    "row": "TLK_D01S_talk_mrs_hyde_8"
+   },
+   {
+    "t": 3238,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_9",
+    "row": "TLK_D01S_talk_mrs_hyde_9"
+   },
+   {
+    "t": 3268,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_10",
+    "row": "TLK_D01S_talk_mrs_hyde_10"
+   },
+   {
+    "t": 3298,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_11",
+    "row": "TLK_D01S_talk_mrs_hyde_11"
+   },
+   {
+    "t": 3328,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_12",
+    "row": "TLK_D01S_talk_mrs_hyde_12"
+   },
+   {
+    "t": 3342,
+    "kind": "back",
+    "label": "HS05:back",
+    "new": 0,
+    "have_n": 8
+   },
+   {
+    "t": 3356,
+    "kind": "pop",
+    "label": "pend:E02_PN3",
+    "title": "HS_D01_05_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E02_PN3",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 3368,
+    "kind": "pop",
+    "label": "pend:E09_OBS01",
+    "title": "E_D01_09_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E09_OBS01",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 3424,
+    "kind": "pop",
+    "label": "HS15:1",
+    "title": "HS_D01_15_NAME",
+    "body": "HS_D01_15_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_15_ART",
+    "line2": "",
+    "got": [
+     "E04"
+    ],
+    "note": false
+   },
+   {
+    "t": 3436,
+    "kind": "pop",
+    "label": "HS15:2",
+    "title": "HS_D01_15_NAME",
+    "body": "HS_D01_15_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_15_ART",
+    "line2": "INV_D01S_E04_FOUND",
+    "got": [
+     "E04"
+    ],
+    "note": false
+   },
+   {
+    "t": 3464,
+    "kind": "pop",
+    "label": "HS16:1",
+    "title": "HS_D01_16_NAME",
+    "body": "HS_D01_16_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_16_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 3476,
+    "kind": "pop",
+    "label": "HS16:2",
+    "title": "HS_D01_16_NAME",
+    "body": "HS_D01_16_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_16_ART",
+    "line2": "INV_D01S_HS16_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 3504,
+    "kind": "pop",
+    "label": "HS17:1",
+    "title": "HS_D01_17_NAME",
+    "body": "HS_D01_17_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_17_ART",
+    "line2": "",
+    "got": [
+     "E07"
+    ],
+    "note": false
+   },
+   {
+    "t": 3516,
+    "kind": "pop",
+    "label": "HS17:2",
+    "title": "HS_D01_17_NAME",
+    "body": "HS_D01_17_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_17_ART",
+    "line2": "INV_D01S_E07_FOUND",
+    "got": [
+     "E07"
+    ],
+    "note": false
+   },
+   {
+    "t": 3562,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_1",
+    "row": "TLK_D01S_talk_martha_1"
+   },
+   {
+    "t": 3592,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_2",
+    "row": "TLK_D01S_talk_martha_2"
+   },
+   {
+    "t": 3622,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_3",
+    "row": "TLK_D01S_talk_martha_3"
+   },
+   {
+    "t": 3652,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_4",
+    "row": "TLK_D01S_talk_martha_4"
+   },
+   {
+    "t": 3682,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_5",
+    "row": "TLK_D01S_talk_martha_5"
+   },
+   {
+    "t": 3712,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_6",
+    "row": "TLK_D01S_talk_martha_6"
+   },
+   {
+    "t": 3742,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_7",
+    "row": "TLK_D01S_talk_martha_7"
+   },
+   {
+    "t": 3772,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_8",
+    "row": "TLK_D01S_talk_martha_8"
+   },
+   {
+    "t": 3802,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_9",
+    "row": "TLK_D01S_talk_martha_9"
+   },
+   {
+    "t": 3832,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_10",
+    "row": "TLK_D01S_talk_martha_10"
+   },
+   {
+    "t": 3862,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_11",
+    "row": "TLK_D01S_talk_martha_11"
+   },
+   {
+    "t": 3892,
+    "kind": "vn",
+    "label": "HS18:TLK_D01S_talk_martha_12",
+    "row": "TLK_D01S_talk_martha_12"
+   },
+   {
+    "t": 3906,
+    "kind": "back",
+    "label": "HS18:back",
+    "new": 0,
+    "have_n": 10
+   },
+   {
+    "t": 3964,
+    "kind": "pop",
+    "label": "HS22:1",
+    "title": "HS_D01_22_NAME",
+    "body": "HS_D01_22_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_22_ART",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 3976,
+    "kind": "pop",
+    "label": "HS22:2",
+    "title": "HS_D01_22_NAME",
+    "body": "HS_D01_22_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_22_ART",
+    "line2": "INV_D01S_HS22_FOUND",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 4004,
+    "kind": "pop",
+    "label": "HS23:1",
+    "title": "HS_D01_23_NAME",
+    "body": "HS_D01_23_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_23_ART",
+    "line2": "",
+    "got": [
+     "E08"
+    ],
+    "note": false
+   },
+   {
+    "t": 4016,
+    "kind": "pop",
+    "label": "HS23:2",
+    "title": "HS_D01_23_NAME",
+    "body": "HS_D01_23_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_23_ART",
+    "line2": "INV_D01S_E08_FOUND",
+    "got": [
+     "E08"
+    ],
+    "note": false
+   },
+   {
+    "t": 4044,
+    "kind": "pop",
+    "label": "HS24:1",
+    "title": "HS_D01_24_NAME",
+    "body": "HS_D01_24_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_24_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4056,
+    "kind": "pop",
+    "label": "HS24:2",
+    "title": "HS_D01_24_NAME",
+    "body": "HS_D01_24_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_24_ART",
+    "line2": "INV_D01S_HS24_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4132,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_1",
+    "row": "TLK_D01S_talk_baskerville_1"
+   },
+   {
+    "t": 4162,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_2",
+    "row": "TLK_D01S_talk_baskerville_2"
+   },
+   {
+    "t": 4192,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_3",
+    "row": "TLK_D01S_talk_baskerville_3"
+   },
+   {
+    "t": 4222,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_4",
+    "row": "TLK_D01S_talk_baskerville_4"
+   },
+   {
+    "t": 4252,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_5",
+    "row": "TLK_D01S_talk_baskerville_5"
+   },
+   {
+    "t": 4282,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_6",
+    "row": "TLK_D01S_talk_baskerville_6"
+   },
+   {
+    "t": 4312,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_7",
+    "row": "TLK_D01S_talk_baskerville_7"
+   },
+   {
+    "t": 4342,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_8",
+    "row": "TLK_D01S_talk_baskerville_8"
+   },
+   {
+    "t": 4372,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_9",
+    "row": "TLK_D01S_talk_baskerville_9"
+   },
+   {
+    "t": 4402,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_10",
+    "row": "TLK_D01S_talk_baskerville_10"
+   },
+   {
+    "t": 4432,
+    "kind": "vn",
+    "label": "HS25:TLK_D01S_talk_baskerville_11",
+    "row": "TLK_D01S_talk_baskerville_11"
+   },
+   {
+    "t": 4446,
+    "kind": "back",
+    "label": "HS25:back",
+    "new": 2,
+    "have_n": 13
+   },
+   {
+    "t": 4460,
+    "kind": "pop",
+    "label": "pend:E05_FOUND",
+    "title": "HS_D01_25_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E05_FOUND",
+    "line2": "",
+    "got": [
+     "E05",
+     "E06"
+    ],
+    "note": false
+   },
+   {
+    "t": 4472,
+    "kind": "pop",
+    "label": "pend:E06_FOUND",
+    "title": "E_D01_06_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E06_FOUND",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4516,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_1",
+    "row": "TLK_D01S_talk_briggs_1"
+   },
+   {
+    "t": 4546,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_2",
+    "row": "TLK_D01S_talk_briggs_2"
+   },
+   {
+    "t": 4576,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_3",
+    "row": "TLK_D01S_talk_briggs_3"
+   },
+   {
+    "t": 4606,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_4",
+    "row": "TLK_D01S_talk_briggs_4"
+   },
+   {
+    "t": 4636,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_5",
+    "row": "TLK_D01S_talk_briggs_5"
+   },
+   {
+    "t": 4666,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_6",
+    "row": "TLK_D01S_talk_briggs_6"
+   },
+   {
+    "t": 4696,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_7",
+    "row": "TLK_D01S_talk_briggs_7"
+   },
+   {
+    "t": 4726,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_8",
+    "row": "TLK_D01S_talk_briggs_8"
+   },
+   {
+    "t": 4756,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_9",
+    "row": "TLK_D01S_talk_briggs_9"
+   },
+   {
+    "t": 4786,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_10",
+    "row": "TLK_D01S_talk_briggs_10"
+   },
+   {
+    "t": 4816,
+    "kind": "vn",
+    "label": "HS26:TLK_D01S_talk_briggs_11",
+    "row": "TLK_D01S_talk_briggs_11"
+   },
+   {
+    "t": 4830,
+    "kind": "back",
+    "label": "HS26:back",
+    "new": 0,
+    "have_n": 13
+   },
+   {
+    "t": 4858,
+    "kind": "pop",
+    "label": "HS26:repeat",
+    "title": "HS_D01_26_NAME",
+    "body": "",
+    "spk": "SPK_BRIGGS",
+    "line": "TLK_D01S_talk_briggs_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4884,
+    "kind": "pop",
+    "label": "HS25:repeat",
+    "title": "HS_D01_25_NAME",
+    "body": "",
+    "spk": "SPK_INSPECTOR_BASKERVILLE",
+    "line": "TLK_D01S_talk_baskerville_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4940,
+    "kind": "pop",
+    "label": "HS18:repeat",
+    "title": "HS_D01_18_NAME",
+    "body": "",
+    "spk": "SPK_MARTHA",
+    "line": "TLK_D01S_talk_martha_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 4996,
+    "kind": "pop",
+    "label": "HS13:repeat",
+    "title": "HS_D01_13_NAME",
+    "body": "",
+    "spk": "SPK_IRENE",
+    "line": "TLK_D01S_talk_study_door_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 5052,
+    "kind": "pop",
+    "label": "HS02:repeat",
+    "title": "HS_D01_02_NAME",
+    "body": "",
+    "spk": "SPK_IRENE",
+    "line": "TLK_D01S_talk_irene_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 5078,
+    "kind": "pop",
+    "label": "HS03:repeat",
+    "title": "HS_D01_03_NAME",
+    "body": "",
+    "spk": "SPK_D01_CEDRIC",
+    "line": "TLK_D01S_talk_cedric_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 5104,
+    "kind": "pop",
+    "label": "HS05:repeat",
+    "title": "HS_D01_05_NAME",
+    "body": "",
+    "spk": "SPK_MRS_HYDE",
+    "line": "TLK_D01S_talk_mrs_hyde_REPEAT",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 5174,
+    "kind": "remark",
+    "label": "E01:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_01_LINE",
+    "more": true
+   },
+   {
+    "t": 5192,
+    "kind": "remark",
+    "label": "E01:her",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E01_A01",
+    "more": false
+   },
+   {
+    "t": 5228,
+    "kind": "remark",
+    "label": "E04:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_04_LINE",
+    "more": true
+   },
+   {
+    "t": 5246,
+    "kind": "remark",
+    "label": "E04:her",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E04_A04",
+    "more": false
+   },
+   {
+    "t": 5270,
+    "kind": "card",
+    "label": "E01:card",
+    "thoughts": [
+     "INV_D01S_E01_FOUND",
+     "INV_D01S_E01_A01",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_01A",
+     "INV_D01S_VIEW_01B",
+     "INV_D01S_VIEW_01C",
+     "INV_D01S_VIEW_01D"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 5294,
+    "kind": "card",
+    "label": "E02:card",
+    "thoughts": [
+     "INV_D01S_E02_FOUND",
+     "",
+     "INV_D01S_E02_PN3"
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_02B",
+     "INV_D01S_VIEW_02C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 5318,
+    "kind": "card",
+    "label": "E03:card",
+    "thoughts": [
+     "INV_D01S_E03_FOUND",
+     "INV_D01S_E03_PN4",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_03A",
+     "INV_D01S_VIEW_03B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5342,
+    "kind": "card",
+    "label": "E04:card",
+    "thoughts": [
+     "INV_D01S_E04_FOUND",
+     "INV_D01S_E04_A04",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_04A",
+     "INV_D01S_VIEW_04B",
+     "INV_D01S_VIEW_04C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 5366,
+    "kind": "card",
+    "label": "E05:card",
+    "thoughts": [
+     "INV_D01S_E05_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_05A",
+     "INV_D01S_VIEW_05B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5390,
+    "kind": "card",
+    "label": "E06:card",
+    "thoughts": [
+     "INV_D01S_E06_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_06A",
+     "INV_D01S_VIEW_06B",
+     "INV_D01S_VIEW_06C"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5414,
+    "kind": "card",
+    "label": "E07:card",
+    "thoughts": [
+     "INV_D01S_E07_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_07A",
+     "INV_D01S_VIEW_07B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5438,
+    "kind": "card",
+    "label": "E08:card",
+    "thoughts": [
+     "INV_D01S_E08_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_08A",
+     "INV_D01S_VIEW_08B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5462,
+    "kind": "card",
+    "label": "E09:card",
+    "thoughts": [
+     "INV_D01S_E09_FOUND",
+     "INV_D01S_E09_OBS01",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_09A",
+     "INV_D01S_VIEW_09B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5486,
+    "kind": "card",
+    "label": "E10:card",
+    "thoughts": [
+     "INV_D01S_E10_FOUND",
+     "INV_D01S_E10_PN4",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_10A",
+     "INV_D01S_VIEW_10B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5510,
+    "kind": "card",
+    "label": "E11:card",
+    "thoughts": [
+     "INV_D01S_E11_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_11A",
+     "INV_D01S_VIEW_11B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5534,
+    "kind": "card",
+    "label": "E12:card",
+    "thoughts": [
+     "INV_D01S_E12_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_12A"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 5558,
+    "kind": "card",
+    "label": "P1:card",
+    "thoughts": [
+     "INV_D01S_P1_FOUND",
+     "",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_P1A",
+     "INV_D01S_VIEW_P1B"
+    ],
+    "dy": -58
+   }
+  ],
+  "shown": [
+   "E01_FOUND",
+   "E02_FOUND",
+   "E03_FOUND",
+   "E10_FOUND",
+   "HS12_FOUND",
+   "HS14_FOUND",
+   "E03_PN4",
+   "E10_PN4",
+   "P1_FOUND",
+   "E09_FOUND",
+   "HS21_FOUND",
+   "HS01_FOUND",
+   "HS04_FOUND",
+   "E12_FOUND",
+   "HS07_FOUND",
+   "E11_FOUND",
+   "E02_PN3",
+   "E09_OBS01",
+   "E04_FOUND",
+   "HS16_FOUND",
+   "E07_FOUND",
+   "HS22_FOUND",
+   "E08_FOUND",
+   "HS24_FOUND",
+   "E05_FOUND",
+   "E06_FOUND",
+   "E01_A01",
+   "E04_A04"
+  ],
+  "have": [
+   "E01",
+   "E02",
+   "E03",
+   "E10",
+   "P1",
+   "E09",
+   "E12",
+   "E11",
+   "E04",
+   "E07",
+   "E08",
+   "E05",
+   "E06"
+  ],
+  "notes": [
+   "OBS01",
+   "PN1",
+   "PN2",
+   "PN3",
+   "PN4"
+  ]
+ },
+ "inv2": {
+  "ticks": 2746,
+  "marks": {
+   "inv": 1192,
+   "a01_left": 2488,
+   "end": 2706
+  },
+  "exp": [
+   {
+    "t": 1212,
+    "kind": "pop",
+    "label": "HS04:1",
+    "title": "HS_D01_04_NAME",
+    "body": "HS_D01_04_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_04_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1224,
+    "kind": "pop",
+    "label": "HS04:2",
+    "title": "HS_D01_04_NAME",
+    "body": "HS_D01_04_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_04_ART",
+    "line2": "INV_D01S_HS04_FOUND",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1270,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_1",
+    "row": "TLK_D01S_talk_mrs_hyde_1"
+   },
+   {
+    "t": 1300,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_2",
+    "row": "TLK_D01S_talk_mrs_hyde_2"
+   },
+   {
+    "t": 1330,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_3",
+    "row": "TLK_D01S_talk_mrs_hyde_3"
+   },
+   {
+    "t": 1360,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_4",
+    "row": "TLK_D01S_talk_mrs_hyde_4"
+   },
+   {
+    "t": 1390,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_5",
+    "row": "TLK_D01S_talk_mrs_hyde_5"
+   },
+   {
+    "t": 1420,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_6",
+    "row": "TLK_D01S_talk_mrs_hyde_6"
+   },
+   {
+    "t": 1450,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_7",
+    "row": "TLK_D01S_talk_mrs_hyde_7"
+   },
+   {
+    "t": 1480,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_8",
+    "row": "TLK_D01S_talk_mrs_hyde_8"
+   },
+   {
+    "t": 1510,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_9",
+    "row": "TLK_D01S_talk_mrs_hyde_9"
+   },
+   {
+    "t": 1540,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_10",
+    "row": "TLK_D01S_talk_mrs_hyde_10"
+   },
+   {
+    "t": 1570,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_11",
+    "row": "TLK_D01S_talk_mrs_hyde_11"
+   },
+   {
+    "t": 1600,
+    "kind": "vn",
+    "label": "HS05:TLK_D01S_talk_mrs_hyde_12",
+    "row": "TLK_D01S_talk_mrs_hyde_12"
+   },
+   {
+    "t": 1614,
+    "kind": "back",
+    "label": "HS05:back",
+    "new": 0,
+    "have_n": 0
+   },
+   {
+    "t": 1628,
+    "kind": "pop",
+    "label": "pend:got",
+    "title": "HS_D01_05_NAME",
+    "body": "",
+    "spk": "",
+    "line": "",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 1702,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_1",
+    "row": "TLK_D01S_talk_study_door_1"
+   },
+   {
+    "t": 1732,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_2",
+    "row": "TLK_D01S_talk_study_door_2"
+   },
+   {
+    "t": 1762,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_3",
+    "row": "TLK_D01S_talk_study_door_3"
+   },
+   {
+    "t": 1792,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_4",
+    "row": "TLK_D01S_talk_study_door_4"
+   },
+   {
+    "t": 1822,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_5",
+    "row": "TLK_D01S_talk_study_door_5"
+   },
+   {
+    "t": 1852,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_6",
+    "row": "TLK_D01S_talk_study_door_6"
+   },
+   {
+    "t": 1882,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_7",
+    "row": "TLK_D01S_talk_study_door_7"
+   },
+   {
+    "t": 1912,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_8",
+    "row": "TLK_D01S_talk_study_door_8"
+   },
+   {
+    "t": 1942,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_9",
+    "row": "TLK_D01S_talk_study_door_9"
+   },
+   {
+    "t": 1972,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_10",
+    "row": "TLK_D01S_talk_study_door_10"
+   },
+   {
+    "t": 2002,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_11",
+    "row": "TLK_D01S_talk_study_door_11"
+   },
+   {
+    "t": 2032,
+    "kind": "vn",
+    "label": "HS13:TLK_D01S_talk_study_door_12",
+    "row": "TLK_D01S_talk_study_door_12"
+   },
+   {
+    "t": 2046,
+    "kind": "back",
+    "label": "HS13:back",
+    "new": 0,
+    "have_n": 0
+   },
+   {
+    "t": 2060,
+    "kind": "pop",
+    "label": "pend:got",
+    "title": "HS_D01_13_NAME",
+    "body": "",
+    "spk": "",
+    "line": "",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 2086,
+    "kind": "pop",
+    "label": "HS09:1",
+    "title": "HS_D01_09_NAME",
+    "body": "HS_D01_09_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_09_ART",
+    "line2": "",
+    "got": [
+     "E02"
+    ],
+    "note": false
+   },
+   {
+    "t": 2098,
+    "kind": "pop",
+    "label": "HS09:2",
+    "title": "HS_D01_09_NAME",
+    "body": "HS_D01_09_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_09_ART",
+    "line2": "INV_D01S_E02_FOUND",
+    "got": [
+     "E02"
+    ],
+    "note": false
+   },
+   {
+    "t": 2112,
+    "kind": "pop",
+    "label": "pend:E02_PN3",
+    "title": "E_D01_02_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E02_PN3",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2138,
+    "kind": "pop",
+    "label": "HS10:1",
+    "title": "HS_D01_10_NAME",
+    "body": "HS_D01_10_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_10_ART",
+    "line2": "",
+    "got": [
+     "E03"
+    ],
+    "note": false
+   },
+   {
+    "t": 2150,
+    "kind": "pop",
+    "label": "HS10:2",
+    "title": "HS_D01_10_NAME",
+    "body": "HS_D01_10_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_10_ART",
+    "line2": "INV_D01S_E03_FOUND",
+    "got": [
+     "E03"
+    ],
+    "note": false
+   },
+   {
+    "t": 2164,
+    "kind": "pop",
+    "label": "pend:E03_PN4",
+    "title": "E_D01_03_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E03_PN4",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2190,
+    "kind": "pop",
+    "label": "HS11:1",
+    "title": "HS_D01_11_NAME",
+    "body": "HS_D01_11_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_11_ART",
+    "line2": "",
+    "got": [
+     "E10"
+    ],
+    "note": false
+   },
+   {
+    "t": 2202,
+    "kind": "pop",
+    "label": "HS11:2",
+    "title": "HS_D01_11_NAME",
+    "body": "HS_D01_11_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_11_ART",
+    "line2": "INV_D01S_E10_FOUND",
+    "got": [
+     "E10"
+    ],
+    "note": false
+   },
+   {
+    "t": 2216,
+    "kind": "pop",
+    "label": "pend:E10_PN4",
+    "title": "E_D01_10_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E10_PN4",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2242,
+    "kind": "pop",
+    "label": "HS08:1",
+    "title": "HS_D01_08_NAME",
+    "body": "HS_D01_08_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_08_ART",
+    "line2": "",
+    "got": [
+     "E01"
+    ],
+    "note": false
+   },
+   {
+    "t": 2254,
+    "kind": "pop",
+    "label": "HS08:2",
+    "title": "HS_D01_08_NAME",
+    "body": "HS_D01_08_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_08_ART",
+    "line2": "INV_D01S_E01_FOUND",
+    "got": [
+     "E01"
+    ],
+    "note": false
+   },
+   {
+    "t": 2312,
+    "kind": "pop",
+    "label": "HS20:1",
+    "title": "HS_D01_20_NAME",
+    "body": "HS_D01_20_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_20_ART",
+    "line2": "",
+    "got": [
+     "E09"
+    ],
+    "note": false
+   },
+   {
+    "t": 2324,
+    "kind": "pop",
+    "label": "HS20:2",
+    "title": "HS_D01_20_NAME",
+    "body": "HS_D01_20_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_20_ART",
+    "line2": "INV_D01S_E09_FOUND",
+    "got": [
+     "E09"
+    ],
+    "note": false
+   },
+   {
+    "t": 2338,
+    "kind": "pop",
+    "label": "pend:E09_OBS01",
+    "title": "E_D01_09_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E09_OBS01",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2408,
+    "kind": "remark",
+    "label": "E02:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_02_LINE",
+    "more": true
+   },
+   {
+    "t": 2426,
+    "kind": "remark",
+    "label": "E02:her",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E02_A02",
+    "more": false
+   },
+   {
+    "t": 2450,
+    "kind": "card",
+    "label": "E02:card",
+    "thoughts": [
+     "INV_D01S_E02_FOUND",
+     "INV_D01S_E02_A02",
+     "INV_D01S_E02_PN3"
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_02A",
+     "INV_D01S_VIEW_02B",
+     "INV_D01S_VIEW_02C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2486,
+    "kind": "remark",
+    "label": "E01:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_01_LINE",
+    "more": true
+   },
+   {
+    "t": 2510,
+    "kind": "card",
+    "label": "E09:card",
+    "thoughts": [
+     "INV_D01S_E09_FOUND",
+     "INV_D01S_E09_OBS01",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_09A",
+     "INV_D01S_VIEW_09B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2534,
+    "kind": "pop",
+    "label": "pend:E01_A01",
+    "title": "E_D01_01_NAME",
+    "body": "",
+    "spk": "SPK_SHEREFOX",
+    "line": "INV_D01S_E01_A01",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2592,
+    "kind": "card",
+    "label": "E01:card",
+    "thoughts": [
+     "INV_D01S_E01_FOUND",
+     "INV_D01S_E01_A01",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_01A",
+     "INV_D01S_VIEW_01B",
+     "INV_D01S_VIEW_01C",
+     "INV_D01S_VIEW_01D"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2616,
+    "kind": "card",
+    "label": "E02:card",
+    "thoughts": [
+     "INV_D01S_E02_FOUND",
+     "INV_D01S_E02_A02",
+     "INV_D01S_E02_PN3"
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_02A",
+     "INV_D01S_VIEW_02B",
+     "INV_D01S_VIEW_02C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2640,
+    "kind": "card",
+    "label": "E03:card",
+    "thoughts": [
+     "INV_D01S_E03_FOUND",
+     "INV_D01S_E03_PN4",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_03A",
+     "INV_D01S_VIEW_03B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2664,
+    "kind": "card",
+    "label": "E09:card",
+    "thoughts": [
+     "INV_D01S_E09_FOUND",
+     "INV_D01S_E09_OBS01",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_09A",
+     "INV_D01S_VIEW_09B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2688,
+    "kind": "card",
+    "label": "E10:card",
+    "thoughts": [
+     "INV_D01S_E10_FOUND",
+     "INV_D01S_E10_PN4",
+     ""
+    ],
+    "on": true,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "INV_D01S_VIEW_10A",
+     "INV_D01S_VIEW_10B"
+    ],
+    "dy": -58
+   }
+  ],
+  "shown": [
+   "HS04_FOUND",
+   "E02_FOUND",
+   "E02_PN3",
+   "E03_FOUND",
+   "E03_PN4",
+   "E10_FOUND",
+   "E10_PN4",
+   "E01_FOUND",
+   "E09_FOUND",
+   "E09_OBS01",
+   "E02_A02",
+   "E01_A01"
+  ],
+  "have": [
+   "E02",
+   "E03",
+   "E10",
+   "E01",
+   "E09"
+  ],
+  "notes": [
+   "OBS01",
+   "PN3",
+   "PN4"
+  ]
+ },
+ "inv101": {
+  "ticks": 2638,
+  "marks": {
+   "paper": 88,
+   "inv": 1342,
+   "end": 2598
+  },
+  "exp": [
+   {
+    "t": 1362,
+    "kind": "pop",
+    "label": "HS01:1",
+    "title": "HS_D01_01_NAME",
+    "body": "HS_D01_01_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_01_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1388,
+    "kind": "pop",
+    "label": "HS02:1",
+    "title": "HS_D01_02_NAME",
+    "body": "HS_D01_02_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_02_ART",
+    "line2": "",
+    "got": [
+     "E11"
+    ],
+    "note": false
+   },
+   {
+    "t": 1414,
+    "kind": "pop",
+    "label": "HS03:1",
+    "title": "HS_D01_03_NAME",
+    "body": "HS_D01_03_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_03_ART",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 1440,
+    "kind": "pop",
+    "label": "HS04:1",
+    "title": "HS_D01_04_NAME",
+    "body": "HS_D01_04_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_04_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1466,
+    "kind": "pop",
+    "label": "HS05:1",
+    "title": "HS_D01_05_NAME",
+    "body": "HS_D01_05_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_05_ART",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 1492,
+    "kind": "pop",
+    "label": "HS06:1",
+    "title": "HS_D01_06_NAME",
+    "body": "HS_D01_06_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_06_ART",
+    "line2": "",
+    "got": [
+     "E12"
+    ],
+    "note": false
+   },
+   {
+    "t": 1518,
+    "kind": "pop",
+    "label": "HS07:1",
+    "title": "HS_D01_07_NAME",
+    "body": "HS_D01_07_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_07_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1574,
+    "kind": "pop",
+    "label": "HS08:1",
+    "title": "HS_D01_08_NAME",
+    "body": "HS_D01_08_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_08_ART",
+    "line2": "",
+    "got": [
+     "E01"
+    ],
+    "note": false
+   },
+   {
+    "t": 1600,
+    "kind": "pop",
+    "label": "HS09:1",
+    "title": "HS_D01_09_NAME",
+    "body": "HS_D01_09_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_09_ART",
+    "line2": "",
+    "got": [
+     "E02"
+    ],
+    "note": false
+   },
+   {
+    "t": 1626,
+    "kind": "pop",
+    "label": "HS10:1",
+    "title": "HS_D01_10_NAME",
+    "body": "HS_D01_10_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_10_ART",
+    "line2": "",
+    "got": [
+     "E03"
+    ],
+    "note": false
+   },
+   {
+    "t": 1652,
+    "kind": "pop",
+    "label": "HS11:1",
+    "title": "HS_D01_11_NAME",
+    "body": "HS_D01_11_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_11_ART",
+    "line2": "",
+    "got": [
+     "E10"
+    ],
+    "note": false
+   },
+   {
+    "t": 1678,
+    "kind": "pop",
+    "label": "HS12:1",
+    "title": "HS_D01_12_NAME",
+    "body": "HS_D01_12_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_12_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1704,
+    "kind": "pop",
+    "label": "HS13:1",
+    "title": "HS_D01_13_NAME",
+    "body": "HS_D01_13_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_13_ART",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 1730,
+    "kind": "pop",
+    "label": "HS14:1",
+    "title": "HS_D01_14_NAME",
+    "body": "HS_D01_14_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_14_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1786,
+    "kind": "pop",
+    "label": "HS15:1",
+    "title": "HS_D01_15_NAME",
+    "body": "HS_D01_15_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_15_ART",
+    "line2": "",
+    "got": [
+     "E04"
+    ],
+    "note": false
+   },
+   {
+    "t": 1812,
+    "kind": "pop",
+    "label": "HS16:1",
+    "title": "HS_D01_16_NAME",
+    "body": "HS_D01_16_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_16_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1838,
+    "kind": "pop",
+    "label": "HS17:1",
+    "title": "HS_D01_17_NAME",
+    "body": "HS_D01_17_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_17_ART",
+    "line2": "",
+    "got": [
+     "E07"
+    ],
+    "note": false
+   },
+   {
+    "t": 1864,
+    "kind": "pop",
+    "label": "HS18:1",
+    "title": "HS_D01_18_NAME",
+    "body": "HS_D01_18_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_18_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 1920,
+    "kind": "pop",
+    "label": "HS19:1",
+    "title": "HS_D01_19_NAME",
+    "body": "HS_D01_19_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_19_ART",
+    "line2": "",
+    "got": [
+     "P1"
+    ],
+    "note": false
+   },
+   {
+    "t": 1946,
+    "kind": "pop",
+    "label": "HS20:1",
+    "title": "HS_D01_20_NAME",
+    "body": "HS_D01_20_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_20_ART",
+    "line2": "",
+    "got": [
+     "E09"
+    ],
+    "note": false
+   },
+   {
+    "t": 1972,
+    "kind": "pop",
+    "label": "HS21:1",
+    "title": "HS_D01_21_NAME",
+    "body": "HS_D01_21_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_21_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2028,
+    "kind": "pop",
+    "label": "HS22:1",
+    "title": "HS_D01_22_NAME",
+    "body": "HS_D01_22_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_22_ART",
+    "line2": "",
+    "got": null,
+    "note": true
+   },
+   {
+    "t": 2054,
+    "kind": "pop",
+    "label": "HS23:1",
+    "title": "HS_D01_23_NAME",
+    "body": "HS_D01_23_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_23_ART",
+    "line2": "",
+    "got": [
+     "E08"
+    ],
+    "note": false
+   },
+   {
+    "t": 2080,
+    "kind": "pop",
+    "label": "HS24:1",
+    "title": "HS_D01_24_NAME",
+    "body": "HS_D01_24_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_24_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2136,
+    "kind": "pop",
+    "label": "HS25:1",
+    "title": "HS_D01_25_NAME",
+    "body": "HS_D01_25_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_25_ART",
+    "line2": "",
+    "got": [
+     "E05",
+     "E06"
+    ],
+    "note": false
+   },
+   {
+    "t": 2162,
+    "kind": "pop",
+    "label": "HS26:1",
+    "title": "HS_D01_26_NAME",
+    "body": "HS_D01_26_DESC",
+    "spk": "SPK_ARTHUR",
+    "line": "HS_D01_26_ART",
+    "line2": "",
+    "got": null,
+    "note": false
+   },
+   {
+    "t": 2232,
+    "kind": "remark",
+    "label": "E01:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_01_LINE",
+    "more": false
+   },
+   {
+    "t": 2268,
+    "kind": "remark",
+    "label": "E04:arthur",
+    "spk": "SPK_ARTHUR",
+    "line": "APR_D01_04_LINE",
+    "more": false
+   },
+   {
+    "t": 2292,
+    "kind": "card",
+    "label": "E01:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_01A",
+     "CLM_D01_01B",
+     "CLM_D01_01C",
+     "CLM_D01_01D"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2316,
+    "kind": "card",
+    "label": "E02:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_02B",
+     "CLM_D01_02C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2340,
+    "kind": "card",
+    "label": "E03:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_03A",
+     "CLM_D01_03B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2364,
+    "kind": "card",
+    "label": "E04:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_04A",
+     "CLM_D01_04B",
+     "CLM_D01_04C"
+    ],
+    "dy": 0
+   },
+   {
+    "t": 2388,
+    "kind": "card",
+    "label": "E05:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_05A",
+     "CLM_D01_05B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2412,
+    "kind": "card",
+    "label": "E06:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_06A",
+     "CLM_D01_06B",
+     "CLM_D01_06C"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2436,
+    "kind": "card",
+    "label": "E07:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_07A",
+     "CLM_D01_07B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2460,
+    "kind": "card",
+    "label": "E08:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_08A",
+     "CLM_D01_08B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2484,
+    "kind": "card",
+    "label": "E09:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_09A",
+     "CLM_D01_09B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2508,
+    "kind": "card",
+    "label": "E10:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_10A",
+     "CLM_D01_10B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2532,
+    "kind": "card",
+    "label": "E11:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_11A",
+     "CLM_D01_11B"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2556,
+    "kind": "card",
+    "label": "E12:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_12A"
+    ],
+    "dy": -58
+   },
+   {
+    "t": 2580,
+    "kind": "card",
+    "label": "P1:card",
+    "thoughts": [
+     "",
+     "",
+     ""
+    ],
+    "on": false,
+    "opts": [
+     "UI_V2_PRIVATE_VIEW_NONE",
+     "CLM_D01_P1A",
+     "CLM_D01_P1B"
+    ],
+    "dy": -58
+   }
+  ]
+ }
+}

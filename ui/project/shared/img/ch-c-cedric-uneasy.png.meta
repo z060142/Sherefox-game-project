@@ -1,0 +1,13 @@
+version: 1
+id: f8590c6e-0b89-49cf-8dc1-048a6b7b97a5
+type: image
+title: ch-c-cedric-uneasy
+status: draft
+source:
+  kind: import:claude-design
+  ref: /_blob/char_cedric_uneasy.png
+content: sha256:19da59223cccd21d619ecae67f0b92817bf5502070d4016169840c8ab65494b5
+measured:
+  w: 1024
+  h: 1536
+  alpha: true

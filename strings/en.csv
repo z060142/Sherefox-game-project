@@ -752,6 +752,65 @@ HS_D01_25_NAME,The Inspector's box
 HS_D01_26_ART,Who is he protecting?
 HS_D01_26_DESC,"Briggs sits on the bench in the entrance hall, a constable watching him. ""As heaven's my witness, I never laid a finger on that codicil! But last night... I can't tell you about that, truly I can't. If I did, someone'd get hurt!"""
 HS_D01_26_NAME,Briggs
+INV_D01S_E01_A01,"Opened with its own key, and not a drop of oil inside. Then the skeleton keys..."
+INV_D01S_E01_FOUND,"Huh? It's empty, yet someone locked it up again, nice and neat? Was the lock tampered with... or did Briggs simply have nothing that could open it?"
+INV_D01S_E02_A02,Two minutes past eleven... but that's exactly when the lights went out!
+INV_D01S_E02_FOUND,"Everyone else has stopped, and you're still ticking away. Did you start swinging all by yourself? Or... did somebody bump into you?"
+INV_D01S_E02_PN3,"Twenty to ten. Right up to the very end, Mr Hyde was still calling that person's name..."
+INV_D01S_E03_FOUND,"The wake candles ought to be in the parlour, surely? So how did one drip all the way into the study?"
+INV_D01S_E03_PN4,The one who cared so much about this mirror didn't cover it again when the cloth fell. ...How strange.
+INV_D01S_E04_A04,"Soot from the study fireplace? So that hand touched the fireplace first, and then came down here to turn this!"
+INV_D01S_E04_FOUND,"Someone turned this not long ago. So this is where the lights were turned down last night? Come to think of it, the kitchen's right next door."
+INV_D01S_E05_FOUND,"Ugh, what a smell of oil. Twelve keys, and every single one of them oiled. ...I wonder if any of these could open that tube?"
+INV_D01S_E06_FOUND,"Such tidy writing. A new spring, ""tested"", opened in front of the client, finished at five... not one thing left out."
+INV_D01S_E07_FOUND,"M... could that be Martha? But why would Martha's handkerchief smell of machine oil? I do know someone who smells like that, though."
+INV_D01S_E08_FOUND,"Four hundred pounds, by the end of the month. ...Wait, isn't that date the very day Mr Hyde died?"
+INV_D01S_E09_FOUND,"""For E.""... Eileen? A brooch woven from your own hair... what sort of person would you give that to?"
+INV_D01S_E09_OBS01,"Mrs Hyde said there's ""only one in all the world"", but here's another. ...Does she know?"
+INV_D01S_E10_FOUND,"Half the estate, to someone else. ...And the one who would have had all of it, how would they feel if they found out?"
+INV_D01S_E10_PN4,"The one who stood in the doorway all that afternoon, the day before yesterday... From there, you could see this desk, couldn't you?"
+INV_D01S_E11_FOUND,"The lights were still on, and the chair was already empty. And dust on his gloves... where on earth did he go?"
+INV_D01S_E12_FOUND,Even this is tied so neatly. The rules for the wake must be awfully strict too.
+INV_D01S_HS01_FOUND,Everyone else's candle is still burning. Only this seat's candle has gone missing. Where did its owner get to?
+INV_D01S_HS04_FOUND,"Everyone's gathered round Mr Hyde, and he's standing farthest away. ...Is it really the camera he didn't want to look at?"
+INV_D01S_HS07_FOUND,Even time has to stop and keep him company. This family really does take its customs seriously.
+INV_D01S_HS12_FOUND,A fireplace nobody lights... so how is there a fresh handprint on it?
+INV_D01S_HS14_FOUND,A little pouch for a little key. ...Now where has the key wandered off to?
+INV_D01S_HS16_FOUND,"Come this way, and I don't suppose anyone would see you."
+INV_D01S_HS21_FOUND,"Salt, rosemary, black cloths, stopped clocks... what on earth are the people here trying to keep out?"
+INV_D01S_HS22_FOUND,"It's broad daylight, and it's still lit. Did someone forget to put it out, or not want to?"
+INV_D01S_HS24_FOUND,"Ends up, so it catches the luck. But nailed inside a wardrobe... who wasn't supposed to see it?"
+INV_D01S_P1_FOUND,"The one who says ""I don't believe in it"" the loudest... I wonder what face that person will make on seeing this board?"
+INV_D01S_VIEW_01A,It was opened with its own key
+INV_D01S_VIEW_01B,Could the lock have been tampered with?
+INV_D01S_VIEW_01C,"No oil, so no skeleton key opened it?"
+INV_D01S_VIEW_01D,Briggs had nothing that could open it?
+INV_D01S_VIEW_02A,Someone bumped it when the lights went out
+INV_D01S_VIEW_02B,Maybe it started swinging on its own?
+INV_D01S_VIEW_02C,"At twenty to ten, the one he called never came"
+INV_D01S_VIEW_03A,Someone took a wake candle into the study?
+INV_D01S_VIEW_03B,Why did no one dare cover it again?
+INV_D01S_VIEW_04A,Someone came down on purpose to turn the lights down?
+INV_D01S_VIEW_04B,Whoever turned it had just touched the study fireplace
+INV_D01S_VIEW_04C,Only Martha was in the basement then?
+INV_D01S_VIEW_05A,"Without oil, they won't work?"
+INV_D01S_VIEW_05B,Maybe none of these can open the tube?
+INV_D01S_VIEW_06A,"He really did mend the lock, didn't he?"
+INV_D01S_VIEW_06B,"Done at five, so he wasn't here that night?"
+INV_D01S_VIEW_06C,"""Tested""... doesn't that count as mending?"
+INV_D01S_VIEW_07A,The locksmith saw Martha in the kitchen last night?
+INV_D01S_VIEW_07B,The locksmith came back for Martha's sake?
+INV_D01S_VIEW_08A,He badly needs money right now?
+INV_D01S_VIEW_08B,Was he at the club that night?
+INV_D01S_VIEW_09A,Eileen is Mr Hyde's daughter?
+INV_D01S_VIEW_09B,Maybe it's only a keepsake given to her?
+INV_D01S_VIEW_10A,Someone loses half because of it?
+INV_D01S_VIEW_10B,Did he see the codicil long before?
+INV_D01S_VIEW_11A,He'd already left before the lights went out?
+INV_D01S_VIEW_11B,Where did the dust on his gloves come from?
+INV_D01S_VIEW_12A,Did everyone keep the rules of the wake?
+INV_D01S_VIEW_P1A,Ask it whether he's still here?
+INV_D01S_VIEW_P1B,Ask it whether he knows who did it?
 ISSUE_D01_METHOD,Method
 ISSUE_D01_METHOD_SHORT,Meth.
 ISSUE_D01_MOTIVE,Motive
@@ -2250,6 +2309,93 @@ TELL_D01_PUSH_2,I have had quite enough of this farce.
 TELL_D01_REBUT_1,"Please, go on. I am all ears."
 TELL_D01_REBUT_2,Are you quite sure you wish to say that?
 TELL_D01_STALL_1,I think we could all do with a moment's calm.
+TLK_D01S_talk_baskerville_1,"Inspector, it's all right if I look at Briggs's things, isn't it?"
+TLK_D01S_talk_baskerville_10,"Everything all sorted out, so soon after it happened. How very capable of him."
+TLK_D01S_talk_baskerville_11,Exactly! ...Wait. You were praising him just now. Weren't you?
+TLK_D01S_talk_baskerville_2,"Hmph! Look all you like! However long you look, the culprit won't turn into somebody else!"
+TLK_D01S_talk_baskerville_3,In the wooden box lie a ring of skeleton keys and a work order in a neat hand.
+TLK_D01S_talk_baskerville_4,Twelve of them! Does an honest man need to carry that many keys?
+TLK_D01S_talk_baskerville_5,"Inspector, he's a locksmith."
+TLK_D01S_talk_baskerville_6,...Th-this Inspector knows that perfectly well!
+TLK_D01S_talk_baskerville_7,Every one of them is oiled. A skeleton key won't turn without oil; that's how a locksmith looks after them.
+TLK_D01S_talk_baskerville_8,"By the way, Inspector, who first told you the locksmith had mended that tube in the afternoon?"
+TLK_D01S_talk_baskerville_9,"Mr Cedric! A most sensible young man! The moment this Inspector arrived, he set out the whole matter, clear as day!"
+TLK_D01S_talk_baskerville_REPEAT,"Haven't you finished yet? When you're done, put it all back in the box!"
+TLK_D01S_talk_briggs_1,"Briggs sits on the bench in the entrance hall, a constable standing guard beside him."
+TLK_D01S_talk_briggs_10,"'Course I did. When you take a man's money, you write it out proper."
+TLK_D01S_talk_briggs_11,I like people who write things out properly.
+TLK_D01S_talk_briggs_2,"As heaven's my witness, I never laid half a finger on that codicil!"
+TLK_D01S_talk_briggs_3,Then what were you doing last night?
+TLK_D01S_talk_briggs_4,"...That, I really can't tell you. If I did, someone'd get hurt."
+TLK_D01S_talk_briggs_5,"(Quietly) The way he says it, he's trying hard to protect someone."
+TLK_D01S_talk_briggs_6,"All right, I won't ask. Tell me about yesterday afternoon instead. Did anyone come by while you were mending the lock?"
+TLK_D01S_talk_briggs_7,The missus came at the end to watch me try it. And... the young master came along the corridor and asked what I was charging for the job.
+TLK_D01S_talk_briggs_8,"I told him straight. And he laughed, and said fancy writing up a work order for such a little sum."
+TLK_D01S_talk_briggs_9,"And still, you wrote out every item, clear as anything."
+TLK_D01S_talk_briggs_REPEAT,"...I'm sorry, miss. Last night... I really can't tell you about it."
+TLK_D01S_talk_cedric_1,"Mr Cedric stands by the window, his back to the coffin."
+TLK_D01S_talk_cedric_10,"All the while he spoke, he did not once look back at the coffin."
+TLK_D01S_talk_cedric_2,"Aunt, all these customs about the house are country superstition. If word got out, we'd be a laughing stock."
+TLK_D01S_talk_cedric_3,"...Let us not speak of it today, Cedric."
+TLK_D01S_talk_cedric_4,"Mr Cedric, what a lovely watch chain. May I have a look?"
+TLK_D01S_talk_cedric_5,(Taking his hand from the chain) ...By all means. Little trinkets I picked up on my travels.
+TLK_D01S_talk_cedric_6,"Three little charms hang from the watch chain: a tiny horseshoe, a blue glass eye bead and a St Christopher medal."
+TLK_D01S_talk_cedric_7,Fine workmanship. So that's the fashion these days.
+TLK_D01S_talk_cedric_8,All of them from your travels? You've been to ever so many places.
+TLK_D01S_talk_cedric_9,"More or less. Do finish up soon, Miss Fox. There is a great deal of my uncle's estate still to be inventoried."
+TLK_D01S_talk_cedric_REPEAT,"Take your time looking around, Miss Fox. Only do try not to break anything."
+TLK_D01S_talk_irene_1,"The young maid Eileen stands by the wall, hugging a tray to her chest, her shoulders trembling."
+TLK_D01S_talk_irene_10,"(Shakes her head hard) Master Cedric says a servant's job is to carry the plates, not to talk."
+TLK_D01S_talk_irene_11,"I see. Then I'll carry this statement off, ever so carefully."
+TLK_D01S_talk_irene_12,"(Quietly) She's shaking with fright, but her account hangs together very well."
+TLK_D01S_talk_irene_2,"You're Eileen, aren't you? Don't worry, nobody's going to take your tray."
+TLK_D01S_talk_irene_3,"S-sorry! I... I saw something last night. Only, I don't know if I ought to say."
+TLK_D01S_talk_irene_4,"Then tell me first, and we'll see."
+TLK_D01S_talk_irene_5,"Even before the lights went out, the chair Master Cedric had been sitting in was already empty."
+TLK_D01S_talk_irene_6,Before the lights went out? You're sure?
+TLK_D01S_talk_irene_7,"Yes. The lamps were still lit, I saw it clear as day. And when the lights came back, he was standing at the end of the corridor."
+TLK_D01S_talk_irene_8,"Master Cedric wears black gloves. They're black all over, but the fingertips were shiny... like they'd got dust on them."
+TLK_D01S_talk_irene_9,Have you told the Inspector about this?
+TLK_D01S_talk_irene_REPEAT,(Hugging the tray tight) I-I've already told you everything I know.
+TLK_D01S_talk_martha_1,"Martha the cook keeps her head down, her cloth wiping the same plate over and over."
+TLK_D01S_talk_martha_10,Burning all night like that? What a waste of lamp oil.
+TLK_D01S_talk_martha_11,"Thank you, Martha. Oh, and a hat hanging there will get all greasy from the stove, you know."
+TLK_D01S_talk_martha_12,(Clutching the plate to her chest) ...!
+TLK_D01S_talk_martha_2,"That plate's already very shiny, you know."
+TLK_D01S_talk_martha_3,"(Startled) Oh! I-I was in the kitchen all last night, I never left it!"
+TLK_D01S_talk_martha_4,I haven't even asked yet.
+TLK_D01S_talk_martha_5,"And the back door was shut the whole time! Truly, nobody... nobody came in or out!"
+TLK_D01S_talk_martha_6,"As she says ""nobody"", her eyes drift to the hook by the back door. A man's hat hangs there."
+TLK_D01S_talk_martha_7,(Quietly) She looks very nervous. She's about to rub a hole in that plate.
+TLK_D01S_talk_martha_8,"I see. Let's talk about something else, then. Does Mr Cedric ever come down to the kitchen?"
+TLK_D01S_talk_martha_9,"Master Cedric? He'd never come down here. But these last few days he's had an extra bottle of lamp oil sent up every night, and another in the middle of the night."
+TLK_D01S_talk_martha_REPEAT,"(The plate is shiny enough to see your face in) N-nobody came in or out the back door, truly..."
+TLK_D01S_talk_mrs_hyde_1,"Mrs Hyde gazes at the coffin, her back very straight."
+TLK_D01S_talk_mrs_hyde_10,My husband wove this for me from his own hair. There is only one in all the world.
+TLK_D01S_talk_mrs_hyde_11,"(Quietly) Hair jewellery. A common custom, to remember the dead."
+TLK_D01S_talk_mrs_hyde_12,"Cedric tells me not to trouble myself about the estate, and to leave it all to him. ...He is a considerate boy."
+TLK_D01S_talk_mrs_hyde_2,"Thank you for coming, Miss Detective. Look wherever you like in the house; you need not mind me."
+TLK_D01S_talk_mrs_hyde_3,Were Mr Cedric and Mr Hyde close?
+TLK_D01S_talk_mrs_hyde_4,"My husband always treated him as his own son. When he was small, he would not go to sleep unless my husband sat by his bed every night."
+TLK_D01S_talk_mrs_hyde_5,Children are like that.
+TLK_D01S_talk_mrs_hyde_6,"...And yet the night my husband died, he kept calling Cedric's name. I sent people everywhere to find him, but he never came."
+TLK_D01S_talk_mrs_hyde_7,Did he say where he'd been?
+TLK_D01S_talk_mrs_hyde_8,"He said he had been talking business with friends, and it ran late. I did not ask further."
+TLK_D01S_talk_mrs_hyde_9,She raises a hand and gently touches the hair brooch at her breast.
+TLK_D01S_talk_mrs_hyde_REPEAT,"If there is anything you need, you have only to ask, Miss Detective."
+TLK_D01S_talk_study_door_1,Eileen has followed Sherefox to the study door. She lowers her voice.
+TLK_D01S_talk_study_door_10,But would someone who finds the cloth an eyesore ask for it to be pulled tighter?
+TLK_D01S_talk_study_door_11,...Eh?
+TLK_D01S_talk_study_door_12,"Master Cedric used to come here all the time to play chess with the master. Since the master died, he hasn't set foot in it once."
+TLK_D01S_talk_study_door_2,Miss Detective... there's something I thought was a bit odd.
+TLK_D01S_talk_study_door_3,Odd things are my favourite. Go on.
+TLK_D01S_talk_study_door_4,"The afternoon before yesterday I was tidying the study, and Master Cedric stood just where you're standing now. I asked him to come in and sit down, but he said there was no need."
+TLK_D01S_talk_study_door_5,In the doorway? How long did he stand there?
+TLK_D01S_talk_study_door_6,"Until I'd finished, and then he left. He only told me one thing the whole time: to pull the black cloth on the mirror tighter."
+TLK_D01S_talk_study_door_7,Why's that?
+TLK_D01S_talk_study_door_8,"He said... it was ""an eyesore""."
+TLK_D01S_talk_study_door_9,"Well, a black cloth over a mirror isn't much to look at. No wonder he called it an eyesore."
+TLK_D01S_talk_study_door_REPEAT,"These days Master Cedric hurries past, even when he only walks by here."
 TUT_01_01_BODY,"Clues can hide in every corner of a scene. Move the cursor; anything that glows as you approach is an Investigation Point, and one click investigates it. There are five types: Examine, Evidence, Testimony, Mechanism, and Locked Area."
 TUT_01_01_TITLE,Evidence Search
 TUT_01_02_BODY,"What you find becomes an Evidence Card and goes into your Evidence Book. Each card carries five kinds of Tag: Time, Place, Person, Physical, and Scandal. When you reason later, the game uses these Tags to decide whether two pieces of evidence fit together."

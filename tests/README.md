@@ -627,7 +627,9 @@ uv run tests/check_d1s_chapter.py
 harness of route A, pinning chapter 101's opponent, plus a flow `d1stest` that pins the staged opponent to ref
 `routes_acts` route 1 by `world.d1sRound`; no loadout swap). One session from the title (docs/flows.md §4.17):
 
-1. the row `staged`: S01, S02, S03, `search_permit`, the investigation (every hotspot; A01 and A04, then E02, refused),
+1. the row `staged`: S01, S02, S03, `search_permit`, the investigation (every hotspot as chapter 103 shows it:
+   `tests/gen_d1s_inv.py` `Inv` clicks the note's second step, the talks on the vn and the one-line notes after them;
+   A01 and A04, each followed by a click on the remark for her line, then E02, refused),
    the carry screen (Ask Arthur on arrival, `routes_acts.FULL`'s eight, Ask Arthur twice, a ninth that does not fit,
    confirm, yes), the staged debate through `tests/gen_d1s_play.py` `staged_play` itself (route 1's entry picks, rounds,
    outro; started by the carry screen's yes), the result overlay's 繼續, S08, the result screen, S09, S10, S11's back;
@@ -654,6 +656,39 @@ Review screenshots: `uv run tests/shots_d1s_chapter.py OUT_DIR` (search_permit, 
 after the refused third appraisal, the notes page, the carry screen with eight and the ninth refused, the first
 choosing screen, the overlay, S08, the result screen, S09, S10, S11, the second run's carry and choosing screens;
 zh-TW and English, `--renderer wgpu --msaa 4`).
+
+## Chapter 103's investigation writing
+
+```
+uv run tests/check_d1s_inv.py
+```
+
+`tests/gen_d1s_inv.py` writes three recordings (game `.`, no harness) and `tests/d1s_inv_ticks.json`; its `Inv` is a model
+of what the investigation shows that follows the data tables (`d1iSpot`, `d1iItem`, `d1iThought`, `d1sInvThought`,
+`d1sTalk`, the talks' script rows), not the flow, and puts an expectation (string keys) at every step
+(docs/flows.md §4.18):
+
+1. `d1s_inv1`: the row `staged`, the story, then every hotspot with each item found before its note (STUDY, ATTIC,
+   PARLOR, BASEMENT, BEDROOM, HALL), every talk, every repeat line, the evidence list: A01 and A04 with her line, every
+   card;
+2. `d1s_inv2`: chapter 103 again, every note found before its item (HS04, HS05, HS13 first), A02 with her line, A01 left
+   before the click (her line waits and plays in the investigation when the list closes), the cards again;
+3. `d1s_inv101`: chapter 101 (row `old`, its warm-up), every hotspot, A01 and A04, every card.
+
+Replayed in zh-TW and English. Asserted: a hotspot's note (title, description, Arthur's name plate and line, `UI_V2_GOT`,
+`UI_V2_GOT_NOTE`) and, after one click, her thought under it (`popup_line2`); every talk row on the vn (text, name plate
+or none for narration, the three figures, focus, background, the quick bar hidden) in order, then the investigation
+again with the list button's count of what was found; the one-line notes after a talk (what it gave, its thoughts on
+discovery), the repeat lines (the person's plate); the thoughts that wait for A01, A02, A04, PN3, PN4, OBS01 played
+once each where the model plays them (both orders of item and note) and never otherwise; the appraisal's remark, the
+▶, her line after the click; each card's thoughts (`thought1..3`, `thoughts_on`, `thoughts_dy`) and its private views'
+labels = `INV_D01S_VIEW_*` (all 30 seen over the two runs); every screen settled on its first visible tick; in chapter
+101 none of it (no `popup_line2`, no card thoughts, no ▶, no vn during the investigation, no new view label; the views
+are `CLM_D01_*`); no stderr line; nothing left in `%TEMP%`.
+
+Review screenshots: `uv run tests/shots_d1s_inv.py OUT_DIR` (a hotspot's two steps and the moment before, each talk's
+first line and a line of the person on the right, a repeat line, a waiting thought playing, a card with thoughts, the
+private views in the new wording; zh-TW and English, `--renderer wgpu --msaa 4`).
 
 ### Chapter 103 against the seeded opponent (the published game)
 

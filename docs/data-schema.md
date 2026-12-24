@@ -256,6 +256,28 @@ UTF-8，LF，有標頭：`id,bg,slot_l,slot_c,slot_r,focus,style,note`。每個 
 - `d1sSceneEntryReason`：`idx`（0 起）、`reason`（理由 id）、`answer`（正確的卡）、`answerKey`。
 - `d1sSceneEntryCard`：`idx`、`id`（`ENT1`…）、`key`（`ENT_D01_<n>`，`lines.entry_card_key` 經 `staged_key`）。
 
+### 3.5 章 103 的蒐證寫法：`d1sInvThought`、`d1sInvView`、`d1sTalk` 與對話的劇本列
+
+設計：`v2/24_investigation_talk.md`（企劃 c2f76b4）。來源是設計表的位元組複本 `source/staging/d1s_inv/`（`investigation_reactions.csv`、`investigation_views.csv`、`talk_scenes.csv`、`talk_index.csv`；README 記設計 commit），`tools/d1s_inv.py` 讀取，`tools/build_data.py` 在分段論戰的字串之後呼叫。更新程序：換掉複本 → `uv run tools/build_data.py`。流圖的用法見 `docs/flows.md` §4.18。
+
+**字串**：`source/localization/d01s/strings_d01s_inv.csv`（`ID, zh-TW, en, source, note`）由建置產生（`--check` 比對，過期＝錯誤），不要手改。zh-TW 取設計表；設計沒有英文，英文取本倉庫手寫的 `source/localization/d01s/inv_en_drafts.csv`（`ID, en, note`；**每一列都是草稿**，note `DRAFT`，等企劃重寫）。沒有草稿的鍵、草稿多出的鍵、撞到已有字串的鍵＝建置錯誤。`source`：
+
+- `thought`：`INV_D01S_<目標>_<時機>`；目標＝證物（`E01`…`E12`、`P1`），只有調查點的列（target 是「案件筆記」「PN3 前半」「PN2」）用調查點 `HSnn`；時機＝`FOUND`（發現時）、`A01`／`A02`／`A04`（鑑定之後）、`PN3`／`PN4`（有筆記時）、`OBS01`（有觀察 OBS_D01_01 時）。29 列。
+- `view`：`INV_D01S_VIEW_<說法>`（`new_view_text`），30 列。
+- `talk`：`TLK_D01S_<場景>_<行>`（`existing_id` 有值時用它，不另建；目前七段都沒有），80 列；`repeat`：`TLK_D01S_<場景>_REPEAT`（`repeat_line`），7 列。
+
+建置同時驗證：每列念頭的 `original`／`arthur` 等於該調查點現有的 `HS_D01_nn_DESC`／`_ART`（zh-TW），看法的 `current_label` 等於 `CLM_D01_<說法>`、`text_id` 是 `CLM_D01_<說法>`；對話的 `gives` 等於該調查點在 `data/d01/d1Hotspot.json` 給的東西（證物、筆記、成對筆記的後半；「案件筆記（…）」＝什麼都不給）；對話的人站在右邊。
+
+**`d1sInvThought`**（設計表順序）：`id`（鍵去掉 `INV_D01S_`）、`ev`（證物；只有調查點的列空白）、`spot`（`HSnn`）、`when`（`found`／`appr`／`note`）、`need`（`appr` 的鑑定 id、`note` 的筆記 id `PN3`／`PN4`／`OBS01`）、`text`（字串鍵）。
+
+**`d1sInvView`**：`claim`、`evidence`、`label`（字串鍵）、`after`（設計表的 `after_reaction` 原文）。
+
+**`d1sTalk`**（`talk_index.csv` 順序）：`scene`、`spot`、`sceneKey`（`D01_<scene>`，劇本列的場景鍵）、`bg`（地點 → vn 背景：靈堂 `d01_parlour`、書房門口 `d01_study`、地下室・廚房 `d01_basement`、門廳 `d01_hall`）、`who`（對話的人的名牌鍵）、`rep`（重複台詞的鍵）、`gives`（原文，給人看）。
+
+**劇本列**（`script`，§3）：每段對話的每一行一列：`id` ＝ `TLK_D01S_<scene>_<line>`、`chapter` 103、`scene` ＝ 場景名、`sceneKey` ＝ `D01_<scene>`、`seq` ＝ 行號、`kind` `line`、`playable` true、`cue` 空；`speaker`＝`STAGE_PEOPLE` 的名牌鍵（旁白空白）；演出直接從場景檔來（不經演出檔）：`bg`＝地點的背景，`slot_l`／`slot_c`／`slot_r`＝左中右的人物（`STAGE_PEOPLE` 的立繪；塞德里克依 `cedric_face`：鎮定 `cedric_composed`、不安 `cedric_uneasy`），`focus`＝說話者所在的格，旁白 `focus` 0（無名牌）、`style` 1（劇情的旁白樣式），其他 `style` 0。`condition` 只能是第一行的「第一次調查這個點時」，`line_condition` 必須空白。`light`／`fx`（`talk_cedric` 第 10 行 `spot_r`、`talk_baskerville` 第 6 行 `shake`）vn 沒有對應的演出，不顯示。vn 的人物與背景詞彙（`STAGING_CHARS`、`STAGING_BGS`）加上 `martha`、`cedric_uneasy`、`d01_study`、`d01_basement`。
+
+`game.json` 的 `tables` 手寫登錄這三張表（不是流圖擁有的條目）。流圖的輔助表 `d1iSpot`／`d1iItem`／`d1iClaim`／`d1iThought`（`tools/gen_inv_v2.py`）由它們推導（`docs/flows.md` §4.18）。
+
 ## 4. `evidence`：證物卡（依 id；G-01、S-01、熱身觀察卡在最後）
 
 | 欄 | 型別 | 意義 | 來源 |

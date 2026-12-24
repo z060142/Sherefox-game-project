@@ -73,6 +73,7 @@ v2 示範關卡 D01：M4a 2026-11-19（S01 報紙、S02～S03 劇情、S04 熱�
 | `world.d1Staged` | bool | `main` | `dialogue`、`paper`、`d01_investigate`、`d01_end` | 目前步驟屬於章 103（分段論戰的整章，§4.17）：`steps.chapter` ＝ 103，與 `world.chapter` 同時寫入、在步驟開始的脈衝之前。章 103 共用 D01 的步驟種類與流圖，它們在這個訊號上分岔（`tools/gen_flows.py` `STAGED_CHAPTER`）。 |
 | `world.verStart`、`world.verChapter` | pulse、number | `main` | `d01_investigate` | 標題版本選單的整章列（`debateOnly` 0）開始了章 `verChapter`（值先寫好再發）：章自己的流圖據此做開局重置，同 `ui#title.chapter.emitted`（§4.1）。 |
 | `world.d1StepBack` | pulse | `d01_investigate` | `main` | 攜帶畫面的「返回」：步驟回到上一列（`cur.decrement`，§4.13）。 |
+| `world.d1TalkKey`、`world.d1TalkGo`、`world.d1TalkEnd`、`world.d1TalkBack` | string、pulse、pulse、pulse | `d01_investigate`（Key、Go、Back）、`dialogue`（End） | `dialogue`、`main` | 章 103 的對話（§4.18）：Key（場景鍵 `D01_<scene>`）先寫好再發 Go：`dialogue` 在 vn 上逐行播放，`main` 下一 tick 換到 vn；播完 End；`d01_investigate` 把對話之後要顯示的東西準備好以後發 Back，`main` 下一 tick 換回 d1inv。 |
 | `world.debGo` | pulse | `dialogue` | `main`、`debate_ui` | 論戰／熱身步驟的開場台詞（`script.cue` = `pre`）播完（沒有時在步驟開始的同一 tick）：論戰畫面出現、論戰開始（§4.2、§4.8）。 |
 | `world.debEnd`、`world.debCue` | pulse、string | `debate_ui` | `dialogue` | 論戰結束（原本的 `stepDone`）；`debCue` ＝ 收尾台詞的 `script.cue`：論戰勝利或熱身通過 `postWin`、其他（含熱身失敗：本案信任度 −1）`postLose`。 |
 | `world.vnShow` | pulse | `dialogue` | `main` | 有收尾台詞（或熱身的反駁）：畫面換回 vn。 |
@@ -454,11 +455,25 @@ v2 示範關卡 D01：M4a 2026-11-19（S01 報紙、S02～S03 劇情、S04 熱�
 - **場景鍵**：`scene_key`（`tools/gen_flows.py`）對章 101 與 103 都給 `D01_{場景}`（`is_d01`），所以 S02、S03、S08、S10 的劇本列、音樂 cue（§4.10）與章名頁籤 `CHAP_D01_TITLE` 都和章 101 共用。
 - **`search_permit`**：普通的 `vn` 步驟，`dialogue` 照劇本列逐行播放。劇本列由 `tools/build_data.py` `build_staged_script` 從 `ref/data/d01s_drama/bridge_scenes.csv`（oracle 的讀表）產生：六行，文字鍵 `SCN_D01S_search_permit_1..6`（`tools/d1s_strings.py`，字串表已有，沒有新鍵）、說話者鍵與左中右的人物取自場景檔，名牌亮在說話者所在的格，背景是 S03 的門廳 `d01_hall`。音樂：場景沒有自己的 cue，照設計表 README 規則 1 延續 S03 最後生效的 cue（BGM04），`bgmCues` 為這六行各有一列。
 - **開局重置**：`world.verStart` 且 `verChapter` 為 101 或 103 → `d01_investigate` 清空蒐證、筆記、鑑定、攜帶、私下的看法（同章 101，§4.13）。之後每個步驟開始時各自重設：分段畫面與引擎在論戰步驟開始與 `d1sStart`，結算畫面在 `world.d1ResScreen`，`dialogue` 的清單游標在步驟開始。103 → 101 → 103 在同一次執行中各自從乾淨的狀態開始（`tests/check_d1s_chapter.py`）。
-- **蒐證**（`tools/gen_inv_v2.py`）：調查點與取得物不變（`24_investigation_talk.md` 的新文字是之後的任務，沒有接上）。鑑定次數固定為分段資料的 `appraisal_limit`（2），不看 `world.d1Warmup`；E01 照樣可以鑑定。熱身的三條觀察 W1～W3 在 `d1investigate` 步驟開始時加進 `i1Notes`（「照樣自動取得」）；和章 101 一樣不列在人物筆記頁（§4.14；人物筆記頁不能捲動，八項會超出面板），也不進論戰的筆記（`d1sNotes` 只取調查點給的筆記，同固定攜帶組）。
+- **蒐證**（`tools/gen_inv_v2.py`）：調查點與取得物不變；企劃的新寫法（念頭、看法的新措辭、對話改成 AVG）見 §4.18。鑑定次數固定為分段資料的 `appraisal_limit`（2），不看 `world.d1Warmup`；E01 照樣可以鑑定。熱身的三條觀察 W1～W3 在 `d1investigate` 步驟開始時加進 `i1Notes`（「照樣自動取得」）；和章 101 一樣不列在人物筆記頁（§4.14；人物筆記頁不能捲動，八項會超出面板），也不進論戰的筆記（`d1sNotes` 只取調查點給的筆記，同固定攜帶組）。
 - **攜帶**：清單不列主持人展示的物證（分段資料 `carriable` false 的證物，E01）；上限＝分段資料的 `carry_limit`（8）：計數 `SCR_D01_S06_L002` 的 `{max}`、`full`、拿第 9 件時的 `UI_V2_CARRY_FULL`、問亞瑟的 L011（「少於 8 件」）都用它。確定時留下的清單（L009）不列 E01；L010 的「撿得走的東西」用分段資料的撿取順序（去掉主持人的物證）。出發時寫 `d1sCarry`／`d1sAppraised`／`d1sNotes`（章 101 寫 `d1Carry`／…），再發 `world.stepDone`。
 - **論戰**：`d01s_debate_ui` 只在 `world.d1Dev`（只玩論戰的列）時寫固定攜帶組；整章時讀攜帶步驟寫好的集合（引擎在 `d1sStart` 讀，那是進入事態之後，早就寫好了）。`d1sWarmup` 一律 `pass`（分段資料沒有熱身）。私下的看法（`d1PrivNote`，蒐證的證物清單寫的；不改名）同章 101：選證物時說法選擇器預設停在那句（§4.12 的規則，§4.16）；只玩論戰的列在步驟開始時清掉它（沒有蒐證）。論戰結束後 S07 的收尾在分段畫面內播（§4.16），然後是結果框：整章時鈕的文字是 `BTN_RES_CONTINUE`（`ui#d1sdebate.res_back_text`），按下送 `world.stepDone`，接著是結算步驟；只玩論戰時照舊「回到標題」。
 - **結局**（S08～S11，同 §4.15）：`dialogue` 的清單模式在章 103 讀 `d1sEpS08`／`d1sEpS10`，`paper` 的附加段讀 `d1sEpS09`，`main` 的報紙版本讀 `world.d1sPaper`；結算畫面（`tools/gen_end_v2.py`）的每一個值都以 `world.d1Staged` 選分段引擎的同名輸出：等級 `d1sGrade`、勝負 `d1sOutcome`、回合 `d1sRound − 1`、名聲明細 `d1sEpRep` 與次數 `d1sCracks`／`d1sPrivates`／`d1sDenials`、好感 `world.d1sFavInspector`／`d1sFavMrsHyde`。規則與章 101 相同（企劃沒有另外指定分段結果怎麼對到舊畫面）。
 - **測試**：`tests/check_d1s_chapter.py`（`tests/README.md`）；截圖 `tests/shots_d1s_chapter.py`。
+
+### 4.18 章 103 的蒐證寫法：念頭、看法的新措辭、對話（`d01_investigate`、`dialogue`、`main`；ui-contracts d1inv、d1book、vn）
+
+設計：`v2/24_investigation_talk.md`（企劃 c2f76b4；三個原則：線索之後先有 Sherefox 的念頭再有選項，和人說話進 AVG，塞德里克的弱點只給跡象）。資料：`docs/data-schema.md` §3.5。只在 `world.d1Staged`（章 103）時作用；章 101 的行為、錄影與畫面不變（新的 port 在章 101 一律是空字串／false）。產生器：`tools/gen_inv_v2.py`（`d1iSpot` 加 `talk`、`rep`、`repSpk`、`th`、`thKey`、`tth`；`d1iItem` 加 `th1..3`、`thKey1..3`、`aprTh`、`aprThKey`；`d1iClaim` 加 `labelS`；新表 `d1iThought`：`id`、`ev`、`text`、`title`＝證物名，只有調查點的念頭用調查點名）、`tools/gen_flows.py`（`dialogue` 的對話模式、`main` 的畫面切換）。狀態在 `i1`：`pst`、`talk`、`bko`、`pg`、`pgw`、`ev`、`rmMore`、`rmS`、`tback`；`i1S`：`ptk`、`plk`、`psk`、`rmTh`；集合 `i1Th`（已顯示的念頭）、`i1Pend`（等著顯示的念頭）、`i1ThNote`（等筆記的念頭，常數、資料順序）。
+
+- **沒有對話的調查點**（19 個，每個有一句發現時的念頭）：彈窗照舊（名稱、描述、亞瑟的話、取得），`pst` 1；點一下（`dismiss`）多一步：亞瑟的話下面出現她的念頭（`d1inv.popup_line2`，名牌 Sherefox，`pst` 2），記入 `i1Th`；再點一下關掉。重看照樣兩步。只有調查點的念頭（靈柩與座椅、遺體照等 9 句）同樣處理。
+- **對話**（`d1sTalk` 的 7 個調查點）：第一次點 → 寫 `world.d1TalkKey`、發 `world.d1TalkGo`（`i1.talk` 1）。`dialogue` 的對話模式（`talkMode`）：`first`／`next` 改找這個場景鍵的列，每個 `ui#vn.advance` 一行（不經 `vnOrRes`，步驟種類是 `d1investigate`），播完發 `world.d1TalkEnd`（不結束步驟；`talkMode` 留到下一個步驟開始才關，關它會讓 `over` 回授到它的 find，§1.1 第 2 條）。vn 的列就是劇本列（背景、左中右、名牌、旁白無名牌的樣式），跟劇情場景同一個畫面；`talkMode` 寫 `vn.quick_off`：對話中快捷列（自動／快轉／紀錄，整個遊戲都沒有接上）隱藏。`main`：`d1TalkGo` 的下一 tick 換到 vn（d1inv 收不到輸入），`world.d1TalkBack` 的下一 tick 換回 d1inv。`d1TalkEnd`（只在 `talk` 1 時，一次）＝調查點的「第一次」：記入看過、取得證物（`i1Have`、「新」標記 `i1New` 與按鈕的數字，同原本的調查點）、筆記與成對筆記；對話給的證物的發現時念頭（`tth`）進 `i1Pend`；給了東西時 `pgw` 1。等對話之後要顯示的一行彈窗準備好（或什麼都沒有）才發 `d1TalkBack`，所以回到蒐證畫面的第一格就是定下來的樣子（E6）。之後再點：只顯示 `repeat_line`（名牌＝那個人，一行彈窗）。
+- **一行彈窗**（`pst` 3）：標題 `ptk`、沒有描述、一行台詞（名牌 `psk`、台詞 `plk`）；`pg` 1 時另顯示 `UI_V2_GOT`／`UI_V2_GOT_NOTE`（對話給了什麼，同原本的彈窗）。點一下關掉。
+- **等著的念頭**：鑑定之後的念頭以外，等筆記的念頭（E02／PN3、E03／PN4、E10／PN4、E09／OBS01）在證物與筆記第一次同時在手時進 `i1Pend`（每次有東西被取得的下一拍檢查 `i1ThNote`；已顯示或已在等的不再加，所以兩種順序都只演一次）。第一個空檔（蒐證步驟、沒有彈窗、沒有對話、證物清單關著、沒有待檢查的取得）把 `i1Pend` 的第一句演成她的一行彈窗（標題＝證物名），記入 `i1Th`；對話之後的第一句以調查點為標題並帶「取得」。順序：對話給的證物的發現時念頭在前，等筆記的念頭依資料順序在後。
+- **鑑定之後的念頭**（A01、A02、A04）：證物清單裡按鑑定 → 亞瑟的鑑定台詞照舊（`remark`），`remark_more` true（▶）；點一下台詞框（`remark_next`）→ 同一個框換成她的念頭（名牌 Sherefox），記入 `i1Th`。點之前換卡、重開或關掉清單：那句進 `i1Pend`，關掉清單後的第一個空檔以一行彈窗演出。
+- **證物卡上的念頭**：選中的證物在 `i1Th` 裡的念頭依資料順序寫 `d1book.thought1..3`（最多三句：E02），台詞框空白時 `thoughts_on`，放在台詞框的位置（沒有鑑定列的證物上移到描述下方，`thoughts_dy` −58）。描述與人物筆記頁的文字不變。
+- **私下的看法**：章 103 的選項文字用 `d1iClaim.labelS`（`INV_D01S_VIEW_*`＝`new_view_text`），兩個 `atrium.ui.list` 以 `world.d1Staged` 分開寫；解鎖規則不變。論戰的說法標題不變。核對（企劃決定 5）：30 個看法的解鎖條件與 `after_reaction` 一一相符（發現時＝無條件、鑑定 Axx＝`unlock` Axx、有筆記 PN3／PN4＝`unlock` PN3／PN4），沒有不一致；唯一的時間差：鑑定解鎖的看法（01A、01C、02A、04B）在鑑定的當下就列在清單上，她的念頭在亞瑟的鑑定台詞之後、點一下台詞框才出現（設計：「在解鎖的當下演」；這裡是同一個互動裡的下一步）。
+- **未做**：場景表的 `light`（`talk_cedric` 第 10 行 `spot_r`）與 `fx`（`talk_baskerville` 第 6 行 `shake`）：vn 沒有聚光與震動。
+- **測試**：`tests/check_d1s_inv.py`（`tests/README.md`）；`tests/check_d1s_chapter.py` 的錄影照新的步驟點擊（`tests/gen_d1s_inv.py` 的 `Inv`）。
 
 ## 5. 輔助表 `data/flow/`
 

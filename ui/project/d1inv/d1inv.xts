@@ -3,7 +3,6 @@
 /* import: D1Inv.dc.html:1 */
 #d1inv {
   background-color: #092e28;
-  background-color: #092e28;
   color: #123a31;
   font-family: "Noto Serif", "Noto Sans TC", "Georgia";
 }
@@ -34,6 +33,56 @@
 
 .fig {
   object-fit: contain;
+}
+
+.chip {
+  opacity: 0;
+  border-radius: 20px;
+  background-color: #f3eedfeb;
+  border: 2px #a65432;
+  transition: opacity 140ms ease-out;
+}
+
+.spot-name {
+  opacity: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 14px;
+  line-height: 26px;
+  color: var(--paper);
+  background-color: #092e28d9;
+  text-overflow: ellipsis;
+  transition: opacity 140ms ease-out;
+}
+
+.ico {
+  object-fit: contain;
+}
+
+.ico-done {
+  object-fit: contain;
+  background-color: var(--paper);
+  border-radius: 10px;
+}
+
+.loc-done {
+  border-radius: 8px;
+  background-color: var(--copper);
+}
+
+.btn {
+  text-align: center;
+  line-height: 42px;
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--paper);
+  white-space: nowrap;
+  background-color: var(--ink);
+  border: 1px #092e28;
+  effect: shadow(3px 3px 0px 0px #092e2866);
+  transition: background-color 120ms linear;
 }
 
 .kicker {
@@ -67,27 +116,6 @@
   transition: opacity 140ms ease-out;
 }
 
-.chip {
-  opacity: 0;
-  border-radius: 20px;
-  background-color: #f3eedfeb;
-  border: 2px #a65432;
-  transition: opacity 140ms ease-out;
-}
-
-.spot-name {
-  opacity: 0;
-  text-align: center;
-  white-space: nowrap;
-  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
-  font-size: 14px;
-  line-height: 26px;
-  color: var(--paper);
-  background-color: #092e28d9;
-  text-overflow: ellipsis;
-  transition: opacity 140ms ease-out;
-}
-
 .spot:hover .ring {
   opacity: 1;
 }
@@ -114,16 +142,6 @@
 
 .spot.done:hover .ring {
   opacity: 0.8;
-}
-
-.ico {
-  object-fit: contain;
-}
-
-.ico-done {
-  object-fit: contain;
-  background-color: var(--paper);
-  border-radius: 10px;
 }
 
 .loc {
@@ -161,25 +179,6 @@
 
 .loc.sel .loc-t {
   color: var(--paper);
-}
-
-.loc-done {
-  border-radius: 8px;
-  background-color: var(--copper);
-}
-
-.btn {
-  text-align: center;
-  line-height: 42px;
-  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
-  font-size: 16px;
-  letter-spacing: 2px;
-  color: var(--paper);
-  white-space: nowrap;
-  background-color: var(--ink);
-  border: 1px #092e28;
-  effect: shadow(3px 3px 0px 0px #092e2866);
-  transition: background-color 120ms linear;
 }
 
 :lang(en) .btn {
@@ -274,5 +273,20 @@
   --paper: #f3eedf;
   --paper-old: #e3d9c2;
   --vermilion: #b8322a;
+}
+
+.pop-line2 {
+  background-color: #fbf3e6;
+  border-left-width: 3px;
+  border-left-color: #b8322a;
+}
+
+.pop-spk2 {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--vermilion);
 }
 

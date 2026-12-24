@@ -692,6 +692,18 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 - d1end：上方加小標 `#title`（`UI_V2_NEXT_PLACEHOLDER`）；按鈕改為 `UI_V2_BACK_TITLE`（`SCR_D01_S11_L003` 不再顯示）；`SCR_D01_S11_L001`／`L002` 不變。
 - d1book：人物筆記頁的 `UI_V2_NOTES_DESC` 原本就在頁首（不變）。
 
+### 章 103 的蒐證寫法（`docs/flows.md` §4.18；在章 101 這些 port 一律空字串／false／0）
+
+| UI | port | 型別 | 方向 | 意義 |
+|---|---|---|---|---|
+| d1inv | `popup_line2` | string | in | 亞瑟的話下面她的念頭（第二步）；空字串＝不顯示。名牌是固定的 `SPK_SHEREFOX`（`#pop-spk2`，朱紅色），框為朱紅左線；值變更時播 `l2-in`（220 ms 淡入上移） |
+| d1inv | `popup_body` | string | in | （既有）空字串時整段隱藏：一行彈窗（重複台詞、等著的念頭、對話之後）沒有描述 |
+| d1book | `remark_more`、`remark_next` | bool、event | in、out | 亞瑟的鑑定台詞之後還有她的一句：台詞框右下 ▶（`#remark-more`）；點台詞框 → `emit(remark_next)`（只在 `remark_more` 時） |
+| d1book | `thoughts_on`、`thoughts_dy`、`thought1`～`thought3` | bool、number、string | in | 證物卡上她到目前的念頭（`#thoughts`，在台詞框的位置 top 224，`translate-y` ＝ `thoughts_dy`：沒有鑑定列時 −58）；名牌固定 `SPK_SHEREFOX`；空字串的列隱藏 |
+| vn | `quick_off` | bool | in | true 時快捷列（自動、快轉、紀錄）隱藏（對話中，那三個鈕沒有作用） |
+
+vn 新增的背景 `d01_study`、`d01_basement`（`bg_d01_study.jpg`、`bg_d01_basement.jpg`，與 d1inv 共用）與角色 `martha`、`cedric_uneasy`（`char_martha.png`、`char_cedric_uneasy.png`，與 d1inv／d1debate 共用）。重新 import 用 `xtframe-import dc ui/boards -o ui/project`（0.15.0），其他 UI 的改寫以 `git checkout` 還原。
+
 ## d1sdebate（分段論戰畫面，1280×720；分支 `v2-stage`）
 
 依據：字串 `ref/data/d01s_drama/ui_strings_d01.csv` 的 `UI_V2_SEG_*`／`SYS_D01_SEG_*`；引擎介面 `docs/debate-engine-v2.md` §10；何時演什麼 `docs/debate-drama-v2.md`、`ref/routes_acts_lines.md`。板子 `ui/boards/project/D1sDebate.dc.html`（從 `D1Debate.dc.html` 複製）。流圖 `flows/d01s_debate_ui.xtflow`（`docs/flows.md` §4.16；d1debate 的產生器的變體 `d01s`）。

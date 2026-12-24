@@ -49,7 +49,7 @@
   .sys .kicker { color: var(--lamp-gold) }
 </style></helmet>
 <div id="vn" data-xt-uiscale="fit" tabindex="0" autofocus key-activation="none"
-     data-xt-port='bg:string in = "kitchen_morning"; slot_l:string in = "sherefox"; slot_c:string in = ""; slot_r:string in = "arthur"; focus:number in = 1; speaker:string in = "Sherefox"; line:string in = "我的布丁不見了。盤子還在，小旗還在，布丁不在。這是綁架。"; line_seq:number in = 0; style:number in = 0; choice_count:number in = 0; choice1:string in = "再打開冰箱看一次"; choice2:string in = "問亞瑟昨晚幾點睡"; choice3:string in = "【摔壞的懷錶】那只懷錶怎麼了？"; choice4:string in = "先吃早餐再說"; choice_locked1:bool in = false; choice_locked2:bool in = false; choice_locked3:bool in = true; choice_locked4:bool in = false; trust:number in = -1; chapter_title:string in = "第 1 章　消失的發條焦糖布丁"; advance:event out; choose:number out = 0; auto:event out; skip:event out; log:event out; settings:event out'
+     data-xt-port='bg:string in = "kitchen_morning"; slot_l:string in = "sherefox"; slot_c:string in = ""; slot_r:string in = "arthur"; focus:number in = 1; speaker:string in = "Sherefox"; line:string in = "我的布丁不見了。盤子還在，小旗還在，布丁不在。這是綁架。"; line_seq:number in = 0; style:number in = 0; choice_count:number in = 0; choice1:string in = "再打開冰箱看一次"; choice2:string in = "問亞瑟昨晚幾點睡"; choice3:string in = "【摔壞的懷錶】那只懷錶怎麼了？"; choice4:string in = "先吃早餐再說"; choice_locked1:bool in = false; choice_locked2:bool in = false; choice_locked3:bool in = true; choice_locked4:bool in = false; trust:number in = -1; chapter_title:string in = "第 1 章　消失的發條焦糖布丁"; advance:event out; choose:number out = 0; auto:event out; skip:event out; log:event out; quick_off:bool in = false; settings:event out'
      data-xt-trigger="show:play(reveal); key(Enter):if port(choice_count) eq 0 emit(advance); key(Space):if port(choice_count) eq 0 emit(advance); key(A):emit(auto); key(Backspace):emit(log); key(1):if port(choice_count) ge 1 set(choose, 1); key(2):if port(choice_count) ge 2 set(choose, 2); key(3):if port(choice_count) ge 3 set(choose, 3); key(4):if port(choice_count) ge 4 set(choose, 4); key(Escape):emit(settings); key(F1):emit(settings)"
      style="position: relative; width: 1280px; height: 720px; overflow: hidden;
             background-color: var(--paper); font-family: var(--font-body); color: var(--ink);">
@@ -69,6 +69,8 @@
       <img id="bg-debate" class="bg-art" src="/_blob/bg_debate.jpg" data-xt-bind="display=bg | eq('debate')">
       <img id="bg-d01-hall" class="bg-art" src="/_blob/bg_d01_hall.jpg" data-xt-bind="display=bg | eq('d01_hall')">
       <img id="bg-d01-parlour" class="bg-art" src="/_blob/bg_d01_parlour.jpg" data-xt-bind="display=bg | eq('d01_parlour')">
+      <img id="bg-d01-study" class="bg-art" src="/_blob/bg_d01_study.jpg" data-xt-bind="display=bg | eq('d01_study')">
+      <img id="bg-d01-basement" class="bg-art" src="/_blob/bg_d01_basement.jpg" data-xt-bind="display=bg | eq('d01_basement')">
     </div>
   </div>
 
@@ -91,6 +93,8 @@
       <img id="ch-c-irene" class="ch-art" src="/_blob/char_irene.png" data-xt-bind="display=slot_c | eq('irene')">
       <img id="ch-c-briggs" class="ch-art" src="/_blob/char_briggs.png" data-xt-bind="display=slot_c | eq('briggs')">
       <img id="ch-c-cedric-composed" class="ch-art" src="/_blob/char_cedric_composed.png" data-xt-bind="display=slot_c | eq('cedric_composed')">
+      <img id="ch-c-cedric-uneasy" class="ch-art" src="/_blob/char_cedric_uneasy.png" data-xt-bind="display=slot_c | eq('cedric_uneasy')">
+      <img id="ch-c-martha" class="ch-art" src="/_blob/char_martha.png" data-xt-bind="display=slot_c | eq('martha')">
     </div>
   </div>
   <div id="slot-l" class="fig" data-xt-bind="class.dim=focus | ne(1); class.narr=focus | eq(0)"
@@ -110,6 +114,8 @@
       <img id="ch-l-irene" class="ch-art" src="/_blob/char_irene.png" data-xt-bind="display=slot_l | eq('irene')">
       <img id="ch-l-briggs" class="ch-art" src="/_blob/char_briggs.png" data-xt-bind="display=slot_l | eq('briggs')">
       <img id="ch-l-cedric-composed" class="ch-art" src="/_blob/char_cedric_composed.png" data-xt-bind="display=slot_l | eq('cedric_composed')">
+      <img id="ch-l-cedric-uneasy" class="ch-art" src="/_blob/char_cedric_uneasy.png" data-xt-bind="display=slot_l | eq('cedric_uneasy')">
+      <img id="ch-l-martha" class="ch-art" src="/_blob/char_martha.png" data-xt-bind="display=slot_l | eq('martha')">
     </div>
   </div>
   <div id="slot-r" class="fig" data-xt-bind="class.dim=focus | ne(3); class.narr=focus | eq(0)"
@@ -129,6 +135,8 @@
       <img id="ch-r-irene" class="ch-art" src="/_blob/char_irene.png" data-xt-bind="display=slot_r | eq('irene')">
       <img id="ch-r-briggs" class="ch-art" src="/_blob/char_briggs.png" data-xt-bind="display=slot_r | eq('briggs')">
       <img id="ch-r-cedric-composed" class="ch-art" src="/_blob/char_cedric_composed.png" data-xt-bind="display=slot_r | eq('cedric_composed')">
+      <img id="ch-r-cedric-uneasy" class="ch-art" src="/_blob/char_cedric_uneasy.png" data-xt-bind="display=slot_r | eq('cedric_uneasy')">
+      <img id="ch-r-martha" class="ch-art" src="/_blob/char_martha.png" data-xt-bind="display=slot_r | eq('martha')">
     </div>
   </div>
 
@@ -227,7 +235,8 @@
     </div>
 
     <!-- Quick bar: three tabs standing on the column's top rule (right). -->
-    <div id="quickbar" style="position: absolute; right: 0px; top: -29px; width: 240px; height: 26px;
+    <!-- (hidden while a chapter 103 talk plays: auto / skip / log do nothing there, docs/flows.md §4.18) -->
+    <div id="quickbar" data-xt-bind="display=quick_off | not" style="position: absolute; right: 0px; top: -29px; width: 240px; height: 26px;
          display: flex; flex-direction: row; justify-content: flex-end; gap: 4px;">
       <div id="qb-auto" class="qb" data-xt-key="BTN_AUTO" data-xt-trigger="click(left):emit(auto)">自動</div>
       <div id="qb-skip" class="qb" data-xt-key="BTN_FAST" data-xt-trigger="click(left):emit(skip)">快轉</div>

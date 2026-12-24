@@ -66,6 +66,15 @@ APPR_LIMIT_S = CHS.appraisal_limit        # 2
 HOST = [e for e in ITEMS if e in CHS.evidence and not CHS.evidence[e].carriable]   # E01
 PICKABLE_S = [e for e in CHS.pickup_priority if CHS.evidence[e].opponent_use and e not in HOST]
 OBS_W = ["W1", "W2", "W3"]                # OBS_D01_W1..W3
+# Chapter 103's investigation writing (docs/flows.md §4.18; tools/d1s_inv.py, design v2/24_investigation_talk.md):
+# Sherefox's thoughts (data/d1sInvThought.json), the reworded private views (d1sInvView), the seven talks (d1sTalk;
+# their rows are script rows the dialogue flow plays on the vn)
+THOUGHTS = json.loads((ROOT / "data" / "d1sInvThought.json").read_text(encoding="utf-8"))
+TALKS = {t["spot"]: t for t in json.loads((ROOT / "data" / "d1sTalk.json").read_text(encoding="utf-8"))}
+VIEWS = {v["claim"]: v for v in json.loads((ROOT / "data" / "d1sInvView.json").read_text(encoding="utf-8"))}
+NOTE_TH = [t["id"] for t in THOUGHTS if t["when"] == "note"]   # the thoughts that wait for a note, data order
+CARD_TH = 3                                # thoughts on one item's card (d1book thought1..3)
+THOUGHTS_DY = -58                          # d1book: the thoughts box moves up when the item has no appraisal row
 
 
 def item_keys(i: str) -> tuple[str, str, str]:
@@ -97,6 +106,25 @@ def _checks() -> None:
         if len(c.unlock) > 1:
             raise SystemExit(f"claim {c.id}: more than one unlock item (the private view's slot)")
     rows = 1 + max(sum(1 for c in CH.claims.values() if c.evidence == e) for e in ITEMS)
+    spot_ids = {s["id"] for s in SPOTS}
+    for t in THOUGHTS:
+        if t["spot"] not in spot_ids or (t["ev"] and t["ev"] not in ITEMS):
+            raise SystemExit(f"d1sInvThought {t['id']}: unknown hotspot or item")
+        if t["when"] == "appr" and CH.evidence[t["ev"]].appraisal != t["need"]:
+            raise SystemExit(f"d1sInvThought {t['id']}: {t['need']} is not {t['ev']}'s appraisal")
+        if t["when"] == "note" and t["need"] not in NOTES:
+            raise SystemExit(f"d1sInvThought {t['id']}: unknown note {t['need']}")
+    for s in SPOTS:
+        found = [t for t in THOUGHTS if t["spot"] == s["id"] and t["when"] == "found"]
+        if s["id"] not in TALKS and len(found) != 1:
+            raise SystemExit(f"{s['id']}: a hotspot without a talk needs one thought on discovery, has {len(found)}")
+        if s["id"] in TALKS and any(not t["ev"] or t["ev"] not in s["ev"].split(SEP) for t in found):
+            raise SystemExit(f"{s['id']}: a talk's thought on discovery must be about what the talk gives")
+    for i in ITEMS:
+        if len([t for t in THOUGHTS if t["ev"] == i]) > CARD_TH:
+            raise SystemExit(f"{i}: more than {CARD_TH} thoughts (d1book thought1..{CARD_TH})")
+    if set(VIEWS) != set(CH.claims):
+        raise SystemExit("d1sInvView: the reworded views are not the chapter's claims")
     for coll in ("i1Opt", "i1OptSel"):   # one evidence's rows ("-" + its claims); i1OptSel is cleared per rebuild
         if COLLECTIONS[coll]["capacity"] < rows:
             raise SystemExit(f"{coll}: capacity {COLLECTIONS[coll]['capacity']} < {rows} private-view rows")
@@ -110,10 +138,18 @@ def tables() -> dict[str, list[dict]]:
     for s in SPOTS:
         ev = [x for x in s["ev"].split(SEP) if x] + ["", ""]
         n = s["id"][2:]
+        # chapter 103: the talk (its sceneKey, repeat line and the person's name plate), else the thought on
+        # discovery; a talk's thoughts on discovery (tth) wait until it is over
+        talk = TALKS.get(s["id"])
+        found = [t for t in THOUGHTS if t["spot"] == s["id"] and t["when"] == "found"]
+        th = found[0] if found and not talk else None
         spots.append({"id": s["id"], "scene": s["scene"], "name": f"HS_D01_{n}_NAME", "desc": f"HS_D01_{n}_DESC",
                       "art": f"HS_D01_{n}_ART", "x": s["x"], "y": s["y"], "w": s["w"], "h": s["h"], "type": s["icon"],
                       "ev": s["ev"], "ev0": ev[0], "ev1": ev[1], "note": s["note"], "pair": s["pair"],
-                      "pairNote": s["pairNote"]})
+                      "pairNote": s["pairNote"], "talk": talk["sceneKey"] if talk else "",
+                      "rep": talk["rep"] if talk else "", "repSpk": talk["who"] if talk else "",
+                      "th": th["id"] if th else "", "thKey": th["text"] if th else "",
+                      "tth": SEP.join(t["id"] for t in found) if talk else ""})
     # the place tab: the short name where the package has one (SCENE_D01_<id>_TAB), else the full name. E7: the
     # full name of a place with a short tab is shown nowhere (no place heading on the screen; listed for the design
     # team, docs/d01-string-coverage.md), so the table has no column for it
@@ -126,24 +162,42 @@ def tables() -> dict[str, list[dict]]:
     for i in ITEMS + NOTES:
         name, text, kind = item_keys(i)
         appr = CH.evidence[i].appraisal if i in CH.evidence and CH.evidence[i].appraisal else ""
+        # chapter 103: the item's thoughts (data order) and the one that follows its appraisal
+        ths = [t for t in THOUGHTS if t["ev"] == i] + [{"id": "", "text": ""}] * CARD_TH
+        apr = next((t for t in THOUGHTS if t["ev"] == i and t["when"] == "appr"), {"id": "", "text": ""})
         items.append({"id": i, "name": name, "desc": text, "kind": kind, "appr": appr,
                       "aprLine": f"APR_D01_{appr[1:]}_LINE" if appr else "",
-                      "aprResult": f"APR_D01_{appr[1:]}_RESULT" if appr else ""})
-    claims = [{"id": "-", "evidence": "", "label": "UI_V2_PRIVATE_VIEW_NONE", "unlock": ""}]
+                      "aprResult": f"APR_D01_{appr[1:]}_RESULT" if appr else "",
+                      **{f"th{k + 1}": ths[k]["id"] for k in range(CARD_TH)},
+                      **{f"thKey{k + 1}": ths[k]["text"] for k in range(CARD_TH)},
+                      "aprTh": apr["id"], "aprThKey": apr["text"]})
+    # (labelS: chapter 103's wording, the design's new_view_text; the debate's claim titles stay)
+    claims = [{"id": "-", "evidence": "", "label": "UI_V2_PRIVATE_VIEW_NONE", "unlock": "",
+               "labelS": "UI_V2_PRIVATE_VIEW_NONE"}]
     for cid, c in CH.claims.items():
         claims.append({"id": cid, "evidence": c.evidence, "label": f"CLM_D01_{cid}",
-                       "unlock": c.unlock[0] if c.unlock else ""})
+                       "unlock": c.unlock[0] if c.unlock else "", "labelS": VIEWS[cid]["label"]})
     # the end marker (never a row: no evidence is "~"). The rows read d1PrivNote with a key per item, and a pure query
     # whose key does not change is not re-read at once (XTAtrium 08 §8.0): "-" reads the selected evidence's view, so
     # when that evidence was also the previous pass's last key (P1, the last in data order) "-" showed the view from
     # before the click (both "-" and the new claim lit). Ending every pass on "~" makes the first key always change.
-    claims.append({"id": CLAIM_END, "evidence": CLAIM_END, "label": "UI_V2_PRIVATE_VIEW_NONE", "unlock": ""})
-    return {"d1iSpot": spots, "d1iScene": scenes, "d1iItem": items, "d1iClaim": claims}
+    claims.append({"id": CLAIM_END, "evidence": CLAIM_END, "label": "UI_V2_PRIVATE_VIEW_NONE", "unlock": "",
+                   "labelS": "UI_V2_PRIVATE_VIEW_NONE"})
+    # chapter 103's thoughts: the text and the one-line note's title (the item's name, else the hotspot's)
+    by_id = {s["id"]: s for s in spots}
+    thoughts = [{"id": t["id"], "ev": t["ev"], "text": t["text"],
+                 "title": item_keys(t["ev"])[0] if t["ev"] else by_id[t["spot"]]["name"]} for t in THOUGHTS]
+    return {"d1iSpot": spots, "d1iScene": scenes, "d1iItem": items, "d1iClaim": claims, "d1iThought": thoughts}
 
 
 SIGNALS = {
     "d1StepBack": {"type": "pulse"},                    # the carry screen's back: main goes back one step row
     "d1Dev": {"type": "bool", "initial": False},        # main: the title's dev shortcut entered the D01 debate row
+    # chapter 103's talks (docs/flows.md §4.18): this flow asks the dialogue flow to play a talk's rows on the vn
+    "d1TalkKey": {"type": "string", "initial": ""},     # the talk's sceneKey (written before d1TalkGo)
+    "d1TalkGo": {"type": "pulse"},
+    "d1TalkEnd": {"type": "pulse"},                     # dialogue: its rows are over
+    "d1TalkBack": {"type": "pulse"},                    # this flow: what follows the talk is settled (main: d1inv)
 }
 COLLECTIONS = {
     "i1": {"kind": "map", "type": "number", "capacity": 32},
@@ -173,6 +227,11 @@ COLLECTIONS = {
     "i1OptSel": {"kind": "map", "type": "bool", "capacity": 8},
     "i1PN": {"kind": "list", "type": "string", "capacity": 8},
     "d1PrivNote": {"kind": "map", "type": "string", "capacity": 16},               # evidence -> claim (私下的看法)
+    # chapter 103 (docs/flows.md §4.18): the thoughts shown so far (the cards list them), the thoughts waiting for the
+    # first idle moment, the thoughts that wait for a note (constant, data order)
+    "i1Th": {"kind": "list", "type": "string", "capacity": 40, "unique": True},
+    "i1Pend": {"kind": "list", "type": "string", "capacity": 16, "unique": True},
+    "i1ThNote": {"kind": "list", "type": "string", "capacity": 8},
 }
 
 
@@ -188,6 +247,15 @@ def gen_d01inv() -> Graph:
     for k in ("pop", "tab", "rb", "bk", "cr", "cv", "cph"):
         g.mget("d_" + k, "i1", g.k(k))
     for k in ("loc", "sp", "card", "rm", "w1", "s1", "w2", "s2"):
+        g.mget("s_" + k, "i1S", g.k(k))
+    # chapter 103 (docs/flows.md §4.18): pst the note's step (1 description and Arthur, 2 + her thought, 3 the one-line
+    # note), talk a talk is playing, bko the evidence list is open, pgw a talk that gave something is over (its note
+    # waits), pg the one-line note shows what was found, ev check the thoughts that wait for a note, rmMore / rmS the
+    # appraisal's line waits for its click / her line is shown; ptk / plk / psk the one-line note's title, line and
+    # speaker keys, rmTh the appraisal's thought
+    for k in ("pst", "talk", "bko", "pg", "pgw", "ev", "rmMore", "rmS", "tback"):
+        g.mget("d_" + k, "i1", g.k(k))
+    for k in ("ptk", "plk", "psk", "rmTh"):
         g.mget("s_" + k, "i1S", g.k(k))
 
     # ---- the beat and the next-tick stages
@@ -212,11 +280,11 @@ def gen_d01inv() -> Graph:
                  "d1PrivNote"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.map.clear", coll))
     for coll in ("i1Seen", "i1Have", "i1Notes", "i1Appr", "i1New", "i1Sel", "i1Said", "i1Here", "i1Book", "i1Opt",
-                 "i1PN"):
+                 "i1PN", "i1Th", "i1Pend"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
     for coll, ids in (("i1Locs", [s for s, _ in SCENES]), ("i1All", ITEMS), ("i1NAll", NOTES), ("i1AAll", APPRS),
                       ("i1PsyAll", [i for i in ITEMS if CH.evidence[i].psych_card]),
-                      ("i1ClAll", ["-"] + list(CH.claims) + [CLAIM_END])):
+                      ("i1ClAll", ["-"] + list(CH.claims) + [CLAIM_END]), ("i1ThNote", NOTE_TH)):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
         g.edge(start, add_all(g, f"add_{coll}", coll, g.k(SEP.join(ids))))
     for sid, _ in SCENES:
@@ -226,7 +294,7 @@ def gen_d01inv() -> Graph:
     g.edge(g.latch("wuDef", g.k(WARMUP_DEFAULT), start), "world.d1Warmup")
     # the d1investigate step begins (again, after the carry screen's back)
     invB = g.when("invB", "world.stepBegin", g.cmp("isInvK", "world.stepKind", g.k("d1investigate")))
-    for k, v in (("rb", 1), ("bk", 1), ("pop", 0)):
+    for k, v in (("rb", 1), ("bk", 1), ("pop", 0), ("pst", 0), ("talk", 0), ("bko", 0)):
         seti(invB, k, g.k(v))
     # chapter 103 (§4.17): the warm-up's observations, granted when the investigation begins
     g.n("stgN", "world.d1Staged")
@@ -264,16 +332,28 @@ def gen_d01inv() -> Graph:
     # ---- a hotspot: first look takes what is there; the note shows its text, Arthur's comment and what was taken
     sid = g.put("sid", f"{INV}.spot")
     prow = g.tfind("spRow", "d1iSpot", "id", sid)
-    for c in ("scene", "ev", "note", "pair", "pairNote"):
+    for c in ("scene", "ev", "note", "pair", "pairNote", "talk", "rep", "repSpk", "name", "tth"):
         g.tget("sp_" + c, "d1iSpot", c, prow)
     g.n("seenN", g.contains("seenC", "i1Seen", sid))
     g.n("pairSeenN", g.contains("pairSeenC", "i1Seen", "sp_pair"))
     g.n("hasEvN", g.cmp("hasEvC", "sp_ev", g.k(""), "ne"))
     g.n("hasNoteN", g.cmp("hasNoteC", "sp_note", g.k(""), "ne"))
     g.n("hasPairN", g.cmp("hasPairC", "sp_pairNote", g.k(""), "ne"))
+    g.n("hasTalkN", g.cmp("hasTalkC", "sp_talk", g.k(""), "ne"))
     g.mget("spLeft", "i1Left", "sp_scene")
     sP = g.when("spotG", f"{INV}.spot.emitted", T("spotOk", "d_pop == 0"))
-    first = g.when("firstG", sP, T("firstOk", "!seenN"))
+    sets(sP, "sp", sid)
+    # chapter 103: a hotspot with a talk plays it on the vn the first time (what it gives is granted when it is over),
+    # then only its repeat line; every other hotspot (and every hotspot of chapter 101) opens its note
+    nP = g.when("plainG", sP, T("plainOk", "!(stgN && hasTalkN)"))
+    tS = g.when("talkG", sP, T("talkOk", "stgN && hasTalkN && !seenN"))
+    rS = g.when("repG", sP, T("repOk", "stgN && hasTalkN && seenN"))
+    g.edge(g.latch("talkKeyL", "sp_talk", tS), "world.d1TalkKey")
+    g.edge(tS, "world.d1TalkGo")
+    seti(tS, "talk", g.k(1))
+    # (once: an advance on the vn before main has switched back would end it again)
+    tE = g.when("talkEndG", "world.d1TalkEnd", T("talkEndOk", "stgN && d_talk > 0"))
+    first = g.merge("firstM", g.when("firstG", nP, T("firstOk", "!seenN")), tE)
     g.edge(first, g.eff("seenAdd", "atrium.coll.add", "i1Seen", value=sid))
     g.edge(first, g.eff("spSt", "atrium.map.set", "i1SpSt", key=sid, value=g.k(1)))
     g.edge(first, g.eff("leftDec", "atrium.map.set", "i1Left", key="sp_scene", value=g.x("leftN", "spLeft - 1")))
@@ -287,23 +367,97 @@ def gen_d01inv() -> Graph:
     # PN3: both halves (HS04 + HS05) looked at (ref optional_known: both hotspots needed)
     prP = g.when("prG", first, T("prOk", "hasPairN && pairSeenN"))
     g.edge(prP, g.eff("pairAdd", "atrium.coll.add", "i1Notes", value="sp_pairNote"))
-    sets(sP, "sp", sid)
-    seti(sP, "pop", g.k(1))
-    seti(sP, "pnote", g.x("pnoteV", "hasNoteN || (hasPairN && pairSeenN)"))
+    seti(first, "ev", g.k(1))   # (chapter 103) the thoughts that wait for a note: checked on the next beat
+    seti(nP, "pop", g.k(1))
+    seti(nP, "pst", g.k(1))
+    g.x("pnoteV", "hasNoteN || (hasPairN && pairSeenN)")
+    seti(nP, "pnote", "pnoteV")
     seti(sP, "rb", g.k(1))
     seti(sP, "bk", g.k(1))
     g.counter("popSeq", initial=0)
-    g.edge(sP, "popSeq.increment")
+    g.edge(nP, "popSeq.increment")
     g.edge("popSeq.value", f"{INV}.popup_seq")
-    seti(g.merge("dismissM", f"{INV}.dismiss"), "pop", g.k(0))
-    # the note's ports (from i1S sp, read on the next tick)
+    # the talk is over: what the hotspot gives (above), its thoughts on discovery wait for the first idle moment, and
+    # when it gave something the one-line note after it says so (UI_V2_GOT / UI_V2_GOT_NOTE, as the hotspot's note did)
+    seti(tE, "talk", g.k(0))
+    seti(tE, "tback", g.k(1))
+    seti(tE, "pnote", "pnoteV")
+    seti(tE, "pgw", g.x("gotV", "hasEvN || pnoteV"))
+    seti(tE, "rb", g.k(1))
+    seti(tE, "bk", g.k(1))
+    g.edge(tE, add_all(g, "tthAdd", "i1Pend", "sp_tth"))
+    # a talk seen before: its repeat line (the person speaks) in the one-line note
+    for k, v in (("pop", 1), ("pst", 3), ("pg", 0)):
+        seti(rS, k, g.k(v))
+    sets(rS, "ptk", "sp_name")
+    sets(rS, "plk", "sp_rep")
+    sets(rS, "psk", "sp_repSpk")
+    g.edge(rS, "popSeq.increment")
+    # dismiss (a click anywhere, Enter, Space, Esc): chapter 103's hotspot note shows her thought first (step 2)
     vrow = g.tfind("vRow", "d1iSpot", "id", "s_sp")
-    for c in ("name", "desc", "art", "ev0", "ev1"):
+    for c in ("name", "desc", "art", "ev0", "ev1", "th", "thKey"):
         g.tget("v_" + c, "d1iSpot", c, vrow)
-    g.edge(g.text("vName", "v_name"), f"{INV}.popup_title")
-    g.edge(g.text("vDesc", "v_desc"), f"{INV}.popup_body")
-    g.edge(g.text("vArt", "v_art"), f"{INV}.popup_line")
-    g.edge(g.text("vSpk", g.k("SPK_ARTHUR")), f"{INV}.popup_speaker")
+    g.n("vHasThN", g.cmp("vHasThC", "v_th", g.k(""), "ne"))
+    dM = g.merge("dismissM", f"{INV}.dismiss")
+    g.x("toStep2", "stgN && d_pst == 1 && vHasThN")
+    s2 = g.when("step2G", dM, "toStep2_t")
+    seti(s2, "pst", g.k(2))
+    g.edge(s2, g.eff("thShown", "atrium.coll.add", "i1Th", value="v_th"))
+    shut = g.when("shutG", dM, T("shutOk", "!toStep2"))
+    seti(shut, "pop", g.k(0))
+    seti(shut, "pst", g.k(0))
+    # chapter 103: the thoughts that wait for a note, checked on the beat after something was found (both orders: the
+    # item found when the note is there, the note found when the item is there); a thought not shown yet and not
+    # waiting already waits
+    evT = stage("evChkG", "d_ev > 0", "ev")
+    g.node("tnEach", "atrium.coll.forEach", name="i1ThNote")
+    g.edge(g.when("evChkStg", evT, "world.d1Staged"), "tnEach.trigger")
+    tn = g.put("tn", "tnEach.item")
+    tnr = g.tfind("tnRow", "d1sInvThought", "id", tn)
+    g.n("tnHaveN", g.contains("tnHaveC", "i1Have", g.tget("tnEv", "d1sInvThought", "ev", tnr)))
+    g.n("tnNoteN", g.contains("tnNoteC", "i1Notes", g.tget("tnNeed", "d1sInvThought", "need", tnr)))
+    g.n("tnShownN", g.contains("tnShownC", "i1Th", tn))
+    g.n("tnPendN", g.contains("tnPendC", "i1Pend", tn))
+    g.edge(g.when("tnG", "tnEach.each", T("tnOk", "tnHaveN && tnNoteN && !tnShownN && !tnPendN")),
+           g.eff("tnAdd", "atrium.coll.add", "i1Pend", value=tn))
+    # chapter 103: the first idle moment (the investigation step, no note open, no talk, the list closed, nothing left
+    # to check) plays the first waiting thought as her line in the one-line note (the item's name as its title); the
+    # first one after a talk that gave something is titled with the hotspot and says what was found
+    g.n("isInvN", "isInvK.out")
+    g.count("pendN", "i1Pend")
+    g.cget("pend0", "i1Pend", g.k(0))
+    pr = g.tfind("pendRow", "d1iThought", "id", "pend0")
+    g.tget("pendText", "d1iThought", "text", pr)
+    g.tget("pendTitle", "d1iThought", "title", pr)
+    idle = g.when("idleG", "beat.passed", T("idleOk", "stgN && isInvN && d_pop == 0 && d_talk == 0 && d_bko == 0 "
+                                                     "&& d_ev == 0 && (pendN > 0 || d_pgw > 0)"))
+    g.x("hasPend", "pendN > 0")
+    g.b("pgwB", "d_pgw")
+    sets(idle, "ptk", g.sel("idleTitle", "pgwB", "v_name", "pendTitle"))
+    sets(idle, "plk", g.sel("idleLine", "hasPend_t", "pendText", g.k("")))
+    sets(idle, "psk", g.sel("idleSpk", "hasPend_t", g.k("SPK_SHEREFOX"), g.k("")))
+    seti(idle, "pg", "d_pgw")
+    for k, v in (("pgw", 0), ("pop", 1), ("pst", 3)):
+        seti(idle, k, g.k(v))
+    g.edge(idle, "popSeq.increment")
+    pidle = g.when("idlePendG", idle, "hasPend_t")
+    g.edge(pidle, g.eff("pendShown", "atrium.coll.add", "i1Th", value="pend0"))
+    g.edge(pidle, g.eff("pendDone", "atrium.coll.remove", "i1Pend", value="pend0"))
+    # ... and the investigation shows again once that note is up (or when nothing follows the talk), so its first
+    # visible frame is the settled one (v2 demo E6)
+    tb = stage("tbG", "d_tback > 0 && d_ev == 0 && (d_pop == 1 || (pendN == 0 && d_pgw == 0))", "tback")
+    g.edge(tb, "world.d1TalkBack")
+    # the note's ports (from i1S sp, read on the next tick); step 3 is the one-line note
+    g.x("pm3", "d_pst == 3")
+    g.x("pm2", "d_pst == 2")
+    g.mget("d_pg2", "i1", g.k("pg"))
+    g.x("gotHide", "pm3 && !d_pg2")
+    g.edge(g.sel("vTitle", "pm3_t", g.text("vPtk", "s_ptk"), g.text("vName", "v_name")), f"{INV}.popup_title")
+    g.edge(g.sel("vBody", "pm3_t", g.k(""), g.text("vDesc", "v_desc")), f"{INV}.popup_body")
+    g.edge(g.sel("vLine", "pm3_t", g.text("vPlk", "s_plk"), g.text("vArt", "v_art")), f"{INV}.popup_line")
+    g.text("vSpk", g.k("SPK_ARTHUR"))
+    g.edge(g.sel("vSpkM", "pm3_t", g.text("vPsk", "s_psk"), "vSpk"), f"{INV}.popup_speaker")
+    g.edge(g.sel("vLine2", "pm2_t", g.text("vTh", "v_thKey"), g.k("")), f"{INV}.popup_line2")
     names = []
     for i in (0, 1):
         g.text(f"vEvN{i}", g.tget(f"vEvK{i}", "d1iItem", "name", g.tfind(f"vEvR{i}", "d1iItem", "id", f"v_ev{i}")))
@@ -312,10 +466,11 @@ def gen_d01inv() -> Graph:
     g.n("ev1N", g.cmp("ev1C", "v_ev1", g.k(""), "ne"))
     lst = g.sel("vList", g.b("ev1B", "ev1N"), g.fmt("vList2", "{a}{b}{c}", names[0], sep, names[1]), names[0])
     got = g.textf("vGotT", key="UI_V2_GOT", list=lst)
-    g.edge(g.sel("vGot", g.cmp("ev0C", "v_ev0", g.k(""), "ne"), got, g.k("")), f"{INV}.popup_got")
+    g.sel("vGot", g.cmp("ev0C", "v_ev0", g.k(""), "ne"), got, g.k(""))
+    g.edge(g.sel("vGotM", "gotHide_t", g.k(""), "vGot"), f"{INV}.popup_got")
     g.mget("d_pnote", "i1", g.k("pnote"))
-    g.edge(g.sel("vNote", g.b("pnoteB", "d_pnote"), g.text("gotNoteT", g.k("UI_V2_GOT_NOTE")), g.k("")),
-           f"{INV}.popup_note")
+    g.sel("vNote", g.b("pnoteB", "d_pnote"), g.text("gotNoteT", g.k("UI_V2_GOT_NOTE")), g.k(""))
+    g.edge(g.sel("vNoteM", "gotHide_t", g.k(""), "vNote"), f"{INV}.popup_note")
     g.edge(g.b("popOn", "d_pop"), f"{INV}.popup_on")
     # HUD
     g.edge(g.text("hudT", g.k("SCR_D01_S05_TITLE")), f"{INV}.hud_title")
@@ -340,6 +495,8 @@ def gen_d01inv() -> Graph:
     seti(bookP, "bk", g.k(1))
     clP = g.merge("bookClose", f"{BOOK}.close")
     g.edge(clP, g.eff("clr_new", "atrium.coll.clear", "i1New"))
+    seti(bookP, "bko", g.k(1))   # (chapter 103: no thought plays while the list is open)
+    seti(clP, "bko", g.k(0))
     g.edge("d_tab", f"{BOOK}.tab")
     tP = g.merge("tabM", f"{BOOK}.pick_tab.emitted")
     seti(tP, "tab", f"{BOOK}.pick_tab")
@@ -349,7 +506,7 @@ def gen_d01inv() -> Graph:
     seti(cP, "bk", g.k(1))
     # the selected item
     crow = g.tfind("cRow", "d1iItem", "id", "s_card")
-    for c in ("name", "desc", "kind", "appr", "aprLine", "aprResult"):
+    for c in ("name", "desc", "kind", "appr", "aprLine", "aprResult", "aprTh", "aprThKey"):
         g.tget("c_" + c, "d1iItem", c, crow)
     g.n("cApprN", g.cmp("cApprC", "c_appr", g.k(""), "ne"))
     g.n("cDoneN", g.contains("cDoneC", "i1Appr", "c_appr"))
@@ -361,6 +518,38 @@ def gen_d01inv() -> Graph:
     g.counter("rmSeq", initial=0)
     g.edge(aP, "rmSeq.increment")
     g.edge("rmSeq.value", f"{BOOK}.remark_seq")
+    # chapter 103: her thought after the appraisal is her line right after Arthur's: a click on the remark shows it
+    # (it is shown, and from then on on the card); leaving the item, opening or closing the list before that click
+    # leaves it waiting for the first idle moment of the investigation (the one-line note)
+    fl = g.when("rmFlushG", g.merge("rmFlushM", cP, bookP, clP), T("rmFlushOk", "d_rmMore > 0"))
+    g.edge(fl, g.eff("rmPend", "atrium.coll.add", "i1Pend", value="s_rmTh"))
+    for pl in (cP, bookP, clP):
+        seti(pl, "rmMore", g.k(0))
+        seti(pl, "rmS", g.k(0))
+    g.n("cAprThN", g.cmp("cAprThC", "c_aprTh", g.k(""), "ne"))
+    seti(aP, "rmMore", g.x("rmMoreV", "stgN && cAprThN"))
+    seti(aP, "rmS", g.k(0))
+    sets(aP, "rmTh", "c_aprTh")
+    rnP = g.when("rmNextG", f"{BOOK}.remark_next", T("rmNextOk", "d_rmMore > 0"))
+    sets(rnP, "rm", "c_aprThKey")
+    seti(rnP, "rmS", g.k(1))
+    seti(rnP, "rmMore", g.k(0))
+    seti(rnP, "bk", g.k(1))
+    g.edge(rnP, g.eff("rmShown", "atrium.coll.add", "i1Th", value="s_rmTh"))
+    g.edge(rnP, "rmSeq.increment")
+    g.edge(g.b("rmMoreB", "d_rmMore"), f"{BOOK}.remark_more")
+    # chapter 103: her thoughts on this item so far (data order), in the remark's place while there is no remark
+    ths = []
+    for k in range(1, CARD_TH + 1):
+        g.tget(f"c_th{k}", "d1iItem", f"th{k}", crow)
+        g.tget(f"c_thKey{k}", "d1iItem", f"thKey{k}", crow)
+        g.n(f"cTh{k}N", g.contains(f"cTh{k}C", "i1Th", f"c_th{k}"))
+        g.edge(g.sel(f"cThT{k}", f"cTh{k}C", g.text(f"cThK{k}", f"c_thKey{k}"), g.k("")), f"{BOOK}.thought{k}")
+        ths.append(f"cTh{k}N")
+    g.n("rmEmptyN", g.cmp("rmEmptyC", "s_rm", g.k("")))
+    g.x("thOn", f"hasCardN && rmEmptyN && ({' || '.join(ths)})")
+    g.edge("thOn_t", f"{BOOK}.thoughts_on")
+    g.edge(g.x("thDy", f"cApprN ? 0 : {THOUGHTS_DY}"), f"{BOOK}.thoughts_dy")
     g.edge(g.b("hasCardB", "hasCardN"), f"{BOOK}.has_sel")
     g.edge(g.text("cKindT", "c_kind"), f"{BOOK}.sel_kind")
     g.edge(g.text("cNameT", "c_name"), f"{BOOK}.sel_name")
@@ -371,7 +560,9 @@ def gen_d01inv() -> Graph:
     g.edge(left_t, f"{BOOK}.appr_left")
     g.edge(g.sel("cRes", "cDoneC.has", g.text("cResT", "c_aprResult"), g.k("")), f"{BOOK}.sel_result")
     g.edge(g.text("rmT", "s_rm"), f"{BOOK}.remark")
-    g.edge("vSpk", f"{BOOK}.remark_speaker")
+    g.mget("d_rmS2", "i1", g.k("rmS"))
+    g.edge(g.sel("rmSpk", g.b("rmSB", "d_rmS2"), g.text("rmSheT", g.k("SPK_SHEREFOX")), "vSpk"),
+           f"{BOOK}.remark_speaker")
     # the private view: one of the evidence's claims that is unlocked now (its unlock item found or appraised)
     oP = g.when("optG", f"{BOOK}.pick_opt.emitted", "hasCardB")
     g.n("optNoneN", g.cmp("optNoneC", f"{BOOK}.pick_opt", g.k("-")))
@@ -439,9 +630,15 @@ def gen_d01inv() -> Graph:
     oG = g.when("oiG", "opEach.each", T("oiOk", "oiNoneN || (oiMineN && (oiFreeN || oiNoteN || oiApprN))"))
     g.edge(oG, g.eff("optAdd", "atrium.coll.add", "i1Opt", value=oi))
     g.edge(oG, g.eff("optSel", "atrium.map.set", "i1OptSel", key=oi, value="oiPickC.out"))
-    g.edge("opEach.done", g.ui_list("optList", "ui.d1book.opts", "i1Opt",
-                                    {"id": "item", "label": tref("d1iClaim", "id", "label"), "sel": "map:i1OptSel"},
-                                    localize=["label"]))
+    # (chapter 103: the design's wording of the views, d1iClaim.labelS)
+    g.edge(g.when("optOldG", "opEach.done", T("optOld", "!stgN")),
+           g.ui_list("optList", "ui.d1book.opts", "i1Opt",
+                     {"id": "item", "label": tref("d1iClaim", "id", "label"), "sel": "map:i1OptSel"},
+                     localize=["label"]))
+    g.edge(g.when("optStgG", "opEach.done", "world.d1Staged"),
+           g.ui_list("optListS", "ui.d1book.opts", "i1Opt",
+                     {"id": "item", "label": tref("d1iClaim", "id", "labelS"), "sel": "map:i1OptSel"},
+                     localize=["label"]))
     # notes on people and observations, data order
     g.edge(bk, g.eff("clr_pn", "atrium.coll.clear", "i1PN"))
     g.node("pnEach", "atrium.coll.forEach", name="i1NAll")

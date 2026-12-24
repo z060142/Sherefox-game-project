@@ -58,6 +58,16 @@ SCREEN_STRINGS: set = set()
 SCREEN_ROWS = {"data/steps.json": lambda r: r.get("chapter") == 103,
                "data/script.json": lambda r: r.get("chapter") == 103,
                "data/bgmCues.json": lambda r: r.get("scene") == "D01_search_permit"}
+# chapter 103's investigation writing (docs/flows.md §4.18, docs/data-schema.md §3.5): its strings are the rows of the
+# generated source/localization/d01s/strings_d01s_inv.csv (zh-TW the designers', English this repository's drafts);
+# the investigation's support tables gain columns (every column of BASE keeps its values, row for row)
+INV_SOURCE = ROOT / "source" / "localization" / "d01s" / "strings_d01s_inv.csv"
+INV_COLUMNS = {"data/flow/d1iClaim.json", "data/flow/d1iItem.json", "data/flow/d1iSpot.json"}
+
+
+def inv_strings() -> set:
+    raw = INV_SOURCE.read_bytes().decode("utf-8").lstrip("\ufeff") if INV_SOURCE.exists() else ""
+    return {r["ID"] for r in csv.DictReader(io.StringIO(raw, newline=""))}
 DATA = ROOT / "data"
 # the d1Stage encoding (docs/data-schema.md §3.2), written out independently of tools/build_data.py
 FIG = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",
@@ -323,7 +333,7 @@ def main() -> int:
             elif game[k]["en"] != v["en"]:
                 en_changed += 1
         added = set(game) - set(base)
-        stray = sorted(k for k in added - staged_ids - SCREEN_STRINGS
+        stray = sorted(k for k in added - staged_ids - SCREEN_STRINGS - inv_strings()
                        if k not in design or design[k] != (game[k]["zh-TW"], game[k]["en"]))
         if stray or not staged_ids <= added:
             bad.append(f"strings added since {BASE} that are neither staged rows nor the designers': {stray[:10]}")
@@ -339,6 +349,10 @@ def main() -> int:
                     if not all(SCREEN_ROWS[rel](r) for r in extra):
                         bad.append(f"{rel}: rows added since {BASE} that are not the staged screen's")
                     new = new[:len(old)]
+                if rel in INV_COLUMNS and isinstance(new, list) and len(new) == len(old):
+                    if any({c: n.get(c) for c in o} != o for o, n in zip(old, new)):
+                        bad.append(f"{rel}: a column of {BASE} changed (chapter 103 only adds columns)")
+                    new = [{c: n[c] for c in o if c in n} for o, n in zip(old, new)]
                 shape = (lambda rows: (len(rows), [list(r) for r in rows]) if isinstance(rows, list) else type(rows).__name__)
                 if shape(old) != shape(new):
                     bad.append(f"{rel}: row count or columns differ from {BASE}")

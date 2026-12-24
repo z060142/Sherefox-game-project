@@ -1,0 +1,9 @@
+[
+{"scene":"talk_irene","spot":"HS02","sceneKey":"D01_talk_irene","bg":"d01_parlour","who":"SPK_IRENE","rep":"TLK_D01S_talk_irene_REPEAT","gives":"E11"},
+{"scene":"talk_cedric","spot":"HS03","sceneKey":"D01_talk_cedric","bg":"d01_parlour","who":"SPK_D01_CEDRIC","rep":"TLK_D01S_talk_cedric_REPEAT","gives":"PN1"},
+{"scene":"talk_mrs_hyde","spot":"HS05","sceneKey":"D01_talk_mrs_hyde","bg":"d01_parlour","who":"SPK_MRS_HYDE","rep":"TLK_D01S_talk_mrs_hyde_REPEAT","gives":"PN3 後半、OBS_D01_01"},
+{"scene":"talk_study_door","spot":"HS13","sceneKey":"D01_talk_study_door","bg":"d01_study","who":"SPK_IRENE","rep":"TLK_D01S_talk_study_door_REPEAT","gives":"PN4"},
+{"scene":"talk_martha","spot":"HS18","sceneKey":"D01_talk_martha","bg":"d01_basement","who":"SPK_MARTHA","rep":"TLK_D01S_talk_martha_REPEAT","gives":"案件筆記（瑪莎）"},
+{"scene":"talk_briggs","spot":"HS26","sceneKey":"D01_talk_briggs","bg":"d01_hall","who":"SPK_BRIGGS","rep":"TLK_D01S_talk_briggs_REPEAT","gives":"案件筆記（布里格斯）"},
+{"scene":"talk_baskerville","spot":"HS25","sceneKey":"D01_talk_baskerville","bg":"d01_hall","who":"SPK_INSPECTOR_BASKERVILLE","rep":"TLK_D01S_talk_baskerville_REPEAT","gives":"E05、E06"}
+]

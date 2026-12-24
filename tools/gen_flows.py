@@ -1054,6 +1054,15 @@ def gen_main() -> Graph:
     # 4.4: the result step shows its S08 lines on the vn, then its screen (world.d1ResScreen from dialogue); the S11
     # placeholder's back goes to the title
     g.edge("world.d1ResScreen", "screen.to_d1result")
+    # chapter 103's talks (docs/flows.md §4.18): the vn while one plays (shown on the next tick, its first row written
+    # by then), the investigation again when d01_investigate has settled what follows the talk (world.d1TalkBack:
+    # the one-line note is up, or there is none), one tick later as D1_LATE
+    talk_start, talk_tick = g.timer("talkLate")
+    g.edge("world.d1TalkGo", talk_start)
+    g.edge(talk_tick, "screen.to_vn")
+    back_start, back_tick = g.timer("talkBackLate")
+    g.edge("world.d1TalkBack", back_start)
+    g.edge(back_tick, "screen.to_d1inv")
     g.edge("ui#d1end.back", "screen.to_title")
     g.edge(showEnd, "screen.to_title")
     g.edge(sBack, "screen.to_title")
@@ -1276,6 +1285,12 @@ def gen_dialogue() -> Graph:
     g.n("isD1NoteN", g.cmp("isD1NoteC", "world.stepKind", g.k("d1notes")))
     g.x("isListK", "isD1ResN || isD1NoteN")
     g.x("vnOrRes", "isVnN || isResN || isDebK || isListK")
+    # chapter 103's talks (docs/flows.md §4.18): world.d1TalkGo (d01_investigate, world.d1TalkKey written first) plays
+    # the rows of that sceneKey on the vn in the middle of the investigation step, one per advance; when they are over
+    # world.d1TalkEnd goes back (the step goes on). While a talk plays the vn's quick bar is hidden (quick_off).
+    g.toggle("talkMode")
+    g.n("talkN", "talkMode.value")
+    g.x("advOk", "vnOrRes || talkN")
     g.node("vnScene", "select")
     g.node("chText", "toString")
     g.edge("world.stepKind", "isVn.a")
@@ -1286,6 +1301,7 @@ def gen_dialogue() -> Graph:
     g.edge("world.chapter", "chText.in")
     # script.sceneKey, e.g. CH01_S02 (chapters 1-9), D01_S02 (the v2 demo)
     g.put("sceneKey.out", scene_key(g, "sceneKey", "world.chapter", "vnScene.out"))
+    g.sel("findKey", "talkMode.value", "world.d1TalkKey", "sceneKey.out")   # a talk: its own rows
 
     # A result step's lines (world.resultLines, after the result screen) are the rows of its branch (script.branch
     # win / lose, world.resultBranch); vn scenes have no branch rows.
@@ -1294,7 +1310,7 @@ def gen_dialogue() -> Graph:
     for nm in ("first", "next"):
         g.node(nm, "atrium.table.find", table="script", column="sceneKey", filterColumn="branch",
                filters=json.dumps(playable))
-        g.edge("sceneKey.out", f"{nm}.value")
+        g.edge("findKey", f"{nm}.value")
         g.edge("branch", f"{nm}.filterValue")
         g.put(nm, f"{nm}.row")
         if nm == "first":
@@ -1351,8 +1367,12 @@ def gen_dialogue() -> Graph:
     postEnd = g.when("postBeginG", "world.debEnd", "isDebK_t")
     asideBegin = g.when("asideBeginG", "world.debAside", "isDebK_t")
     postBegin = g.merge("postAnyM", postEnd, asideBegin)
+    talkBegin = g.when("talkBeginG", "world.d1TalkGo", g.cmp("isInvC", "world.stepKind", g.k("d1investigate")))
+    g.edge(talkBegin, "talkMode.setTrue")
+    g.edge("world.stepBegin", "talkMode.setFalse")
+    g.edge("talkMode.value", "ui#vn.quick_off")
     g.gate("advGate")
-    g.edge("vnOrRes.truth", "advGate.guard")
+    g.edge("advOk.truth", "advGate.guard")
     g.edge("ui#vn.advance", "advGate.go")
     g.edge(debBegin, "postMode.setFalse")
     g.edge(postBegin, "postMode.setTrue")
@@ -1363,6 +1383,7 @@ def gen_dialogue() -> Graph:
     g.edge(resBegin, "atBegin.setTrue")
     g.edge(debBegin, "atBegin.setTrue")
     g.edge(listBegin, "atBegin.setTrue")
+    g.edge(talkBegin, "atBegin.setTrue")
     # the lines after a debate: the vn comes back first (world.vnShow reaches main next tick), the first line is
     # shown on a timer in that next tick, so it is never written while the debate screen is still up
     g.x("dfirstOk", "dfirst >= 0")
@@ -1378,6 +1399,7 @@ def gen_dialogue() -> Graph:
     g.edge(resBegin, "show.in")
     g.edge(debBegin, "show.in")
     g.edge(listBegin, "show.in")
+    g.edge(talkBegin, "show.in")
     g.edge(postTick, "show.in")
     g.edge("advGate.changed", "show.in")
     shown = g.when("showGate", "show.out", "pickOk_t")
@@ -1387,7 +1409,7 @@ def gen_dialogue() -> Graph:
     g.n("asideN", "asideMode.value")
     # the v2 demo's debate: its lines after the debate end the step, as v1's (4.4: the result step follows; until then
     # they went back to an interim outcome panel). Its result step's S08 lines go on to the result screen.
-    g.x("overDone", "(!isDebK && !isD1ResN) || (isDebK && postModeN && !asideN)")
+    g.x("overDone", "(!isDebK && !isD1ResN && !talkN) || (isDebK && postModeN && !asideN)")
     g.x("overBack", "isDebK && postModeN && asideN")
     g.x("overRes", "isD1ResN")
     g.edge(g.when("overResG", over, "overRes_t"), "world.d1ResScreen")
@@ -1395,6 +1417,10 @@ def gen_dialogue() -> Graph:
     g.edge(g.when("overDoneG", over, "overDone_t"), "world.stepDone")
     g.edge(g.when("overBackG", over, "overBack_t"), "world.debBack")
     g.edge(g.when("overGoG", over, "overGo_t"), "world.debGo")
+    # a talk's rows are over: back to the investigation. talkMode stays on until the next step begins (turning it off
+    # here would feed `over` back into the find it comes from: a cycle, docs/flows.md §1.1 rule 2); the vn is hidden
+    # meanwhile and the next talk starts the same way.
+    g.edge(g.when("overTalkG", over, "talkMode.value"), "world.d1TalkEnd")
     g.node("disp", "filter", op="sample")
     g.edge("pick", "disp.in")
     g.edge(shown, "disp.trigger")

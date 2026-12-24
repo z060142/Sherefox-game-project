@@ -9,7 +9,7 @@
       "message": "anchor: #veil right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
       "element": "veil",
       "source": "D1Book.dc.html",
-      "line": 74,
+      "line": 80,
       "col": 0,
       "ui": "d1book",
       "detail": {
@@ -30,15 +30,15 @@
     {
       "code": "style.geometryInline",
       "severity": "info",
-      "message": "the board's inline geometry of 41 element(s) is written to their <layout> #id rules (#d1book, #veil, #book, #tab-ev, #tab-ev-t, ...)",
+      "message": "the board's inline geometry of 47 element(s) is written to their <layout> #id rules (#d1book, #veil, #book, #tab-ev, #tab-ev-t, ...)",
       "element": "",
       "source": "D1Book.dc.html",
-      "line": 69,
+      "line": 75,
       "col": 0,
       "ui": "d1book",
       "detail": {
-        "elements": "41",
-        "ids": "#d1book #veil #book #tab-ev #tab-ev-t #tab-pn #tab-pn-t #x-btn #x-t #tab-rule #page-ev #cards #card #card-t #card-m #card-new #detail #d-kind #d-name #d-desc #appr-row #appr-btn #appr-btn-t #appr-left #res #res-k #res-t #remark #remark-spk #remark-t #pv-k #opts #opt #opt-t #page-pn #pn-desc #pnotes #pnote #pnote-k #pnote-n #pnote-t"
+        "elements": "47",
+        "ids": "#d1book #veil #book #tab-ev #tab-ev-t #tab-pn #tab-pn-t #x-btn #x-t #tab-rule #page-ev #cards #card #card-t #card-m #card-new #detail #d-kind #d-name #d-desc #appr-row #appr-btn #appr-btn-t #appr-left #res #res-k #res-t #remark #remark-spk #remark-t #remark-more #thoughts #th-spk #th-1 #th-2 #th-3 #pv-k #opts #opt #opt-t #page-pn #pn-desc #pnotes #pnote #pnote-k #pnote-n #pnote-t"
       },
       "fix": {
         "kind": "editor",
