@@ -1,0 +1,194 @@
+﻿ID,category,zh-TW,en,note
+UI_V2_TITLE_ENTRY,Title,v2 示範關卡,v2 Demo Chapter,title-screen entry for the D01 demo
+CHAP_D01_TITLE,Title,守靈夜消失的遺囑,The Will That Vanished at the Wake,chapter title
+UI_V2_DEMO_NOTE,Title,示範關卡：獨立章節，不屬於正式遊戲的故事。,"Demo chapter: a standalone case, not part of the main story.",shown under the entry
+UI_V2_CRED,Debate: values,可信度,Credibility,the HP bar (v1: 主導權)
+UI_V2_CRED_PLAYER,Debate: values,我方可信度,Your Credibility,
+UI_V2_CRED_OPP,Debate: values,{name} 的可信度,{name}'s Credibility,
+UI_V2_GAUGE_PRESSURE,Debate: values,壓力,Pressure,"opponent gauge, no number shown"
+UI_V2_GAUGE_GUILT,Debate: values,罪惡感,Guilt,"opponent gauge, no number shown"
+UI_V2_GAUGE_ANGER,Debate: values,怒氣,Anger,"opponent gauge, no number shown"
+UI_V2_GAUGE_CALM,Debate: values,平常,Steady,gauge band 1
+UI_V2_GAUGE_FLOAT,Debate: values,浮動,Wavering,gauge band 2 (threshold - 15 and up)
+UI_V2_GAUGE_BROKEN,Debate: values,失常,Rattled,gauge band 3 (over threshold)
+UI_V2_ROUND,Debate: values,第 {n} 回合／{max},Round {n} / {max},max = 20
+UI_V2_COMBO,Debate: values,連擊 ×{n},Combo ×{n},
+UI_V2_DMG_PREVIEW,Debate: values,預估論證 {n},Est. Argument {n},damage preview on the claim picker
+UI_V2_ACT_ARGUE,Debate: actions,議論,Argue,entry for 正論/詭辯
+UI_V2_ACT_REBUT,Debate: actions,反駁,Rebut,
+UI_V2_ACT_STALL,Debate: actions,打迷糊仗,Muddy the Waters,
+UI_V2_ACT_STALL_DESC,Debate: actions,說些不著邊際的話。不接節；他開口時我方只受一半傷害，他反駁時會落空。,"Say something beside the point. No link added; you take half damage if he speaks, and his rebuttal whiffs.",tooltip
+UI_V2_ACT_STALL_REPEAT,Debate: actions,連續打迷糊仗：效果取消，旁觀者不耐。,"Muddying the waters twice in a row: no effect, and the onlookers lose patience.",warning on 2nd consecutive use
+UI_V2_REBUT_CUT,Debate: actions,截斷,Cut In,target: the claim he is about to make
+UI_V2_REBUT_CUT_DESC,Debate: actions,打他這回合要說的那句話。,Strike the claim he is about to make this round.,
+UI_V2_REBUT_TOPPLE,Debate: actions,拆台,Knock Down,target: a link standing on his chain
+UI_V2_REBUT_TOPPLE_DESC,Debate: actions,打他鏈上已經站著的一節。他這回合照常開口。,Strike a link already standing on his chain. He still speaks this round.,
+UI_V2_REBUT_PICK_LINK,Debate: actions,選擇要拆的一節,Choose a link to knock down,
+UI_V2_SUPPORT,Debate: actions,援護,Cover,"Arthur, once per debate"
+UI_V2_SUPPORT_ARMED,Debate: actions,援護：已佈置,Cover: Armed,
+UI_V2_SUPPORT_LEFT,Debate: actions,援護 剩 {n} 次,Cover: {n} left,
+UI_V2_SUPPORT_DESC,Debate: actions,這回合若被拆穿、被駁倒或反駁落空，亞瑟會替妳打圓場。沒發生就白費。,"If you are exposed, refuted or whiff a rebuttal this round, Arthur smooths it over. Otherwise it is wasted.",
+UI_V2_LOCK_IN,Debate: actions,鎖定,Lock In,
+UI_V2_PICK_EVIDENCE,Debate: actions,選擇證物,Choose Evidence,
+UI_V2_PICK_CLAIM,Debate: actions,選擇說法,Choose a Claim,
+UI_V2_OPP_ASSERT,Debate: actions,立論,Assert,opponent action
+UI_V2_OPP_PRESS,Debate: actions,強辯,Press,opponent action (v1 猛攻)
+UI_V2_OPP_REBUT,Debate: actions,反駁,Rebut,opponent action
+UI_V2_OPP_DODGE,Debate: actions,周旋,Sidestep,opponent action (v1 補強)
+UI_V2_CLAIM_SOUND,Debate: claim picker,正論,Sound,claim label
+UI_V2_CLAIM_SOPH,Debate: claim picker,詭辯,Sophistry,claim label
+UI_V2_CLAIM_SOPH_DESC,Debate: claim picker,妳知道這說不通。論證較高，但會留下裂紋，也可能被拆穿。,"You know this doesn't hold. Hits harder, but leaves a crack and may be exposed.",
+UI_V2_CLAIM_CRACK,Debate: claim picker,與妳說過的話矛盾,Contradicts what you said,red-crack marker tooltip
+UI_V2_CLAIM_CRACK_COST,Debate: claim picker,可信度 −{n}，先前那句失效,Credibility −{n}; your earlier statement is withdrawn,
+UI_V2_CLAIM_ON_CHAIN,Debate: claim picker,已在鏈上,Already on your chain,cannot be attached again
+UI_V2_CLAIM_RESTATE,Debate: claim picker,重提（論證減半）,Restated (half strength),
+UI_V2_CLAIM_VOID,Debate: claim picker,已被駁倒，本場作廢,Refuted; void for this debate,
+UI_V2_CLAIM_PSYCH,Debate: claim picker,心理牌,Mind Game,psych card label
+UI_V2_CLAIM_PRIVATE,Debate: claim picker,會公開他人的私事,Exposes someone's private matter,
+UI_V2_CLAIM_CAN_CUT,Debate: claim picker,可用來反駁,Usable to rebut,
+UI_V2_SEIZE,Debate: claim picker,抓住他的話,Seize His Words,one-round option after a slip
+UI_V2_SEIZE_DESC,Debate: claim picker,他剛才說溜了嘴。不需要證物，只有這一回合有效。,He just let something slip. No evidence needed; this round only.,
+UI_V2_ISSUE,Debate: claim picker,爭點,Issue,
+UI_V2_PRIVATE_VIEW,Debate: claim picker,私下的看法,Private View,note on the evidence list
+UI_V2_PRIVATE_VIEW_NONE,Debate: claim picker,（還沒有看法）,(No view yet),
+UI_V2_TELL_HEAD,Debate: tell panel,他正要說,He is about to say,
+UI_V2_TELL_CLEAR,Debate: tell panel,明示,Clear,
+UI_V2_TELL_VAGUE,Debate: tell panel,模糊,Unclear,
+UI_V2_TELL_LIKELY,Debate: tell panel,較可能,More likely,
+UI_V2_TELL_HESITATE,Debate: tell panel,（欲言又止）,"(He starts, then stops)",shown instead of the claim before a slip
+UI_V2_TELL_POSSIBLE,Debate: tell panel,可能行動：{a}／{b},Possible: {a} / {b},
+UI_V2_CHAIN_PLAYER,Debate: chains and record,我方的推理鏈,Your Chain,
+UI_V2_CHAIN_OPP,Debate: chains and record,{name} 的推理鏈,{name}'s Chain,
+UI_V2_CHAIN_EMPTY,Debate: chains and record,（還沒有站得住的論點）,(Nothing standing yet),
+UI_V2_LINK_CRACKED,Debate: chains and record,裂紋,Cracked,
+UI_V2_RECORD,Debate: chains and record,公開紀錄,Public Record,
+UI_V2_RECORD_DESC,Debate: chains and record,妳在這場論戰說過的每一句話。,Everything you have said in this debate.,
+UI_V2_RECORD_STANDING,Debate: chains and record,站著,Standing,
+UI_V2_RECORD_DOWN,Debate: chains and record,被打掉,Knocked down,
+UI_V2_RECORD_REBUT,Debate: chains and record,反駁,Rebuttal,
+UI_V2_RECORD_CRACKS,Debate: chains and record,裂紋 {n} 道,Cracks: {n},
+UI_V2_RONPA_PROGRESS,Debate: chains and record,鏈長 {n}／{need}　爭點 {m}／2,Chain {n}/{need}   Issues {m}/2,
+UI_V2_RONPA_READY,Debate: chains and record,他破防了。這回合接上就論破！,His guard is down. Land a link this round to break him!,
+UI_V2_GUARD_DOWN,Debate: chains and record,破防,Guard Down,
+UI_V2_SHISHOU_HINT,Debate: chains and record,失守：讀對一次才能站穩。,On the back foot: read him right once to steady yourself.,
+UI_V2_ENDGAME,Debate: endgame,殘局,Endgame,
+UI_V2_LAST_CARD,Debate: endgame,最後一張牌,His Last Card,
+UI_V2_LAST_CARD_PROMPT,Debate: endgame,他還有話要說。截斷，還是承受？,"He isn't finished. Cut in, or take it?",
+UI_V2_ENDGAME_CUT,Debate: endgame,截斷,Cut In,
+UI_V2_ENDGAME_TAKE,Debate: endgame,承受,Take It,
+UI_V2_DEATH_THROE,Debate: endgame,垂死反撲：打中只扣 {n},Last gasp: only {n} if it lands,
+UI_V2_GIVE_UP,Debate: endgame,{name} 垂下了頭，沒有再開口。,{name} lowers his head and says nothing more.,guilt over threshold: no last card
+UI_V2_MY_LAST_CARD,Debate: endgame,最後一張牌：選他的一句話，用正論駁倒它。,Your last card: pick one of his statements and refute it with a sound claim.,after 逆論破 (7.5)
+UI_V2_TIME_UP,Debate: endgame,旁觀者散場了。,The onlookers are leaving.,round 20
+UI_V2_CARRY_TITLE,Investigation,整理帶走的證物,Choose What to Bring,
+UI_V2_CARRY_COUNT,Investigation,已選 {n}／{max},Chosen {n} / {max},
+UI_V2_CARRY_FULL,Investigation,帶不下了。先放下一件。,No room. Put something down first.,
+UI_V2_CARRY_CONFIRM,Investigation,確定,Confirm,
+UI_V2_CARRY_LEFT_HEAD,Investigation,以下東西會留在現場,These will be left behind,
+UI_V2_CARRY_LEFT_ASK,Investigation,確定嗎？,Are you sure?,
+UI_V2_CARRY_ASK_ARTHUR,Investigation,問亞瑟的意見,Ask Arthur,button on the carry screen; Arthur comments on the current selection (he can be wrong)
+UI_V2_APPRAISE,Investigation,請亞瑟鑑定,Ask Arthur to Appraise,
+UI_V2_APPRAISE_LEFT,Investigation,鑑定 剩 {n} 次,Appraisals left: {n},
+UI_V2_APPRAISE_NONE,Investigation,鑑定次數用完了。,No appraisals left.,
+UI_V2_APPRAISED,Investigation,已鑑定,Appraised,
+UI_V2_NOTES_PAGE,Investigation,人物筆記,Notes on People,
+UI_V2_NOTES_DESC,Investigation,不佔名額，也不能當證物出示。,These take no room and cannot be presented.,
+UI_V2_TYPE_EVIDENCE,Investigation,證物,Evidence,
+UI_V2_TYPE_PSYCH,Investigation,心理牌,Mind Game,
+UI_V2_TYPE_OBS,Investigation,觀察,Observation,
+UI_V2_TYPE_NOTE,Investigation,人物筆記,Note,
+UI_V2_GOT_NOTE,Investigation,記下了一條人物筆記。,Noted.,
+UI_V2_GRADE_LABEL,Result,勝利等級,Result,
+UI_V2_GRADE_1,Result,乾淨論破,Clean Break,grade 1
+UI_V2_GRADE_2,Result,論破守成,Break Held,grade 2
+UI_V2_GRADE_3,Result,論破後被反擊仍勝,"Broke Him, Took the Counter, Won",grade 3
+UI_V2_GRADE_4,Result,未論破而勝,Won Without a Break,grade 4
+UI_V2_GRADE_5,Result,論敗,Out-Argued,grade 5
+UI_V2_REP_HEAD,Result,世人怎麼看這一場,How the Town Saw It,reputation change list; total is never shown
+UI_V2_REP_CLEAN,Result,乾淨論破,A clean break,
+UI_V2_REP_HELD,Result,論破守成,A break that held,
+UI_V2_REP_COUNTERED,Result,論破後被反擊仍勝,Won after taking his counter,
+UI_V2_REP_GRIND,Result,未論破而勝,Won without a break,
+UI_V2_REP_LOSS,Result,論敗,Out-argued,
+UI_V2_REP_CRACKS,Result,說詞有裂紋 ×{n},Cracks in your account ×{n},
+UI_V2_REP_PRIVATE,Result,公開了別人的私事 ×{n},Exposed a private matter ×{n},
+UI_V2_REP_PSYCH,Result,用了攻心的手段,Played on his nerves,
+UI_V2_REP_STALL,Result,迷糊仗打太多,Muddied the waters too often,
+UI_V2_REP_DENY,Result,硬把事實說成假的 ×{n},Argued a fact away ×{n},
+UI_V2_REP_UP,Result,↑,↑,direction only; no number
+UI_V2_REP_DOWN,Result,↓,↓,direction only; no number
+UI_V2_FAVOR_HEAD,Result,好感變化,How Others Regard You,
+UI_V2_FAVOR_LINE,Result,{name} {delta},{name} {delta},
+UI_V2_NEXT_PLACEHOLDER,Result,下一章預告（示範關卡到此結束）,Next chapter (the demo ends here),
+UI_V2_BACK_TITLE,Result,回到標題,Back to Title,
+SPK_D01_CEDRIC,Speaker,塞德里克,Cedric,opponent nameplate and {name}
+UI_V2_GIVE_UP_BTN,Debate: endgame,認輸,Concede,player's button in the 7.5 round when no claim can refute his chain
+UI_V2_RESULT_ROUNDS,Result,共 {n} 回合,{n} rounds,
+UI_V2_F_COMBO,Debate: formula,連擊,Combo,label inside {formula} of SYS_D01_ATTACH
+UI_V2_F_FOLLOW,Debate: formula,承接,Follow-up,×1.2 same issue or scripted follow-up
+UI_V2_F_RESTATE,Debate: formula,重提,Restated,×0.5
+UI_V2_F_HACHIKU,Debate: formula,破竹,Unstoppable,+10% per stack; also the English name of the 破竹 state
+UI_V2_F_GUARD,Debate: formula,破防,Guard Down,+25%
+UI_V2_RONPA_READY_ISSUE,Debate: chains and record,他破防了。這回合接上另一個爭點的論點就論破！,His guard is down. Land a link on a second issue this round to break him!,variant of UI_V2_RONPA_READY when the chain still covers only 1 issue
+UI_V2_STAMP_CUT,Debate: stamps,截,Cut,cut-in succeeded
+UI_V2_STAMP_TOPPLE,Debate: stamps,拆,Down,knock-down succeeded
+UI_V2_STAMP_WHIFF,Debate: stamps,落空,Whiff,cut-in or rebuttal failed
+UI_V2_STAMP_CLASH,Debate: stamps,交鋒,Clash,both links landed
+UI_V2_STAMP_BAITED,Debate: stamps,中計,Baited,stalling drew his rebuttal
+UI_V2_STAMP_COVER,Debate: stamps,援護,Cover,Arthur's cover triggered
+UI_V2_STAMP_COMBO_BREAK,Debate: stamps,斷,Broken,stamped when the player's combo resets to 0 (not when Unstoppable drops)
+UI_V2_TELL_IF_SPEAKS,Debate: tell panel,他若開口，會說,"If he speaks, he will say",claim box heading under a vague tell (the claim is shown whatever he actually does)
+SYS_D01_TOPPLE_MISS_FACT,Debate: system lines,落空。那一節是事實，拆不掉。我方 −{dmg} → {hp}。那一節還站著。,Whiffed. That link is a fact; it cannot be knocked down. You −{dmg} → {hp}. The link still stands.,TEMPLATE; knock-down with a 正論 on a true fact (−10)
+SYS_D01_TOPPLE_MISS_WRONG,Debate: system lines,落空。這句話駁不倒那一節。我方 −{dmg} → {hp}。那一節還站著。,Whiffed. That claim does not refute the link. You −{dmg} → {hp}. The link still stands.,TEMPLATE; knock-down that does not break the link (−5)
+UI_V2_EVLIST,Investigation,證物清單,Evidence List,
+UI_V2_GOT,Investigation,取得：{list},Found: {list},
+SCENE_D01_ATTIC_TAB,Investigation,閣樓,Attic,short name for the location tab; the full name SCENE_D01_ATTIC stays for headings
+SYS_D01_CUT_SEALED,Debate: system lines,截斷被封住了。他早有防備，論點照常接上。,Your cut-in is shut out. He was ready for it; his point lands as usual.,cut-in attempted on the round after a cut-in whiffed against his Sidestep
+SYS_D01_OPP_REBUT_MISS,Debate: system lines,{name}的反駁落空！−5 → {hp}，陷入破防。,{name}'s rebuttal whiffs! −5 → {hp}. His guard is down.,TEMPLATE; he rebutted while the player knocked down a link (no promise about the next tell)
+SYS_D01_LASTCARD_CORNERED,Debate: system lines,{name}已是困獸，沒有回復。鎖定解除。,"{name} is cornered and recovers nothing. The lock is lifted.",TEMPLATE; appended after SYS_D01_LASTCARD_NOHEAL when his heal is void under 困獸
+UI_V2_WARMUP_PICK,Warm-up,選一條觀察，指出他的錯誤。,Pick an observation that shows where he is wrong.,prompt above the three observations in S04
+NEWS_D01_DATELINE,Newspaper,倫敦・1888 年 2 月,"LONDON, FEBRUARY 1888.",date line for the D01 newspapers (S01 and S09)
+SCENE_D01_BASEMENT_TAB,Investigation,地下室,Basement,short name for the location tab; the full name SCENE_D01_BASEMENT stays for headings
+UI_V2_SEG_ENTRY,Debate: stages,進入事態,Setting the Stage,stage name: entry
+UI_V2_SEG_N,Debate: stages,第 {n} 段　{name},Part {n}: {name},"TEMPLATE; stage heading, name from the chapter data (翻案／指認)"
+UI_V2_SEG_FINAL,Debate: stages,決勝　{name},Final: {name},TEMPLATE; final stage heading (定罪)
+UI_V2_SEG_D01_1,Debate: stages,翻案,Clearing the Locksmith,D01 stage 1 name
+UI_V2_SEG_D01_2,Debate: stages,指認,Naming the Culprit,D01 stage 2 name
+UI_V2_SEG_D01_3,Debate: stages,定罪,Proving It,D01 final stage name
+UI_V2_SEG_TOPIC,Debate: stages,現在談：{topic},Now discussing: {topic},TEMPLATE
+UI_V2_SEG_D01_TOPIC_1,Debate: stages,筒子是怎麼打開的,How the tube was opened,D01 stage 1 topic
+UI_V2_SEG_D01_TOPIC_2,Debate: stages,燈滅的時候，誰有機會下手,Who had the chance when the lights went out,D01 stage 2 topic
+UI_V2_SEG_D01_TOPIC_3,Debate: stages,為什麼是他,Why it was him,D01 final topic
+UI_V2_SEG_ROUND,Debate: stages,這一段　第 {n}／{max} 回合,This part: round {n} of {max},TEMPLATE
+UI_V2_SEG_THESIS,Debate: stages,他的主張,His position,label above the stage thesis
+UI_V2_SEG_THESIS_UNSAID,Debate: stages,還沒正式提出,Not yet put forward,thesis not on his chain yet
+UI_V2_SEG_THESIS_ON,Debate: stages,已經提出,Put forward,thesis on his chain
+UI_V2_SEG_THESIS_DOWN,Debate: stages,已被打掉,Knocked down,thesis broken
+UI_V2_SEG_GOAL,Debate: stages,打掉他的主張，或回合結束時站住兩節,"Knock down his position, or have two links standing when the rounds run out",how to win a stage
+UI_V2_SEG_LINKS,Debate: stages,這一段站住 {n}／2 節,Links standing this part: {n}/2,TEMPLATE
+UI_V2_SEG_TABLE,Debate: stages,桌上,On the table,evidence usable in this stage
+UI_V2_SEG_BAG,Debate: stages,包裡,In the bag,carried evidence not on the table
+UI_V2_SEG_EXHIBIT,Debate: stages,場上的物證,Exhibit,tag on evidence placed by the host
+UI_V2_SEG_NOTEBOOK,Debate: stages,警督的筆記,The Inspector's Notebook,host notes panel (D01 host)
+UI_V2_SEG_NOTE_EMPTY,Debate: stages,（還沒記下什麼）,(Nothing noted yet),empty notes
+UI_V2_SEG_NOTE_ITEM,Debate: stages,待議：「{claim}」（留到{stage}）,"Held over: ""{claim}"" (for {stage})",TEMPLATE
+UI_V2_SEG_WARN_NOTE,Debate: stages,這件不在桌上。警督會先記下來：這回合不會接上，等談到「{stage}」時他會自己提起。,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when we reach ""{stage}"".",TEMPLATE; confirm prompt before a noted play
+UI_V2_SEG_WARN_NOTED,Debate: stages,警督的筆記上已經有一筆待議，再提也不會記下，這回合會空過。,"The Inspector already has one item held over. He will not note another, and this round will be wasted.",confirm prompt
+UI_V2_SEG_WARN_PAST,Debate: stages,這一件已經談過了。現在提不會接上，這回合會空過；到決勝才能再用。,That matter is closed for now. Raising it will not link and the round will be wasted; it can be used again in the final part.,confirm prompt
+SYS_D01_SEG_NOTED,Debate: system lines,警督記下了「{claim}」。這回合沒有接上。,"The Inspector notes ""{claim}"". Nothing links this round.",TEMPLATE
+SYS_D01_SEG_RECALLED,Debate: system lines,警督提起了記下的「{claim}」，直接接上一節。,"The Inspector brings up ""{claim}"" from his notes. It links at once.",TEMPLATE
+SYS_D01_SEG_BLOCKED,Debate: system lines,被警督擋下，這回合空過。,The Inspector cuts it off. The round is wasted.,off-table play that is not noted
+UI_V2_SEG_RESULT_WIN_CUT,Debate: stages,這一段：狐狸小姐有理（打掉了他的主張）,This part goes to Miss Fox (his position is knocked down),stage result
+UI_V2_SEG_RESULT_WIN_LINKS,Debate: stages,這一段：狐狸小姐有理（站住兩節）,This part goes to Miss Fox (two links standing),stage result
+UI_V2_SEG_RESULT_LOSE,Debate: stages,這一段：他守住了,This part: he holds his ground,stage result
+UI_V2_SEG_SCORE,Debate: stages,已贏 {won}／{total} 段,Parts won: {won}/{total},TEMPLATE
+UI_V2_SEG_BREAK_ALL,Debate: stages,論破條件：他破防時接上 1 節,To break him: land 1 link while he is off guard,"final stage, all parts won"
+UI_V2_SEG_BREAK_SOME,Debate: stages,論破條件：他破防時接上一節，且決勝階段站住 3 節（目前 {n}）,"To break him: land a link while he is off guard, with 3 links standing from the final part (now {n})","TEMPLATE; final stage, some parts won"
+UI_V2_SEG_BREAK_NONE,Debate: stages,前面沒有贏下任何一段，無法論破。只能把他的可信度打到歸零。,"No part was won, so he cannot be broken. Wear his credibility down to zero instead.","final stage, no parts won"
+UI_V2_MENU_VERSIONS,Title,選擇版本,Choose a Version,title-screen heading for the version menu
+UI_V2_MENU_STAGED,Title,示範關卡（新：分階段的論戰）,Demo Chapter (new: staged debate),version menu entry
+UI_V2_MENU_STAGED_DEBATE,Title,只玩論戰（新：分階段）,Debate only (new: staged),version menu entry
+UI_V2_MENU_OLD,Title,示範關卡（舊：不分階段）,Demo Chapter (old: unstaged),version menu entry
+UI_V2_MENU_TRIAL,Title,演出試作（只能看，附操作說明卡）,"Staging trial (watch only, with operation cards)",version menu entry
+UI_V2_MENU_V1,Title,v1 原型,v1 prototype,version menu entry
+UI_V2_SEG_WARN_NOTE_PSYCH,Debate: stages,被記下的說法提回時不會動搖他的心理；想要那個效果，要等它上桌再打。,"A noted argument will not shake him when it is brought up. For that effect, play it once it is on the table.",extra line in the confirm prompt when the claim has a psych effect
