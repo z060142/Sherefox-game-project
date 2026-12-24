@@ -183,9 +183,11 @@ WARMUP = {3: {"refuters": ["E03_05", "E03_02"]}}
 # VN staging vocabularies (docs/ui-contracts.md, vn section). Characters without a standee yet use a slug of
 # their English name so the UI can add the standee later.
 STAGING_BGS = {"", "office_night", "office_day", "kitchen_morning", "clockshop", "dock_fog", "barge_deck",
-               "boiler_room", "debate", "d01_hall", "d01_parlour"}
+               "boiler_room", "debate", "d01_hall", "d01_parlour",
+               "d01_study", "d01_basement"}   # the last two: chapter 103's talks (tools/d1s_inv.py)
 STAGING_CHARS = {"sherefox", "arthur", "baskerville", "victor", "wolfhart", "valet", "partner",
-                 "landlady", "mrs_hyde", "briggs", "cedric_composed", "irene"}   # the last five: the v2 demo D01
+                 "landlady", "mrs_hyde", "briggs", "cedric_composed", "irene",   # these five: the v2 demo D01
+                 "martha", "cedric_uneasy"}   # chapter 103's talks (tools/d1s_inv.py)
 STAGING_PLACEHOLDER_CHARS = {"holloway", "gresham", "tommy", "old_tom"}
 STAGING_COLUMNS = ["id", "bg", "slot_l", "slot_c", "slot_r", "focus", "style", "note"]
 # BGM cue table (design staging README; 設計總覽 §十一): columns, the design's track ids (BGM01-BGM20) and silence
@@ -2072,6 +2074,19 @@ def main() -> int:
     # the staged debate's drama (docs/data-schema.md §3.4): last, so its strings see every other game string
     d1s_tables, d1s_source, d1s_no_en = build_staged(strings)
     tables.update(d1s_tables)
+    # chapter 103's investigation writing (docs/data-schema.md §3.5, docs/flows.md §4.18): thoughts, the reworded
+    # private views, the talks (script rows on the vn); last too, so its keys never clash with a game string
+    import d1s_inv
+    try:
+        inv_tables, inv_script, inv_source, _ = d1s_inv.build(strings, STAGE_PEOPLE, STAGING_CHARS)
+    except d1s_inv.InvDataError as e:
+        err(f"chapter 103 investigation: {e}")
+        inv_tables, inv_script, inv_source = {n: [] for n in ("d1sInvThought", "d1sInvView", "d1sTalk")}, [], ""
+    script += inv_script
+    tables.update(inv_tables)
+    if args.check and inv_source and (not d1s_inv.SOURCE.exists()
+                                      or d1s_inv.SOURCE.read_bytes() != inv_source.encode("utf-8")):
+        err(f"{d1s_inv.SOURCE.relative_to(ROOT).as_posix()} is stale (run uv run tools/build_data.py)")
     import d1s_strings
     if d1s_no_en:
         warn(f"{d1s_strings.SOURCE.name}: scene rows without English (zh-TW used): {', '.join(d1s_no_en)}")
@@ -2095,6 +2110,7 @@ def main() -> int:
         STRINGS_OUT.mkdir(exist_ok=True)
         d1s_strings.SOURCE.parent.mkdir(parents=True, exist_ok=True)
         d1s_strings.SOURCE.write_bytes(d1s_source.encode("utf-8"))
+        d1s_inv.SOURCE.write_bytes(inv_source.encode("utf-8"))
         for name, rows in tables.items():
             write_table(DATA_OUT / f"{name}.json", rows)
         for lang in LANGS:
@@ -2121,6 +2137,7 @@ KEY_COLUMNS = {
     "versions": ["titleKey", "noteKey"],
     "d1sScene": ["nextKey"], "d1sSceneRow": ["who", "text", "cardNo", "cardTitle"], "d1sSceneReplace": ["text"],
     "d1sSceneEntryReason": ["answerKey"], "d1sSceneEntryCard": ["key"],
+    "d1sInvThought": ["text"], "d1sInvView": ["label"], "d1sTalk": ["who", "rep"],
 }
 # Engravings the paper board knows (ui#paper.picture; docs/ui-contracts.md paper). "" = no picture.
 PAPER_PICTURES = {"", "ch01", "ch02", "ch03", "ch04", "d01_wake"}   # d01_wake: the D01 opening paper (4.4)

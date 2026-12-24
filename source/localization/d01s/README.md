@@ -8,3 +8,13 @@ Rows by `source`: `ui` (`UI_V2_SEG_*` / `SYS_D01_SEG_*` the game lacks), `acts` 
 (`D1S_<id>`: the staged text of an id the game has with another text; the original key is unchanged), `scene`
 (`SCN_D01S_<scene>_<line>`: a scene row without an existing_id), `card` (`..._NO` / `..._TITLE` of a title card).
 See `docs/data-schema.md` §3.4.
+
+## Chapter 103's investigation writing (generated, plus the English drafts)
+
+`strings_d01s_inv.csv` is written by `uv run tools/build_data.py` (`tools/d1s_inv.py`) from the design copies in
+`source/staging/d1s_inv/`. Do not edit it. Rows by `source`: `thought` (`INV_D01S_<target>_<when>`), `view`
+(`INV_D01S_VIEW_<claim>`), `talk` (`TLK_D01S_<scene>_<line>`), `repeat` (`TLK_D01S_<scene>_REPEAT`).
+
+`inv_en_drafts.csv` is hand-written in this repository: the design gives zh-TW only, so **every English text in it is
+a DRAFT** (note column `DRAFT`) for the design team to replace. The build fails when a key has no draft or a draft
+names a key that does not exist.
