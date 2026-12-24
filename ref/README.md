@@ -33,5 +33,12 @@ on Windows or `curl -LsSf https://astral.sh/uv/install.sh | sh` elsewhere. Then:
 sherefox_ref.v2.routes_acts` writes `routes_acts.md`), `tests/test_v2_acts_*.py`, and the designers' traces in
 `tests/data/` (`uv run python tests/acts_sim_traces.py` prints the comparison).
 
+The staged debate's drama (which lines, system lines and scenes play, in which order; spec
+`../docs/debate-drama-v2.md`): `v2/drama.py` reads the design's scene tables copied in `data/d01s_drama/` (fails
+loudly outside the fixed vocabulary) and selects scenes; `v2/lines.py` plays them in staged mode
+(`staged_debate_steps`); `uv run python -m sherefox_ref.v2.routes_acts_lines routes_acts_lines.md` writes the
+step-by-step text of the eight staged routes; tests `tests/test_v2_drama.py`, `tests/test_v2_drama_lines.py`
+(routes + 360 seeded debates, `tests/drama_sim.py`).
+
 Every place where the design text is silent or contradictory is marked `SPEC-QUESTION`
 in the source.
