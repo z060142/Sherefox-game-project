@@ -585,20 +585,24 @@ uv run tests/check_d1s_play.py [--only 1,5] [--no-gen] [--keep]
 `tests/gen_d1s_play.py` writes the recordings first (`--no-gen` skips it): `d1s_route1`..`8` (ref `routes_acts`
 routes 1-8 through the harness copies `tests/d1splay_harness<n>`: the opponent's moves pinned through the staged
 engine's `d1sOppAct` / `d1sOppCard`, each preceded by its entry exchange: won with the picks of
-`check_debate_v2.entry_run` on a fixed Python seed, some of them wrong, or lost), `d1s_bot` (the game itself, run seed
+`check_debate_v2.entry_run` on a fixed Python seed, some of them wrong, or lost), `d1s_routec1`..`c5` (the coverage
+routes `gen_d1s_play.COVER`: seeded debates of the oracle's coverage test, `ref/tests/drama_sim.py` player / carry set /
+seed with its entry picks, replayed through `tests/d1splay_harnessc<n>` the same way; chosen by greedy cover so that
+with the routes and the bot run every scene the oracle reaches is played), `d1s_bot` (the game itself, run seed
 5: the engine's AI on the debate seed the screen draws, played by ref `play.bot`), `d1s_twice` (route 1, back to
 the title, the row `staged_debate` again). The oracle drives the clicks: one click per step that waits (every text
-step and scene row; a title-card row goes on by itself after its 1.8 s), a click on an observation card for each of
-her picks, the round's action / evidence / claim / target / cover and lock (and, where the bag holds another claim,
+step and scene row; a title-card row goes on by itself after its 1.8 s; a right pick shows no step), a click on an
+observation card for each of her picks, the round's action / evidence / claim / target / cover and lock (and, where the bag holds another claim,
 that claim selected first to read its warning). The harness copies are removed at the end (`--keep` keeps them).
 
 | Check | What it asserts |
 |---|---|
-| steps | every playback step and scene row from S07 L001 to the last line after the debate equals ref `lines.staged_opening`, `round_steps` (staged, `claim_scenes=False`) and `staged_outro`, in order: speaker, text (the staged key, `tools/d1s_strings.py`), system line with the oracle's values (`Step.args`), scene rows' figures and Cedric's face, title-card rows as `ui#cutin` card_no / card_title; per round the big words and seals (check_d1_play `ref_cutins`) and the tell's lines (`tell_lines` on the debate seed) |
-| choosing | per round just before the lock: `seg_title`, `seg_topic`, `seg_round_text`, `seg_score`, `seg_r1` / `seg_r2`, `thesis_label` / `thesis_state`, `seg_goal` (the break requirement in the final stage), `seg_links`, `note_text` / `note_on`, `ronpa_ready` (§16.7: final stage, off guard, `all` or links + 1 ≥ need), `ev_table` (ids, exhibit, selection) and `ev_bag` (ids, src, selection), the chosen evidence's claims and the selected one, the warning of the claim locked (ref `known.source_of`) and of another bag claim |
+| steps | every playback step and scene row from S07 L001 to the last line after the debate equals ref `lines.staged_opening`, `round_steps` (staged, claim scenes on: `gen_d1s_play.CLAIM_SCENES`) and `staged_outro`, in order (a right pick in the entry shows nothing, a wrong one the card's text as the system line): speaker, text (the staged key, `tools/d1s_strings.py`), system line with the oracle's values (`Step.args`), scene rows' figures and Cedric's face, title-card rows as `ui#cutin` card_no / card_title; per round the big words and seals (check_d1_play `ref_cutins`) and the tell's lines (`tell_lines` on the debate seed) |
+| choosing | per round just before the lock: `seg_title`, `seg_topic`, `seg_round_text`, `seg_score`, `seg_r1` / `seg_r2`, `thesis_label` / `thesis_state`, `seg_goal` (the break requirement in the final stage), `seg_links`, `note_text` / `note_on`, `ronpa_ready` (§16.7: final stage, off guard, `all` or links + 1 ≥ need), `ev_table` (ids, exhibit, selection) and `ev_bag` (ids, src, selection), the chosen evidence's claims and the selected one, the warning of the claim locked (ref `known.source_of`) and of another bag claim; `preview_text` (check_d1_play `e8_preview`, empty for a claim whose source is not `table`, also for the bag probe); `hp_me` / `hp_opp` whole numbers (half up) |
 | wait | one advance click, one text step; the ▶ (`st_wait`, exactly one mark on the board) before every click; no step while the entry's cards are offered and no ▶ then (route 1 also sends the advance input there); route 1 round 1: the same text 15 s after its lock without input |
 | result | `res_on`, `res_title`, `res_grade`, `res_rounds`, `res_s1` / `res_s2`, `res_score`, `phase` 2; 回到標題 shows the title again |
-| first tick | the first visible tick of a debate (each recording) and of the second debate of `d1s_twice`: the header, thesis, goal, notebook, warning, lists, playback lines, tell and result overlay are all empty |
+| first tick | the first visible tick of a debate (each recording) and of the second debate of `d1s_twice`: the header, thesis, goal, notebook, warning, lists, playback lines, tell and result overlay are all empty; at stage 1's title card (`method_open`) the stage header (`seg_title`, `seg_topic`, `seg_round_text`, `seg_score`, `seg_r1` / `seg_r2`) is already round 1's |
+| coverage | every scene the oracle reaches (the eight routes and the 360 seeded debates of `ref/tests/test_v2_drama_lines.py`) is in some recording whose steps passed; prints scenes total / reachable / played and any scene left |
 
 Routes 1 and 5 also run in English. No `warning:` / `error:` line on stderr; nothing left in `%TEMP%`.
 

@@ -4,7 +4,7 @@
 # ///
 """Replay the staged debate recordings (tests/gen_d1s_play.py) headless and check what the d1sdebate screen shows
 against the oracle (docs/flows.md §4.16, docs/debate-drama-v2.md, ref lines.staged_opening / round_steps /
-staged_outro with claim_scenes=False; tests/README.md):
+staged_outro with the claim scenes on, gen_d1s_play.CLAIM_SCENES; tests/README.md):
 
 1. steps: every playback step and scene row, in order, from S07 L001 to the last line after the debate: speaker,
    text (the staged key: tools/d1s_strings.py), system line with its numbers (the oracle's args), scene rows' figures
@@ -13,12 +13,17 @@ staged_outro with claim_scenes=False; tests/README.md):
 2. per round, on the choosing screen just before the lock: the stage header, pips and score, his thesis, the goal /
    break requirement, the links, the notebook, the picker's table / bag groups with their flags and the claims of the
    chosen evidence, the warning of the claim about to be locked and of another bag claim (where one exists), the
-   break-ready banner (§16.7);
+   break-ready banner (§16.7), the damage preview (none for a claim that will be noted or refused), the credibility
+   gauges as whole numbers;
 3. the wait: one advance click = one text step, a title card and the records with numbers only go on by themselves,
    the ▶ only when a step waits; no input -> the same text 15 s later; the advance input does nothing while the
    entry's cards are offered (no ▶ then);
 4. the result overlay (outcome, grade, rounds, stage results, score) and 回到標題 back to the title;
-5. the first visible tick of a debate (and of a second one in the same run) shows nothing of a debate before.
+5. the first visible tick of a debate (and of a second one in the same run) shows nothing of a debate before; the
+   stage header is there from stage 1's title card on;
+6. coverage: every scene the oracle reaches (the eight routes, the forced key-cut debate and the 360 seeded debates of
+   ref/tests/test_v2_drama_lines.py) is played by some checked recording (the coverage routes c1..c5 of
+   gen_d1s_play.COVER fill what the routes and the bot run leave).
 No `warning:` / `error:` line on stderr. Writes nothing but the regenerated recordings and harness copies.
 
 Usage (from the project root):
@@ -38,6 +43,7 @@ TESTS = ROOT / "tests"
 sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "ref" / "src"))
+sys.path.insert(0, str(ROOT / "ref" / "tests"))
 import check_d1_m3 as M3  # noqa: E402
 import check_d1_play as D1  # noqa: E402
 import check_debate_v2 as CV  # noqa: E402
@@ -59,7 +65,8 @@ A = CH.acts
 PEOPLE = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",
           "艾琳": "irene", "瑪莎": "martha", "布里格斯": "briggs", "": ""}
 FACES = {"鎮定": 0, "不安": 1, "被逼到角落": 2, "動怒": 3, "罪惡感": 4, "": 0}
-COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0}
+COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0, "pv": 0}
+PLAYED: set = set()      # scenes whose rows a passing step check saw
 
 
 def P(name: str) -> str:
@@ -167,6 +174,7 @@ def step_problem(lang: str, st, kind: str, p: dict) -> str | None:
 
 
 def check_steps(at, label: str, lang: str, want: list, lo: int, hi: int) -> list[str]:
+    want = [st for st in want if G.shown(st)]
     got = ui_events(at, lo, hi)
     bad = []
     for i, st in enumerate(want):
@@ -181,6 +189,8 @@ def check_steps(at, label: str, lang: str, want: list, lo: int, hi: int) -> list
         t, kind, p = got[len(want)]
         bad.append(f"{label}: {len(got) - len(want)} step(s) more than the oracle's, first at t={t}: {kind} "
                    f"{p.get(P('speech'))!r} {p.get(P('sys_line'))!r}")
+    if not bad:
+        PLAYED.update(st.scene for st in want if st.kind == "scene")
     return bad
 
 
@@ -286,6 +296,15 @@ def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict) -> lis
             bad.append(f"{label} R{n}: {k} = {got!r} (want {v!r})")
     act = G.gd.PA_ACT[pa.kind]
     claim = f"CATCH:{s.catch_card}" if pa.claim == "CATCH" else pa.claim
+    # the credibility gauges: whole numbers, rounded half up (the system lines keep the oracle's two decimals)
+    for port, v in (("hp_me", s.player_hp), ("hp_opp", s.opp_hp)):
+        if at.get(t, P(port)) != float(max(0, int(v + 0.5))):
+            bad.append(f"{label} R{n}: {port} = {at.get(t, P(port))!r} (want {v} as a whole number)")
+    # the damage preview: as the unstaged screen (ref preview.preview), none for a claim that will be noted / refused
+    pv = preview_want(lang, s, act, claim)
+    if (at.get(t, P("preview_text")) or "") != pv:
+        bad.append(f"{label} R{n}: preview_text {at.get(t, P('preview_text'))!r} (want {pv!r})")
+    COUNT["pv"] += 1
     if claim:
         wt, wk = warning(lang, s, act, claim)
         got = (at.get(t, P("warn_text")), at.get(t, P("warn_kind")))
@@ -312,8 +331,20 @@ def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict) -> lis
         got = (at.get(tb, P("warn_text")), at.get(tb, P("warn_kind")))
         if got != (wt, wk):
             bad.append(f"{label} R{n}: warning for the bag claim {cb} {got} (want {(wt, wk)})")
+        pv = preview_want(lang, s, act, cb)
+        if (at.get(tb, P("preview_text")) or "") != pv:
+            bad.append(f"{label} R{n}: preview for the bag claim {cb} {at.get(tb, P('preview_text'))!r} (want {pv!r})")
         COUNT["warnB"] += 1
     return bad
+
+
+def preview_want(lang: str, s, act: int, claim: str) -> str:
+    """preview_text: D1.e8_preview, but empty for a claim whose source is not the table (it will be noted or
+    refused: ref known.source_of)."""
+    from sherefox_ref.v2.model import PlayerAction
+    if act == 1 and claim and K.source_of(s, PlayerAction(PA.ARGUE, claim)) not in ("table", None):
+        return ""
+    return D1.e8_preview(lang, s, act, claim)
 
 
 # ------------------------------------------------------------------------------------------------ the wait
@@ -422,7 +453,7 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
               lang: str, seed: int, first: bool = True) -> list[str]:
     at, err = run(rec, game, ticks, lang)
     bad = [f"{label}: stderr: {x}" for x in err.splitlines() if x.startswith(("warning:", "error:"))]
-    memo = LN.Memo(claim_scenes=False)
+    memo = LN.Memo(claim_scenes=G.CLAIM_SCENES)
     s0 = G.initial_state(RA.ROUTES["1"].loadout if not rounds else rounds[0][0].loadout, CH, entry)
     opening, res = LN.staged_opening(CH, picks, debate_start_events(s0), memo)
     if res != entry:
@@ -430,6 +461,13 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
     lo = marks["begin"]
     hi = marks["lock1"] if rounds else marks["end"]
     bad += check_steps(at, f"{label} opening", lang, opening, lo, hi)
+    # the stage header from stage 1's title card on (method_open; the engine's values are there since d1sStart)
+    tc = [t for t, k, _ in ui_events(at, lo, hi) if k == "card"]
+    if tc and rounds:
+        want_h = header(lang, rounds[0][0])
+        for k in ("seg_title", "seg_topic", "seg_round_text", "seg_score", "seg_r1", "seg_r2"):
+            if at.get(tc[-1] + 2, P(k)) != want_h[k]:
+                bad.append(f"{label}: at stage 1's title card {k} = {at.get(tc[-1] + 2, P(k))!r} (want {want_h[k]!r})")
     bad += check_wait(at, f"{label} opening", marks.get("adv0", []), lo, hi)
     if first:
         bad += first_tick(at, lo, label)
@@ -496,6 +534,35 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
     return bad
 
 
+def reachable() -> set:
+    """The scenes the oracle reaches in its own coverage test (ref/tests/test_v2_drama_lines.py all_debates: the eight
+    routes, the forced key-cut debate, three players x six carry sets x 20 seeds)."""
+    import drama_sim as DSIM
+    from sherefox_ref.v2 import routes_acts_lines as RL
+    out: set = set()
+
+    def add(d):
+        for part in [d["opening"]] + [rd["steps"] for rd in d["rounds"]]:
+            out.update(x.scene for x in part if x.kind == "scene")
+    for n in RA.ROUTES:
+        add(RL.route_debate(n)[2])
+    for player in ("bot", "random", "seeker"):
+        for carry in DSIM.CARRY:
+            for seed in range(20):
+                add(DSIM.run(carry, seed, player)[0])
+    return out
+
+
+def coverage() -> list[str]:
+    from sherefox_ref.v2 import drama as D
+    every = [r.scene for r in D.load().index]
+    reach = reachable()
+    missing = [sc for sc in every if sc in reach and sc not in PLAYED]
+    print(f"coverage: scenes {len(every)}, reachable per oracle {len([s for s in every if s in reach])}, played by "
+          f"the game check {len([s for s in every if s in PLAYED])}" + (f", not played: {missing}" if missing else ""))
+    return [f"coverage: scene {sc} (the oracle reaches it) is played by no checked recording" for sc in missing]
+
+
 class _Tr:
     """check_d1_play.shown_cutins reads cutin.* only; it needs the trace's ticks."""
 
@@ -516,14 +583,14 @@ def main() -> int:
         for route in G.ROUTES:
             if only and route not in only:
                 continue
-            rt = RA.ROUTES[route]
             name = f"d1s_route{route}"
             for lang in (("zh-TW", "en") if route in ("1", "5") else ("zh-TW",)):
                 b = check_run(f"route{route}[{lang}]", name, f"tests/d1splay_harness{route}", ticks[name],
-                              ticks[name + "_marks"], rt.entry, ticks[name + "_entry"], G.forced(route), lang,
+                              ticks[name + "_marks"], G.entry_of(route), ticks[name + "_entry"], G.forced(route), lang,
                               CV.ui_debate_seed(1))
-                print(f"{'PASS' if not b else 'FAIL'} route {route} [{lang}] entry {rt.entry} "
-                      f"({len(ticks[name + '_entry'])} picks), {len(G.forced(route))} rounds")
+                print(f"{'PASS' if not b else 'FAIL'} route {route} [{lang}] entry {G.entry_of(route)} "
+                      f"({len(ticks[name + '_entry'])} picks), {len(G.forced(route))} rounds"
+                      + (f" ({' '.join(map(str, G.COVER[route]))})" if route in G.COVER else ""))
                 bad += b
         if not only:
             rounds = G.bot_rounds()
@@ -538,6 +605,7 @@ def main() -> int:
             b += first_tick(at, ticks["d1s_twice_marks"]["again_begin"], "twice (second)")
             print(f"{'PASS' if not b else 'FAIL'} a second debate in the same run starts clean")
             bad += b
+            bad += coverage()
     finally:
         if "--keep" not in args:
             import shutil
@@ -549,7 +617,8 @@ def main() -> int:
     for x in bad:
         print("FAIL " + x)
     print(f"steps {COUNT['steps']} (scene rows {COUNT['rows']}), title cards {COUNT['cards']}, rounds "
-          f"{COUNT['rounds']}, warnings {COUNT['warn']} + bag probes {COUNT['warnB']}, clicks {COUNT['clicks']}")
+          f"{COUNT['rounds']}, warnings {COUNT['warn']} + bag probes {COUNT['warnB']}, previews {COUNT['pv']}, "
+          f"clicks {COUNT['clicks']}")
     print("ok" if not bad else f"FAILED: {len(bad)} problem(s)")
     return 1 if bad else 0
 

@@ -1310,6 +1310,7 @@
     "d1suiExcl": "data/flow/d1suiExcl.json",
     "d1suiCont": "data/flow/d1suiCont.json",
     "d1suiSwap": "data/flow/d1suiSwap.json",
+    "d1suiRepl": "data/flow/d1suiRepl.json",
     "flowCard": "data/flow/flowCard.json",
     "flowSpot": "data/flow/flowSpot.json",
     "flowScene": "data/flow/flowScene.json",
@@ -2498,6 +2499,11 @@
       "kind": "map",
       "type": "number",
       "capacity": 24
+    },
+    "usZ": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 320
     }
   },
   "audio": {

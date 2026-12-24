@@ -20,7 +20,8 @@ Usage (from the project root):
    the cue in effect, the fade of the last change, the command counters bgmPlays / bgmStops and the channel's
    target cue from atrium.music.playing): ch1_debate (the pudding debate won), ch2_lose (Ch.2 lost, retried, lost
    again), ch3_warmfail (Ch.3 from the title to the investigation, three warm-up mistakes), d1_story_clean (the v2
-   demo D01 from the title through S01-S04 and the investigation to the carry screen; tests/gen_d1_story.py). The expected sequence of
+   demo D01 from the title through S01-S04 and the investigation to the carry screen; tests/gen_d1_story.py), the
+   staged debate's route recordings d1s_route1..8 (tests/gen_d1s_play.py; music on world.bgmD1s). The expected sequence of
    (track, fade) is derived from ROUTES (the steps and scenes each replay passes through) with bgmCues for the lines
    and flowBgm for the moments, and printed. In each: world.bgm is the cue's track while a cue is in effect and
    flowBgm's id of the moment otherwise, on every tick; its sequence of changes equals the expected one; each change
@@ -105,6 +106,13 @@ D01_ROUTES["d1_twiceA"] = ("A", D01_ROUTES["d1_routeA"][1] + AGAIN)
 D01_ROUTES["d1_twiceD"] = ("D", D01_ROUTES["d1_routeD"][1] + AGAIN)
 TICKS.update({k: v for k, v in json.loads((ROOT / "tests" / "d1_ticks.json").read_text(encoding="utf-8")).items()
               if k in D01_ROUTES})
+# The staged debate (docs/flows.md §4.16, chapter 103; tests/gen_d1s_play.py route recordings through their
+# harnesses): no vn before it, so the title's BGM01 goes straight to BGM07 (cut, d1open) when the step begins; then the
+# same moments as d01_debate_ui on world.bgmD1s (debate2 at his first <= half or 破防, break on 論破 / the endgame,
+# reverse on a Reverse Break, back to break when her last stand holds, hush from L007 and on a loss); the lines after
+# the debate and the result overlay stay on the screen (no cue of their own), and 回到標題 brings the title's BGM01.
+# The expected sequence is derived from the route's ref records (staged_want).
+D1S_ROUTES = ("1", "2", "3", "4", "5", "6", "7", "8")
 VALUES = ("moment", "momBgm", "cueOk", "cueBgm", "bgmId", "bgmFadeA", "bgmSecsA", "bgmPlays", "bgmStops", "bgmNow")
 
 
@@ -308,6 +316,32 @@ def bgm_sequence(ticks: list[tuple[int, dict]]) -> list[str]:
     return out
 
 
+def staged_want(rounds: list) -> list:
+    """The (track, fade) changes of a staged route (D1S_ROUTES): the moments of gen_debui_v2 (m8 / m9 / m10 / hush) per
+    record of the ref rounds, mapped by flowBgm (an id without a track: fade None), between the title's BGM01."""
+    sys.path.insert(0, str(ROOT / "ref" / "src"))
+    from sherefox_ref.v2 import lines as LN
+    from sherefox_ref.v2.resolve import resolve_round
+    bgm = {r["moment"]: r for r in load("data/flow/flowBgm.json")}
+    m8 = m9 = m10 = hush = False
+    moments = ["d1open"]
+    for s, pa, oa in rounds:
+        s2, ev = resolve_round(s, pa, oa)
+        for r in LN.records(ev, s):
+            k = r["k"]
+            m8 |= (k == "oDmg" and r["hp"] <= s.ch.opp_max_hp / 2) or k == "broken"
+            m9 |= k in ("ronpa", "endgame")
+            m10 = (m10 or k == "reverseRonpa") and not (k == "lastStand" and r["ok"])
+            hush |= k == "over" and (r["reason"] == "surrender" or r["outcome"] != "win")
+            moments.append("hush" if hush else "reverse" if m10 else "break" if m9 else "debate2" if m8 else "d1open")
+    want = [("BGM01", "cross")]
+    for m in moments + ["title"]:
+        r = bgm[m]
+        if want[-1][0] != r["bgm"]:
+            want.append((r["bgm"], r["fade"] if r["play"] else None))
+    return want
+
+
 def fmt(seq: list[tuple[str, str]]) -> str:
     return " -> ".join(f"{b or 'silence'} ({f})" for b, f in seq)
 
@@ -388,6 +422,19 @@ def main() -> int:
         finally:
             for route in gd.ROUTES:
                 shutil.rmtree(gd.harness_dir(route), ignore_errors=True)
+        # the staged debate (world.bgmD1s): the route recordings and their harnesses (tests/gen_d1s_play.py)
+        import gen_d1s_play as gs
+        try:
+            if subprocess.run([sys.executable, str(ROOT / "tests" / "gen_d1s_play.py")], cwd=ROOT).returncode != 0:
+                raise SystemExit("gen_d1s_play failed")
+            TICKS.update(json.loads((ROOT / "tests" / "d1s_ticks.json").read_text(encoding="utf-8")))
+            for route in D1S_ROUTES:
+                name = f"d1s_route{route}"
+                ticks, sounds, err = replay(name, idx, Path(d), f"tests/d1splay_harness{route}")
+                check_route(fail, name, ticks, sounds, err, staged_want(gs.forced(route)), {})
+        finally:
+            for route in gs.ROUTES:
+                shutil.rmtree(gs.harness_dir(route), ignore_errors=True)
     for f in fail.items:
         print("FAIL " + f)
     print("ok" if not fail.items else f"{len(fail.items)} failure(s)")
