@@ -559,6 +559,22 @@ the next scene starting on that click; the `recall` row names claim 11A instead 
 wgpu screenshot per showcase beat (`beats` in the ticks file), `--ops-shots DIR` the cards and the rows around them
 (`ops_beats`; zh-TW and en). No temp files are left behind.
 
+## The staged debate's drama data (d01s)
+
+```
+uv run tests/check_d1s_data.py
+```
+
+Static (no CLI). The tables `d1sScene`, `d1sSceneRow`, `d1sSceneCond` equal a fresh `drama.flow_tables()` column for
+column, and their extra columns are recomputed (keys through `tools/d1s_strings.py`; the d1Stage staging encoding from
+literal maps, and against every `d1Stage` row with the same staging); `d1sSceneFlag`, `d1sSceneReplace` and the entry
+tables equal `drama.FLAGS` / `EXTRA_REPLACED` / `EVENT_REPLACED` / `acts.entry`; `source/localization/d01s/
+strings_d01s.csv` is `build_rows()` of today's game; every key the tables name exists and is non-empty in both
+languages; each staged override `D1S_<id>` has acts_strings.csv's text and `<id>` keeps its old text; every string,
+data table and flow of `BASE` (the commit before the staged data; bump it on a deliberate change) is unchanged;
+`staged_key` / `scene_text_key` resolve every acts_strings.csv id, every `UI_V2_SEG_*` / `SYS_D01_SEG_*` id and every
+scene row to the oracle's staged text (`lines._texts()`). Prints PASS / FAIL per part; no temp files.
+
 ## Temp-leak check (D01 checks)
 
 The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`) count only what

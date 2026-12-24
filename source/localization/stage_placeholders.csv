@@ -1,11 +1,6 @@
 ID,zh-TW,en,note
 UI_STG_DEV_CHIP,開發：演出試作,Dev: staging prototype,PLACEHOLDER: title screen dev chip into chapter 102 (the debate stage showcase); not a player-facing feature
 CHAP_STG_TITLE,演出試作,Staging Prototype,PLACEHOLDER: chapter 102's title (the showcase)
-UI_V2_MENU_VERSIONS,選擇版本,Choose a Version,"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
-UI_V2_MENU_STAGED,示範關卡（新：分階段的論戰）,Demo Chapter (new: staged debate),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
-UI_V2_MENU_STAGED_DEBATE,只玩論戰（新：分階段）,Debate only (new: staged),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
-UI_V2_MENU_OLD,示範關卡（舊：不分階段）,Demo Chapter (old: unstaged),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
-UI_V2_MENU_TRIAL,演出試作（只能看，附操作說明卡）,"Staging trial (watch only, with operation cards)","design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
 UI_V2_MENU_OLD_DEBATE,只玩論戰（舊：不分階段）,Debate only (old: unstaged),PLACEHOLDER: title version menu row old_debate (source/staging/versions.csv); English draft
 UI_V2_MENU_NOTE_STAGED,從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。,From the opening to the end. The debate in stages: convince the inspector → overturn → accuse → convict.,"PLACEHOLDER: title version menu, note of row staged; English draft"
 UI_V2_MENU_NOTE_STAGED_DEBATE,跳過故事與蒐證，用預設的證物直接從「說服警督」開打。,"Skips the story and the investigation: preset evidence, straight into ""Convince the inspector"".","PLACEHOLDER: title version menu, note of row staged_debate; English draft"

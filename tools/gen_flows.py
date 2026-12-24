@@ -637,7 +637,19 @@ def audio_decl() -> dict:
 # debate_ui runs before the engine (its values reach the engine in the same tick, its pulses the next one,
 # docs/debate-engine.md §7.6), result after it.
 FLOW_ORDER = ["main", "settings", "dialogue", "paper", "investigate", "board", "debate_ui", "debate_engine", "debate_warmup",
-              "d01_warmup", "d01_investigate", "d01_debate_ui", "d01_debate_engine", "d01_end", "result", "music"]
+              "d01_warmup", "d01_investigate", "d01_debate_ui", "d01_debate_engine", "d01s_debate_engine", "d01_end",
+              "result", "music"]
+
+
+def staged_engine_decl() -> tuple[dict, dict, dict]:
+    """The staged engine's (d01s, docs/debate-engine-v2.md §10.1) signals, collections and tables: copies of
+    gen_debate_v2's after setup("d01s"); the generator's module state goes back to the variant it had."""
+    import gen_debate_v2
+    cur = gen_debate_v2.VARIANT
+    gen_debate_v2.setup("d01s")
+    out = (dict(gen_debate_v2.SIGNALS), dict(gen_debate_v2.COLLECTIONS), dict(gen_debate_v2.TABLES))
+    gen_debate_v2.setup(cur)
+    return out
 
 
 def game_json_text(tables: dict) -> str:
@@ -648,11 +660,20 @@ def game_json_text(tables: dict) -> str:
     import gen_warm_v2
     import gen_end_v2
     game = json.loads(GAME_JSON.read_text(encoding="utf-8"))
+    s_signals, s_colls, s_tables = staged_engine_decl()
+    mods = (gen_debate, gen_debui, gen_debate_v2, gen_debui_v2, gen_inv_v2, gen_warm_v2, gen_end_v2)
+    others = (set(SIGNALS) | set(COLLECTIONS) | {n for m in mods for n in m.SIGNALS}
+              | {n for m in mods for n in getattr(m, "COLLECTIONS", {})} | set(gen_debate.TABLES)
+              | set(gen_debate_v2.TABLES))
+    clash = (set(s_signals) | set(s_colls) | set(s_tables)) & others
+    if clash:   # the two engines share no name (debate-engine-v2 §10.1), nor does any other flow
+        raise SystemExit(f"the staged engine reuses names declared elsewhere: {sorted(clash)}")
     # the debate engine's interface (tools/gen_debate.py) and the debate UI / result flows' (tools/gen_debui.py);
-    # the v2 demo: the D01 engine's (tools/gen_debate_v2.py) and its screen's (tools/gen_debui_v2.py)
+    # the v2 demo: the D01 engine's (tools/gen_debate_v2.py) and its screen's (tools/gen_debui_v2.py); the staged
+    # D01 engine's (gen_debate_v2 setup("d01s"); nothing drives it yet)
     for name, decl in {**SIGNALS, **gen_debate.SIGNALS, **gen_debui.SIGNALS, **gen_debate_v2.SIGNALS,
                        **gen_debui_v2.SIGNALS, **gen_inv_v2.SIGNALS, **gen_warm_v2.SIGNALS,
-                       **gen_end_v2.SIGNALS}.items():
+                       **gen_end_v2.SIGNALS, **s_signals}.items():
         game["signals"][name] = decl
     colls = game.get("collections", {})
     colls.update(gen_debate.COLLECTIONS)
@@ -663,6 +684,7 @@ def game_json_text(tables: dict) -> str:
     colls.update(gen_inv_v2.COLLECTIONS)
     colls.update(gen_warm_v2.COLLECTIONS)
     colls.update(gen_end_v2.COLLECTIONS)
+    colls.update(s_colls)
     game["collections"] = colls
     surfaces = game["ui"]["surfaces"]
     if not any(s["ui"] == gen_debui_v2.UI for s in surfaces):   # the v2 debate screen, after result (a main screen)
@@ -682,7 +704,7 @@ def game_json_text(tables: dict) -> str:
         del game["tables"][name]
     for name in tables:
         game["tables"][name] = f"data/flow/{name}.json"
-    for name, rel in {**gen_debate.TABLES, **gen_debate_v2.TABLES}.items():
+    for name, rel in {**gen_debate.TABLES, **gen_debate_v2.TABLES, **s_tables}.items():
         game["tables"][name] = rel
     game["tables"][gen_debate.SCRIPT_TABLE] = gen_debate.script_table("data/debScript.json")   # tools/build_data.py
     game["flows"] = [f"flows/{f}.xtflow" for f in FLOW_ORDER]

@@ -632,6 +632,38 @@ def stage_words(light: str, fx: str, where: str, bad=None) -> dict:
     return out
 
 
+STAGE_WORD_COLUMNS = ("spot", "grade", "flash", "shake", "speed", "zoom", "card")
+
+
+def stage_codes(r: dict, where: str, bad=None) -> dict:
+    """The d1Stage encoding of a scene file row's staging (columns speaker, left, center, right, cedric_face, light,
+    fx): the speaker key `who`, narration `style`, the figures `slot_l` / `slot_c` / `slot_r`, Cedric's `face`, who
+    is lit (`focus`), and the light / fx number columns of stage_words. A name or word the encoding does not know
+    goes to `bad` (the scene is not built)."""
+    bad = bad or err
+    figs = {}
+    for col in ("left", "center", "right"):
+        name = r[col]
+        if name and name not in STAGE_PEOPLE:
+            bad(f"{where}: unknown person {name!r} in {col}")
+        figs[col] = STAGE_PEOPLE[name][1] if name in STAGE_PEOPLE else ""
+    spk = r["speaker"]
+    if spk and spk != STAGE_NARRATOR and spk not in STAGE_PEOPLE:
+        bad(f"{where}: unknown speaker {spk!r}")
+    who, fig = STAGE_PEOPLE.get(spk, ("", ""))
+    if r["cedric_face"] not in STAGE_FACES:
+        bad(f"{where}: unknown cedric_face {r['cedric_face']!r}")
+    w = stage_words(r["light"], r["fx"], where, bad)
+    # who is lit: the speaker's slot (a bystander only when the row puts them in the centre)
+    focus = 0
+    if fig:
+        focus = {figs["left"]: 1, figs["center"]: 2, figs["right"]: 3}.get(fig, 0)
+        if not focus:
+            warn(f"{where}: {spk} speaks but stands in no slot (name only)")
+    return {"who": who, "style": 1 if spk == STAGE_NARRATOR else 0, "slot_l": figs["left"], "slot_c": figs["center"],
+            "slot_r": figs["right"], "face": STAGE_FACES.get(r["cedric_face"], 0), "focus": focus, **w}
+
+
 def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
     """d1Stage (one row per scene line) and d1StageLine (the debate playback's overrides); adds the STG_D01_* keys."""
     en = {r["ID"]: r for r in read_csv(STAGE_PLACEHOLDERS)} if STAGE_PLACEHOLDERS.exists() else {}
@@ -684,19 +716,8 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                 if rid in seen:
                     err(f"{where}: duplicate row")
                 seen.add(rid)
-                figs = {}
-                for col in ("left", "center", "right"):
-                    name = r[col]
-                    if name and name not in STAGE_PEOPLE:
-                        bad(f"{where}: unknown person {name!r} in {col}")
-                    figs[col] = STAGE_PEOPLE[name][1] if name in STAGE_PEOPLE else ""
-                spk = r["speaker"]
-                if spk and spk != STAGE_NARRATOR and spk not in STAGE_PEOPLE:
-                    bad(f"{where}: unknown speaker {spk!r}")
-                who, fig = STAGE_PEOPLE.get(spk, ("", ""))
-                if r["cedric_face"] not in STAGE_FACES:
-                    bad(f"{where}: unknown cedric_face {r['cedric_face']!r}")
-                w = stage_words(r["light"], r["fx"], where, bad)
+                c = stage_codes(r, where, bad)
+                w = {k: c[k] for k in STAGE_WORD_COLUMNS}
                 key = f"STG_D01_{scene}_{r['line']}"
                 card_no = card_title = text = ""
                 if w["card"]:
@@ -716,17 +737,11 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                     text_show = text + "_SHOW"
                     strings[text_show] = {lg: strings[text][lg].replace("{claim}", strings[STAGE_SHOW_CLAIM][lg])
                                           for lg in ("zh-TW", "en")}
-                # who is lit: the speaker's slot (a bystander only when the row puts them in the centre)
-                focus = 0
-                if fig:
-                    focus = {figs["left"]: 1, figs["center"]: 2, figs["right"]: 3}.get(fig, 0)
-                    if not focus:
-                        warn(f"{where}: {spk} speaks but stands in no slot (name only)")
-                built.append({"id": rid, "scene": scene, "seq": leading_int(r["line"]), "who": who, "text": text,
+                built.append({"id": rid, "scene": scene, "seq": leading_int(r["line"]), "who": c["who"], "text": text,
                               "textShow": text_show,
-                              "style": 1 if spk == STAGE_NARRATOR else 0, "slot_l": figs["left"],
-                              "slot_c": figs["center"], "slot_r": figs["right"],
-                              "face": STAGE_FACES.get(r["cedric_face"], 0), "focus": focus, "light": r["light"],
+                              "style": c["style"], "slot_l": c["slot_l"],
+                              "slot_c": c["slot_c"], "slot_r": c["slot_r"],
+                              "face": c["face"], "focus": c["focus"], "light": r["light"],
                               "fx": r["fx"], **w, "cardNo": card_no, "cardTitle": card_title,
                               "condition": r["condition"], "lineCondition": r["line_condition"],
                               "showcase": leading_int(r["line"]) not in show.get(scene, set())})
@@ -756,6 +771,101 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
                 err(f"{where}: card is not allowed in the debate (it would change the playback's waits)")
             lines.append({"key": r["key"], "center": r["center"], **w})
     return rows, lines, ops
+
+
+# ---------------------------------------------------------------- the staged debate's drama (d01s)
+# docs/data-schema.md §3.4, docs/debate-drama-v2.md §3. The tables come from the oracle's own parser
+# (ref/src/sherefox_ref/v2/drama.py: load() and flow_tables()) over the copied design tables in ref/data/d01s_drama/,
+# the same principle as the engine tables (tools/gen_debate_v2.py): the screen and the oracle never read the CSVs
+# differently. The staged strings are tools/d1s_strings.py's rows (written to source/localization/d01s/).
+D1S_TABLES = ("d1sScene", "d1sSceneRow", "d1sSceneCond", "d1sSceneFlag", "d1sSceneReplace", "d1sSceneEntry",
+              "d1sSceneEntryReason", "d1sSceneEntryCard")
+
+
+def build_staged(strings: dict) -> tuple[dict, str, list[str]]:
+    """The staged drama tables (D1S_TABLES) and strings. Adds the staged string rows to `strings` (which must hold
+    every other game string). Returns (tables, the text of source/localization/d01s/strings_d01s.csv, the scene rows
+    without English)."""
+    import d1s_strings as SS
+    from sherefox_ref.v2 import drama as D
+    from sherefox_ref.v2 import lines as LN
+    from sherefox_ref.v2.data import load_chapter
+    try:
+        rows, no_en = SS.build_rows(strings)
+    except (SS.StagedStringError, D.DramaDataError) as e:
+        err(f"staged strings: {e}")
+        return {n: [] for n in D1S_TABLES}, "", []
+    for r in rows:
+        strings[r["ID"]] = {"zh-TW": r["zh-TW"], "en": r["en"]}
+    over = frozenset(r["ID"][len(SS.OVERRIDE_PREFIX):] for r in rows if r["source"] == "override")
+
+    def sk(k: str) -> str:
+        return SS.staged_key(k, over)
+
+    dr = D.load()
+    ft = D.flow_tables(dr)
+    scenes = [{**r, "nextKey": sk(r["next_line"])} for r in ft["scene"]]
+    # scene rows: flow_tables' row, then the keys the screen shows and the d1Stage encoding of the staging
+    unknown: list[str] = []
+    scene_rows = []
+    by_no = {r.no: r for r in dr.index}
+    for fr in ft["row"]:
+        ir = by_no[fr["scene"]]
+        x = dr.rows[ir.scene][fr["line"] - 1]
+        where = f"{ir.file} {x.ident}"
+        c = stage_codes({"speaker": x.speaker, "left": x.left, "center": x.center, "right": x.right,
+                         "cedric_face": x.face, "light": x.light, "fx": x.fx}, where, unknown.append)
+        if c["who"] != fr["who"]:
+            unknown.append(f"{where}: speaker {x.speaker!r} is {fr['who']!r} in drama.py, {c['who']!r} in d1Stage")
+        text = SS.scene_text_key(ir.scene, x.line, over)
+        card_no = card_title = ""
+        if c["card"]:
+            if x.existing_id:
+                unknown.append(f"{where}: a title card with an existing_id ({x.existing_id})")
+            card_no, card_title = text + "_NO", text + "_TITLE"
+        scene_rows.append({**fr, "sceneName": ir.scene, "text": text,
+                           "swapText": "|".join(sk(k) for k in fr["swap_key"].split("|")) if fr["swap_key"] else "",
+                           "style": c["style"], "slot_l": c["slot_l"], "slot_c": c["slot_c"], "slot_r": c["slot_r"],
+                           "faceCode": c["face"], "focus": c["focus"],
+                           **{k: c[k] for k in STAGE_WORD_COLUMNS}, "cardNo": card_no, "cardTitle": card_title})
+    if unknown:
+        err("staged scene rows use staging the d1Stage encoding does not know (tools/build_data.py STAGE_*): "
+            + "; ".join(unknown))
+    # excuse flags (docs/debate-drama-v2.md §2.3): set_when exact (drama.FLAGS), read_by as the conditions reading it
+    data_flags = {}
+    try:
+        raw = json.loads(read_text(D.DEBATE_JSON))
+        data_flags = {f["flag"]: f for f in (raw.get("drama") or {}).get("excuse_flags", ())}
+    except OSError:
+        err(f"{D.DEBATE_JSON.name} is missing")
+    flags = []
+    for i, f in enumerate(D.FLAGS):
+        reads = sorted({cr["cond"] for cr in ft["cond"]
+                        if (cr["code"] == D.T_FLAG and cr["arg"] == i)
+                        or (cr["code"] == D.T_FLAG_SET_THIS_ROUND and cr["arg"] in (i, -1))})
+        flags.append({"idx": i, "flag": f.name, "lines": "|".join(f.lines), "scenes": "|".join(f.scenes),
+                      "sceneNos": "|".join(str(dr.by_name[s].no) for s in f.scenes),
+                      "readConds": "|".join(str(n) for n in reads),
+                      "readScenes": "|".join(r["scene"] for r in ft["scene"] if r["cond"] in reads),
+                      "readRows": "|".join(f"{r['scene']}:{r['line']}" for r in ft["row"] if r["cond"] in reads),
+                      "readBy": "|".join(data_flags.get(f.name, {}).get("read_by", ()))})
+    # default lines a scene replaces besides its rows' keys (docs/debate-drama-v2.md §5.1, §7)
+    replace = [{"scene": dr.by_name[sc].no, "sceneName": sc, "event": 0, "key": k, "text": sk(k)}
+               for sc, ks in D.EXTRA_REPLACED.items() for k in ks]
+    replace += [{"scene": -1, "sceneName": "", "event": D.EVENT_CODE[ev], "key": k, "text": sk(k)}
+                for ev, ks in D.EVENT_REPLACED.items() for k in ks]
+    # the entry exchange (§16.10; ref entry.py, lines.entry_card_key)
+    acts = load_chapter("d01s").acts
+    ent = acts.entry
+    entry = [{"failAt": ent.fail_at, "limitWon": acts.limits[0], "limitLost": ent.first_limit_on_fail,
+              "reasons": len(ent.reasons), "cards": len(ent.cards)}]
+    reasons = [{"idx": i, "reason": rid, "answer": ans, "answerKey": sk(LN.entry_card_key(ans))}
+               for i, (rid, ans) in enumerate(ent.reasons)]
+    cards = [{"idx": i, "id": cid, "key": sk(LN.entry_card_key(cid))} for i, cid in enumerate(ent.cards)]
+    tables = {"d1sScene": scenes, "d1sSceneRow": scene_rows, "d1sSceneCond": ft["cond"], "d1sSceneFlag": flags,
+              "d1sSceneReplace": replace, "d1sSceneEntry": entry, "d1sSceneEntryReason": reasons,
+              "d1sSceneEntryCard": cards}
+    return tables, SS.rows_text(rows), no_en
 
 
 def load_localization() -> dict:
@@ -1008,6 +1118,16 @@ def script_cues(rows: list[dict], info: dict) -> None:
         r["cue"] = f"wrong:{card}"
 
 
+# D01 speaker keys stay as they were when the designers rename a speaker's English name (the key is an id the flows,
+# the stage tables and the oracle use): design d5a9646 renamed Irene to Eileen; SPK_IRENE now reads "Eileen".
+D01_SPEAKER_KEY_SLUG = {"EILEEN": "IRENE"}
+
+
+def d01_speaker_slug(speaker_en: str) -> str:
+    slug = slug_upper(speaker_en)
+    return D01_SPEAKER_KEY_SLUG.get(slug, slug)
+
+
 def build_d01_script(strings: dict) -> list[dict]:
     """Script rows of the v2 demo D01 scenes the step table plays (D01_SCRIPT_SCENES; docs/flows.md §4.14), from the
     package's script_d01.csv: chapter D01_CHAPTER, sceneKey D01_Sxx, the scene heading SCR_D01_Sxx_TITLE first (seq 0,
@@ -1027,7 +1147,7 @@ def build_d01_script(strings: dict) -> list[dict]:
         kind = "heading" if title else PSEUDO_SPEAKERS.get(r["speaker_zh"], "line")
         speaker = ""
         if kind == "line":
-            slug = slug_upper(r["speaker_en"])
+            slug = d01_speaker_slug(r["speaker_en"])
             speaker = f"SPK_D01_{slug}" if f"SPK_D01_{slug}" in strings else f"SPK_{slug}"
             if speaker not in strings:
                 strings[speaker] = {"zh-TW": r["speaker_zh"], "en": r["speaker_en"]}
@@ -1043,7 +1163,7 @@ def build_d01_script(strings: dict) -> list[dict]:
     # ref sherefox_ref.v2.lines), made the same way when no string has them yet (Martha, Irene)
     for r in read_csv(path):
         if r["ID"].startswith(("BEAT_D01_", "REACT_D01_", "TELL_D01_")) and r["speaker_zh"] not in PSEUDO_SPEAKERS:
-            slug = slug_upper(r["speaker_en"])
+            slug = d01_speaker_slug(r["speaker_en"])
             if f"SPK_D01_{slug}" not in strings and f"SPK_{slug}" not in strings:
                 strings[f"SPK_{slug}"] = {"zh-TW": r["speaker_zh"], "en": r["speaker_en"]}
     out.sort(key=lambda r: (r["scene"], r["seq"]))
@@ -1876,6 +1996,15 @@ def main() -> int:
               "nodes": nodes, "opponents": opponents, "tells": tells, "papers": papers, "difficulty": difficulty,
               "debScript": deb_script, "bgmCues": bgm_cues, "d1Stage": d1_stage, "d1StageLine": d1_stage_line,
               "d1Ops": d1_ops, "versions": versions}
+    # the staged debate's drama (docs/data-schema.md §3.4): last, so its strings see every other game string
+    d1s_tables, d1s_source, d1s_no_en = build_staged(strings)
+    tables.update(d1s_tables)
+    import d1s_strings
+    if d1s_no_en:
+        warn(f"{d1s_strings.SOURCE.name}: scene rows without English (zh-TW used): {', '.join(d1s_no_en)}")
+    if args.check and d1s_source and (not d1s_strings.SOURCE.exists()
+                                      or d1s_strings.SOURCE.read_bytes() != d1s_source.encode("utf-8")):
+        err(f"{d1s_strings.SOURCE.relative_to(ROOT).as_posix()} is stale (run uv run tools/build_data.py)")
 
     validate_templates(strings)
     validate(tables, strings, systems, base)
@@ -1891,6 +2020,8 @@ def main() -> int:
     if not args.check:
         DATA_OUT.mkdir(exist_ok=True)
         STRINGS_OUT.mkdir(exist_ok=True)
+        d1s_strings.SOURCE.parent.mkdir(parents=True, exist_ok=True)
+        d1s_strings.SOURCE.write_bytes(d1s_source.encode("utf-8"))
         for name, rows in tables.items():
             write_table(DATA_OUT / f"{name}.json", rows)
         for lang in LANGS:
@@ -1915,6 +2046,8 @@ KEY_COLUMNS = {
     "d1Ops": ["stage", "title", "t1", "t2", "t3", "t4", "tNote", "b1", "b2", "b3", "b4", "bNote", "host", "tell", "op",
               "result"],
     "versions": ["titleKey", "noteKey"],
+    "d1sScene": ["nextKey"], "d1sSceneRow": ["who", "text", "cardNo", "cardTitle"], "d1sSceneReplace": ["text"],
+    "d1sSceneEntryReason": ["answerKey"], "d1sSceneEntryCard": ["key"],
 }
 # Engravings the paper board knows (ui#paper.picture; docs/ui-contracts.md paper). "" = no picture.
 PAPER_PICTURES = {"", "ch01", "ch02", "ch03", "ch04", "d01_wake"}   # d01_wake: the D01 opening paper (4.4)

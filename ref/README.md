@@ -29,7 +29,7 @@ on Windows or `curl -LsSf https://astral.sh/uv/install.sh | sh` elsewhere. Then:
 - `src/sherefox_ref/trace.py` — golden traces of the recommended routes.
 
 `src/sherefox_ref/v2/` is the v2 (D01) model. `load_chapter("d01s")` loads the staged debate
-(00_core_rules §16; `data/d01s_debate.json` is the design repo's `v2/demo/debate_data_acts.json` at 9d3db8f,
+(00_core_rules §16; `data/d01s_debate.json` is the design repo's `v2/demo/debate_data_acts.json` at 9d3db8f (unchanged at d5a9646),
 byte-identical; the traces in `tests/data/` are from daf4b61, unchanged at 9d3db8f): `entry.py` (進入事態),
 `routes_acts.py` (forced whole-debate replays; `uv run python -m sherefox_ref.v2.routes_acts` writes
 `routes_acts.md`), `tests/test_v2_acts_*.py`, and the designers' traces in `tests/data/` (`uv run python

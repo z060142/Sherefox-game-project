@@ -142,7 +142,7 @@ def test_every_key_exists_and_speakers_follow_the_package():
     with open(path, encoding="utf-8-sig", newline="") as f:
         spk = {r["ID"]: r["speaker_en"] for r in csv.DictReader(f)}
     names = {LN.SH: "Sherefox", LN.CE: "Cedric", LN.AR: "Arthur", LN.MRS: "Mrs Hyde", LN.BRI: "Briggs",
-             LN.MAR: "Martha", LN.IRE: "Irene", LN.INS: "Inspector Baskerville", LN.STAGE: "(Staging)"}
+             LN.MAR: "Martha", LN.IRE: "Eileen", LN.INS: "Inspector Baskerville", LN.STAGE: "(Staging)"}
     for name in "ABCD":
         rt = ROUTES[name]
         s = initial_state(rt.loadout)
