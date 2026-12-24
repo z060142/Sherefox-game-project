@@ -2502,6 +2502,11 @@
       "kind": "map",
       "type": "number",
       "capacity": 24
+    },
+    "i1NPg": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
     }
   },
   "audio": {
