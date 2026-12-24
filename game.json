@@ -690,6 +690,382 @@
     "verChapter": {
       "type": "number",
       "initial": 0
+    },
+    "d1sStart": {
+      "type": "pulse"
+    },
+    "d1sLock": {
+      "type": "pulse"
+    },
+    "d1sWarmup": {
+      "type": "string",
+      "initial": "pass"
+    },
+    "d1sCmdKind": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sCmdClaim": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sCmdTarget": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sCmdGuard": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOppAct": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sOppCard": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sSeed": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sEntry": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sEntryStart": {
+      "type": "pulse"
+    },
+    "d1sEntryAnswer": {
+      "type": "pulse"
+    },
+    "d1sEntryCard": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sRound": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPlayerHp": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPlayerMax": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOppHp": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOppMax": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPCombo": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOCombo": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sHachiku": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sBroken": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sBrokenUntil": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sShisshu": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychP": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychG": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychA": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychEndP": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychEndG": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPsychEndA": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOverP": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOverG": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sOverA": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sThreshP": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sThreshG": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sThreshA": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sCracks": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sDenials": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sGuardUsed": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sDying": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sLastCardUsed": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPlayerLocked": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sRoundLimit": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sGrade": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sTruth": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sRepDelta": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sRepAfter": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sNextStartHp": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sTellPartial": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sTellRule": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sHandCount": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPrivates": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sFavInspector": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sFavMrsHyde": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStage": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStageFinal": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStageCount": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStageRound": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStageLimit": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sStagesWon": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sLinks": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sLinksFinal": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sNotedStage": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sBreakNeed": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sEntryReason": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sEntryWrong": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sEntryLimit": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sEntryFirstLimit": {
+      "type": "number",
+      "initial": 0
+    },
+    "d1sPhase": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sCatchCard": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sEndgame": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sLastCard": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sOutcome": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sEndReason": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sNote": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sPaper": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellClarity": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellShown1": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellShown2": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellStar": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellCard": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellForced": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sTellAction": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageIssue": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sThesis": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sThesisStatus": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sNoted": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sBreakRow": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sEntryResult": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageResult1": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageResult2": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageNoted1": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageNoted2": {
+      "type": "string",
+      "initial": ""
+    },
+    "d1sStageNoted3": {
+      "type": "string",
+      "initial": ""
     }
   },
   "input": {
@@ -716,6 +1092,7 @@
     "flows/d01_investigate.xtflow",
     "flows/d01_debate_ui.xtflow",
     "flows/d01_debate_engine.xtflow",
+    "flows/d01s_debate_engine.xtflow",
     "flows/d01_end.xtflow",
     "flows/result.xtflow",
     "flows/music.xtflow"
@@ -853,6 +1230,14 @@
     "d1StageLine": "data/d1StageLine.json",
     "d1Ops": "data/d1Ops.json",
     "versions": "data/versions.json",
+    "d1sScene": "data/d1sScene.json",
+    "d1sSceneRow": "data/d1sSceneRow.json",
+    "d1sSceneCond": "data/d1sSceneCond.json",
+    "d1sSceneFlag": "data/d1sSceneFlag.json",
+    "d1sSceneReplace": "data/d1sSceneReplace.json",
+    "d1sSceneEntry": "data/d1sSceneEntry.json",
+    "d1sSceneEntryReason": "data/d1sSceneEntryReason.json",
+    "d1sSceneEntryCard": "data/d1sSceneEntryCard.json",
     "debCase": "data/debate/debCase.json",
     "debCard": "data/debate/debCard.json",
     "debNode": "data/debate/debNode.json",
@@ -893,6 +1278,15 @@
     "d1uiRefute": "data/flow/d1uiRefute.json",
     "d1uiExcl": "data/flow/d1uiExcl.json",
     "d1uiCont": "data/flow/d1uiCont.json",
+    "d1sClaim": "data/d01s/d1sClaim.json",
+    "d1sCard": "data/d01s/d1sCard.json",
+    "d1sEvidence": "data/d01s/d1sEvidence.json",
+    "d1sCode": "data/d01s/d1sCode.json",
+    "d1sWarmup": "data/d01s/d1sWarmup.json",
+    "d1sKnownItem": "data/d01s/d1sKnownItem.json",
+    "d1sRefute": "data/d01s/d1sRefute.json",
+    "d1sEntryCard": "data/d01s/d1sEntryCard.json",
+    "d1sEntryReason": "data/d01s/d1sEntryReason.json",
     "flowCard": "data/flow/flowCard.json",
     "flowSpot": "data/flow/flowSpot.json",
     "flowScene": "data/flow/flowScene.json",
@@ -1754,6 +2148,140 @@
       "kind": "list",
       "type": "string",
       "capacity": 48
+    },
+    "d1sState": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 1024
+    },
+    "d1sEvents": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 512
+    },
+    "d1sPChain": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sOChain": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sHand": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sKnocked": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sKnown": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 128,
+      "unique": true
+    },
+    "d1sRecord": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 128
+    },
+    "d1sClaimList": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sClaimVoid": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sClaimSoph": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 64
+    },
+    "d1sClaimCrack": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 64
+    },
+    "d1sClaimStand": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 64
+    },
+    "d1sRep": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "d1sFavour": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "d1sEpS08": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 16
+    },
+    "d1sEpS09": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
+    },
+    "d1sEpS10": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
+    },
+    "d1sEpRep": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
+    },
+    "d1sCarry": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32,
+      "unique": true
+    },
+    "d1sAppraised": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32,
+      "unique": true
+    },
+    "d1sNotes": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32,
+      "unique": true
+    },
+    "d1sTable": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32
+    },
+    "d1sBag": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 32
+    },
+    "d1sClaimSource": {
+      "kind": "map",
+      "type": "string",
+      "capacity": 64
+    },
+    "d1sEntryState": {
+      "kind": "map",
+      "type": "number",
+      "capacity": 8
     }
   },
   "audio": {

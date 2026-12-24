@@ -215,6 +215,43 @@ UTF-8，LF，有標頭：`id,bg,slot_l,slot_c,slot_r,focus,style,note`。每個 
 
 **開一列**：把該列的 `enabled` 改成 1，`uv run tools/build_data.py`（再 `xtatrium pack` 不需要：表是遊戲資料，不在 UI 包裡）。`build_data` 檢查：字串鍵存在、數字欄是整數、`debate_only`／`enabled` 為 0 或 1；`enabled` 的列其章要有步驟列，`debate_only` 的還要有 `d1debate` 列，否則建置失敗（所以章 103 還不存在時 `staged`／`staged_debate` 開不起來）。新增一列：CSV 加一行與它的兩個字串（遊戲側字串放 `source/localization/stage_placeholders.csv`），不必改流圖或板子。
 
+
+### 3.4 分段論戰的戲（`d01s`）：`d1sScene`、`d1sSceneRow`、`d1sSceneCond`、`d1sSceneFlag`、`d1sSceneReplace`、`d1sSceneEntry*`
+
+給分段論戰畫面的表（播放規格 `docs/debate-drama-v2.md`；引擎 `docs/debate-engine-v2.md` §10）。`tools/build_data.py` `build_staged` 產生，**直接用 oracle 自己的讀表**：`ref/src/sherefox_ref/v2/drama.py` 的 `load()`（讀 `ref/data/d01s_drama/` 的設計表複本，表外的值一律 `DramaDataError`）與 `flow_tables()`，跟引擎表（`tools/gen_debate_v2.py` 透過 `load_chapter`）同一個原則：畫面與 oracle 不會把 CSV 讀成兩種樣子。更新程序：換掉 `ref/data/d01s_drama/` 的複本（與 `ref/data/d01s_debate.json`）→ `uv run tools/build_data.py`。檢查：`uv run tests/check_d1s_data.py`。
+
+表名用分段引擎的前綴 `d1s`（§10.1：兩個引擎不共用名稱；另外 `world.d1Scene` 已是舞台播放器的訊號），播放規格 §3 的 `d1Scene`／`d1SceneRow`／`d1SceneCond` 就是這裡的 `d1sScene`／`d1sSceneRow`／`d1sSceneCond`。
+
+**字串**（`tools/d1s_strings.py`，以後每個產生器都用它）：
+
+- `source/localization/d01s/strings_d01s.csv`（`ID, zh-TW, en, source, note`）由建置從複本產生（`--check` 時比對，過期＝錯誤），不要手改。`source`：
+  - `ui`：`ui_strings_d01.csv` 裡遊戲還沒有的 `UI_V2_SEG_*`、`SYS_D01_SEG_*`；
+  - `acts`：`acts_strings.csv` 裡遊戲還沒有的 ID，用原 ID；
+  - `override`：`acts_strings.csv` 裡遊戲已有、文字不同的 ID（播放規格 §1「同名字串」），以 **`D1S_<ID>`** 加入，原鍵不動（不分段的章照舊用原文字）；
+  - `scene`：戲段檔（含 `bridge_scenes.csv`）`existing_id` 空白的每一行 `SCN_D01S_<scene>_<line>`（zh-TW 取戲段檔，英文取 `scenes_en.csv`；沒有英文時用 zh-TW，建置警告列出）；
+  - `card`：字卡行（`fx` `card`）另拆 `SCN_D01S_<scene>_<line>_NO`／`_TITLE`（zh-TW 以全形空白、英文以 `": "` 拆開；給 `d1Stage` 同樣的 `cardNo`／`cardTitle`）。
+- 只加不改：已有的字串一個字都不變；鍵撞到已有的鍵＝錯誤。
+- `staged_key(id)`：有覆寫時 `D1S_<id>`，否則 `id`。`scene_text_key(scene, line)`：該行的 `existing_id` 經 `staged_key`，或 `SCN_D01S_…`。分段畫面顯示的鍵一律經過這兩個函式；條件與旗標比對用的是**原 ID**（下表的 `key`、`swap_key`、`lines`）。
+
+**`d1sScene`**（`flow_tables()["scene"]` 原樣，索引一列，順序＝`scene_index.csv`）：`no`、`scene`、`kind`（1 scene／2 prefix）、`stage`（0 進入事態、1..N 段、N＋1 決勝、−1 any）、`events`（位元：`1 << 事件代碼`，播放規格 §1.1）、`claims`（`|` 分隔，空＝任何）、`card`（空＝任何）、`cond`（`d1sSceneCond` 的條件號，0＝恆真）、`next`（0 無、1 scene、2 line、3 do）、`next_scene`（索引列號，−1）、`next_line`（字串 ID）、`next_do`（1 land_noted_claim、2 break）、`once`；另加 `nextKey`（`staged_key(next_line)`）。
+
+**`d1sSceneRow`**（`flow_tables()["row"]` 原樣，依索引順序、每段戲依行號；不在索引裡的 `search_permit` 不列）：`scene`（索引列號）、`line`、`who`（`SPK_*`；旁白、字卡空白）、`key`（`existing_id`，空＝新台詞）、`ident`（`<scene>:<line>`）、`left`／`center`／`right`／`face`／`light`／`fx`（原文）、`cond`（逐行條件）、`swap_claim`／`swap_key`（換詞，同序 `|` 分隔）、`claim_fill`（1＝台詞有 `{claim}`）；另加：
+
+- `sceneName`、`text`（`scene_text_key`）、`swapText`（`swap_key` 各自經 `staged_key`）；
+- `d1Stage` 的演出編碼（§3.2，同一個函式 `stage_codes`，所以舞台元件照舊能顯示）：`style`、`slot_l`／`slot_c`／`slot_r`、`faceCode`（＝`d1Stage.face` 的數字；`face` 欄是 `flow_tables()` 的原文）、`focus`、`spot`、`grade`、`flash`、`shake`、`speed`、`zoom`、`card`、`cardNo`／`cardTitle`（字卡行；`text` 仍是整句的鍵）。戲段用到編碼不認得的人名、表情、燈光或 fx 詞＝建置錯誤（列出全部）。
+
+**`d1sSceneCond`**（`flow_tables()["cond"]` 原樣）：條件的 DNF 一個詞一列：`cond`（1..）、`clause`（1..）、`code`（詞代碼 1～14，播放規格 §2.2）、`op`（0 無、1 `=`、2 `>=`、3 `<=`、4 `>`、5 `<`）、`arg`、`neg`（1＝要不成立）、`text`（詞的原文，給人看）。條件成立＝某個子句的全部列成立。
+
+**`d1sSceneFlag`**（藉口旗標，播放規格 §2.3，`drama.FLAGS` 順序＝`dF<idx>`）：`idx`、`flag`、`lines`（播出這些字串之一時設，原 ID `|` 分隔；戲段行的 `key`／換詞後的鍵也算）、`scenes`／`sceneNos`（這些戲段播完時設：名稱／索引列號）、`readConds`（讀它的條件號：詞代碼 12 `arg`＝`idx`，或 13 `arg`＝`idx`／−1）、`readScenes`（`requires` 是那些條件的戲段）、`readRows`（逐行條件是那些條件的行，`<索引列號>:<line>`）、`readBy`（章節資料 `drama.excuse_flags.read_by` 原文，給人看）。
+
+**`d1sSceneReplace`**（主戲段除了自己各行的 `key` 之外取代的預設台詞，播放規格 §5.1 第 3 條、§7）：`scene`（索引列號；依事件的是 −1）、`sceneName`、`event`（事件代碼；依戲段的是 0）、`key`（原 ID）、`text`（`staged_key`）。`drama.EXTRA_REPLACED`（`any_07` → `BEAT_D01_07A_1`）與 `drama.EVENT_REPLACED`（`round_limit` → `UI_V2_TIME_UP`）。
+
+**進入事態**（`load_chapter("d01s").acts.entry`；引擎的 `d1sEntryCard`／`d1sEntryReason` 沒有字串鍵）：
+
+- `d1sSceneEntry`（一列）：`failAt`（累計答錯幾次失敗）、`limitWon`／`limitLost`（第 1 段的回合上限）、`reasons`、`cards`（個數）。
+- `d1sSceneEntryReason`：`idx`（0 起）、`reason`（理由 id）、`answer`（正確的卡）、`answerKey`。
+- `d1sSceneEntryCard`：`idx`、`id`（`ENT1`…）、`key`（`ENT_D01_<n>`，`lines.entry_card_key` 經 `staged_key`）。
+
 ## 4. `evidence`：證物卡（依 id；G-01、S-01、熱身觀察卡在最後）
 
 | 欄 | 型別 | 意義 | 來源 |
