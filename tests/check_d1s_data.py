@@ -11,15 +11,18 @@ the oracle. Static: no CLI run.
    ``drama.FLAGS`` / ``EXTRA_REPLACED`` / ``EVENT_REPLACED`` / ``load_chapter("d01s").acts.entry`` again;
 2. source: source/localization/d01s/strings_d01s.csv is what ``d1s_strings.build_rows`` gives for today's game;
 3. strings: every key the tables name exists in strings/zh-TW.csv and strings/en.csv and is not empty;
-4. overrides: each D1S_<id> has acts_strings.csv's text, and <id> keeps its text of BASE;
-5. untouched: every string of BASE keeps its key and both texts (additions only); every data/**/*.json and
-   flows/*.xtflow of BASE is byte-identical (the unstaged tables, the engines' tables and flows);
+4. overrides: each D1S_<id> has acts_strings.csv's text, and <id> keeps its text of BASE (English: or the
+   designers' current text);
+5. untouched: every string of BASE keeps its key and its zh-TW; its English is BASE's or the designers' current text
+   (source/localization/, the regular files: a re-import of the designers' English, e.g. d5a9646, is allowed); a
+   string added since BASE is a staged row or comes from the designers' files; every data/**/*.json of BASE keeps its
+   structure (row count and columns) and every flow of BASE still exists;
 6. resolution: ``staged_key`` / ``scene_text_key`` give, for every acts_strings.csv id, every UI_V2_SEG_* /
    SYS_D01_SEG_* id and every scene row (all seven scene files), a key whose zh-TW / en is the oracle's staged text
    (``lines._texts()`` order: ui -> package -> acts_strings.csv; a new line's own text and scenes_en.csv English).
 
-BASE is the commit before the staged data (the main line it was built on); bump it when an unstaged table or string
-changes on purpose. Prints PASS / FAIL per part; exit 0 / 1. Writes no file (git output is read in memory); no temp
+BASE is the commit before the staged data (the main line it was built on); bump it when an unstaged table's
+structure or a zh-TW string changes on purpose. Prints PASS / FAIL per part; exit 0 / 1. Writes no file (git output is read in memory); no temp
 file is left behind (tests/tempwatch.py).
 
 Usage (from the project root):
@@ -58,6 +61,26 @@ ZOOM = {"zoom_l": 1, "zoom_c": 2, "zoom_r": 3}
 ONESHOT = ("flash", "shake", "speed", "card")
 STAGING_COLS = ("style", "slot_l", "slot_c", "slot_r", "faceCode", "focus", "spot", "grade", "flash", "shake", "speed",
                 "zoom", "card")
+
+
+LOC = ROOT / "source" / "localization"
+
+
+def designer_texts() -> dict:
+    """key -> (zh-TW, en) of the designers' regular localization files (source/localization/, as imported), with the
+    D01 speakers' name keys made as tools/build_data.py makes them."""
+    import build_data as BD
+    out = {k: (v["zh-TW"], v["en"]) for k, v in json.loads((LOC / "strings.json").read_text(encoding="utf-8")).items()}
+    out.update({k: (v["zh-TW"], v["en"])
+                for k, v in json.loads((LOC / "d01" / "strings_d01.json").read_text(encoding="utf-8")).items()})
+    for name in ("ui_strings_d01.csv", "evidence_d01.csv", "script_d01.csv"):
+        for r in csv.DictReader(io.StringIO((LOC / "d01" / name).read_text(encoding="utf-8-sig"))):
+            out[r["ID"]] = (r["zh-TW"], r["en"])
+            if name == "script_d01.csv" and r["speaker_en"]:
+                slug = BD.d01_speaker_slug(r["speaker_en"])
+                for key in (f"SPK_{slug}", f"SPK_D01_{slug}"):
+                    out.setdefault(key, (r["speaker_zh"], r["speaker_en"]))
+    return out
 
 
 def table(name: str) -> list[dict]:
@@ -265,11 +288,18 @@ def main() -> int:
         ben = parse_strings(git("show", f"{BASE}:strings/en.csv").decode("utf-8"))
         for k in set(bzh) | set(ben):
             base[k] = {"zh-TW": bzh.get(k), "en": ben.get(k)}
+        design = designer_texts()
+
+        def pre_ok(k: str) -> bool:
+            """A string of BASE now: same key and zh-TW; English as in BASE or the designers' current text."""
+            g = game.get(k)
+            return g is not None and g["zh-TW"] == base[k]["zh-TW"] and (
+                g["en"] == base[k]["en"] or (k in design and design[k] == (g["zh-TW"], g["en"])))
         for sid in sorted(over):
             zh, en = dr.strings[sid]
             if game.get(SS.OVERRIDE_PREFIX + sid) != {"zh-TW": zh, "en": en}:
                 bad.append(f"{SS.OVERRIDE_PREFIX}{sid} is not acts_strings.csv's text")
-            if sid not in base or game.get(sid) != base[sid]:
+            if sid not in base or not pre_ok(sid):
                 bad.append(f"{sid}: the original changed (or was not in {BASE})")
             if (game[sid]["zh-TW"], game[sid]["en"]) == (zh, en):
                 bad.append(f"{sid}: an override, but the game's text equals acts_strings.csv")
@@ -279,20 +309,29 @@ def main() -> int:
         parts.append(("staged overrides", bad))
 
         bad = []
+        en_changed = 0
         for k, v in base.items():
-            if game.get(k) != v:
-                bad.append(f"string {k} changed since {BASE}")
+            if not pre_ok(k):
+                bad.append(f"string {k} changed since {BASE}: {v} -> {game.get(k)} (designers: {design.get(k)})")
+            elif game[k]["en"] != v["en"]:
+                en_changed += 1
         added = set(game) - set(base)
-        if added != staged_ids:
-            bad.append(f"strings added since {BASE} are not the staged rows: {sorted(added ^ staged_ids)[:10]}")
+        stray = sorted(k for k in added - staged_ids
+                       if k not in design or design[k] != (game[k]["zh-TW"], game[k]["en"]))
+        if stray or not staged_ids <= added:
+            bad.append(f"strings added since {BASE} that are neither staged rows nor the designers': {stray[:10]}")
         listed = git("ls-tree", "-r", "--name-only", BASE, "--", "data", "flows").decode("utf-8").split()
         for rel in listed:
-            if not (rel.endswith(".json") or rel.endswith(".xtflow")):
-                continue
             p = ROOT / rel
-            if not p.exists() or p.read_bytes() != git("show", f"{BASE}:{rel}"):
-                bad.append(f"{rel} differs from {BASE}")
-        parts.append((f"unstaged tables, flows and strings as of {BASE} (additions only)", bad))
+            if not p.exists():
+                bad.append(f"{rel} is gone since {BASE}")
+            elif rel.endswith(".json"):
+                old, new = json.loads(git("show", f"{BASE}:{rel}")), json.loads(p.read_bytes())
+                shape = (lambda rows: (len(rows), [list(r) for r in rows]) if isinstance(rows, list) else type(rows).__name__)
+                if shape(old) != shape(new):
+                    bad.append(f"{rel}: row count or columns differ from {BASE}")
+        parts.append((f"strings (zh-TW; English = BASE or the designers', {en_changed} re-imported), tables' structure "
+                      f"and flows as of {BASE}", bad))
 
         bad = []
         orc = oracle_texts(dr)

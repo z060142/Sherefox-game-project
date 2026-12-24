@@ -80,6 +80,16 @@ NOT_DISPLAYED = {
 }
 
 
+def staged_pending() -> None:
+    """The staged debate screen's UI and system lines (design d5a9646 ships them in ui_strings_d01.csv; the screen,
+    docs/debate-drama-v2.md, is not built yet), and the version menu's v1 row (source/staging/versions.csv has none).
+    Once a flow or board shows one, this check fails on it ("on NOT_DISPLAYED but referenced"): drop it here."""
+    for k in keys():
+        if k.startswith(("UI_V2_SEG_", "SYS_D01_SEG_")):
+            NOT_DISPLAYED.setdefault(k, "the staged debate screen (d01s) is not built yet (docs/debate-drama-v2.md)")
+    NOT_DISPLAYED.setdefault("UI_V2_MENU_V1", "the title's version menu has no v1 row (source/staging/versions.csv)")
+
+
 def keys() -> dict[str, str]:
     """Every D01 key -> the file it comes from (the first one)."""
     out: dict[str, str] = {}
@@ -93,6 +103,7 @@ def keys() -> dict[str, str]:
 
 
 TOKEN = re.compile(r"[A-Z][A-Z0-9_]+")
+staged_pending()
 
 
 def referenced() -> dict[str, str]:
