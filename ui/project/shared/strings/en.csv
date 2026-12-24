@@ -1186,7 +1186,7 @@ SCN_D01S_act3_dismantle_L2_9,Th-the locksmith was alone in the study all afterno
 SCN_D01S_any_07_3,"Don't you be sorry! ...Inspector, it was me he came to see! When the lights went out last night, he was sitting right there in my kitchen!"
 SCN_D01S_any_07_4,Martha! They'll turn you out for saying that...
 SCN_D01S_any_07_5,Better that than watch them take you away!
-SCN_D01S_any_07_6,"(Clears his throat) Ahem... Th-this Inspector has something in his eye, that's all!"
+SCN_D01S_any_07_6,"(Rubbing his eyes hard) Th-this Inspector has something in his eye, that's all!"
 SCN_D01S_deflect_full_1,"Hold on! This Inspector is already holding one note for you, and we haven't even got to that one! One at a time!"
 SCN_D01S_deflect_full_2,(Quietly) His notebook has plenty of blank pages left.
 SCN_D01S_deflect_method_1,"Stop, stop, stop! We're on how the tube was opened! This Inspector will make a note of that one! (Makes a note in his notebook)"
@@ -2229,7 +2229,7 @@ SYS_D01_REFUTED,Refuted! {name} knew something you didn't. You −15 → {hp}. T
 SYS_D01_REVERSE,Reverse Break! Your Credibility drops to 1. Next round you can play your own last card: a sound claim that refutes one of the lies on his chain.
 SYS_D01_REV_READY,"{name}'s chain is {n} links long, covers {issues}, and you are on the back foot."
 SYS_D01_SEG_BLOCKED,The Inspector cuts it off. The round is wasted.
-SYS_D01_SEG_CHAIN_READY,{name}'s guard is down. Now is the time to Break him!
+SYS_D01_SEG_CHAIN_READY,{name} can't talk his way out of it any more—Break!
 SYS_D01_SEG_KEY_FINAL,"You knocked out his keystone point! That alone won't make him own up, though."
 SYS_D01_SEG_KEY_STAGE,"You knocked out his keystone point! He isn't ready to give in yet, though."
 SYS_D01_SEG_KEY_TOPPLE,You knocked down his keystone point at just the right moment—Break!
@@ -3076,13 +3076,14 @@ UI_V2_ROUND,Round {n} / {max}
 UI_V2_SEG_BAG,In the bag
 UI_V2_SEG_BREAK_ALL,"The moment he loses his footing, one more point and he will have to own up."
 UI_V2_SEG_BREAK_NONE,"We won none of the earlier matters, so he cannot be made to own up now. All we can do is make the room stop believing him."
+UI_V2_SEG_BREAK_READY,He's lost his footing. Land one point now and he'll have to own up.
 UI_V2_SEG_BREAK_SOME,"To make him own up, land a point while he has lost his footing, with three points standing from here on (now {n})."
 UI_V2_SEG_D01_1,Clearing His Name
 UI_V2_SEG_D01_2,Naming the Culprit
 UI_V2_SEG_D01_3,Proving It
 UI_V2_SEG_D01_TOPIC_1,How the tube was opened
 UI_V2_SEG_D01_TOPIC_2,Who had the chance when the lights went out
-UI_V2_SEG_D01_TOPIC_3,Why it was him
+UI_V2_SEG_D01_TOPIC_3,Why the culprit took the codicil
 UI_V2_SEG_ENTRY,Setting the Stage
 UI_V2_SEG_ENTRY_PROMPT,Which fact answers him?
 UI_V2_SEG_ENTRY_WRONG,Wrong: {n}/{max}

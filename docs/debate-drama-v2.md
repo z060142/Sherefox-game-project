@@ -240,7 +240,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 3. `stage_end`：前置步＝結果戲段（警督說出誰有理），主步沒有台詞（16.14：不播 `UI_V2_SEG_RESULT_*`；畫面的筆記多一行 `UI_V2_SEG_NOTE_DONE_*`），之後才是下一段的開場；結果戲段（`method_win`／`method_lose`／`act1_win_cut`／`act1_win_links`／`act1_lose`）。它們的 `next` 指向下一段的開場，但那時 `dStg` 還是舊段，依規則 6 跳過。
 4. `stage_open`：後置步＝開場戲段（16.14 起沒有字卡，從第 2 行起）→ 鏈 `recall`（`noted_claim`）→ `do:land_noted_claim`。論破條件不再加在後面（6）。
 5. 提回的紀錄（`recall_land` 之前可能有紅色裂紋的 `pDmg`、`redCrack`）：`pDmg|contradiction` 播亞瑟 `BEAT_D01_REDCRACK_1`、矛盾的兩句 `EXCL_*_CATCH`／`_SELL`（對象取公開紀錄裡最早的互斥說法，含這回合說的）、`SYS_D01_REDCRACK`，與一般接上相同；`recall_land` 主步 `SYS_D01_SEG_RECALLED`（`{claim}` 全名），後置步：詭辯（非心理牌）`SYS_D01_CRACK`、第一次心理牌 `SYS_D01_PSYCH_NOTE`、私事 `SYS_D01_PRIVATE`（每個說法一次）。
-6. **論破條件**（16.14 起不是播放的一步；`lines.advice`：玩家在決勝的選擇畫面按「問亞瑟的意見」時亞瑟說的話，第 1、2 段時是 `UI_V2_SEG_GOAL`）：贏的段數 ＝ N → `UI_V2_SEG_BREAK_ALL`；`break_need` 沒有值（0 段）→ `UI_V2_SEG_BREAK_NONE`；其他 → `UI_V2_SEG_BREAK_SOME`（`{n}` ＝ 決勝站著的節，含剛提回的）。
+6. **論破條件**（16.14 起不是播放的一步；`lines.advice`：玩家在決勝的選擇畫面按「問亞瑟的意見」時亞瑟說的話，第 1、2 段時是 `UI_V2_SEG_GOAL`）：贏的段數 ＝ N → `UI_V2_SEG_BREAK_ALL`；`break_need` 沒有值（0 段）→ `UI_V2_SEG_BREAK_NONE`；其他 → `UI_V2_SEG_BREAK_SOME`（`{n}` ＝ 決勝站著的節，含剛提回的）。論破提示（`UI_V2_RONPA_READY`，`lines.break_ready`：決勝、他這回合破防、不在殘局、`break_need` 有值、站著的決勝節＋1 ≥ 需要的節數）亮著時改說 `UI_V2_SEG_BREAK_READY`，取代 `_ALL`／`_SOME`（企劃 eb46710；條件是行動之前的提示，不是論破之後才播的 `SYS_D01_SEG_CHAIN_READY`）。
 
 ### 5.5 回合開始的戲（`lines.round_start_event`／`press_steps`；事件 14～16）
 

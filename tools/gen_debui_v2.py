@@ -1506,13 +1506,16 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     # numbers: the gauges follow the records (after values); floats
     pdP = g.when("pdG", parse, MN("pdOn", "k_pDmg"))
     setn(pdP, "hpM", "n3")
-    g.x("fN1", R2("n1"))
+    # staged: whole numbers (WN), as the system lines: the damage float is its {dmg}, the heal float the change of
+    # the whole numbers its line shows ({hp_before} -> {hp_after})
+    g.x("fN1", RN("n1"))
     fm = g.latch("fmL2", g.fmt("fmDmg", "−{a}", "fN1"), pdP)
     odP = g.when("odG", parse, MN("odOn", "k_oDmg"))
     setn(odP, "hpO", "n3")
     hlP = g.when("hlG", parse, MN("hlOn", "k_oHeal"))
     setn(hlP, "hpO", "n2")
-    fo = ssel(g, "foSel", [(g.b("foHeal", "k_oHeal"), g.fmt("foH", "+{a}", g.x("healAmt", R2("n2 - n1"))))],
+    heal = f"{WN('n2')} - {WN('n1')}" if STAGED else R2("n2 - n1")
+    fo = ssel(g, "foSel", [(g.b("foHeal", "k_oHeal"), g.fmt("foH", "+{a}", g.x("healAmt", heal)))],
               g.fmt("foD", "−{a}", "fN1"))
     foL = g.latch("foL", fo, g.merge("foM", odP, hlP))
     # E6 (V1): no float of the debate before
@@ -1915,7 +1918,8 @@ def e8_ports(g: Graph, T) -> None:
     # staged: not for a claim that will be noted or refused (d1sClaimSource not table; the warning says so)
     g.x("pvShow", "act == 1 && hasClaimN && modeN == 0 && d_ph == 1" + (" && (lkSrcTabN || lkSrcNoneN)" if STAGED
                                                                       else ""))
-    pv = g.textf("pvT", key="UI_V2_DMG_PREVIEW", n=g.x("pvR", R2("pvVal")))
+    # staged: a whole number (WN), as the system lines and the floats
+    pv = g.textf("pvT", key="UI_V2_DMG_PREVIEW", n=g.x("pvR", WN("pvVal") if STAGED else R2("pvVal")))
     g.edge(g.sel("pvwOut", "pvShow_t", pv, g.k("")), f"{P}.preview_text")
     # ---- UI_V2_CLAIM_CRACK_COST: the chosen claim contradicts her record ({n} = the rule's red-crack cost)
     g.x("ccOn", "needClaim && hasClaimN && pvCrkN && d_ph == 1")
@@ -2023,7 +2027,7 @@ def staged_keys_of() -> tuple[tuple, tuple]:
     if not STAGED:
         return (), ()
     return (("seq", "held", "zPre", "zPost", "zGo", "zPh", "zS", "zM", "zE", "zL", "zDisp", "inRec", "nxSE", "tmo",
-             "eon", "ew", "epk", "ansAt", "rsHold", "zCS1", "zLR", "prs", "adv"),
+             "eon", "ew", "epk", "ansAt", "rsHold", "zCS1", "zLR", "prs", "adv", "advR"),
             ("rcl",))
 
 
@@ -2727,16 +2731,26 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
         g.n(f"thS{c}", g.cmp(f"thS{c}C", "Ls_ThesisStatus", g.k(w)))
         st = f"thS{c} ? {c} : ({st})"
     g.edge(g.x("thState", st), f"{P}.thesis_state")
-    # ---- Arthur's advice (16.14, ref lines.advice): how a topic is won, in the final stage the break requirement;
-    # only when the player asks him (ask, while choosing; not an engine input): his line in the tell lines' box, in
-    # the slot of the round's own line of his (the last one), else the first free one, until the next round is shown
+    # ---- Arthur's advice (16.14, ref lines.advice): how a topic is won, in the final stage the break requirement,
+    # UI_V2_SEG_BREAK_READY instead while the break-ready banner is up (brReady when he is asked, kept in u1.advR;
+    # design eb46710); only when the player asks him (ask, while choosing; not an engine input): his line in the tell
+    # lines' box, in the slot of the round's own line of his (the last one), else the first free one, until the next
+    # round is shown
     g.n("brAllN", g.cmp("brAllC", "Ls_BreakRow", g.k("all")))
     g.n("brNoneN", g.cmp("brNoneC", "Ls_BreakRow", g.k("none")))
+    # the break-ready banner by §16.7 (replaces the chain-length rule): choosing in the final stage, he is off guard
+    # for this round, and one more link reaches the requirement (all: 1; some: links standing + 1 >= need)
+    g.x("brReady", "!frRN && d_ph == 1 && modeN == 0 && inFinal && L_Broken && !brNoneN && "
+                   "(brAllN || Ls_LinksFinal + 1 >= Ls_BreakNeed)")
     goalBreak = ssel(g, "goalBrK", [("brAllC", g.text("goalAllT", g.k("UI_V2_SEG_BREAK_ALL"))),
                                     ("brNoneC", g.text("goalNoneT", g.k("UI_V2_SEG_BREAK_NONE")))],
                      g.textf("goalSomeT", key="UI_V2_SEG_BREAK_SOME", n="Ls_LinksFinal"))
+    goalBreak = g.sel("goalRdySel", T("advROn", "d_advR == 1"), g.text("goalRdyT", g.k("UI_V2_SEG_BREAK_READY")),
+                      goalBreak)
     advice = g.sel("goalSel", "inFinal_t", goalBreak, g.text("goalT", g.k("UI_V2_SEG_GOAL")))
     askP = g.when("askG", f"{P}.ask", T("askOn", "d_ph == 1 && !frRN"))
+    setn(askP, "advR", g.x("advRV", "brReady ? 1 : 0"))
+    setn("rs.out", "advR", g.k(0))
     g.n("h1ArN", g.cmp("h1ArC", "s_hintW", g.k("SPK_ARTHUR")))
     g.n("h2ArN", g.cmp("h2ArC", "s_hint2W", g.k("SPK_ARTHUR")))
     g.n("h1EmN", g.cmp("h1EmC", "s_hintK", g.k("")))
@@ -2787,10 +2801,7 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
                               (T("wnK3", "wnKind == 2 && wn_blocked_past"), g.text("wnPastT", g.k("UI_V2_SEG_WARN_PAST")))],
                 g.k(""))
     g.edge(warn, f"{P}.warn_text")
-    # ---- the break-ready banner by §16.7 (replaces the chain-length rule): choosing in the final stage, he is off
-    # guard for this round, and one more link reaches the requirement (all: 1; some: links standing + 1 >= need)
-    g.x("brReady", "!frRN && d_ph == 1 && modeN == 0 && inFinal && L_Broken && !brNoneN && "
-                   "(brAllN || Ls_LinksFinal + 1 >= Ls_BreakNeed)")
+    # ---- the break-ready banner (brReady, with Arthur's advice above)
     g.edge("brReady_t", f"{P}.ronpa_ready")
     # ---- the entry exchange
     dd = drama_data()

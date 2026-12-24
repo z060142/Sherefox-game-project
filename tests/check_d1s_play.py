@@ -70,7 +70,7 @@ PEOPLE = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs
           "艾琳": "irene", "瑪莎": "martha", "布里格斯": "briggs", "": ""}
 FACES = {"鎮定": 0, "不安": 1, "被逼到角落": 2, "動怒": 3, "罪惡感": 4, "": 0}
 COUNT = {"steps": 0, "rows": 0, "cards": 0, "rounds": 0, "warn": 0, "warnB": 0, "clicks": 0, "nums": 0, "pv": 0, "ask": 0, "pview": 0,
-         "press": 0}
+         "press": 0, "askReady": 0, "floats": 0}
 # 16.14: what the screen never says (a stage's number or name, its rounds, the score, the entry's design name), zh-TW
 # and English; designer-owned scene lines are checked too (none says it at design 0bbc7af)
 STAGE_WORDS = re.compile(r"第 ?\d+ ?段|這一段|已贏|決勝|進入事態|翻案|指認|定罪|Part \d|Parts won|This part|Final:|"
@@ -244,8 +244,6 @@ def done_line(lang: str, s, i: int) -> str:
 
 def header(lang: str, s) -> dict:
     """The topic line, thesis and notebook for the round about to be chosen (ref state s)."""
-    fin = s.in_final()
-    need = A.break_need.get(s.stages_won)
     th = s.stage_thesis()
     note = s.note
     done = [done_line(lang, s, i) for i in range(1, A.n + 1)]
@@ -254,8 +252,7 @@ def header(lang: str, s) -> dict:
                   topic=topic(lang, K.claim_stage(CH, note)))
     else:
         nt = "" if any(done) else fill(lang, "UI_V2_SEG_NOTE_EMPTY")
-    ready = (fin and s.broken_now() and s.endgame is None and not s.player_locked and need is not None
-             and s.links_from(A.final) + 1 >= need)
+    ready = LN.break_ready(s)      # the banner by §16.7 (the advice reads the same condition: lines.advice)
     out = {
         "seg_topic": fill(lang, "UI_V2_SEG_TOPIC", topic=topic(lang, s.stage)),
         "thesis_label": S[lang][f"CARD_D01_{th}"] if th else "",
@@ -381,12 +378,44 @@ def check_choosing(at, label: str, lang: str, s, pa, n: int, marks: dict, views:
 
 
 def preview_want(lang: str, s, act: int, claim: str) -> str:
-    """preview_text: D1.e8_preview, but empty for a claim whose source is not the table (it will be noted or
-    refused: ref known.source_of)."""
+    """preview_text: D1.e8_preview (ref preview.preview) as a whole number (ref lines._whole, as the staged system
+    lines), but empty for a claim whose source is not the table (it will be noted or refused: ref known.source_of)."""
     from sherefox_ref.v2.model import PlayerAction
+    from sherefox_ref.v2.preview import preview
     if act == 1 and claim and K.source_of(s, PlayerAction(PA.ARGUE, claim)) not in ("table", None):
         return ""
-    return D1.e8_preview(lang, s, act, claim)
+    if act != 1 or not claim or s.endgame or s.player_locked or s.outcome:
+        return ""
+    v = preview(s, D1.e8_claim(s, claim))
+    return "" if v is None else D1.render(lang, "UI_V2_DMG_PREVIEW", {"n": LN._whole(v)})
+
+
+def floats_want(s, ev: list) -> tuple[list[str], list[str]]:
+    """The floating numbers of a round's playback (his, hers), in order, from the oracle's records (ref
+    lines.records): a damage −{dmg}, his recovery + the change of the whole numbers its line shows; whole numbers
+    (ref lines._whole, as the staged system lines)."""
+    opp, me = [], []
+    for r in LN.records(ev, s):
+        if r["k"] == "oDmg":
+            opp.append("−" + LN._whole(r["amount"]))
+        elif r["k"] == "oHeal":
+            opp.append("+" + str(int(LN._whole(r["after"])) - int(LN._whole(r["before"]))))
+        elif r["k"] == "pDmg":
+            me.append("−" + LN._whole(r["amount"]))
+    return opp, me
+
+
+def floats_shown(at, lo: int, hi: int) -> tuple[list[str], list[str]]:
+    """The floating numbers shown in ticks lo..hi-1 (his, hers): float_opp / float_me when its _seq changes."""
+    opp, me = [], []
+    for t, p, v, c in at.tr.ticks:
+        if not lo <= t < hi:
+            continue
+        if P("float_opp_seq") in c:
+            opp.append(p.get(P("float_opp")))
+        if P("float_me_seq") in c:
+            me.append(p.get(P("float_me")))
+    return opp, me
 
 
 # ------------------------------------------------------------------------------------------------ the wait
@@ -555,6 +584,11 @@ def check_run(label: str, rec: str, game: str, ticks: int, marks: dict, entry: s
             if got_a != wl:
                 bad.append(f"{label} R{n}: after 問亞瑟的意見 {got_a} (want {wl})")
             COUNT["ask"] += 1
+            COUNT["askReady"] += LN.break_ready(s)     # asked while the break-ready banner is up (BREAK_READY)
+        want_f, got_f = floats_want(s, ev), floats_shown(at, rl, rh)
+        if got_f != want_f:      # whole numbers, as the system lines (the preview: check_choosing)
+            bad.append(f"{label} R{n}: floating numbers (his, hers) {got_f} (want {want_f})")
+        COUNT["floats"] += len(want_f[0]) + len(want_f[1])
         want_cuts = D1.ref_cutins(s, ev)
         if D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang) != want_cuts:
             bad.append(f"{label} R{n}: cut-ins {D1.shown_cutins(_Tr(at.tr, UI), rl, rh, lang)} (want {want_cuts})")
@@ -688,6 +722,8 @@ def main() -> int:
             print(f"{'PASS' if not b else 'FAIL'} a second debate in the same run starts clean")
             bad += b
             bad += coverage()
+            if not COUNT["askReady"]:
+                bad.append("coverage: no recording asks Arthur while the break-ready banner is up (UI_V2_SEG_BREAK_READY)")
             bad += board_ports_ok()
     finally:
         if "--keep" not in args:
@@ -701,7 +737,9 @@ def main() -> int:
         print("FAIL " + x)
     print(f"steps {COUNT['steps']} (scene rows {COUNT['rows']}), rounds {COUNT['rounds']}, press lines "
           f"{COUNT['press']}, system lines with whole numbers {COUNT['nums']}, warnings {COUNT['warn']} + bag probes "
-          f"{COUNT['warnB']}, previews {COUNT['pv']}, advice {COUNT['ask']}, private views {COUNT['pview']}, clicks {COUNT['clicks']}")
+          f"{COUNT['warnB']}, previews {COUNT['pv']}, advice {COUNT['ask']} (with the break-ready banner "
+          f"{COUNT['askReady']}), floating numbers {COUNT['floats']}, private views {COUNT['pview']}, clicks "
+          f"{COUNT['clicks']}")
     print("ok" if not bad else f"FAILED: {len(bad)} problem(s)")
     return 1 if bad else 0
 

@@ -16,6 +16,13 @@ Since design commit **ca69901** (the police van replaces the 16-round counter): 
 and `ending_scenes.csv` are that commit's (`van_near` on `rounds_left_4`, `van_here` on `rounds_left_1`); every other
 file of this folder is the same at ca69901 as listed above.
 
+Since design commit **970cdc1** (Arthur's break-ready advice, the final topic, the result label; Cedric lit when he
+speaks): `acts_strings.csv` and `ui_strings_d01.csv` are eb46710's (the same at 970cdc1: `SYS_D01_SEG_CHAIN_READY`
+reworded in 17da467; `UI_V2_SEG_BREAK_READY` new, `UI_V2_SEG_D01_TOPIC_3` and `UI_V2_GRADE_LABEL` changed in
+fce5c6a / eb46710), `act1_scenes.csv`, `ending_scenes.csv`, `final_scenes.csv` and `scenes_en.csv` are 970cdc1's
+(`act1_open` line 6, `act1_win_cut` line 7 and `timeout_win` line 3 light `spot_r`; `any_07` line 6 reworded). Every
+other file of this folder is the same at 970cdc1 as listed above.
+
 | File | Source |
 | --- | --- |
 | scene_index.csv, scene_line_conditions.csv, scene_line_swaps.csv | v2/demo/ |
