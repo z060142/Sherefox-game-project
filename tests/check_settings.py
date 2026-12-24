@@ -26,15 +26,15 @@ It regenerates tests/settings.atrec (tests/gen_playthrough.py settings) and repl
 7. The title's version panel (docs/ui-contracts.md title, docs/flows.md §4.1; tests/gen_playthrough.py title_menus,
    six recordings: zh-TW, and the same after the title's language toggle for English): the versions table and the
    imported board (the rows' bindings); the v2 entry opens the panel (menu_on); its five rows in the order
-   staged, staged_debate, old, old_debate, trial with their titles and notes in the language of the moment, the
-   first one disabled (the 製作中 tag shown, no click: a click on it sends nothing and changes no step); a click
+   staged, staged_debate, old, old_debate, trial with their titles and notes in the language of the moment, all
+   enabled (a disabled row, enabled 0 in versions.csv, would show the 製作中 tag and never take the focus); a click
    where the v2 entry is and one on Ch.1's place outside the panel send nothing while it is open; 返回 and Esc
    (on the panel and on 返回) close it and the focus comes back to the entry; Enter on the entry opens it, Tab /
    Down / Up move only between 返回 and the enabled rows; Enter on `old` starts chapter 101 at its first step (and
    world.verStart), a click on `old_debate` its debate step with world.d1Dev, on `staged_debate` chapter 103's
-   staged debate step (kind d1sdebate, docs/flows.md §4.16) with world.d1Dev (the fixed loadout), on `trial`
-   chapter 102's showcase (`xtatrium trace --signals world.*`). The whole-chapter row `staged` stays disabled
-   (chapter 103 has no first step yet).
+   staged debate step (kind d1sdebate, docs/flows.md §4.16) with world.d1Dev (the fixed loadout), on `staged`
+   chapter 103 at its first step (docs/flows.md §4.17) with world.verStart, on `trial` chapter 102's showcase
+   (`xtatrium trace --signals world.*`).
 No warning or error on stderr. The checks write no files besides the regenerated recordings.
 """
 
@@ -54,7 +54,7 @@ import gen_playthrough  # noqa: E402
 from xt_cli import EXE, XTFRAME, compile_game  # noqa: E402
 
 # the version panel (docs/ui-contracts.md title): the rows in this order, (chapter, debateOnly, enabled) each
-MENU_ROWS = {"staged": (103, 0, False), "staged_debate": (103, 1, True), "old": (101, 0, True),
+MENU_ROWS = {"staged": (103, 0, True), "staged_debate": (103, 1, True), "old": (101, 0, True),
              "old_debate": (101, 1, True), "trial": (102, 0, True)}
 MENU_TITLES = {"staged": "UI_V2_MENU_STAGED", "staged_debate": "UI_V2_MENU_STAGED_DEBATE", "old": "UI_V2_MENU_OLD",
                "old_debate": "UI_V2_MENU_OLD_DEBATE", "trial": "UI_V2_MENU_TRIAL"}
@@ -193,7 +193,7 @@ def check_menu_run(fail: cp.Failures, name: str, ticks: int, zh: dict, en: dict)
         zh_rows = [{"title": zh[r["titleKey"]], "note": zh[r["noteKey"]], "enabled": r["enabled"]} for r in rows]
         fail.check([w for _, w in writes][:1] == [zh_rows] and len(shown) >= 2,
                    f"{name}: the rows were not written in zh-TW first, then again in English after the toggle")
-    fail.check([x["enabled"] for x in want] == [False, True, True, True, True], f"{name}: enabled {want}")
+    fail.check([x["enabled"] for x in want] == [True, True, True, True, True], f"{name}: enabled {want}")
     fail.check(L["UI_V2_MENU_WIP"] in ("製作中", "In progress"), f"{name}: UI_V2_MENU_WIP {L['UI_V2_MENU_WIP']!r}")
 
     # menu_on follows the opens and the closes (a chosen version closes it too)
@@ -206,7 +206,7 @@ def check_menu_run(fail: cp.Failures, name: str, ticks: int, zh: dict, en: dict)
                         if k.startswith("close:") for t in ts] + [(t, "title.version") for k, ts in at.items()
                         if k.startswith("choose:") for t in ts] + [(t, "title.lang_toggle") for t in at.get("lang", [])])
     fail.check(sorted(emits) == want_emits, f"{name}: title emits {sorted(emits)} != {want_emits}")
-    for k in ("disabled:staged", "stray:entry", "stray:ch1"):
+    for k in ("stray:entry", "stray:ch1"):
         for t in at.get(k, []):
             fail.check(not any(te == t for te, _ in emits), f"{name}: {k} at t={t} sent {[e for e in emits if e[0] == t]}")
             on = [v for tt, v in menu if tt <= t + 1]
@@ -215,14 +215,14 @@ def check_menu_run(fail: cp.Failures, name: str, ticks: int, zh: dict, en: dict)
     # keyboard: 返回 and the enabled rows only (the disabled rows never take the focus)
     focus = [(t, rest.split(" ")[2][1:-len(".Focus")]) for t, kind, rest in events
              if kind == "event" and rest.startswith("title CONNECTION #") and rest.endswith(".Focus pulse")]
-    fail.check(not any(f in ("ver-list/0/ver-row",) for _, f in focus),
-               f"{name}: a disabled row took the focus: {focus}")
+    off = [f"ver-list/{i}/ver-row" for i, r in enumerate(cp.load("versions")) if not r["enabled"]]
+    fail.check(not any(f in off for _, f in focus), f"{name}: a disabled row took the focus: {focus}")
     if "open:enter" in at:
         t0, t1 = at["open:enter"][0], at["choose:old"][0]
         seq = [f for t, f in focus if t0 < t <= t1]
-        want_seq = ["v2menu", "menu-back", "ver-list/1/ver-row", "ver-list/2/ver-row", "ver-list/3/ver-row",
-                    "ver-list/4/ver-row", "v2menu", "menu-back", "ver-list/1/ver-row", "ver-list/2/ver-row",
-                    "ver-list/1/ver-row", "ver-list/2/ver-row"]
+        want_seq = ["v2menu", "menu-back", "ver-list/0/ver-row", "ver-list/1/ver-row", "ver-list/2/ver-row",
+                    "ver-list/3/ver-row", "ver-list/4/ver-row", "v2menu", "menu-back", "ver-list/0/ver-row",
+                    "ver-list/1/ver-row", "ver-list/0/ver-row", "ver-list/1/ver-row", "ver-list/2/ver-row"]
         fail.check(seq == want_seq, f"{name}: focus from Enter on the entry to Enter on old {seq} != {want_seq}")
         back = [f for t, f in focus if any(t == c + 1 for k, ts in at.items() if k.startswith("close:") for c in ts)]
         fail.check(back == ["btn-v2"] * len([1 for k, ts in at.items() if k.startswith("close:") for _ in ts]),

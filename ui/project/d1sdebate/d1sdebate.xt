@@ -120,6 +120,7 @@
     res_s1: string in = ""
     res_s2: string in = ""
     res_score: string in = ""
+    res_back_text: string in = ""
     hover: string out = ""
     pick_act: number out = 0
     pick_ev: string out = ""
@@ -637,7 +638,7 @@
             <div id="res-s2" class="res-s" bind:text="res_s2" bind:display="res_s2 | ne('')">第 2 段　指認：狐狸小姐有理（站住兩節）</div>
             <div id="res-score" class="res-score" bind:text="res_score">已贏 2／2 段</div>
             <div id="res-back" class="bbtn res-btn" on:click(left)="emit(res_back)">
-              <div id="res-back-t" class="bbtn-t res-btn-t">@UI_V2_BACK_TITLE</div>
+              <div id="res-back-t" class="bbtn-t res-btn-t" bind:text="res_back_text">回到標題</div>
             </div>
           </div>
         </div>
@@ -1844,6 +1845,8 @@
       left: 6px;
       position: absolute;
       width: 72px;
+      top: 4px;
+      height: 18px;
     }
     /* import: D1sDebate.dc.html:1/1/15/3/0/0/1 */
     #clm-t {
@@ -1861,6 +1864,9 @@
       overflow: hidden;
       position: absolute;
       width: 280px;
+      top: 32px;
+      height: 16px;
+      gap: 8px;
     }
     /* import: D1sDebate.dc.html:1/1/15/3/0/0/2/0 */
     #clm-iss {
@@ -2870,6 +2876,7 @@
       position: absolute;
       top: 0px;
       width: 880px;
+      display: none;
     }
     /* import: D1sDebate.dc.html:1/1/30/0/0 */
     #rec-title {
@@ -3154,21 +3161,12 @@
     .tag {
       flex-shrink: 0;
     }
-    #clm-kind {
-      top: 4px;
-      height: 18px;
-    }
     #clm-iss,
     #clm-crack,
     #clm-stand,
     #clm-note,
     #clm-extra {
       height: 16px;
-    }
-    #clm-tags {
-      top: 32px;
-      height: 16px;
-      gap: 8px;
     }
     :lang(en) #clm-kind {
       top: 2px;
@@ -3237,9 +3235,6 @@
     }
     .sysl {
       padding-left: 10px;
-    }
-    #record-panel {
-      display: none;
     }
     #record:state(Open) #record-panel {
       display: block;

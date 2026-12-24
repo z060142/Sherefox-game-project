@@ -1073,6 +1073,10 @@
     "bgmD1s": {
       "type": "string",
       "initial": ""
+    },
+    "d1Staged": {
+      "type": "bool",
+      "initial": false
     }
   },
   "input": {
@@ -2504,6 +2508,11 @@
       "kind": "list",
       "type": "string",
       "capacity": 320
+    },
+    "i1NPg": {
+      "kind": "list",
+      "type": "string",
+      "capacity": 8
     }
   },
   "audio": {

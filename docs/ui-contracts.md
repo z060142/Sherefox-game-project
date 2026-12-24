@@ -561,7 +561,7 @@ UI 側實作（板子 `ui/boards/project/D1Warm.dc.html`）：上方號外條（
 |---|---|---|---|
 | `win` | number | in | 1 勝、0 敗（等級文字的顏色、勝利時的「結案」印） |
 | `grade_text` | string | in | `UI_V2_GRADE_<n>`（只有名稱，沒有數字） |
-| `rounds_text` | string | in | `UI_V2_RESULT_ROUNDS` |
+| `rounds_text` | string | in | `UI_V2_RESULT_ROUNDS`（章 103：這一欄與其他各欄都讀分段引擎的同名輸出，`docs/flows.md` §4.17） |
 | `rep` | list<struct{label: string, up: number}> | in | 聲譽的每一項（`UI_V2_REP_*`，有次數的帶 ×n）與方向（1 `UI_V2_REP_UP` ↑、0 `UI_V2_REP_DOWN` ↓；設計字串註明只給方向、不給數字） |
 | `fav`、`fav_on` | list<struct{text: string}>、bool | in | 好感變化（`UI_V2_FAVOR_LINE`：名牌＋「+1」／「−1」）；沒有變化時 `fav_on` false，顯示「—」 |
 | `next` | event | out | 繼續（按鈕、Enter、Space） |
@@ -608,7 +608,7 @@ vn 追加（4.4）：角色 `irene`（`char_irene.png`，三個位置），S08 L
 | `appraisable`、`appraised`、`can_appraise`、`appr_left`、`sel_result` | | in | 可鑑定、已鑑定、鑑定鈕可按、剩餘次數文字、鑑定結果 |
 | `remark_speaker`、`remark`、`remark_seq` | | in | 亞瑟的鑑定台詞（鑑定當下顯示，換卡清掉） |
 | `opts` | list<struct{id, label: string, sel: bool}> | in | 私下的看法：`-`（`UI_V2_PRIVATE_VIEW_NONE`）與已解鎖的說法（`CLM_D01_*`） |
-| `pnotes` | list<struct{kind, name, text: string}> | in | 人物筆記與觀察 |
+| `pnotes` | list<struct{kind, name, text: string}> | in | 人物筆記與觀察（調查點給的；熱身的 W1～W3 不列，章 103 也是，`docs/flows.md` §4.17。這一頁不能捲動：五項以上的長文字會超出面板） |
 | `pick_tab`、`pick_card`、`pick_opt` | number、string、string | out | 分頁、選卡、選看法 |
 | `appraise`、`close`、`settings` | event | out | 請亞瑟鑑定、關閉（×、外圍、Esc／Tab／Backspace）、設定（F1） |
 
@@ -619,8 +619,8 @@ vn 追加（4.4）：角色 `irene`（`char_irene.png`，三個位置），S08 L
 | port | 型別 | 方向 | 意義 |
 |---|---|---|---|
 | `phase` | number | in | 0 選擇、1 確認框、2 L010 播放中（點任何地方出發） |
-| `count_text`、`full`、`first_hint` | string、bool、string | in | `SCR_D01_S06_L002`；已滿 9 件；第一次進入的 `SCR_D01_S06_L001`（之後空） |
-| `items` | list<struct{id, name, desc, kind: string, psy, sel: bool}> | in | 取得的證物與心理牌（名稱、描述、種類） |
+| `count_text`、`full`、`first_hint` | string、bool、string | in | `SCR_D01_S06_L002`；已滿 9 件（章 103：8 件，`docs/flows.md` §4.17）；第一次進入的 `SCR_D01_S06_L001`（之後空） |
+| `items` | list<struct{id, name, desc, kind: string, psy, sel: bool}> | in | 取得的證物與心理牌（名稱、描述、種類）；章 103 不列主持人展示的物證 E01 |
 | `who1`、`say1`、`who2`、`say2`、`say_seq` | | in | 下方對話框（亞瑟的評語；L004 時第二行是 Sherefox 的 L005；`UI_V2_CARRY_FULL`；L010） |
 | `confirm_text` | string | in | `SCR_D01_S06_L009`（留下的東西） |
 | `pick_item` | string | out | 拿起／放下一件 |
@@ -742,7 +742,8 @@ UI 側（板子 `ui/boards/project/Title.dc.html`）：
 | `res_title`、`res_grade`、`res_rounds` | string | in | 勝利／敗北的一行（36 px，單行，約 20 字／英文 40 字）、評價（24 px）、回合數（15 px） |
 | `res_s1`、`res_s2` | string | in | 第 1、2 段的結果一行（例「第 1 段　翻案：狐狸小姐有理（打掉了他的主張）」，`seg_title` 加 `UI_V2_SEG_RESULT_*`）；17 px（英文 16 px），最多兩行；空字串隱藏 |
 | `res_score` | string | in | `UI_V2_SEG_SCORE` |
-| `res_back` | event | out | 「回到標題」鈕（`UI_V2_BACK_TITLE`，與 d1end 同一個鍵）；`res_on` 時 Enter、Space 也送出 |
+| `res_back_text` | string | in | 結果框的鈕的文字（章 103，`docs/flows.md` §4.17）：只玩論戰的列（`world.d1Dev`）`UI_V2_BACK_TITLE`「回到標題」，整章 `BTN_RES_CONTINUE`「繼續」。板上不再有固定字串 |
+| `res_back` | event | out | 結果框的鈕（文字是 `res_back_text`）：只玩論戰時回到標題（`world.d1sBack`），整章時結束步驟（接結算）；`res_on` 時 Enter、Space 也送出 |
 
 流圖側的約定：
 - 進入事態時 `phase` 寫 1（舞台淡入、HUD 淡出、`#hit` 照舊：點畫面任何地方＝`skip`，讓警督的台詞往下走）；卡片在 `#hit` 之上，點卡片只送 `ent_pick`，不送 `skip`。`ent_choose` 時 ▶ 由板子隱藏，不必改 `st_wait`。

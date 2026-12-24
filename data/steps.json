@@ -38,5 +38,15 @@
 {"id":"D01_09","chapter":101,"idx":9,"kind":"d1notes","sub":"","scene":"S10","arg":""},
 {"id":"D01_10","chapter":101,"idx":10,"kind":"d1end","sub":"","scene":"S11","arg":""},
 {"id":"STG_00","chapter":102,"idx":0,"kind":"d1show","sub":"","scene":"","arg":"entry_open,ops_1,entry_reason_1,entry_answer_1,ops_2,entry_reason_2,entry_answer_2,ops_3,entry_reason_3,entry_answer_3,entry_win,ops_4,method_open,ops_5,method_land_W1A,ops_6,method_noted_E11,deflect_method,ops_7,method_cut_06A,ops_8,method_win,ops_9,recall,act1_land_11"},
-{"id":"D01S_06","chapter":103,"idx":6,"kind":"d1sdebate","sub":"","scene":"S07","arg":""}
+{"id":"D01S_00","chapter":103,"idx":0,"kind":"paper","sub":"","scene":"S01","arg":"D01_OPEN"},
+{"id":"D01S_01","chapter":103,"idx":1,"kind":"vn","sub":"","scene":"S02","arg":""},
+{"id":"D01S_02","chapter":103,"idx":2,"kind":"vn","sub":"","scene":"S03","arg":""},
+{"id":"D01S_03","chapter":103,"idx":3,"kind":"vn","sub":"","scene":"search_permit","arg":""},
+{"id":"D01S_04","chapter":103,"idx":4,"kind":"d1investigate","sub":"","scene":"S05","arg":""},
+{"id":"D01S_05","chapter":103,"idx":5,"kind":"d1carry","sub":"","scene":"S06","arg":""},
+{"id":"D01S_06","chapter":103,"idx":6,"kind":"d1sdebate","sub":"","scene":"S07","arg":""},
+{"id":"D01S_07","chapter":103,"idx":7,"kind":"d1result","sub":"","scene":"S08","arg":""},
+{"id":"D01S_08","chapter":103,"idx":8,"kind":"paper","sub":"","scene":"S09","arg":"D01_CLOSE"},
+{"id":"D01S_09","chapter":103,"idx":9,"kind":"d1notes","sub":"","scene":"S10","arg":""},
+{"id":"D01S_10","chapter":103,"idx":10,"kind":"d1end","sub":"","scene":"S11","arg":""}
 ]

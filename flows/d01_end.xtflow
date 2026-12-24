@@ -61,6 +61,10 @@
       "type": "merge"
     },
     {
+      "id": "wOutcome",
+      "type": "select"
+    },
+    {
       "id": "K2",
       "type": "constant",
       "params": {
@@ -93,6 +97,10 @@
       }
     },
     {
+      "id": "wGrade",
+      "type": "select"
+    },
+    {
       "id": "gradeOn",
       "type": "compare",
       "params": {
@@ -120,6 +128,10 @@
     {
       "id": "gradeT",
       "type": "atrium.text"
+    },
+    {
+      "id": "wRound",
+      "type": "select"
     },
     {
       "id": "roundsN",
@@ -160,11 +172,22 @@
       }
     },
     {
-      "id": "repHas0",
+      "id": "repHasS0",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO0",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas0",
+      "type": "select"
     },
     {
       "id": "K7",
@@ -222,11 +245,22 @@
       }
     },
     {
-      "id": "repHas1",
+      "id": "repHasS1",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO1",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas1",
+      "type": "select"
     },
     {
       "id": "K9",
@@ -284,11 +318,22 @@
       }
     },
     {
-      "id": "repHas2",
+      "id": "repHasS2",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO2",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas2",
+      "type": "select"
     },
     {
       "id": "K11",
@@ -346,11 +391,22 @@
       }
     },
     {
-      "id": "repHas3",
+      "id": "repHasS3",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO3",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas3",
+      "type": "select"
     },
     {
       "id": "K13",
@@ -408,11 +464,22 @@
       }
     },
     {
-      "id": "repHas4",
+      "id": "repHasS4",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO4",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas4",
+      "type": "select"
     },
     {
       "id": "K15",
@@ -470,11 +537,26 @@
       }
     },
     {
-      "id": "repHas5",
+      "id": "repHasS5",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO5",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas5",
+      "type": "select"
+    },
+    {
+      "id": "repN5",
+      "type": "select"
     },
     {
       "id": "repT5",
@@ -531,11 +613,26 @@
       }
     },
     {
-      "id": "repHas6",
+      "id": "repHasS6",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO6",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas6",
+      "type": "select"
+    },
+    {
+      "id": "repN6",
+      "type": "select"
     },
     {
       "id": "repT6",
@@ -592,11 +689,22 @@
       }
     },
     {
-      "id": "repHas7",
+      "id": "repHasS7",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO7",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas7",
+      "type": "select"
     },
     {
       "id": "K19",
@@ -654,11 +762,22 @@
       }
     },
     {
-      "id": "repHas8",
+      "id": "repHasS8",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO8",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas8",
+      "type": "select"
     },
     {
       "id": "K21",
@@ -716,11 +835,26 @@
       }
     },
     {
-      "id": "repHas9",
+      "id": "repHasS9",
+      "type": "atrium.coll.contains",
+      "params": {
+        "name": "d1sEpRep"
+      }
+    },
+    {
+      "id": "repHasO9",
       "type": "atrium.coll.contains",
       "params": {
         "name": "d1EpRep"
       }
+    },
+    {
+      "id": "repHas9",
+      "type": "select"
+    },
+    {
+      "id": "repN9",
+      "type": "select"
     },
     {
       "id": "repT9",
@@ -784,6 +918,10 @@
       "params": {
         "name": "e1Fav"
       }
+    },
+    {
+      "id": "fvW0",
+      "type": "select"
     },
     {
       "id": "fvAbs0",
@@ -878,6 +1016,10 @@
     },
     {
       "id": "fvOnN0",
+      "type": "select"
+    },
+    {
+      "id": "fvW1",
       "type": "select"
     },
     {
@@ -1057,7 +1199,19 @@
       "to": "fillM.in"
     },
     {
+      "from": "world.d1Staged",
+      "to": "wOutcome.cond"
+    },
+    {
+      "from": "world.d1sOutcome",
+      "to": "wOutcome.a"
+    },
+    {
       "from": "world.d1Outcome",
+      "to": "wOutcome.b"
+    },
+    {
+      "from": "wOutcome.out",
       "to": "isWin.a"
     },
     {
@@ -1081,7 +1235,19 @@
       "to": "ui#d1result.win"
     },
     {
+      "from": "world.d1Staged",
+      "to": "wGrade.cond"
+    },
+    {
+      "from": "world.d1sGrade",
+      "to": "wGrade.a"
+    },
+    {
       "from": "world.d1Grade",
+      "to": "wGrade.b"
+    },
+    {
+      "from": "wGrade.out",
       "to": "gradeOn.a"
     },
     {
@@ -1089,7 +1255,7 @@
       "to": "gradeOn.b"
     },
     {
-      "from": "world.d1Grade",
+      "from": "wGrade.out",
       "to": "gradeK.a"
     },
     {
@@ -1113,7 +1279,19 @@
       "to": "ui#d1result.grade_text"
     },
     {
+      "from": "world.d1Staged",
+      "to": "wRound.cond"
+    },
+    {
+      "from": "world.d1sRound",
+      "to": "wRound.a"
+    },
+    {
       "from": "world.d1Round",
+      "to": "wRound.b"
+    },
+    {
+      "from": "wRound.out",
       "to": "roundsN.rnd"
     },
     {
@@ -1134,14 +1312,30 @@
     },
     {
       "from": "K6.out",
-      "to": "repHas0.value"
+      "to": "repHasS0.value"
+    },
+    {
+      "from": "K6.out",
+      "to": "repHasO0.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas0.cond"
+    },
+    {
+      "from": "repHasS0.has",
+      "to": "repHas0.a"
+    },
+    {
+      "from": "repHasO0.has",
+      "to": "repHas0.b"
     },
     {
       "from": "K7.out",
       "to": "repT0.key"
     },
     {
-      "from": "repHas0.has",
+      "from": "repHas0.out",
       "to": "repG0.guard"
     },
     {
@@ -1170,14 +1364,30 @@
     },
     {
       "from": "K8.out",
-      "to": "repHas1.value"
+      "to": "repHasS1.value"
+    },
+    {
+      "from": "K8.out",
+      "to": "repHasO1.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas1.cond"
+    },
+    {
+      "from": "repHasS1.has",
+      "to": "repHas1.a"
+    },
+    {
+      "from": "repHasO1.has",
+      "to": "repHas1.b"
     },
     {
       "from": "K9.out",
       "to": "repT1.key"
     },
     {
-      "from": "repHas1.has",
+      "from": "repHas1.out",
       "to": "repG1.guard"
     },
     {
@@ -1206,14 +1416,30 @@
     },
     {
       "from": "K10.out",
-      "to": "repHas2.value"
+      "to": "repHasS2.value"
+    },
+    {
+      "from": "K10.out",
+      "to": "repHasO2.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas2.cond"
+    },
+    {
+      "from": "repHasS2.has",
+      "to": "repHas2.a"
+    },
+    {
+      "from": "repHasO2.has",
+      "to": "repHas2.b"
     },
     {
       "from": "K11.out",
       "to": "repT2.key"
     },
     {
-      "from": "repHas2.has",
+      "from": "repHas2.out",
       "to": "repG2.guard"
     },
     {
@@ -1242,14 +1468,30 @@
     },
     {
       "from": "K12.out",
-      "to": "repHas3.value"
+      "to": "repHasS3.value"
+    },
+    {
+      "from": "K12.out",
+      "to": "repHasO3.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas3.cond"
+    },
+    {
+      "from": "repHasS3.has",
+      "to": "repHas3.a"
+    },
+    {
+      "from": "repHasO3.has",
+      "to": "repHas3.b"
     },
     {
       "from": "K13.out",
       "to": "repT3.key"
     },
     {
-      "from": "repHas3.has",
+      "from": "repHas3.out",
       "to": "repG3.guard"
     },
     {
@@ -1278,14 +1520,30 @@
     },
     {
       "from": "K14.out",
-      "to": "repHas4.value"
+      "to": "repHasS4.value"
+    },
+    {
+      "from": "K14.out",
+      "to": "repHasO4.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas4.cond"
+    },
+    {
+      "from": "repHasS4.has",
+      "to": "repHas4.a"
+    },
+    {
+      "from": "repHasO4.has",
+      "to": "repHas4.b"
     },
     {
       "from": "K15.out",
       "to": "repT4.key"
     },
     {
-      "from": "repHas4.has",
+      "from": "repHas4.out",
       "to": "repG4.guard"
     },
     {
@@ -1314,14 +1572,42 @@
     },
     {
       "from": "K16.out",
-      "to": "repHas5.value"
+      "to": "repHasS5.value"
+    },
+    {
+      "from": "K16.out",
+      "to": "repHasO5.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas5.cond"
+    },
+    {
+      "from": "repHasS5.has",
+      "to": "repHas5.a"
+    },
+    {
+      "from": "repHasO5.has",
+      "to": "repHas5.b"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repN5.cond"
+    },
+    {
+      "from": "world.d1sCracks",
+      "to": "repN5.a"
     },
     {
       "from": "world.d1Cracks",
+      "to": "repN5.b"
+    },
+    {
+      "from": "repN5.out",
       "to": "repT5.n"
     },
     {
-      "from": "repHas5.has",
+      "from": "repHas5.out",
       "to": "repG5.guard"
     },
     {
@@ -1350,14 +1636,42 @@
     },
     {
       "from": "K17.out",
-      "to": "repHas6.value"
+      "to": "repHasS6.value"
+    },
+    {
+      "from": "K17.out",
+      "to": "repHasO6.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas6.cond"
+    },
+    {
+      "from": "repHasS6.has",
+      "to": "repHas6.a"
+    },
+    {
+      "from": "repHasO6.has",
+      "to": "repHas6.b"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repN6.cond"
+    },
+    {
+      "from": "world.d1sPrivates",
+      "to": "repN6.a"
     },
     {
       "from": "world.d1Privates",
+      "to": "repN6.b"
+    },
+    {
+      "from": "repN6.out",
       "to": "repT6.n"
     },
     {
-      "from": "repHas6.has",
+      "from": "repHas6.out",
       "to": "repG6.guard"
     },
     {
@@ -1386,14 +1700,30 @@
     },
     {
       "from": "K18.out",
-      "to": "repHas7.value"
+      "to": "repHasS7.value"
+    },
+    {
+      "from": "K18.out",
+      "to": "repHasO7.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas7.cond"
+    },
+    {
+      "from": "repHasS7.has",
+      "to": "repHas7.a"
+    },
+    {
+      "from": "repHasO7.has",
+      "to": "repHas7.b"
     },
     {
       "from": "K19.out",
       "to": "repT7.key"
     },
     {
-      "from": "repHas7.has",
+      "from": "repHas7.out",
       "to": "repG7.guard"
     },
     {
@@ -1422,14 +1752,30 @@
     },
     {
       "from": "K20.out",
-      "to": "repHas8.value"
+      "to": "repHasS8.value"
+    },
+    {
+      "from": "K20.out",
+      "to": "repHasO8.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas8.cond"
+    },
+    {
+      "from": "repHasS8.has",
+      "to": "repHas8.a"
+    },
+    {
+      "from": "repHasO8.has",
+      "to": "repHas8.b"
     },
     {
       "from": "K21.out",
       "to": "repT8.key"
     },
     {
-      "from": "repHas8.has",
+      "from": "repHas8.out",
       "to": "repG8.guard"
     },
     {
@@ -1458,14 +1804,42 @@
     },
     {
       "from": "K22.out",
-      "to": "repHas9.value"
+      "to": "repHasS9.value"
+    },
+    {
+      "from": "K22.out",
+      "to": "repHasO9.value"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repHas9.cond"
+    },
+    {
+      "from": "repHasS9.has",
+      "to": "repHas9.a"
+    },
+    {
+      "from": "repHasO9.has",
+      "to": "repHas9.b"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "repN9.cond"
+    },
+    {
+      "from": "world.d1sDenials",
+      "to": "repN9.a"
     },
     {
       "from": "world.d1Denials",
+      "to": "repN9.b"
+    },
+    {
+      "from": "repN9.out",
       "to": "repT9.n"
     },
     {
-      "from": "repHas9.has",
+      "from": "repHas9.out",
       "to": "repG9.guard"
     },
     {
@@ -1501,11 +1875,23 @@
       "to": "favClr.trigger"
     },
     {
-      "from": "world.d1FavInspector",
-      "to": "fvAbs0.fv0"
+      "from": "world.d1Staged",
+      "to": "fvW0.cond"
+    },
+    {
+      "from": "world.d1sFavInspector",
+      "to": "fvW0.a"
     },
     {
       "from": "world.d1FavInspector",
+      "to": "fvW0.b"
+    },
+    {
+      "from": "fvW0.out",
+      "to": "fvAbs0.fv0"
+    },
+    {
+      "from": "fvW0.out",
       "to": "fvPos0.a"
     },
     {
@@ -1545,7 +1931,7 @@
       "to": "fvT0.delta"
     },
     {
-      "from": "world.d1FavInspector",
+      "from": "fvW0.out",
       "to": "fvOn0.a"
     },
     {
@@ -1581,11 +1967,23 @@
       "to": "fvOnN0.b"
     },
     {
-      "from": "world.d1FavMrsHyde",
-      "to": "fvAbs1.fv1"
+      "from": "world.d1Staged",
+      "to": "fvW1.cond"
+    },
+    {
+      "from": "world.d1sFavMrsHyde",
+      "to": "fvW1.a"
     },
     {
       "from": "world.d1FavMrsHyde",
+      "to": "fvW1.b"
+    },
+    {
+      "from": "fvW1.out",
+      "to": "fvAbs1.fv1"
+    },
+    {
+      "from": "fvW1.out",
       "to": "fvPos1.a"
     },
     {
@@ -1625,7 +2023,7 @@
       "to": "fvT1.delta"
     },
     {
-      "from": "world.d1FavMrsHyde",
+      "from": "fvW1.out",
       "to": "fvOn1.a"
     },
     {

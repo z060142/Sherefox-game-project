@@ -1,5 +1,5 @@
 [
-{"id":"staged","order":1,"titleKey":"UI_V2_MENU_STAGED","noteKey":"UI_V2_MENU_NOTE_STAGED","chapter":103,"debateOnly":0,"enabled":false},
+{"id":"staged","order":1,"titleKey":"UI_V2_MENU_STAGED","noteKey":"UI_V2_MENU_NOTE_STAGED","chapter":103,"debateOnly":0,"enabled":true},
 {"id":"staged_debate","order":2,"titleKey":"UI_V2_MENU_STAGED_DEBATE","noteKey":"UI_V2_MENU_NOTE_STAGED_DEBATE","chapter":103,"debateOnly":1,"enabled":true},
 {"id":"old","order":3,"titleKey":"UI_V2_MENU_OLD","noteKey":"UI_V2_MENU_NOTE_OLD","chapter":101,"debateOnly":0,"enabled":true},
 {"id":"old_debate","order":4,"titleKey":"UI_V2_MENU_OLD_DEBATE","noteKey":"UI_V2_MENU_NOTE_OLD_DEBATE","chapter":101,"debateOnly":1,"enabled":true},

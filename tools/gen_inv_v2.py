@@ -42,6 +42,7 @@ SCENES = [("PARLOR", "parlour"), ("STUDY", "study"), ("BASEMENT", "basement"), (
 CARRY_MAX = DEBATE["carry_limit"]          # 9 (ch §0.1)
 APPR_LIMIT = DEBATE["appraisal_limit"]     # 2 (warm-up passed), 1 after a failed warm-up (ch §0.1, §3.3)
 D01_CHAPTER = 101                          # tools/build_data.py D01_CHAPTER
+STAGED_CHAPTER = F.STAGED_CHAPTER          # 103: D01 with the staged debate (docs/flows.md §4.17)
 WARMUP_DEFAULT = "pass"                    # until the warm-up step (M4) writes world.d1Warmup
 CLAIM_END = "~"                             # the private-view pass's end marker (tables(): d1iClaim)
 ITEMS = [e for e in CH.evidence]           # E01..E12, P1 (carry items, data order)
@@ -53,6 +54,18 @@ SEP = ","
 ASK = ["L008", "L004", "L003", "L006", "L007", "L011", "L012"]
 # v2 demo E6 (V3): what he could pick up if it stays behind (ref model.pickups_for, from ref's data)
 PICKABLE = [e for e in CH.pickup_priority if CH.evidence[e].opponent_use]
+# Chapter 103 (docs/flows.md §4.17; design v2/11_demo_chapter.md §0.3): the same steps with the staged data's numbers.
+# No warm-up: the appraisals are fixed, the warm-up's observations W1-W3 are granted when the investigation begins
+# (into i1Notes; as in chapter 101 they are not on the notes page, §4.14, and not in the debate's notes, which are the
+# hotspots' as in the fixed loadout); the carry screen does
+# not list the host's exhibit (not carriable: E01), its limit and Ask Arthur's L011 use the staged carry limit; the
+# carry step writes the staged engine's collections (d1sCarry / d1sAppraised / d1sNotes).
+CHS = load_chapter("d01s")
+CARRY_MAX_S = CHS.carry_limit             # 8
+APPR_LIMIT_S = CHS.appraisal_limit        # 2
+HOST = [e for e in ITEMS if e in CHS.evidence and not CHS.evidence[e].carriable]   # E01
+PICKABLE_S = [e for e in CHS.pickup_priority if CHS.evidence[e].opponent_use and e not in HOST]
+OBS_W = ["W1", "W2", "W3"]                # OBS_D01_W1..W3
 
 
 def item_keys(i: str) -> tuple[str, str, str]:
@@ -189,10 +202,12 @@ def gen_d01inv() -> Graph:
 
     # ---- the chapter starts (title.chapter = 101): reset everything, the constant lists, the
     # hotspot counts, the warm-up result's default
-    # (or the version menu's whole-chapter row for chapter 101: main's world.verStart with world.verChapter)
+    # (or the version menu's whole-chapter row for chapter 101 or 103: main's world.verStart with world.verChapter;
+    # chapter 103 plays these steps too, docs/flows.md §4.17)
     g.put("verCh", "world.verChapter")
     start = g.merge("startAny", g.when("startCh", "ui#title.chapter.emitted", T("isD01", f"chSel == {D01_CHAPTER}")),
-                    g.when("startVer", "world.verStart", T("isD01v", f"verCh == {D01_CHAPTER}")))
+                    g.when("startVer", "world.verStart",
+                           T("isD01v", f"verCh == {D01_CHAPTER} || verCh == {STAGED_CHAPTER}")))
     for coll in ("i1", "i1S", "i1SpSt", "i1Left", "i1LocSel", "i1LocDone", "i1CSel", "i1CMark", "i1OptSel",
                  "d1PrivNote"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.map.clear", coll))
@@ -213,6 +228,9 @@ def gen_d01inv() -> Graph:
     invB = g.when("invB", "world.stepBegin", g.cmp("isInvK", "world.stepKind", g.k("d1investigate")))
     for k, v in (("rb", 1), ("bk", 1), ("pop", 0)):
         seti(invB, k, g.k(v))
+    # chapter 103 (§4.17): the warm-up's observations, granted when the investigation begins
+    g.n("stgN", "world.d1Staged")
+    g.edge(g.when("obsW", invB, "world.d1Staged"), add_all(g, "obsWAdd", "i1Notes", g.k(SEP.join(OBS_W))))
 
     # ---- the place: hotspots and the six tabs (rebuilt on the next beat after a change)
     rbT = stage("rbG", "d_rb > 0", "rb")
@@ -303,7 +321,8 @@ def gen_d01inv() -> Graph:
     g.edge(g.text("hudT", g.k("SCR_D01_S05_TITLE")), f"{INV}.hud_title")
     g.count("apprN", "i1Appr")
     g.n("wuFail", g.cmp("wuFailC", "world.d1Warmup", g.k("fail")))
-    g.x("aLeft", f"max((wuFail ? {APPR_LIMIT - 1} : {APPR_LIMIT}) - apprN, 0)")
+    # (chapter 103: the staged data's fixed number, §4.17)
+    g.x("aLeft", f"max((stgN ? {APPR_LIMIT_S} : (wuFail ? {APPR_LIMIT - 1} : {APPR_LIMIT})) - apprN, 0)")
     left_t = g.sel("aLeftT", T("aLeftOk", "aLeft > 0"), g.textf("aLeftF", key="UI_V2_APPRAISE_LEFT", n="aLeft"),
                    g.text("aNoneT", g.k("UI_V2_APPRAISE_NONE")))
     g.edge(left_t, f"{INV}.appr_text")
@@ -364,13 +383,21 @@ def gen_d01inv() -> Graph:
     bkT = stage("bkG", "d_bk > 0", "bk")
     bk = g.merge("bkM", bkT, langP)
 
-    def rebuild_book(pre: str, pulse: str) -> str:
-        """i1Book = the found items in data order; returns the forEach's done pulse."""
+    def rebuild_book(pre: str, pulse: str, carry: bool = False) -> str:
+        """i1Book = the found items in data order (`carry`: without the host's exhibit in chapter 103); returns the
+        forEach's done pulse."""
         g.edge(pulse, g.eff(pre + "clr", "atrium.coll.clear", "i1Book"))
         g.node(pre + "Each", "atrium.coll.forEach", name="i1All")
         g.edge(pulse, pre + "Each.trigger")
         g.n(pre + "HaveN", g.contains(pre + "HaveC", "i1Have", pre + "Each.item"))
-        g.edge(g.when(pre + "HaveG", pre + "Each.each", pre + "HaveC.has"),
+        ok = pre + "HaveC.has"
+        if carry:
+            hosts = []
+            for h in HOST:
+                g.n(f"{pre}Is{h}", g.cmp(f"{pre}Is{h}C", pre + "Each.item", g.k(h)))
+                hosts.append(f"{pre}Is{h}")
+            ok = T(pre + "Ok", f"{pre}HaveN && !(stgN && ({' || '.join(hosts) or '0'}))")
+        g.edge(g.when(pre + "HaveG", pre + "Each.each", ok),
                g.eff(pre + "add", "atrium.coll.add", "i1Book", value=pre + "Each.item"))
         return pre + "Each.done"
     bdone = rebuild_book("bb", bk)
@@ -438,14 +465,15 @@ def gen_d01inv() -> Graph:
     # the item list (found items, data order)
     crT = stage("crG", "d_cr > 0", "cr")
     cr = g.merge("crM", crT, langP)
-    cdone = rebuild_book("cb", cr)
+    cdone = rebuild_book("cb", cr, carry=True)
     g.edge(cdone, g.ui_list("itemList", "ui.d1carry.items", "i1Book",
                             {"id": "item", "name": tref("d1iItem", "id", "name"), "desc": tref("d1iItem", "id", "desc"),
                              "kind": tref("d1iItem", "id", "kind"), "psy": "coll:i1PsyAll.contains",
                              "sel": "coll:i1Sel.contains"}, localize=["name", "desc", "kind"]))
     g.count("selN", "i1Sel")
-    g.edge(g.textf("countT", key="SCR_D01_S06_L002", max=g.k(CARRY_MAX), n="selN"), f"{CAR}.count_text")
-    g.x("full", f"selN >= {CARRY_MAX}")
+    g.x("cMax", f"stgN ? {CARRY_MAX_S} : {CARRY_MAX}")    # chapter 103: the staged carry limit (§4.17)
+    g.edge(g.textf("countT", key="SCR_D01_S06_L002", max="cMax", n="selN"), f"{CAR}.count_text")
+    g.x("full", "selN >= cMax")
     g.edge("full_t", f"{CAR}.full")
     g.edge(g.sel("hint1", T("hint1On", "d_cv == 1"), g.text("l001T", g.k("SCR_D01_S06_L001")), g.k("")),
            f"{CAR}.first_hint")
@@ -455,9 +483,9 @@ def gen_d01inv() -> Graph:
     g.n("pvInN", g.contains("pvInC", "i1Sel", pv))
     pP = g.when("pickG", f"{CAR}.pick_item.emitted", T("pickOk", "d_cph == 0"))
     g.edge(g.when("pvRemG", pP, T("pvRem", "pvInN")), g.eff("selRem", "atrium.coll.remove", "i1Sel", value=pv))
-    g.edge(g.when("pvAddG", pP, T("pvAdd", f"!pvInN && selN < {CARRY_MAX}")),
+    g.edge(g.when("pvAddG", pP, T("pvAdd", "!pvInN && selN < cMax")),
            g.eff("selAdd", "atrium.coll.add", "i1Sel", value=pv))
-    fullP = g.when("pvFullG", pP, T("pvFull", f"!pvInN && selN >= {CARRY_MAX}"))
+    fullP = g.when("pvFullG", pP, T("pvFull", "!pvInN && selN >= cMax"))
     sets(fullP, "w1", g.k("SPK_SYSTEM"))
     sets(fullP, "s1", g.k("UI_V2_CARRY_FULL"))
     sets(fullP, "w2", g.k(""))
@@ -470,7 +498,7 @@ def gen_d01inv() -> Graph:
     for ln in ASK[:-1]:
         g.n(f"said{ln}", g.contains(f"said{ln}C", "i1Said", g.k(ln)))
     cond = {"L008": "haveE05 && !selE05", "L004": "selP1", "L003": "selE12", "L006": "selE09", "L007": "selE03",
-            "L011": f"selN < {CARRY_MAX}"}
+            "L011": "selN < cMax"}
     expr = " : ".join(f"({cond[ln]}) && !said{ln} ? {i}" for i, ln in enumerate(ASK[:-1])) + f" : {len(ASK) - 1}"
     g.x("askI", expr)
     g.lookup("askLine", [f"SCR_D01_S06_{ln}" for ln in ASK], "askI")
@@ -497,7 +525,8 @@ def gen_d01inv() -> Graph:
     for i in ITEMS:
         g.n(f"lh{i}", g.contains(f"lh{i}C", "i1Have", g.k(i)))
         g.n(f"ls{i}", g.contains(f"ls{i}C", "i1Sel", g.k(i)))
-        g.x(f"lf{i}", f"lh{i} && !ls{i}")
+        # (the host's exhibit is not on chapter 103's carry list, so it is not left behind either)
+        g.x(f"lf{i}", f"lh{i} && !ls{i}" + (" && !stgN" if i in HOST else ""))
         name = g.text(f"ln{i}", g.k(item_keys(i)[0]))
         part = g.sel(f"lp{i}", f"lf{i}_t", name, g.k(""))
         empty = g.cmp(f"le{i}", acc, g.k(""))
@@ -507,7 +536,9 @@ def gen_d01inv() -> Graph:
     g.x("nLeft", " + ".join(parts))
     # v2 demo E6 (V3, ruling c): L010 plays while anything he could pick up stays in the house, found or not (ref
     # model.pickups_for: the pickup priority's evidence with an opponent use, not carried); nothing names it
-    g.x("nPick", " + ".join(f"!ls{i}" for i in PICKABLE))
+    # (chapter 103: the staged data's, without the host's exhibit, §4.17)
+    picks_s, picks = (" + ".join(f"!ls{i}" for i in lst) for lst in (PICKABLE_S, PICKABLE))
+    g.x("nPick", f"stgN ? ({picks_s}) : ({picks})")
     g.edge(g.textf("confT", key="SCR_D01_S06_L009", list=acc), f"{CAR}.confirm_text")
     cfP = g.when("confG", f"{CAR}.confirm", T("confOk", "d_cph == 0"))
     seti(g.when("confAskG", cfP, T("confAsk", "nLeft > 0")), "cph", g.k(1))
@@ -528,11 +559,15 @@ def gen_d01inv() -> Graph:
     go = g.merge("goM", goNow, goYes, goClick)
     seti(go, "cph", g.k(0))
     # the loadout for the debate (data order), then the step ends (the debate starts 0.1 s after its step begins)
-    for coll, src, have in (("d1Carry", "i1All", "i1Sel"), ("d1Appraised", "i1AAll", "i1Appr"),
-                            ("d1Notes", "i1NAll", "i1Notes")):
-        g.edge(go, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
+    # (chapter 103: the staged engine's collections, §4.17)
+    goO = g.when("goOld", go, T("goOldOk", "!stgN"))
+    goS = g.when("goStg", go, "world.d1Staged")
+    for coll, src, have, gp in (("d1Carry", "i1All", "i1Sel", goO), ("d1Appraised", "i1AAll", "i1Appr", goO),
+                                ("d1Notes", "i1NAll", "i1Notes", goO), ("d1sCarry", "i1All", "i1Sel", goS),
+                                ("d1sAppraised", "i1AAll", "i1Appr", goS), ("d1sNotes", "i1NAll", "i1Notes", goS)):
+        g.edge(gp, g.eff(f"clr_{coll}", "atrium.coll.clear", coll))
         g.node(f"lo{coll}", "atrium.coll.forEach", name=src)
-        g.edge(go, f"lo{coll}.trigger")
+        g.edge(gp, f"lo{coll}.trigger")
         g.edge(g.when(f"lo{coll}G", f"lo{coll}.each", g.contains(f"lo{coll}C", have, f"lo{coll}.item")),
                g.eff(f"lo{coll}Add", "atrium.coll.add", coll, value=f"lo{coll}.item"))
     g.edge(g.when("goDone", go, "isCarK.out"), "world.stepDone")

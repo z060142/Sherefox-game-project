@@ -50,12 +50,14 @@ from sherefox_ref.v2 import lines as LN  # noqa: E402
 from sherefox_ref.v2.data import load_chapter  # noqa: E402
 
 BASE = "c510212"
-# The staged screen (docs/flows.md §4.16, flows/d01s_debate_ui.xtflow) adds game-side strings of its own
-# (source/localization/stage_placeholders.csv: the designers have none yet) and chapter 103's step (steps.json, rows
-# appended at the end); nothing else may change.
-SCREEN_STRINGS = {"UI_V2_SEG_ENTRY_PROMPT", "UI_V2_SEG_ENTRY_WRONG", "UI_V2_SEG_NO_EVIDENCE", "UI_V2_SEG_RES_LOSE",
-                  "UI_V2_SEG_RES_WIN"}
-SCREEN_ROWS = {"data/steps.json": lambda r: r.get("chapter") == 103}
+# The staged screen (docs/flows.md §4.16, flows/d01s_debate_ui.xtflow) and the whole chapter 103 (§4.17) add rows
+# appended at the end: chapter 103's steps (steps.json), the bridge scene's script rows and their cue rows; nothing
+# else may change. Its five game-side strings
+# (UI_V2_SEG_ENTRY_PROMPT / _ENTRY_WRONG / _NO_EVIDENCE / _RES_WIN / _RES_LOSE) are the designers' since c403928.
+SCREEN_STRINGS: set = set()
+SCREEN_ROWS = {"data/steps.json": lambda r: r.get("chapter") == 103,
+               "data/script.json": lambda r: r.get("chapter") == 103,
+               "data/bgmCues.json": lambda r: r.get("scene") == "D01_search_permit"}
 DATA = ROOT / "data"
 # the d1Stage encoding (docs/data-schema.md §3.2), written out independently of tools/build_data.py
 FIG = {"Sherefox": "sherefox", "塞德里克": "cedric", "海德太太": "mrs_hyde", "巴斯克維爾": "baskerville", "亞瑟": "arthur",

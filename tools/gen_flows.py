@@ -372,12 +372,24 @@ D01_CLOSE_ARG = "D01_CLOSE"   # the D01 closing paper's step arg: main resolves 
 STAGE_KIND = "d1show"   # the stage showcase (chapter 102, the version menu's row `trial`)
 
 
+STAGED_CHAPTER = 103     # D01 with the staged debate (docs/flows.md §4.17; tools/build_data.py STAGED_CHAPTER)
+
+
+def is_d01(g: "Graph", name: str, chapter: str) -> str:
+    """bool `name`: `chapter` is one of D01's chapters (101, or 103 that plays D01's scenes)."""
+    g.n(name + "A", g.cmp(name + "Old", chapter, g.k(D01_CHAPTER)))
+    g.n(name + "S", g.cmp(name + "Stg", chapter, g.k(STAGED_CHAPTER)))
+    g.x(name + "X", f"{name}A || {name}S")
+    return g.put(name, name + "X.truth")
+
+
 def scene_key(g: "Graph", name: str, chapter: str, scene: str) -> str:
     """script.sceneKey of a chapter's scene: CH0{chapter}_{scene} for v1 (chapters 1-9), D01_{scene} for the v2 demo
-    (chapter 101; tools/build_data.py build_d01_script)."""
+    (chapter 101; tools/build_data.py build_d01_script) and for chapter 103, which plays D01's scenes (its own
+    bridge scene too: build_staged_script)."""
     g.fmt(name + "V1", "CH0{a}_{b}", chapter, scene)
     g.fmt(name + "D1", "D01_{a}", scene)
-    return g.sel(name, g.cmp(name + "IsD1", chapter, g.k(D01_CHAPTER)), name + "D1", name + "V1")
+    return g.sel(name, is_d01(g, name + "IsD1", chapter), name + "D1", name + "V1")
 SLOTS = 15          # board: 3 chains x 5 slots (ui-contracts board)
 LOOSE = 9           # debBoard slots 15..23 (docs/debate-engine.md §2.2)
 
@@ -539,6 +551,8 @@ SIGNALS = {
     # main: a whole-chapter row of the title's version menu started chapter verChapter (as title.chapter would)
     "verStart": {"type": "pulse"},
     "verChapter": {"type": "number", "initial": 0},
+    # main: the current step is chapter 103's (docs/flows.md §4.17): the D01 flows its steps share branch on it
+    "d1Staged": {"type": "bool", "initial": False},
     # music (rulings H1-H3, the design's BGM cue table): the moment and the BGM id the `music` flow plays (the scene
     # cue's track while one is in effect, else the moment's; "" = silence) (docs/flows.md §4.10)
     "bgmMoment": {"type": "string", "initial": "title"},
@@ -970,11 +984,15 @@ def gen_main() -> Graph:
     g.edge("kind.value", "world.stepKind")
     # the v2 demo D01's closing paper (S09, docs/flows.md §4.15): the arg D01_CLOSE names one papers group per version,
     # D01_CLOSE_<world.d1Paper> (decent / normal / ugly, the engine's result); every other arg is passed as it is
+    # (chapter 103, §4.17: the staged engine's world.d1sPaper)
     g.cmp("argD1Close", "arg.value", g.k(D01_CLOSE_ARG))
-    g.edge(g.sel("argV", "argD1Close", g.fmt("argD1CloseV", D01_CLOSE_ARG + "_{a}", "world.d1Paper"), "arg.value"),
+    g.cmp("chStaged", "chapter.value", g.k(STAGED_CHAPTER))
+    paper = g.sel("argPaper", "chStaged", "world.d1sPaper", "world.d1Paper")
+    g.edge(g.sel("argV", "argD1Close", g.fmt("argD1CloseV", D01_CLOSE_ARG + "_{a}", paper), "arg.value"),
            "world.stepArg")
     g.edge("scene.value", "world.stepScene")
     g.edge("chapter.value", "world.chapter")
+    g.edge("chStaged", "world.d1Staged")
     # Last edge of cur.value: the pulse goes out after the step's kind/arg/scene/chapter are settled and written.
     g.edge("cur.value", "begin.in")
     g.edge("begin.passed", "rebegin.in")
@@ -1312,7 +1330,12 @@ def gen_dialogue() -> Graph:
     g.x("liNext", "atBeginN ? 0 : liCur + 1")
     g.cget("lidS08", "d1EpS08", "liNext")
     g.cget("lidS10", "d1EpS10", "liNext")
-    g.tfind("rowL", "script", "id", g.sel("lid", "isD1NoteC", "lidS10", "lidS08"))
+    # chapter 103 (§4.17): the staged engine's lists
+    g.cget("lidS08s", "d1sEpS08", "liNext")
+    g.cget("lidS10s", "d1sEpS10", "liNext")
+    g.sel("lid08", "world.d1Staged", "lidS08s", "lidS08")
+    g.sel("lid10", "world.d1Staged", "lidS10s", "lidS10")
+    g.tfind("rowL", "script", "id", g.sel("lid", "isD1NoteC", "lid10", "lid08"))
     g.sel("pick", "isListK_t", "rowL", "pick0")
     g.x("pickOk", "pick >= 0")
     g.x("pickNo", "pick < 0")
@@ -1419,7 +1442,8 @@ def gen_dialogue() -> Graph:
     g.edge("chText.out", "chRow.value")
     g.edge("chRow.row", "chTitleKey.row")
     # the v2 demo D01 (chapter 101) is not in the chapters table: its tab is the title entry's case name
-    g.edge(g.sel("chTitleK", g.cmp("chIsD1", "world.chapter", g.k(D01_CHAPTER)), g.k("CHAP_D01_TITLE"),
+    # (chapter 103, §4.17, too)
+    g.edge(g.sel("chTitleK", is_d01(g, "chIsD1", "world.chapter"), g.k("CHAP_D01_TITLE"),
                  "chTitleKey.value"), "chTitle.key")
     g.edge("chTitle.text", "ui#vn.chapter_title")
     g.edge("zero.out", "ui#vn.choice_count")
@@ -1477,7 +1501,9 @@ def gen_paper() -> Graph:
     adds = []
     g.put("addSep", g.sel("addSepV", g.cmp("addSepEn", "world.language", g.k("en")), g.k(" "), g.k("")))
     for i in (2, 3):
-        g.cget(f"add{i}", "d1EpS09", g.k(i))
+        # chapter 103 (§4.17): the staged engine's list
+        g.sel(f"add{i}", "world.d1Staged", g.cget(f"add{i}s", "d1sEpS09", g.k(i)),
+              g.cget(f"add{i}o", "d1EpS09", g.k(i)))
         g.text(f"add{i}T", f"add{i}")
         adds.append(g.sel(f"add{i}P", g.cmp(f"add{i}On", f"add{i}", g.k(""), "ne"),
                           g.fmt(f"add{i}F", "{a}{b}", "addSep", f"add{i}T"), g.k("")))
