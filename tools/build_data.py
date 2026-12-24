@@ -447,11 +447,14 @@ VERSIONS_DEBATE_KIND = "d1debate"   # a debate_only row enters its chapter's ste
 # the staged D01 (chapter 103): a debate_only row of a chapter without a d1debate step enters its step of this kind
 # (tools/gen_flows.py VERSIONS_STAGED_KIND)
 VERSIONS_STAGED_KIND = "d1sdebate"
-# Chapter 103 「分段論戰」 (docs/data-schema.md §3.3, docs/flows.md §4.16): for now only its debate (kind d1sdebate, the
-# flow d01s_debate_ui), at the idx D01's debate has (6). There is no idx 0, so the whole-chapter row `staged` cannot be
-# enabled (build_versions: its start is missing) while the debate-only row `staged_debate` can.
+# Chapter 103 「分段論戰」 (docs/data-schema.md §3.3, docs/flows.md §4.16, §4.17): the whole new chapter, D01's steps
+# with two changes (design v2/11_demo_chapter.md §0.3): the warm-up S04 is not played, the bridge scene search_permit
+# (a vn step, STAGED_BRIDGE) takes its place; the debate is the staged one (kind d1sdebate, the flow d01s_debate_ui).
+# The other steps are D01's kinds; their flows branch on world.d1Staged (tools/gen_flows.py).
 STAGED_CHAPTER = 103
-STAGED_STEPS = ((6, VERSIONS_STAGED_KIND, "S07", ""),)
+STAGED_BRIDGE = "search_permit"      # ref/data/d01s_drama/bridge_scenes.csv; its script rows: build_staged_script
+STAGED_STEPS = tuple((i, {"d1warmup": "vn", "d1debate": VERSIONS_STAGED_KIND}.get(k, k),
+                      STAGED_BRIDGE if k == "d1warmup" else scene, arg) for i, (k, scene, arg) in enumerate(D01_STEPS))
 
 
 def build_versions(strings: dict, steps: list[dict]) -> list[dict]:
@@ -1184,6 +1187,48 @@ def build_d01_script(strings: dict) -> list[dict]:
     return out
 
 
+# chapter 103's bridge scene on the vn (docs/flows.md §4.17): the hall of S03 (it follows S03 L015 in the same
+# place); a person of the scene file -> the vn figure (STAGE_PEOPLE's stage figure, Cedric as cedric_composed: the
+# scene's face is 鎮定 throughout)
+STAGED_BRIDGE_BG = "d01_hall"
+STAGED_BRIDGE_FIGS = {"cedric": "cedric_composed"}
+
+
+def build_staged_script() -> list[dict]:
+    """Script rows of chapter 103's bridge scene (STAGED_BRIDGE, ref/data/d01s_drama/bridge_scenes.csv read through
+    the oracle's loader): sceneKey D01_<scene> (tools/gen_flows.py scene_key: chapter 103 uses D01's keys, so S02,
+    S03 and the ending scenes are D01's rows), id and text = the line's string key (tools/d1s_strings.py
+    scene_text_key: SCN_D01S_search_permit_<line>), the speaker's key from the scene file, the staging from its
+    left / center / right columns (focus = the speaker's slot), already merged (no row in the staging files)."""
+    import d1s_strings as SS
+    out = []     # no heading row: the bridge scene has no title key
+    for x in SS.drama().rows[STAGED_BRIDGE]:
+        key = SS.scene_text_key(STAGED_BRIDGE, x.line)
+        slots = []
+        for name in (x.left, x.center, x.right):
+            fig = STAGE_PEOPLE[name][1] if name in STAGE_PEOPLE else ""
+            if name and not fig:
+                err(f"script: {STAGED_BRIDGE} {x.line}: unknown person {name!r}")
+            fig = STAGED_BRIDGE_FIGS.get(fig, fig)
+            if fig and fig not in STAGING_CHARS:
+                err(f"script: {STAGED_BRIDGE} {x.line}: no vn figure for {name!r}")
+            slots.append(fig)
+        who = STAGE_PEOPLE.get(x.speaker, ("", ""))[1]
+        who = STAGED_BRIDGE_FIGS.get(who, who)
+        focus = slots.index(who) + 1 if who and who in slots else 0
+        if not x.who or x.who != STAGE_PEOPLE.get(x.speaker, ("",))[0]:
+            err(f"script: {STAGED_BRIDGE} {x.line}: speaker {x.speaker!r} has no name plate key")
+        out.append({
+            "id": key, "chapter": STAGED_CHAPTER, "scene": STAGED_BRIDGE, "sceneKey": f"D01_{STAGED_BRIDGE}",
+            "seq": x.line, "kind": "line", "speaker": x.who, "text": key, "branch": "", "round": 0, "act": "",
+            "node": "", "evidence": "", "appraisal": False, "banner": "", "inactive": False, "playable": True,
+            "cue": "", "bg": STAGED_BRIDGE_BG, "slot_l": slots[0], "slot_c": slots[1], "slot_r": slots[2],
+            "focus": focus, "style": 0})
+    if not out:
+        err(f"script: chapter {STAGED_CHAPTER} has no {STAGED_BRIDGE} lines")
+    return out
+
+
 def merge_staging(script: list[dict]) -> None:
     """Add bg / slot_l / slot_c / slot_r / focus / style to every script row from the staging file."""
     if not STAGING_FILE.exists():
@@ -1374,15 +1419,28 @@ def build_d01_cues() -> list[dict]:
             err(f"{where}: fade out fades to silence, but the cue plays {track}")
         cues[sid] = {"cue": cid, "bgm": "" if track == CUE_NONE else track, "fade": fade}
     out, used, cur, scene = [], set(), None, None
+    last: dict[str, dict] = {}     # scene -> the cue in effect at its last line
     for lid in sorted(lines) + sorted(D01_CUE_PSEUDO):
         sc = D01_CUE_PSEUDO.get(lid) or lid.split("_")[2]
         if sc != scene:
             scene, cur = sc, None
         cur = cues.get(lid, cur)
         if cur:
+            last[sc] = cur
             used.add(cur["cue"])
             out.append({"line": lid, "cue": cur["cue"], "scene": f"D01_{sc}", "bgm": cur["bgm"], "fade": cur["fade"],
                         "secs": gen_flows.FADE_SECONDS[cur["fade"]]})
+    # chapter 103's bridge scene (docs/flows.md §4.17) has no cue of its own and plays right after S03 L015: staging
+    # README rule 1 (a cue lasts until the next cue fires) keeps the cue in effect at S03's last line
+    import d1s_strings as SS
+    keep = last.get("S03")
+    if keep is None:
+        err(f"bgm cues D01: no cue in effect at the end of S03 for {STAGED_BRIDGE}")
+    else:
+        for x in SS.drama().rows[STAGED_BRIDGE]:
+            out.append({"line": SS.scene_text_key(STAGED_BRIDGE, x.line), "cue": keep["cue"],
+                        "scene": f"D01_{STAGED_BRIDGE}", "bgm": keep["bgm"], "fade": keep["fade"],
+                        "secs": gen_flows.FADE_SECONDS[keep["fade"]]})
     for c in cues.values():
         if c["cue"] not in used:
             err(f"bgm cue {c['cue']}: governs no D01 line")
@@ -1541,6 +1599,7 @@ def main() -> int:
     script, sinfo = build_script(loc, banners)
     script += build_d01_script(strings)
     merge_staging(script)
+    script += build_staged_script()      # staging merged already (from its scene file)
     tells, _gesture_en = build_tells(loc, script)
 
     # Tail and warm-up node text: CLM_CH0n_T1 / CLM_CH0n_W1 (localization package).

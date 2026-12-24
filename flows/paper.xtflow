@@ -162,11 +162,22 @@
       }
     },
     {
-      "id": "add2",
+      "id": "add2s",
+      "type": "atrium.coll.get",
+      "params": {
+        "name": "d1sEpS09"
+      }
+    },
+    {
+      "id": "add2o",
       "type": "atrium.coll.get",
       "params": {
         "name": "d1EpS09"
       }
+    },
+    {
+      "id": "add2",
+      "type": "select"
     },
     {
       "id": "add2T",
@@ -198,11 +209,22 @@
       }
     },
     {
-      "id": "add3",
+      "id": "add3s",
+      "type": "atrium.coll.get",
+      "params": {
+        "name": "d1sEpS09"
+      }
+    },
+    {
+      "id": "add3o",
       "type": "atrium.coll.get",
       "params": {
         "name": "d1EpS09"
       }
+    },
+    {
+      "id": "add3",
+      "type": "select"
     },
     {
       "id": "add3T",
@@ -748,14 +770,30 @@
     },
     {
       "from": "K3.out",
-      "to": "add2.index"
+      "to": "add2s.index"
     },
     {
-      "from": "add2.value",
+      "from": "K3.out",
+      "to": "add2o.index"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "add2.cond"
+    },
+    {
+      "from": "add2s.value",
+      "to": "add2.a"
+    },
+    {
+      "from": "add2o.value",
+      "to": "add2.b"
+    },
+    {
+      "from": "add2.out",
       "to": "add2T.key"
     },
     {
-      "from": "add2.value",
+      "from": "add2.out",
       "to": "add2On.a"
     },
     {
@@ -784,14 +822,30 @@
     },
     {
       "from": "K4.out",
-      "to": "add3.index"
+      "to": "add3s.index"
     },
     {
-      "from": "add3.value",
+      "from": "K4.out",
+      "to": "add3o.index"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "add3.cond"
+    },
+    {
+      "from": "add3s.value",
+      "to": "add3.a"
+    },
+    {
+      "from": "add3o.value",
+      "to": "add3.b"
+    },
+    {
+      "from": "add3.out",
       "to": "add3T.key"
     },
     {
-      "from": "add3.value",
+      "from": "add3.out",
       "to": "add3On.a"
     },
     {
@@ -899,7 +953,7 @@
       "to": "lnB.lnBZh"
     },
     {
-      "from": "add2.value",
+      "from": "add2.out",
       "to": "lnA2Row.value"
     },
     {
@@ -927,7 +981,7 @@
       "to": "lnA2.lnA2Zh"
     },
     {
-      "from": "add3.value",
+      "from": "add3.out",
       "to": "lnA3Row.value"
     },
     {

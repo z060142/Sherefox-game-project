@@ -42,6 +42,7 @@ SCENES = [("PARLOR", "parlour"), ("STUDY", "study"), ("BASEMENT", "basement"), (
 CARRY_MAX = DEBATE["carry_limit"]          # 9 (ch §0.1)
 APPR_LIMIT = DEBATE["appraisal_limit"]     # 2 (warm-up passed), 1 after a failed warm-up (ch §0.1, §3.3)
 D01_CHAPTER = 101                          # tools/build_data.py D01_CHAPTER
+STAGED_CHAPTER = F.STAGED_CHAPTER          # 103: D01 with the staged debate (docs/flows.md §4.17)
 WARMUP_DEFAULT = "pass"                    # until the warm-up step (M4) writes world.d1Warmup
 CLAIM_END = "~"                             # the private-view pass's end marker (tables(): d1iClaim)
 ITEMS = [e for e in CH.evidence]           # E01..E12, P1 (carry items, data order)
@@ -189,10 +190,12 @@ def gen_d01inv() -> Graph:
 
     # ---- the chapter starts (title.chapter = 101): reset everything, the constant lists, the
     # hotspot counts, the warm-up result's default
-    # (or the version menu's whole-chapter row for chapter 101: main's world.verStart with world.verChapter)
+    # (or the version menu's whole-chapter row for chapter 101 or 103: main's world.verStart with world.verChapter;
+    # chapter 103 plays these steps too, docs/flows.md §4.17)
     g.put("verCh", "world.verChapter")
     start = g.merge("startAny", g.when("startCh", "ui#title.chapter.emitted", T("isD01", f"chSel == {D01_CHAPTER}")),
-                    g.when("startVer", "world.verStart", T("isD01v", f"verCh == {D01_CHAPTER}")))
+                    g.when("startVer", "world.verStart",
+                           T("isD01v", f"verCh == {D01_CHAPTER} || verCh == {STAGED_CHAPTER}")))
     for coll in ("i1", "i1S", "i1SpSt", "i1Left", "i1LocSel", "i1LocDone", "i1CSel", "i1CMark", "i1OptSel",
                  "d1PrivNote"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.map.clear", coll))

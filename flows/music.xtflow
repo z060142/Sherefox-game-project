@@ -487,10 +487,39 @@
       }
     },
     {
-      "id": "stepSceneIsD1",
+      "id": "stepSceneIsD1Old",
       "type": "compare",
       "params": {
         "op": "eq"
+      }
+    },
+    {
+      "id": "stepSceneIsD1A",
+      "type": "select"
+    },
+    {
+      "id": "K25",
+      "type": "constant",
+      "params": {
+        "value": 103
+      }
+    },
+    {
+      "id": "stepSceneIsD1Stg",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "stepSceneIsD1S",
+      "type": "select"
+    },
+    {
+      "id": "stepSceneIsD1X",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "stepSceneIsD1A || stepSceneIsD1S"
       }
     },
     {
@@ -606,7 +635,7 @@
       }
     },
     {
-      "id": "K25",
+      "id": "K26",
       "type": "constant",
       "params": {
         "value": "pre"
@@ -624,7 +653,7 @@
       "type": "select"
     },
     {
-      "id": "K26",
+      "id": "K27",
       "type": "constant",
       "params": {
         "value": "d1result"
@@ -642,7 +671,7 @@
       "type": "select"
     },
     {
-      "id": "K27",
+      "id": "K28",
       "type": "constant",
       "params": {
         "value": "d1notes"
@@ -783,7 +812,7 @@
       "type": "select"
     },
     {
-      "id": "K28",
+      "id": "K29",
       "type": "constant",
       "params": {
         "value": "cut"
@@ -1381,14 +1410,54 @@
     },
     {
       "from": "world.chapter",
-      "to": "stepSceneIsD1.a"
+      "to": "stepSceneIsD1Old.a"
     },
     {
       "from": "K24.out",
-      "to": "stepSceneIsD1.b"
+      "to": "stepSceneIsD1Old.b"
     },
     {
-      "from": "stepSceneIsD1.out",
+      "from": "stepSceneIsD1Old.out",
+      "to": "stepSceneIsD1A.cond"
+    },
+    {
+      "from": "K10.out",
+      "to": "stepSceneIsD1A.a"
+    },
+    {
+      "from": "K11.out",
+      "to": "stepSceneIsD1A.b"
+    },
+    {
+      "from": "world.chapter",
+      "to": "stepSceneIsD1Stg.a"
+    },
+    {
+      "from": "K25.out",
+      "to": "stepSceneIsD1Stg.b"
+    },
+    {
+      "from": "stepSceneIsD1Stg.out",
+      "to": "stepSceneIsD1S.cond"
+    },
+    {
+      "from": "K10.out",
+      "to": "stepSceneIsD1S.a"
+    },
+    {
+      "from": "K11.out",
+      "to": "stepSceneIsD1S.b"
+    },
+    {
+      "from": "stepSceneIsD1A.out",
+      "to": "stepSceneIsD1X.stepSceneIsD1A"
+    },
+    {
+      "from": "stepSceneIsD1S.out",
+      "to": "stepSceneIsD1X.stepSceneIsD1S"
+    },
+    {
+      "from": "stepSceneIsD1X.truth",
       "to": "stepScene.cond"
     },
     {
@@ -1528,7 +1597,7 @@
       "to": "vnPreC.a"
     },
     {
-      "from": "K25.out",
+      "from": "K26.out",
       "to": "vnPreC.b"
     },
     {
@@ -1548,7 +1617,7 @@
       "to": "isD1ResC.a"
     },
     {
-      "from": "K26.out",
+      "from": "K27.out",
       "to": "isD1ResC.b"
     },
     {
@@ -1568,7 +1637,7 @@
       "to": "isD1NoteC.a"
     },
     {
-      "from": "K27.out",
+      "from": "K28.out",
       "to": "isD1NoteC.b"
     },
     {
@@ -1784,7 +1853,7 @@
       "to": "fadeCut.a"
     },
     {
-      "from": "K28.out",
+      "from": "K29.out",
       "to": "fadeCut.b"
     },
     {

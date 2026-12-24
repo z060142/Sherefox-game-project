@@ -220,10 +220,39 @@
       }
     },
     {
-      "id": "sceneKeyIsD1",
+      "id": "sceneKeyIsD1Old",
       "type": "compare",
       "params": {
         "op": "eq"
+      }
+    },
+    {
+      "id": "sceneKeyIsD1A",
+      "type": "select"
+    },
+    {
+      "id": "K9",
+      "type": "constant",
+      "params": {
+        "value": 103
+      }
+    },
+    {
+      "id": "sceneKeyIsD1Stg",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "sceneKeyIsD1S",
+      "type": "select"
+    },
+    {
+      "id": "sceneKeyIsD1X",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "sceneKeyIsD1A || sceneKeyIsD1S"
       }
     },
     {
@@ -231,7 +260,7 @@
       "type": "select"
     },
     {
-      "id": "K9",
+      "id": "K10",
       "type": "constant",
       "params": {
         "value": ""
@@ -252,7 +281,7 @@
       }
     },
     {
-      "id": "K10",
+      "id": "K11",
       "type": "constant",
       "params": {
         "value": "row"
@@ -297,14 +326,14 @@
       }
     },
     {
-      "id": "K11",
+      "id": "K12",
       "type": "constant",
       "params": {
         "value": "-"
       }
     },
     {
-      "id": "K12",
+      "id": "K13",
       "type": "constant",
       "params": {
         "value": "pre"
@@ -366,7 +395,7 @@
       "type": "select"
     },
     {
-      "id": "K13",
+      "id": "K14",
       "type": "constant",
       "params": {
         "value": "li"
@@ -403,6 +432,28 @@
       "params": {
         "name": "d1EpS10"
       }
+    },
+    {
+      "id": "lidS08s",
+      "type": "atrium.coll.get",
+      "params": {
+        "name": "d1sEpS08"
+      }
+    },
+    {
+      "id": "lidS10s",
+      "type": "atrium.coll.get",
+      "params": {
+        "name": "d1sEpS10"
+      }
+    },
+    {
+      "id": "lid08",
+      "type": "select"
+    },
+    {
+      "id": "lid10",
+      "type": "select"
     },
     {
       "id": "lid",
@@ -756,14 +807,36 @@
       "type": "atrium.text"
     },
     {
-      "id": "chIsD1",
+      "id": "chIsD1Old",
       "type": "compare",
       "params": {
         "op": "eq"
       }
     },
     {
-      "id": "K14",
+      "id": "chIsD1A",
+      "type": "select"
+    },
+    {
+      "id": "chIsD1Stg",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "chIsD1S",
+      "type": "select"
+    },
+    {
+      "id": "chIsD1X",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "chIsD1A || chIsD1S"
+      }
+    },
+    {
+      "id": "K15",
       "type": "constant",
       "params": {
         "value": "CHAP_D01_TITLE"
@@ -990,14 +1063,54 @@
     },
     {
       "from": "world.chapter",
-      "to": "sceneKeyIsD1.a"
+      "to": "sceneKeyIsD1Old.a"
     },
     {
       "from": "K8.out",
-      "to": "sceneKeyIsD1.b"
+      "to": "sceneKeyIsD1Old.b"
     },
     {
-      "from": "sceneKeyIsD1.out",
+      "from": "sceneKeyIsD1Old.out",
+      "to": "sceneKeyIsD1A.cond"
+    },
+    {
+      "from": "K1.out",
+      "to": "sceneKeyIsD1A.a"
+    },
+    {
+      "from": "K2.out",
+      "to": "sceneKeyIsD1A.b"
+    },
+    {
+      "from": "world.chapter",
+      "to": "sceneKeyIsD1Stg.a"
+    },
+    {
+      "from": "K9.out",
+      "to": "sceneKeyIsD1Stg.b"
+    },
+    {
+      "from": "sceneKeyIsD1Stg.out",
+      "to": "sceneKeyIsD1S.cond"
+    },
+    {
+      "from": "K1.out",
+      "to": "sceneKeyIsD1S.a"
+    },
+    {
+      "from": "K2.out",
+      "to": "sceneKeyIsD1S.b"
+    },
+    {
+      "from": "sceneKeyIsD1A.out",
+      "to": "sceneKeyIsD1X.sceneKeyIsD1A"
+    },
+    {
+      "from": "sceneKeyIsD1S.out",
+      "to": "sceneKeyIsD1X.sceneKeyIsD1S"
+    },
+    {
+      "from": "sceneKeyIsD1X.truth",
       "to": "sceneKey.cond"
     },
     {
@@ -1017,7 +1130,7 @@
       "to": "branch.a"
     },
     {
-      "from": "K9.out",
+      "from": "K10.out",
       "to": "branch.b"
     },
     {
@@ -1029,7 +1142,7 @@
       "to": "first.filterValue"
     },
     {
-      "from": "K10.out",
+      "from": "K11.out",
       "to": "cur.key"
     },
     {
@@ -1053,11 +1166,11 @@
       "to": "preCue.cond"
     },
     {
-      "from": "K11.out",
+      "from": "K12.out",
       "to": "preCue.a"
     },
     {
-      "from": "K12.out",
+      "from": "K13.out",
       "to": "preCue.b"
     },
     {
@@ -1153,7 +1266,7 @@
       "to": "pick0.b"
     },
     {
-      "from": "K13.out",
+      "from": "K14.out",
       "to": "liCur.key"
     },
     {
@@ -1185,15 +1298,47 @@
       "to": "lidS10.index"
     },
     {
+      "from": "liNext.value",
+      "to": "lidS08s.index"
+    },
+    {
+      "from": "liNext.value",
+      "to": "lidS10s.index"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "lid08.cond"
+    },
+    {
+      "from": "lidS08s.value",
+      "to": "lid08.a"
+    },
+    {
+      "from": "lidS08.value",
+      "to": "lid08.b"
+    },
+    {
+      "from": "world.d1Staged",
+      "to": "lid10.cond"
+    },
+    {
+      "from": "lidS10s.value",
+      "to": "lid10.a"
+    },
+    {
+      "from": "lidS10.value",
+      "to": "lid10.b"
+    },
+    {
       "from": "isD1NoteC.out",
       "to": "lid.cond"
     },
     {
-      "from": "lidS10.value",
+      "from": "lid10.out",
       "to": "lid.a"
     },
     {
-      "from": "lidS08.value",
+      "from": "lid08.out",
       "to": "lid.b"
     },
     {
@@ -1517,7 +1662,7 @@
       "to": "disp.trigger"
     },
     {
-      "from": "K10.out",
+      "from": "K11.out",
       "to": "setRow.key"
     },
     {
@@ -1529,7 +1674,7 @@
       "to": "setRow.trigger"
     },
     {
-      "from": "K13.out",
+      "from": "K14.out",
       "to": "setLi.key"
     },
     {
@@ -1662,18 +1807,58 @@
     },
     {
       "from": "world.chapter",
-      "to": "chIsD1.a"
+      "to": "chIsD1Old.a"
     },
     {
       "from": "K8.out",
-      "to": "chIsD1.b"
+      "to": "chIsD1Old.b"
     },
     {
-      "from": "chIsD1.out",
+      "from": "chIsD1Old.out",
+      "to": "chIsD1A.cond"
+    },
+    {
+      "from": "K1.out",
+      "to": "chIsD1A.a"
+    },
+    {
+      "from": "K2.out",
+      "to": "chIsD1A.b"
+    },
+    {
+      "from": "world.chapter",
+      "to": "chIsD1Stg.a"
+    },
+    {
+      "from": "K9.out",
+      "to": "chIsD1Stg.b"
+    },
+    {
+      "from": "chIsD1Stg.out",
+      "to": "chIsD1S.cond"
+    },
+    {
+      "from": "K1.out",
+      "to": "chIsD1S.a"
+    },
+    {
+      "from": "K2.out",
+      "to": "chIsD1S.b"
+    },
+    {
+      "from": "chIsD1A.out",
+      "to": "chIsD1X.chIsD1A"
+    },
+    {
+      "from": "chIsD1S.out",
+      "to": "chIsD1X.chIsD1S"
+    },
+    {
+      "from": "chIsD1X.truth",
       "to": "chTitleK.cond"
     },
     {
-      "from": "K14.out",
+      "from": "K15.out",
       "to": "chTitleK.a"
     },
     {

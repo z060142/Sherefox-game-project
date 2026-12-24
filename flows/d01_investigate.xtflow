@@ -252,7 +252,7 @@
       "id": "isD01v",
       "type": "atrium.expr",
       "params": {
-        "expr": "verCh == 101"
+        "expr": "verCh == 101 || verCh == 103"
       }
     },
     {

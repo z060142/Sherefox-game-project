@@ -429,6 +429,24 @@
       }
     },
     {
+      "id": "K4",
+      "type": "constant",
+      "params": {
+        "value": 103
+      }
+    },
+    {
+      "id": "chStaged",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "argPaper",
+      "type": "select"
+    },
+    {
       "id": "argD1CloseV",
       "type": "format",
       "params": {
@@ -549,17 +567,39 @@
       }
     },
     {
-      "id": "K4",
+      "id": "K5",
       "type": "constant",
       "params": {
         "value": 101
       }
     },
     {
-      "id": "sceneKeyIsD1",
+      "id": "sceneKeyIsD1Old",
       "type": "compare",
       "params": {
         "op": "eq"
+      }
+    },
+    {
+      "id": "sceneKeyIsD1A",
+      "type": "select"
+    },
+    {
+      "id": "sceneKeyIsD1Stg",
+      "type": "compare",
+      "params": {
+        "op": "eq"
+      }
+    },
+    {
+      "id": "sceneKeyIsD1S",
+      "type": "select"
+    },
+    {
+      "id": "sceneKeyIsD1X",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "sceneKeyIsD1A || sceneKeyIsD1S"
       }
     },
     {
@@ -1962,7 +2002,27 @@
       "to": "argD1Close.b"
     },
     {
+      "from": "chapter.value",
+      "to": "chStaged.a"
+    },
+    {
+      "from": "K4.out",
+      "to": "chStaged.b"
+    },
+    {
+      "from": "chStaged.out",
+      "to": "argPaper.cond"
+    },
+    {
+      "from": "world.d1sPaper",
+      "to": "argPaper.a"
+    },
+    {
       "from": "world.d1Paper",
+      "to": "argPaper.b"
+    },
+    {
+      "from": "argPaper.out",
       "to": "argD1CloseV.a"
     },
     {
@@ -1988,6 +2048,10 @@
     {
       "from": "chapter.value",
       "to": "world.chapter"
+    },
+    {
+      "from": "chStaged.out",
+      "to": "world.d1Staged"
     },
     {
       "from": "cur.value",
@@ -2019,14 +2083,54 @@
     },
     {
       "from": "chapter.value",
-      "to": "sceneKeyIsD1.a"
+      "to": "sceneKeyIsD1Old.a"
+    },
+    {
+      "from": "K5.out",
+      "to": "sceneKeyIsD1Old.b"
+    },
+    {
+      "from": "sceneKeyIsD1Old.out",
+      "to": "sceneKeyIsD1A.cond"
+    },
+    {
+      "from": "K0.out",
+      "to": "sceneKeyIsD1A.a"
+    },
+    {
+      "from": "K1.out",
+      "to": "sceneKeyIsD1A.b"
+    },
+    {
+      "from": "chapter.value",
+      "to": "sceneKeyIsD1Stg.a"
     },
     {
       "from": "K4.out",
-      "to": "sceneKeyIsD1.b"
+      "to": "sceneKeyIsD1Stg.b"
     },
     {
-      "from": "sceneKeyIsD1.out",
+      "from": "sceneKeyIsD1Stg.out",
+      "to": "sceneKeyIsD1S.cond"
+    },
+    {
+      "from": "K0.out",
+      "to": "sceneKeyIsD1S.a"
+    },
+    {
+      "from": "K1.out",
+      "to": "sceneKeyIsD1S.b"
+    },
+    {
+      "from": "sceneKeyIsD1A.out",
+      "to": "sceneKeyIsD1X.sceneKeyIsD1A"
+    },
+    {
+      "from": "sceneKeyIsD1S.out",
+      "to": "sceneKeyIsD1X.sceneKeyIsD1S"
+    },
+    {
+      "from": "sceneKeyIsD1X.truth",
       "to": "sceneKey.cond"
     },
     {

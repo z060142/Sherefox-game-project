@@ -238,5 +238,11 @@
 {"line":"SCR_D01_S11_L001","cue":"BGM_D01_19","scene":"D01_S11","bgm":"BGM01","fade":"cross","secs":1.5},
 {"line":"SCR_D01_S11_L002","cue":"BGM_D01_19","scene":"D01_S11","bgm":"BGM01","fade":"cross","secs":1.5},
 {"line":"SCR_D01_S11_L003","cue":"BGM_D01_19","scene":"D01_S11","bgm":"BGM01","fade":"cross","secs":1.5},
-{"line":"SCR_D01_S05_START","cue":"BGM_D01_06","scene":"D01_S05","bgm":"BGM05","fade":"cross","secs":1.5}
+{"line":"SCR_D01_S05_START","cue":"BGM_D01_06","scene":"D01_S05","bgm":"BGM05","fade":"cross","secs":1.5},
+{"line":"SCN_D01S_search_permit_1","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2},
+{"line":"SCN_D01S_search_permit_2","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2},
+{"line":"SCN_D01S_search_permit_3","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2},
+{"line":"SCN_D01S_search_permit_4","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2},
+{"line":"SCN_D01S_search_permit_5","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2},
+{"line":"SCN_D01S_search_permit_6","cue":"BGM_D01_04","scene":"D01_search_permit","bgm":"BGM04","fade":"cut","secs":0.2}
 ]
