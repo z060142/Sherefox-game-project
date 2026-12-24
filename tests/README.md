@@ -620,7 +620,7 @@ the final, a won and a lost result overlay, the time limit). The harness copies 
 ## The staged debate UI fuzz (d01s)
 
 ```
-uv run tests/check_d1s_fuzz.py                 # the default seeds: 25 debates, under two minutes (four runs at a time)
+uv run tests/check_d1s_fuzz.py                 # the default seeds: 26 debates, about 90 s (four runs at a time)
 uv run tests/check_d1s_fuzz.py --seeds N       # seeds 1..N, loadouts F and P in turn
 uv run tests/check_d1s_fuzz.py --only P:86     # one debate (loadout:seed)
 uv run tests/check_d1s_fuzz.py --plan 96       # oracle only: the situations each seed reaches (to pick seeds)
@@ -649,7 +649,7 @@ after the debate) clicked fast, anywhere for its first half, a few clicks on `ui
 |---|---|
 | after every click | the enabled set equals the oracle's, both ways, naming the item: the action buttons (`mode`, `can_dismantle`), every row of `ev_table` and `ev_bag` (ids, exhibit / source, the chosen one: `check_d1s_play.lists`), every claim row's `ok` for the chosen action, a target chip taken exactly when the oracle allows it, `guard_ok`, `can_lock`, `need_target`, `picker_on`; the selection is what the clicks made (a click on a greyed-out item changed nothing); claim rows' labels (the staged keys), sophistry and restated / void tags; `preview_text` (`check_d1s_play.preview_want`), `crack_cost_text`, `desc_text`; the pre-lock warning (`check_d1s_play.warning`); the tell's lines before an ask, Arthur's advice in his slot after it (`check_d1s_play.advice_text`, ref `lines.advice`); `ronpa_ready`; `phase` 0 (else the screen stopped progressing) |
 | each round shown | `check_d1s_play.header` (the topic line, thesis, notebook, break-ready banner), both credibilities as whole numbers, both chains with their short labels, the tell (`tell_*`, `tell_possible`), the cover count and record cracks |
-| the playback | every step from S07 L001 to the last line after the debate (`check_d1s_play.check_steps`: the opening with its picks, each round's `round_steps` with the claim scenes on, the next round's `press_steps`, the outro), in the language of that round; every round's cut-ins |
+| the playback | every step from S07 L001 to the last line after the debate (`check_d1s_play.check_steps`: the opening with its picks, each round's `round_steps` with the claim scenes on, the next round's `press_steps`, the outro), in the language of that round; every round's cut-ins and floating numbers (`float_opp` / `float_me`: `check_d1s_play.floats_want` / `floats_shown`) |
 | the end | the result overlay (`res_title`, `res_grade`, `res_rounds`, `res_s1` / `res_s2`, `phase` 2) and 回到標題 back to the title |
 | 16.14 | the removed ports (`check_d1s_play.REMOVED_PORTS`) never exist in the trace; no string port of `d1sdebate` / `cutin` (list rows included) matches `check_d1s_play.STAGE_WORDS`, a stage number (第 N 段 / 幕, Stage / Part / Act N) or a round counter (Round N of M, N／M 回合, the removed `UI_V2_ROUND` / `UI_V2_SEG_ROUND` / `UI_V2_SEG_SCORE` templates); a design line that matches is printed as a NOTE, not failed |
 | always | a debate that does not end (40 rounds), nothing enabled, nothing on stderr (any `warning: script:` line included), nothing left in `%TEMP%` |
@@ -659,11 +659,14 @@ situation with the seeds that reached it): the entry won / lost, each of the fir
 noted, its warning cancelled, recalled later, a wasted round and its warning cancelled, a break, a win, a loss, a
 timeout, both police-van scenes, a stage's last round, a claim scene, Arthur asked in a stage and in the final, an
 endgame round, the §7.5 round, and a win of each grade (1-4). The default seeds (`CURATED`, picked by greedy cover of `--plan 96`, and
-seeds 1-20) reach every situation; a default run that misses one fails. `EXCLUDED` lists seeds left out of the default
-run because the screen and the oracle disagree and the oracle looks wrong (see its comment: the oracle fills the
-credibilities of `SYS_D01_CLASH` / `SYS_D01_SLIP_NODMG` with the end of the round's values, the screen with the value
-at that record). Found by this fuzz and fixed: when a round had two tail steps before a stage's end
-(`SYS_D01_HACHIKU_KEEP` and `SYS_D01_COVER_WASTED`), the second was played after the next stage's opening scene.
+seeds 1-20: F79, P86, P67, F29, P48, F39 and F1..P20) reach every situation; a default run that misses one fails.
+`EXCLUDED` (empty now) is for seeds left out while the screen and the oracle disagree on an open question. Found by
+this fuzz and fixed: (1) the screen: when a round had two tail steps before a stage's end (`SYS_D01_HACHIKU_KEEP` and
+`SYS_D01_COVER_WASTED`), the second was played after the next stage's opening scene; (2) the oracle: ref
+`lines._sys_args` filled the credibilities of the staged system lines (`{hp_o}` / `{hp_p}` of `SYS_D01_CLASH` and
+`SYS_D01_SLIP_NODMG`, the fallback `{hp}`) with the round's end values, so a line before a break's lock at 1 or a later
+stall cost disagreed with the screen; a line now shows them as they are at its record (`lines.gauges_at`, planner
+ruling; `ref/tests/test_v2_line_credibility.py` pins seeds P:8 R11 and F:89 R12).
 
 ## Chapter 103, the whole staged chapter
 

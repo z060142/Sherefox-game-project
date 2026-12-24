@@ -42,7 +42,8 @@ What it asserts, reading the port trace afterwards (each failure names the seed,
 - when a round is shown: the topic header, thesis and notebook (check_d1s_play.header), the break-ready banner, both
   credibilities as whole numbers, both chains with their labels, the tell, the cover count and record cracks;
 - every playback step against the oracle (check_d1s_play.check_steps: round_steps with the claim scenes on, the next
-  round's press_steps, the outro after the last) and every round's cut-ins; the entry's opening steps;
+  round's press_steps, the outro after the last), every round's cut-ins and floating numbers (check_d1s_play
+  floats_want / floats_shown); the entry's opening steps;
 - the result overlay (title, grade, rounds, one row per topic) and 回到標題 back to the title;
 - rule 16.14: the removed ports (check_d1s_play.REMOVED_PORTS) never exist in the trace, no string port of d1sdebate /
   cutin matches check_d1s_play.STAGE_WORDS or the stage / round counter patterns (STAGE_RE, the removed counters'
@@ -114,12 +115,10 @@ LOADOUTS = {"F": RA.ROUTES["1"].loadout,       # the staged_debate row's fixed c
 # 1-20, F13 a timeout lost, F1 a grade 4 win, the others mostly losses (random play loses most debates)
 CURATED = [("F", 79), ("P", 86), ("P", 67), ("F", 29), ("P", 48), ("F", 39)]
 DEFAULT_CYCLE = 20
-# Seeds left out of the default run: the oracle and the screen disagree and the oracle looks wrong (a design / oracle
-# question, not decided here; tests/README.md): ref lines._sys_args fills {hp_o} / {hp_p} of SYS_D01_CLASH and
-# SYS_D01_SLIP_NODMG with the credibilities at the end of the round (after a break's lock at 1, a later damage), the
-# screen with the credibility at that record (as the unstaged screen and check_d1_play do).
-EXCLUDED = {("P", 8), ("P", 26), ("P", 28), ("P", 36), ("F", 55), ("F", 57), ("P", 70), ("P", 84), ("F", 89),
-            ("P", 94)}
+# Seeds left out of the default run while the screen and the oracle disagree on an open question (none now: the
+# credibilities of SYS_D01_CLASH / SYS_D01_SLIP_NODMG that kept P:8, P:26, P:28, P:36, F:55, F:57, P:70, P:84, F:89,
+# P:94 out were the oracle's, fixed in ref lines.gauges_at: a line shows them as they are at its record)
+EXCLUDED: set = set()
 SITUATIONS = ("entry won", "entry lost", "stage 1 won", "stage 1 lost", "stage 2 won", "stage 2 lost",
               "noted", "noted cancelled", "recalled", "wasted", "wasted cancelled", "break", "win", "loss",
               "timeout", "van 4 left", "van last", "stage last round", "claim scene", "ask in a stage",
@@ -924,6 +923,9 @@ def check(pl: Plan, events: list, err: str, notes: list) -> list[str]:
         got = D1.shown_cutins(cs._Tr(at.tr, UI), lo, hi, lang)
         if got != D1.ref_cutins(s, ev):
             bad.append(f"{tag} R{n} t={lo}: cut-ins {got} (ref {D1.ref_cutins(s, ev)})")
+        want_f, got_f = cs.floats_want(s, ev), cs.floats_shown(at, lo, hi)     # his and her floating numbers
+        if got_f != want_f:
+            bad.append(f"{tag} R{n} t={lo}: floating numbers (his, hers) {got_f} (ref {want_f})")
     vis = at.vis(m["back"] + 20)
     if "title" not in vis or UI in vis:
         bad.append(f"{tag} 回到標題 t={m['back']}: visible {sorted(vis)}")

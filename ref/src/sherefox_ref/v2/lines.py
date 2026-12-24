@@ -239,7 +239,7 @@ def records(events: list, before: State) -> list[dict]:
         elif k == "stall":
             out.append({"k": "stall", "vs": e["vs"], "repeat": e["repeat"]})
         elif k == "guard_saved":
-            out.append({"k": "guardSaved"})
+            out.append({"k": "guardSaved", "hp": e["hp"]})
         elif k == "hachiku":
             out.append({"k": "hachiku", "before": e["before"], "after": e["after"]})
         elif k == "shisshu":
@@ -262,10 +262,10 @@ def records(events: list, before: State) -> list[dict]:
             elif e.get("dying"):
                 out.append({"k": "lastCard", "card": e["card"], "cut": False, "dying": True})
             else:
-                out.append({"k": "lastCard", "card": e["card"], "cut": False, "dying": False})
+                out.append({"k": "lastCard", "card": e["card"], "cut": False, "dying": False, "opp_hp": e["opp_hp"]})
                 out += [{"k": "lastCardRemoved"} for c in chain if c in e["removed"]]
         elif k == "last_stand":
-            out.append({"k": "lastStand", "ok": e["ok"]})
+            out.append({"k": "lastStand", "ok": e["ok"], **({"hp": e["hp"]} if e["ok"] else {})})
             if e["ok"]:
                 out += [{"k": "lastStandDestroyed"} for _ in e["destroyed"]]
         elif k == "rule3_armed":
@@ -828,21 +828,47 @@ def _whole(x: float) -> str:
     return str(max(0, math.floor(x + 0.5)))
 
 
+def gauges_at(recs: list, i: int, s: State, s2: State) -> tuple[float, float]:
+    """(her credibility, his credibility) once records 0..i of the round have played: a system line shows the
+    credibility as it is at its record, never a later value of the round (docs/flows.md §4.12 E3, planner ruling on
+    the staged fuzz's finding: an earlier line must not reveal a later lock at 1 or a later cost). They follow the
+    records as the screen's gauges do: pDmg / guardSaved / a last stand that lands set hers, oDmg / oHeal / his last
+    card's recovery his; a break or the endgame (ronpa / endgame) lock him at the engine's value after the round."""
+    me, opp = s.player_hp, s.opp_hp
+    for r in recs[:i + 1]:
+        k = r["k"]
+        if k in ("pDmg", "guardSaved") or k == "lastStand" and r["ok"]:
+            me = r["hp"]
+        elif k == "oDmg":
+            opp = r["hp"]
+        elif k == "oHeal":
+            opp = r["after"]
+        elif k == "lastCard" and "opp_hp" in r:
+            opp = r["opp_hp"]
+        elif k in ("ronpa", "endgame"):
+            opp = s2.opp_hp
+    return me, opp
+
+
 def _sys_args(r: dict, recs: list, i: int, sysk: str, s: State, s2: State, claim: str | None) -> tuple:
     """Staged only: the values of the system line's placeholders that the records give (for the generated
-    route text; the screen fills them itself, docs/flows.md §4.12). Values are string ids or literal numbers."""
+    route text; the screen fills them itself, docs/flows.md §4.12). Values are string ids or literal numbers.
+    Credibilities are the values at the line's record (gauges_at), not the round's end."""
     tpl = _template(sysk)
     if "{" not in tpl:
         return ()
     k = r["k"]
     nx = recs[i + 1] if i + 1 < len(recs) else {}
     ch = s.ch
-    a: dict = {"name": "SPK_D01_CEDRIC", "hp_p": _whole(s2.player_hp), "hp_o": _whole(s2.opp_hp), "c": str(s2.cracks)}
-    if "hp" in r:
-        a["hp"] = _whole(r["hp"])
-    elif "{hp}" in tpl:
-        # SYS_D01_FOOLED (the stall record: his rebuttal whiffed, −5 → his credibility) is about him
-        a["hp"] = _whole(s2.opp_hp if sysk == "SYS_D01_FOOLED" else s2.player_hp)
+    me, opp = gauges_at(recs, i, s, s2)
+    # {hp} / {hp_p}: the record's own value (pDmg, oDmg, guardSaved, a last stand that lands), his credibility on the
+    # stall record (SYS_D01_FOOLED: his rebuttal whiffed, −5), else hers at that point (SYS_D01_SLIP_NODMG on oAttach)
+    hp = r["hp"] if "hp" in r else opp if k == "stall" else me
+    # {hp_o}: his credibility at that point; his last card's hit (the pDmg record) names the recovery that follows it
+    hp_o = nx["opp_hp"] if k == "pDmg" and r["cause"] == "last_card" and "opp_hp" in nx else opp
+    a: dict = {"name": "SPK_D01_CEDRIC", "hp_p": _whole(hp), "hp_o": _whole(hp_o), "c": str(s2.cracks)}
+    if "{hp}" in tpl:
+        a["hp"] = _whole(hp)
     if "amount" in r:
         a["dmg"] = _whole(r["amount"])
         a["dmg_o"] = _whole(r["amount"])
