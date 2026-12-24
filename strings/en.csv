@@ -1148,9 +1148,9 @@ SCN_D01S_act1_lose_3,"Eileen looks at Sherefox, then lowers her head again."
 SCN_D01S_act1_lose_4,(Quietly) She has something to say. We need to give her a chance to say it.
 SCN_D01S_act1_lose_5,"Next matter, and the last! Why did the culprit take the codicil!"
 SCN_D01S_act1_lose_6,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
-SCN_D01S_act1_open_1,Act II: Pointing the Finger
-SCN_D01S_act1_open_1_NO,Act II
-SCN_D01S_act1_open_1_TITLE,Pointing the Finger
+SCN_D01S_act1_open_1,Part 2: Naming the Culprit
+SCN_D01S_act1_open_1_NO,Part 2
+SCN_D01S_act1_open_1_TITLE,Naming the Culprit
 SCN_D01S_act1_open_2,"(Looks around the room) You were all here last night. I sat in that very chair at my uncle's side, when the lights went out and when they came back."
 SCN_D01S_act1_open_3,"Quite right! When this Inspector arrived, there he was, sitting in it! That's what I call cast-iron proof!"
 SCN_D01S_act1_open_4,"Inspector, by the time you arrived, hadn't the lights been back on for ages?"
@@ -1256,13 +1256,13 @@ SCN_D01S_final_land_10A_4,What can a few backwards words prove? One cannot even 
 SCN_D01S_final_land_10B_2,"(In a small voice) ...Yes, miss. The day before yesterday, Master Cedric stood in the doorway all afternoon, until I'd finished tidying and he left."
 SCN_D01S_final_land_10B_3,Must I report to the housemaid before I stand about in my own home?
 SCN_D01S_final_land_10B_4,Cedric. Eileen is only telling us what she saw.
-SCN_D01S_final_open_1,Final Stage: The Verdict
+SCN_D01S_final_open_1,Final: Proving It
 SCN_D01S_final_open_10,"Then please explain to us why this time you had to, Mr Cedric."
 SCN_D01S_final_open_11,Good question! That happens to be exactly what I was coming to.
 SCN_D01S_final_open_12,"(Quietly) So far, the Inspector has been on his side all the way."
 SCN_D01S_final_open_13,"(Quietly) Then from now on, we'll just have to pull him over to ours!"
-SCN_D01S_final_open_1_NO,Final Stage
-SCN_D01S_final_open_1_TITLE,The Verdict
+SCN_D01S_final_open_1_NO,Final
+SCN_D01S_final_open_1_TITLE,Proving It
 SCN_D01S_final_open_2,"The police van will be here any moment! This is the last matter, so anything on the table is fair game!"
 SCN_D01S_final_open_3,(Sets out everything left in the bag) That's all of it. The rest is up to you.
 SCN_D01S_final_open_4,Cedric. You said just now that only your uncle could have opened that tube.
@@ -1295,8 +1295,8 @@ SCN_D01S_method_lose_2,(Hangs his head) ...I knew it. Nobody was ever going to b
 SCN_D01S_method_lose_3,"Inspector, the detective has not finished."
 SCN_D01S_method_lose_4,"You are worn out, Aunt. Leave this sort of thing to the Inspector."
 SCN_D01S_method_lose_5,"This Inspector said one matter at a time, and that's how it'll be done! Next matter! When the lights went out, who had the chance to do it!"
-SCN_D01S_method_open_1,Act I: Clearing His Name
-SCN_D01S_method_open_1_NO,Act I
+SCN_D01S_method_open_1,Part 1: Clearing His Name
+SCN_D01S_method_open_1_NO,Part 1
 SCN_D01S_method_open_1_TITLE,Clearing His Name
 SCN_D01S_method_open_2,"It is quite simple. The locksmith was alone with the tube in the afternoon, and by nightfall it was empty. Does that really call for any other explanation?"
 SCN_D01S_method_open_3,You hear that! Exactly what this Inspector was thinking!

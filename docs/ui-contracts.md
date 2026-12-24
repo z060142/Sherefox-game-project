@@ -717,6 +717,13 @@ vn 新增的背景 `d01_study`、`d01_basement`（`bg_d01_study.jpg`、`bg_d01_b
 - 戲段的字卡列（`fx` `card`）只播 `ui#cutin` 的字卡，不在對白框重複標題、不等玩家（1.8 秒後自己往下）。
 - 說法列：高 52 px（原 48），標籤列 `top` 32（英文 22），選中時 2 px 的框不再切到標籤；`#cls` 列距 56 px。確認列 `#sum-claim` 寬 400 px（原 290；最長的英文說法 “Clock restarted when the lights died” 36 字放得下）。英文時主張面板的狀態籤（`.thc`）10 px、`#th-chip` 從 left 100 起 126 px，“Not yet put forward” 不再壓到 “HIS POSITION”。
 
+說法層級的戲接上時的修正（2026-12-24 之後）：
+- `hp_me`／`hp_opp`：分段畫面寫整數（四捨五入、不小於 0；試玩的時限截圖是「168.78 / 230」）。系統台詞裡的數字照舊最多兩位小數。d1debate（不分段）照舊兩位小數，沒有改。
+- `preview_text`：說法會被記下或擋下（`d1sClaimSource` 不是 `table`）時是空字串；警告已經說這一回合會落空。
+- 段落標頭（`seg_title`、`seg_topic`、`seg_r1`／`seg_r2`、`seg_score`、`seg_round_text`）從第 1 段開場（`method_open` 的字卡）起就寫，不再空到第 1 回合；主張、目標、站住的節、筆記照舊從第 1 回合起。
+- 進入事態：她出示的觀察卡不再當她的台詞播。答對不播任何東西；答錯時卡的字放在系統字幕（`sys_line`，沒有名牌）。
+- 字卡（`ui#cutin` `card_no`／`card_title`）：企劃 c2f76b4 起是「第 1 段」／「翻案」、「第 2 段」／「指認」、「決勝」／「定罪」，英文 “Part 1” / “Clearing His Name”、“Part 2” / “Naming the Culprit”、“Final” / “Proving It”（中文在全形空白、英文在 `": "` 切開，同原本的規則）。
+
 本節只列與 d1debate 的差異：下面沒有提到的 port 與 d1debate（含「d1debate 舞台」與 E6／E8 追加）同名、同型別、同意義。每個 `in` port 預設為空（空字串、0、false、`[]`），流圖寫入之前不露出假的內容。
 
 拿掉的 port：`ev_list`（由 `ev_table`＋`ev_bag` 取代），以及操作卡 `#ops` 的全部 port：`ops_on`、`ops_stage`、`ops_title`、`ops_t1`～`ops_t4`、`ops_t_note`、`ops_has_t`、`ops_b1`～`ops_b4`、`ops_b_note`、`ops_has_b`、`ops_host`、`ops_tell`、`ops_op`、`ops_result`。

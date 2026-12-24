@@ -326,6 +326,9 @@ STAGED_COLLECTIONS = {
     "usEvB": {"kind": "list", "type": "string", "capacity": 24, "unique": True},   # evidence in the bag (picker)
     "usEvX": {"kind": "map", "type": "bool", "capacity": 24},     # ev_table exhibit
     "usEvSrc": {"kind": "map", "type": "number", "capacity": 24},  # ev_bag src (1 noted / 2 blocked)
+    # the round's records split at | into one list (filled when the playback starts): the claim event looked ahead
+    # at the round record (docs/debate-drama-v2.md §5.1: the scene plays where she says the claim)
+    "usZ": {"kind": "list", "type": "string", "capacity": 320},
 }
 
 
@@ -448,6 +451,7 @@ def staged_tables() -> dict[str, list[dict]]:
                              else v) for k, v in r.items()})
         out[m[name]] = conv
     out["d1suiSwap"] = staged_aux_swaps()
+    out["d1suiRepl"] = staged_aux_repl()
     return out
 
 
@@ -551,7 +555,7 @@ def gen_d01ui() -> Graph:
         for coll in ("u1", "u1S", "u1RecId", "u1RecN", "u1RecNT", "u1RecL", "u1RecU", "u1RecS", "u1RecC", "u1RecSt",
                      "u1Pv", "u1Used") + (("usD", "usEvX", "usEvSrc") if STAGED else ()):
             g.edge(pulse, g.eff(f"clr{sfx}_{coll}", "atrium.map.clear", coll))
-        for coll in ("u1F", "u1N", "u1G", "u1GN", "u1Rec") + (("usEvB",) if STAGED else ()):
+        for coll in ("u1F", "u1N", "u1G", "u1GN", "u1Rec") + (("usEvB", "usZ") if STAGED else ()):
             g.edge(pulse, g.eff(f"sClr{sfx}_{coll}", "atrium.coll.clear", coll))
     # v2 demo E6 (V1): the screen is shown on world.debGo, but the engine's round 1 is latched only after the opening
     # step (S07 L004). Until then every port shows the new debate's initial state: `fresh` states, on when the step
@@ -994,6 +998,8 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     # ---- playback of the round's records (d1Events, debate-engine-v2 §2.3): pb 1 fetch, 2 play, 3 wait
     setn(lockT, "ev", g.k(0))
     setn(lockT, "pb", g.k(1))
+    if STAGED:
+        staged_lookahead(g, lockT)
     for k in ("intBlk", "rmN", "patD", "tail", "sub", "intro", "gsv"):
         setn(lockT, k, g.k(0))
     stepP = stage("fetchG", "d_pb == 1")
@@ -1271,17 +1277,20 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
 
     # spoken line: (condition, speaker key, line key)
     SH, CE, AR = g.k("SPK_SHEREFOX"), g.k("SPK_D01_CEDRIC"), g.k("SPK_ARTHUR")
+    # staged: the round's claim scene holds her line, his reaction to the link and his knocked-down line (u1 zCS1 =
+    # its index row + 1, 0 none); after a do:break scene his re-raise line is not played (ref lines.round_steps)
+    SC = " && d_zCS1 == 0" if STAGED else ""
     speech = ex_sp + [
-        (MN("sp1", f"k_round && ({claim_act}) && hasClaimN"), SH, "scLine"),
+        (MN("sp1", f"k_round && ({claim_act}) && hasClaimN{SC}"), SH, "scLine"),
         (MN("sp2", "k_round && act == 4"), SH, fog),
-        (MN("sp3", "k_pAttach && lkOk"), SH, "lkKey"),
-        (MN("sp3b", "k_pAttach && !lkOk"), CE, react),
+        (MN("sp3", f"k_pAttach && lkOk{SC}"), SH, "lkKey"),
+        (MN("sp3b", f"k_pAttach && !lkOk{SC}"), CE, react),
         (MN("sp4", "k_oAttach"), CE, g.sel("oaLine", g.b("hisForceB", "hisForce"),
                                          "k_pushK", "k_stateK")),     # his move: pinned (test hook) or the AI's
-        (MN("sp5", "k_reraise"), CE, "k_retractK"),
+        (MN("sp5", "k_reraise" + (" && !zBrkOn" if STAGED else "")), CE, "k_retractK"),
         (MN("sp6", "k_refuted"), CE, "f2"),
-        (MN("sp7", "k_intercept && n3 == 1"), CE, knocked),
-        (MN("sp8", "k_dismantle && n3 == 1"), CE, knocked),
+        (MN("sp7", f"k_intercept && n3 == 1{SC}"), CE, knocked),
+        (MN("sp8", f"k_dismantle && n3 == 1{SC}"), CE, knocked),
         (MN("sp8b", "k_blocked"), CE, g.k("REACT_D01_BLOCK")),
         (MN("sp8c", "k_oDmg && c_whiff"), CE, g.k("REACT_D01_FOOLED")),
         (MN("sp9", "k_guardSaved"), AR, g.k("STATE_D01_ART_COVER")),
@@ -1295,9 +1304,14 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
         (MN("sp17", "k_stall"), CE, g.k("REACT_D01_FOGGED")),       # §6.7 被打迷糊仗 (every 打迷糊仗)
         (MN("sp18", "k_broken && !d_shk"), SH, g.k("STATE_D01_SHF_SHAKEN")),   # E5: his first 破防 of the debate
     ] + (staged_speech(g, T, MN, SH) if STAGED else [])
-    g.x("hasSpeech", " || ".join(c[: -len("_t")] for c, _, _ in speech))
-    who = ssel(g, "spWho", [(c, w) for c, w, _ in speech], g.k(""))
-    line = ssel(g, "spLine", [(c, ln) for c, _, ln in speech], g.k(""))
+    g.x("hasSpeechR" if STAGED else "hasSpeech", " || ".join(c[: -len("_t")] for c, _, _ in speech))
+    who = ssel(g, "spWhoR" if STAGED else "spWho", [(c, w) for c, w, _ in speech], g.k(""))
+    line = ssel(g, "spLineR" if STAGED else "spLine", [(c, ln) for c, _, ln in speech], g.k(""))
+    if STAGED:      # a default line the round's claim scene replaces (d1suiRepl) is not played (ref lines._Staged.emit)
+        g.tfind("spRpR", "d1suiRepl", "id", g.fmt("spRpI", "{a}:{b}:{c}", "zCSs", "zLaClaim", line))
+        g.x("hasSpeech", "hasSpeechR && spRpR < 0")
+        who = g.sel("spWho", T("spRpOn", "spRpR >= 0"), g.k(""), who)
+        line = g.sel("spLine", "spRpOn_t", g.k(""), line)
 
     # system line: (condition, template key); its values latched with it
     g.tget("lcKind", "d1uiCard", "kind", g.tfind("lcRow", "d1uiCard", "id", "L_LastCard"))
@@ -1629,8 +1643,9 @@ def gen_rounds(g: Graph, T, setn, sets, stage, langEn, start, begin, rsT, r2T, r
     g.edge("oppName.text", f"{P}.opp_name")
     g.edge(g.textf("credOpp", key="UI_V2_CRED_OPP", name="oppName.text"), f"{P}.opp_cred")
     g.edge(g.textf("ocTitle", key="UI_V2_CHAIN_OPP", name="oppName.text"), f"{P}.ochain_title")
-    g.edge(g.x("hpMeOut", R2("max(0, d_hpM)")), f"{P}.hp_me")
-    g.edge(g.x("hpOppOut", R2("max(0, d_hpO)")), f"{P}.hp_opp")
+    # staged: the gauges show whole numbers (rounded half up, never below 0); the system lines keep two decimals
+    g.edge(g.x("hpMeOut", "max(0, round(d_hpM))" if STAGED else R2("max(0, d_hpM)")), f"{P}.hp_me")
+    g.edge(g.x("hpOppOut", "max(0, round(d_hpO))" if STAGED else R2("max(0, d_hpO)")), f"{P}.hp_opp")
     g.edge("L_PlayerMax", f"{P}.hp_me_max")
     g.edge("L_OppMax", f"{P}.hp_opp_max")
     # psych bands (no numbers, ch §13): 0 平常, 1 浮動 (threshold - FLOAT_BAND and up), 2 失常 (over the threshold)
@@ -1888,7 +1903,9 @@ def e8_ports(g: Graph, T) -> None:
                  f" * ((pvHas && (pvSameIss || pvContRow >= 0)) ? {M.CONTINUATION} : 1)"
                  f" * ((!pvCatch && pvKnock > 0) ? {M.RERAISE_MULT} : 1)"
                  f" * (1 + {M.HACHIKU_STEP} * L_Hachiku) * (pvBrkN ? {M.BROKEN_BONUS} : 1)")
-    g.x("pvShow", "act == 1 && hasClaimN && modeN == 0 && d_ph == 1")
+    # staged: not for a claim that will be noted or refused (d1sClaimSource not table; the warning says so)
+    g.x("pvShow", "act == 1 && hasClaimN && modeN == 0 && d_ph == 1" + (" && (lkSrcTabN || lkSrcNoneN)" if STAGED
+                                                                      else ""))
     pv = g.textf("pvT", key="UI_V2_DMG_PREVIEW", n=g.x("pvR", R2("pvVal")))
     g.edge(g.sel("pvwOut", "pvShow_t", pv, g.k("")), f"{P}.preview_text")
     # ---- UI_V2_CLAIM_CRACK_COST: the chosen claim contradicts her record ({n} = the rule's red-crack cost)
@@ -1938,9 +1955,11 @@ def e8_ports(g: Graph, T) -> None:
 # the scene tables (data/d1sScene*.json, built by tools/build_data.py from drama.flow_tables) into one expression per
 # index row and per condition, over the drama state (map usD, the doc's §2 keys) and the event's context (the record
 # being played). CLAIM_SCENES False leaves out the claim-level rows (drama.claim_level: kind prefix, or only the
-# events claim_land / claim_cut / claim_dismantle), as staged_debate_steps(claim_scenes=False) does; the next task
-# turns it on (and the claim events at the round record, the replaced default lines, the land version of a recall).
-CLAIM_SCENES = False
+# events claim_land / claim_cut / claim_dismantle), as staged_debate_steps(claim_scenes=False) does. On: the claim
+# event is looked ahead at the round record (staged_lookahead) and its prefix and scene play there, before the cut
+# opener (the scene replaces her line and the exchange's default lines: d1suiRepl), the recall plays the claim's land
+# version from its row 2, and a do:break scene silences his re-raise line (docs/debate-drama-v2.md §5.1).
+CLAIM_SCENES = True
 EV_CODE = {"entryStart": 1, "entryReason": 2, "entryCorrect": 3, "entryWrong": 4, "entryEnd": 5, "stageOpen": 6,
            "stageEnd": 7, "claimNoted": 11, "claimBlocked": 12, "roundLimit": 13}
 PRE_SCENE = ("entryStart", "entryReason", "entryCorrect", "entryWrong", "entryEnd", "claimNoted", "claimBlocked",
@@ -1991,7 +2010,7 @@ def staged_keys_of() -> tuple[tuple, tuple]:
     if not STAGED:
         return (), ()
     return (("seq", "held", "zPre", "zPost", "zGo", "zPh", "zS", "zM", "zE", "zL", "zDisp", "inRec", "nxSE", "tmo",
-             "eon", "ew", "epk", "ansAt", "rsHold"),
+             "eon", "ew", "epk", "ansAt", "rsHold", "zCS1", "zLR"),
             ("rcl",))
 
 
@@ -2102,9 +2121,12 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     g.put("zw_ohp", "world.d1OppHp")
     g.x("zx_pp", "zw_php / L_PlayerMax")
     g.x("zx_op", "zw_ohp / L_OppMax")
-    g.x("zEv", " : ".join(f"k_{k} ? {c}" for k, c in EV_CODE.items()) + " : 0")
-    zClaim = g.sel("zClaim", T("zClaimOn", "k_claimNoted || k_claimBlocked"), g.fmt("zClF1", "{a}", "f1"), g.k(""))
-    zCard = g.k("")       # the claim events' card (claim_cut / claim_dismantle): the next task
+    # the round record: the looked-ahead claim event (staged_lookahead); a recall's land version: the recalled claim
+    g.x("zEv", "k_round ? zLaEv : " + " : ".join(f"k_{k} ? {c}" for k, c in EV_CODE.items()) + " : 0")
+    zClaim = g.sel("zClaim", T("zClaimOn", "k_claimNoted || k_claimBlocked"), g.fmt("zClF1", "{a}", "f1"),
+                   g.sel("zClaimR", "kc_round", "zLaClaim",
+                         g.sel("zClaimL", T("zClaimLOn", "d_zLR == 1"), "s_rcl", g.k(""))))
+    zCard = g.sel("zCard", "kc_round", "zLaCard", g.k(""))
     conds = cond_exprs(g, T, dd)
     targets: dict[int, list[int]] = {}
     for r in scenes:
@@ -2135,6 +2157,24 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
         g.x(f"zk{no}", " && ".join(parts) + " ? 1 : 0")
         # chained: stage, once and condition now (the event and its claims are not asked again)
         g.x(f"zo{no}", f"{stg} && {once} && " + (f"{cnd} == 1" if r["cond"] else "1") + " ? 1 : 0")
+    # do:land_noted_claim (drama.land_scene): the first scene row started by claim_land for the recalled claim whose
+    # stage, once and condition hold now (no card; not the round's land / cut scene)
+    land = "-1"
+    for r in reversed(scenes):
+        no = r["no"]
+        if not CLAIM_SCENES or r["kind"] != 1 or not (r["events"] >> 8 & 1) or r["card"]:
+            continue
+        stg = "1" if r["stage"] == -1 else f"dz_dStg == {r['stage']}"
+        once = f"dz_dP{no} == 0" if r["once"] else "1"
+        names = []
+        for j, c in enumerate(r["claims"].split("|") if r["claims"] else ()):
+            g.n(f"zcll{no}_{j}", g.cmp(f"zcll{no}_{j}C", "s_rcl", g.k(c)))
+            names.append(f"zcll{no}_{j}")
+        cnd = f"{conds[r['cond']]} == 1" if r["cond"] else "1"
+        g.x(f"zkL{no}", " && ".join([stg, once, "(" + " || ".join(names) + ")" if names else "1", cnd]) + " ? 1 : 0")
+        land = f"zkL{no} ? {no} : ({land})"
+    g.x("zLand", land)
+    g.tfind("zLandRow", "d1sSceneRow", "scene", g.tostr("zLandText", "zLand"))
     for r in scenes:
         no = r["no"]
         excl = " || ".join(f"zk{q}" for q in targets.get(no, ()))
@@ -2162,7 +2202,13 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     setn(runP, "zS", "zFirst")
     setn(runP, "zM", g.x("zMNew", "zPfx >= 0 ? zMain : -1"))
     setn(runP, "zE", "zEv")
+    setn(runP, "zLR", g.k(0))
     mark(runP, "zMk0", "zFirst")
+    # the round's claim scene (not a prefix alone): it replaces the exchange's default lines (u1 zCS1, d1suiRepl) and
+    # it is the round's one land / cut scene (dScR, drama._mark)
+    clmRun = g.when("zClmRunG", runP, T("zClmRun", "k_round && zMain >= 0"))
+    setn(clmRun, "zCS1", g.x("zCS1New", "zMain + 1"))
+    g.edge(clmRun, g.eff("zScRSet", "atrium.map.set", "usD", key=g.k("dScR"), value="dz_dRnd"))
     # a round_limit scene replaces UI_V2_TIME_UP (drama.EVENT_REPLACED, d1sSceneReplace)
     setn(g.when("zTmoG", runP, T("zTmoOn", "zEv == 13 && zMain >= 0")), "tmo", g.k(1))
     # ---- the next row of the scene (one a beat until one plays)
@@ -2209,13 +2255,20 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     setn(toChain, "zS", "zNxS")
     setn(toChain, "sFrom", g.k(0))
     mark(toChain, "zMk2", "zNxS")
-    # do:land_noted_claim without a land version (claim scenes off): her line of the recalled claim (drama.land_noted)
-    toLine = g.when("zToLineG", sEnd, T("zToLine", "d_zM < 0 && !zChainOn && zLandOn"))
+    # do:land_noted_claim (drama.land_noted): the recalled claim's land version from its row 2 (row 1 is her line,
+    # said when it was noted); it is marked played but is not the round's scene and replaces nothing
+    toLand = g.when("zToLandG", sEnd, T("zToLand", "d_zM < 0 && !zChainOn && zLandOn && zLand >= 0"))
+    setn(toLand, "zS", "zLand")
+    setn(toLand, "sFrom", g.x("zLandFrom", "zLandRow + 1"))
+    setn(toLand, "zLR", g.k(1))
+    mark(toLand, "zMk3", "zLand")
+    # without a land version: her line of the recalled claim
+    toLine = g.when("zToLineG", sEnd, T("zToLine", "d_zM < 0 && !zChainOn && zLandOn && zLand < 0"))
     for k, v in (("zL", 1), ("sShow", 1), ("sNx", 0), ("zDisp", 1), ("sr", -1)):
         setn(toLine, k, g.k(v))
     runEnd = g.when("zRunEndG", sEnd, T("zRunEnd", "d_zM < 0 && !zChainOn && !zLandOn"))
     done = g.merge("zDone", noRun, lineEnd, runEnd)
-    for k, v in (("sc", 0), ("sNx", 0), ("zL", 0)):
+    for k, v in (("sc", 0), ("sNx", 0), ("zL", 0), ("zLR", 0)):
         setn(done, k, g.k(v))
     setn(done, "pb", g.x("zBack", "d_zPh == 1 ? 2 : 6"))
     # ---- the row shown: its columns (the recalled claim's line: Sherefox on the playback's stage)
@@ -2280,6 +2333,61 @@ def staged_aux_swaps() -> list[dict]:
     return out
 
 
+def staged_aux_repl() -> list[dict]:
+    """d1suiRepl: the default lines a claim scene replaces (ref lines._Staged.claim_scene: the keys of its rows as
+    they play for the event's claim, after swaps; drama.EXTRA_REPLACED): id `<index row>:<claim>:<key>`, the key as
+    the playback names it (raw, and its staged key D1S_<id> where that differs). Claim-level scene rows have no line
+    conditions (checked)."""
+    import d1s_strings as DS
+    from sherefox_ref.v2 import drama as D
+    dr = D.load()
+    out, seen = [], set()
+    for r in dr.index:
+        if r.kind != "scene" or not set(r.events) & set(D.CLAIM_EVENTS):
+            continue
+        for c in r.claims:
+            keys = []
+            for x in dr.rows[r.scene]:
+                if not x.cond.empty:
+                    raise SystemExit(f"{r.scene}:{x.line}: a claim scene's row with a line condition (d1suiRepl)")
+                k = dict(x.swaps).get(c, x.existing_id)
+                if k:
+                    keys.append(k)
+            keys += list(D.EXTRA_REPLACED.get(r.scene, ()))
+            for k in keys:
+                for kk in (k, DS.staged_key(k)):
+                    rid = f"{r.no}:{c}:{kk}"
+                    if rid not in seen:
+                        seen.add(rid)
+                        out.append({"id": rid, "scene": r.scene})
+    return out
+
+
+def staged_repl_keys() -> set:
+    """Every key some claim scene replaces (d1suiRepl)."""
+    return {r["id"].split(":", 2)[2] for r in staged_aux_repl()}
+
+
+def staged_lookahead(g: Graph, lockT: str) -> None:
+    """docs/debate-drama-v2.md §5.1: the round's claim event (the first claimLand / claimCut / claimDismantle record,
+    at most one) is looked ahead at the round record: when the playback starts, the round's records are split at |
+    into usZ (cleared at the lock); zLaEv = its event code (8 / 9 / 10, 0 none), zLaClaim, zLaCard (cut / dismantle)."""
+    g.node("zLaEach", "atrium.coll.forEach", name="d1Events")
+    g.edge(lockT, "zLaEach.trigger")
+    g.edge("zLaEach.each", add_all(g, "zLaAdd", "usZ", "zLaEach.item", "|"))
+    for nm, kind in (("zLiL", "claimLand"), ("zLiC", "claimCut"), ("zLiD", "claimDismantle")):
+        g.index_of(nm, "usZ", g.k(kind))
+    g.x("zLaEv", "(zLiL >= 0 && (zLiC < 0 || zLiL < zLiC) && (zLiD < 0 || zLiL < zLiD)) ? 8 : "
+                 "(zLiC >= 0 && (zLiD < 0 || zLiC < zLiD)) ? 9 : zLiD >= 0 ? 10 : 0")
+    g.x("zLaI", "zLaEv == 8 ? zLiL : zLaEv == 9 ? zLiC : zLaEv == 10 ? zLiD : 0")
+    g.cget("zLaClaim0", "usZ", g.x("zLaI1", "zLaI + 1"))
+    g.cget("zLaCard0", "usZ", g.x("zLaI2", "zLaI + 2"))
+    g.x("zLaHas", "zLaEv > 0")
+    g.x("zLaHasC", "zLaEv >= 9")
+    g.sel("zLaClaim", "zLaHas_t", "zLaClaim0", g.k(""))
+    g.sel("zLaCard", "zLaHasC_t", "zLaCard0", g.k(""))
+
+
 STAGED_NUM = ["d1sStage", "d1sStageCount", "d1sStageFinal", "d1sStageRound", "d1sStageLimit", "d1sStagesWon",
               "d1sLinks", "d1sLinksFinal", "d1sBreakNeed", "d1sNotedStage"]
 STAGED_TXT = ["d1sStageIssue", "d1sThesis", "d1sThesisStatus", "d1sStageResult1", "d1sStageResult2", "d1sBreakRow",
@@ -2291,10 +2399,14 @@ def staged_latch(g: Graph, rs: str, frR: str) -> None:
     in the playback (the header shows the new stage from its title card on: staged_parse rcOpenG) (Ls_<x>; before
     round 1 is shown: empty)."""
     trig = g.merge("lsTrig", rs, "rcOpenG.pass")
+    # empty until the first stage opens in the playback (its stageOpen record, before its title card), not until
+    # round 1 is shown: the stage header shows while method_open plays (the engine's values are there since d1sStart)
+    frS = fresh_state(g, "frS", trig)
+    g.n("frSN", frS)
     for sig in STAGED_NUM + STAGED_TXT:
         nm = sig[3:]
         g.latch("Lsr_" + nm, f"world.{sig}", trig)
-        g.sel("Ls_" + nm, frR, g.k("" if sig in STAGED_TXT else 0), "Lsr_" + nm)
+        g.sel("Ls_" + nm, frS, g.k("" if sig in STAGED_TXT else 0), "Lsr_" + nm)
 
 
 def extras_list() -> list:
@@ -2304,10 +2416,15 @@ def extras_list() -> list:
     if not STAGED:
         return EXTRAS
     held = {"xRc", "x09", "x6B", "x6C", "x3C", "xP1"}
+    repl = staged_repl_keys()
     out = []
     for nm, where, cond, who, key in EXTRAS:
         if nm in held:
             cond = f"({cond}) && !d_held"
+        if nm == "xCo":         # the cut opener is not played when the round's claim scene plays (its count stays)
+            cond = f"({cond}) && d_zCS1 == 0"
+        if who is not None and key in repl:     # a line the round's claim scene replaces (d1suiRepl)
+            cond = f"({cond}) && rpR_{nm} < 0"
         if nm in ("xExC", "xExS"):
             cond = f"({cond}) && !d_inRec"
         if nm == "xCRd":
@@ -2326,7 +2443,17 @@ def extras_list() -> list:
 
 
 def staged_extras_values(g: Graph, T) -> None:
-    """The values the staged extra steps and lines read (the record's claim f1: noted / refused / recalled)."""
+    """The values the staged extra steps and lines read (the record's claim f1: noted / refused / recalled); the
+    round's claim scene (u1 zCS1): whether it ends in do:break, and the lookups of the default lines it replaces."""
+    g.x("zCSr", "d_zCS1 - 1")
+    g.tostr("zCSs", "zCSr")
+    g.tget("zCsNx", "d1sScene", "next", "zCSr", "number")
+    g.tget("zCsDo", "d1sScene", "next_do", "zCSr", "number")
+    g.x("zBrkOn", "d_zCS1 > 0 && zCsNx == 3 && zCsDo == 2")
+    repl = staged_repl_keys()
+    for nm, _, _, who, key in EXTRAS:
+        if who is not None and key in repl:
+            g.tfind(f"rpR_{nm}", "d1suiRepl", "id", g.fmt(f"rpI_{nm}", "{a}:{b}:" + key, "zCSs", "zLaClaim"))
     rrow = g.tfind("rcRow", "d1uiClaim", "id", "f1")
     g.tget("rcPsych0", "d1uiClaim", "psych", rrow, "number")
     g.x("rcPsych", "rcPsych0 == 1")
@@ -2366,8 +2493,9 @@ def staged_lock(g: Graph, T, setn, lP: str) -> None:
     setn(lP, "held", "heldNow")
     for k, v in (("dRnd", "L_Round"), ("dHeld", "heldNow")):
         g.edge(lP, g.eff("lkD_" + k, "atrium.map.set", "usD", key=g.k(k), value=v))
-    for k in ("inRec", "nxSE", "tmo", "zPre", "zPost"):
+    for k in ("inRec", "nxSE", "tmo", "zPre", "zPost", "zCS1", "zLR"):
         setn(lP, k, g.k(0))
+    g.edge(lP, g.eff("zLaClr", "atrium.coll.clear", "usZ"))
 
 
 def staged_parse(g: Graph, T, setn, sets, parseRaw: str, waitP: str) -> str:
@@ -2376,7 +2504,10 @@ def staged_parse(g: Graph, T, setn, sets, parseRaw: str, waitP: str) -> str:
     Returns the parse pulse of the steps that show."""
     g.x("preRec", " || ".join(f"k_{k}" for k in PRE_SCENE))
     g.x("postRec", " || ".join(f"k_{k}" for k in POST_SCENE))
-    g.x("preWant", "isMain && preRec && !d_zPre")
+    # the round's claim scene (prefix, then the scene) plays at the round record after Arthur's warnings and S07 L011
+    # and before the cut opener (her line's place; ref lines.round_steps): a scene run at that sub-step
+    g.x("clmWant", "k_round && d_sub == xCoP && !d_zPre && zLaEv > 0 && !d_held" if CLAIM_SCENES else "0")
+    g.x("preWant", "(isMain && preRec && !d_zPre) || clmWant")
     preGo = g.when("preGoG", parseRaw, "preWant_t")
     parse = g.when("parseOkG", parseRaw, T("parseOk", "!preWant"))
     for k, v in (("zGo", 1), ("zPh", 1), ("zPre", 1), ("pb", 4)):
@@ -2399,7 +2530,7 @@ def staged_parse(g: Graph, T, setn, sets, parseRaw: str, waitP: str) -> str:
     setn(g.when("ewG", applyP, T("ewOn", "k_entryWrong")), "ew", "n3")
     # a stage opens: the claim it recalls (the engine's per-stage notes: the one noted earlier that belongs here)
     picks = []
-    for i in range(1, CH.acts.n):
+    for i in range(1, CH.acts.n + 1):     # the stages a claim can be noted in (1..N; not the final)
         g.put(f"wSN{i}", f"world.d1sStageNoted{i}")
         g.tget(f"wSN{i}Stg", "d1sClaim", "stage", g.tfind(f"wSN{i}Row", "d1sClaim", "id", f"wSN{i}"), "number")
         picks.append(f"(wSN{i}Row >= 0 && wSN{i}Stg == n1) ? {i}")
@@ -2407,7 +2538,7 @@ def staged_parse(g: Graph, T, setn, sets, parseRaw: str, waitP: str) -> str:
     opP = g.when("rcOpenG", applyP, T("rcOpen", "k_stageOpen"))
     setn(opP, "inRec", g.x("rcPickOn", "rcPick > 0"))
     rcl = g.k("")
-    for i in range(CH.acts.n - 1, 0, -1):
+    for i in range(CH.acts.n, 0, -1):
         rcl = g.sel(f"rclSel{i}", T(f"rclIs{i}", f"rcPick == {i}"), f"wSN{i}", rcl)
     sets(opP, "rcl", rcl)
     # the recalled claim enters her public record (u1Rec: its row; u1Used: its first row, ref lines.excl_other)
@@ -2434,8 +2565,7 @@ def staged_speech(g: Graph, T, MN, SH: str) -> list:
     """The playback's own spoken steps (u1.intro): S07 L001 (narration), her pick in the entry exchange, the lines
     after the debate that have a speaker (ref lines.staged_opening / staged_outro)."""
     g.tget("pickKey", "d1sSceneEntryCard", "key", "pickI")
-    out = [(MN("spI2", f"d_intro == {INTRO_L001}"), g.k(""), g.k(LN.ENTRY_PRE[0])),
-           (MN("spI3", f"d_intro == {INTRO_PICK}"), SH, "pickKey")]
+    out = [(MN("spI2", f"d_intro == {INTRO_L001}"), g.k(""), g.k(LN.ENTRY_PRE[0]))]
     spk = LN.script_speakers()
     for base, keys in ((INTRO_WIN, LN.WIN_LINES), (INTRO_LOSS, LN.LOSS_LINES)):
         for i, k in enumerate(keys):
@@ -2452,6 +2582,8 @@ def staged_sys_first(g: Graph, T, MN) -> list:
         for i, k in enumerate(keys):
             if spk.get(k) is None:
                 out.append((MN(f"syO{base + i}", f"d_intro == {base + i}"), k))
+    # a wrong pick in the entry: the card's text as the system caption, no speaker (ref lines.staged_opening)
+    out.append((MN("syI3", f"d_intro == {INTRO_PICK}"), "@pickKey"))
     out += [(MN("sgNt", "k_claimNoted"), "SYS_D01_SEG_NOTED"), (MN("sgBl", "k_claimBlocked"), "SYS_D01_SEG_BLOCKED"),
             (MN("sgEnd", "k_stageEnd"), "@segResK"), (MN("sgRc", "k_recall"), "SYS_D01_SEG_RECALLED")]
     return out
@@ -2554,18 +2686,20 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     fin = CH.acts.final
     # ---- header (the round being chosen; latched)
     g.x("sgStageOk", "!frRN && Ls_Stage >= 1")
+    g.x("sgHeadOk", "!frSN && Ls_Stage >= 1")       # the stage header (title, topic, pips and score, round)
     g.x("sgStageI", "max(1, Ls_Stage)")      # a key that exists before round 1 too (no warning)
     g.text("sgName", g.fmt("sgNameK", "UI_V2_SEG_D01_{a}", "sgStageI"))
     title = g.sel("sgTitleF", "inFinal_t", g.textf("sgFinT", key="UI_V2_SEG_FINAL", name="sgName"),
                   g.textf("sgNT", key="UI_V2_SEG_N", n="Ls_Stage", name="sgName"))
-    g.edge(g.sel("sgTitleOut", "sgStageOk_t", title, g.k("")), f"{P}.seg_title")
+    g.edge(g.sel("sgTitleOut", "sgHeadOk_t", title, g.k("")), f"{P}.seg_title")
     g.text("sgTopicN", g.fmt("sgTopicK", "UI_V2_SEG_D01_TOPIC_{a}", "sgStageI"))
-    g.edge(g.sel("sgTopicOut", "sgStageOk_t", g.textf("sgTopicT", key="UI_V2_SEG_TOPIC", topic="sgTopicN"), g.k("")),
+    g.edge(g.sel("sgTopicOut", "sgHeadOk_t", g.textf("sgTopicT", key="UI_V2_SEG_TOPIC", topic="sgTopicN"), g.k("")),
            f"{P}.seg_topic")
-    g.edge(g.sel("sgRoundOut", T("sgRoundOn", "sgStageOk && !inFinal"),
-                 g.textf("sgRoundT", key="UI_V2_SEG_ROUND", n="Ls_StageRound", max="Ls_StageLimit"), g.k("")),
+    g.edge(g.sel("sgRoundHOut", T("sgRoundHOn", "sgHeadOk && !inFinal"),
+                 g.textf("sgRoundHT", key="UI_V2_SEG_ROUND", n="Ls_StageRound", max="Ls_StageLimit"), g.k("")),
            f"{P}.seg_round_text")
-    g.edge(g.sel("sgScoreOut", "sgStageOk_t",
+    g.x("sgRoundOn", "sgStageOk && !inFinal")      # the links standing (from round 1 on)
+    g.edge(g.sel("sgScoreOut", "sgHeadOk_t",
                  g.textf("sgScoreT", key="UI_V2_SEG_SCORE", won="Ls_StagesWon", total=g.k(CH.acts.n)), g.k("")),
            f"{P}.seg_score")
     words = {"won_thesis": 1, "won_links": 2, "held": 3}
@@ -2636,8 +2770,17 @@ def staged_ports(g: Graph, T, setn, sets) -> None:
     g.edge(g.sel("entWrongOut", "entOnV_t", wt, g.k("")), f"{P}.ent_wrong_text")
     pkV = g.put("pkV", f"{P}.ent_pick")
     pk = g.when("entPickG", f"{P}.ent_pick.emitted", T("entPickOn", f"d_seq == {SEQ_CARDS} && pkV >= 1 && pkV <= 3"))
-    for k, v in (("seq", SEQ_PICK), ("intro", INTRO_PICK), ("ph", 2), ("pb", 2), ("sub", 0), ("ev", 999)):
+    # right or wrong: the picked card against the answer of the reason being asked (dRsn)
+    g.tget("pkCard", "d1sSceneEntryCard", "id", g.x("pkI", "pkV - 1"))
+    g.tget("pkAns", "d1sSceneEntryReason", "answer",
+           g.tfind("pkAnsRow", "d1sSceneEntryReason", "reason", g.tostr("pkRsnT", "dz_dRsn")))
+    g.n("pkRightN", g.cmp("pkRight", "pkCard", "pkAns"))
+    for k, v in (("seq", SEQ_PICK), ("ph", 2), ("sub", 0), ("ev", 999)):
         setn(pk, k, g.k(v))
+    # a wrong pick plays its step (the card's text, intro 3); a right one goes straight to the answer (pb 1: no
+    # record left, the batch ends and the answer is sent)
+    setn(pk, "intro", g.x("pkIntro", f"pkRightN ? 0 : {INTRO_PICK}"))
+    setn(pk, "pb", g.x("pkPb", "pkRightN ? 1 : 2"))
     setn(pk, "epk", "pkV")
     for coll in ("u1F", "u1N", "u1G", "u1GN"):
         g.edge(pk, g.eff(f"pkClr_{coll}", "atrium.coll.clear", coll))

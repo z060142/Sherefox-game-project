@@ -1036,8 +1036,14 @@ def staged_opening(ch, picks, start_events: list, memo: Memo) -> tuple[list[Step
     for c in picks:
         if es.result is not None:
             break
-        out.append(Step(SH, entry_card_key(c), kind="pick"))
-        es, ev = E.answer(ch, es, c)
+        # the card is a third-person note, not her speech (scene writer's review of release 1): a right pick shows
+        # nothing of its own (the host's entry_answer_<n> follows at once); a wrong one shows the card's text as the
+        # system caption, no speaker, before entry_wrong. The step stays as the pick's marker (args: the card's key)
+        es2, ev = E.answer(ch, es, c)
+        right = any(e["kind"] == "entry_correct" for e in ev)
+        key = entry_card_key(c)
+        out.append(Step(kind="pick", sys="" if right else key, args=(("card", key),)))
+        es = es2
         out += batch(ev)
     if es.result is None:
         raise ValueError("the entry picks do not finish the entry exchange")

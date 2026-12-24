@@ -1148,8 +1148,8 @@ SCN_D01S_act1_lose_3,艾琳看了看 Sherefox，又把頭低了下去。
 SCN_D01S_act1_lose_4,（低聲）她有話想說。我們得給她一個開口的機會。
 SCN_D01S_act1_lose_5,下一件，也是最後一件！犯人為什麼要拿走附錄！
 SCN_D01S_act1_lose_6,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。
-SCN_D01S_act1_open_1,第二幕　指認
-SCN_D01S_act1_open_1_NO,第二幕
+SCN_D01S_act1_open_1,第 2 段　指認
+SCN_D01S_act1_open_1_NO,第 2 段
 SCN_D01S_act1_open_1_TITLE,指認
 SCN_D01S_act1_open_2,（環視眾人）各位昨晚都在這裡。我就坐在那張椅子上陪著叔叔，燈滅的時候是，燈亮的時候也是。
 SCN_D01S_act1_open_3,沒錯！本警督趕到的時候，他就好端端坐在那裡！這就叫鐵證！
@@ -1295,8 +1295,8 @@ SCN_D01S_method_lose_2,（低下頭）……果然，沒有人會相信我。
 SCN_D01S_method_lose_3,警督，偵探小姐還沒有說完。
 SCN_D01S_method_lose_4,嬸嬸，您太累了。這種事交給警督就好。
 SCN_D01S_method_lose_5,本警督說過要一件一件談，就會談完！下一件！燈滅的時候，誰有機會下手！
-SCN_D01S_method_open_1,第一幕　翻案
-SCN_D01S_method_open_1_NO,第一幕
+SCN_D01S_method_open_1,第 1 段　翻案
+SCN_D01S_method_open_1_NO,第 1 段
 SCN_D01S_method_open_1_TITLE,翻案
 SCN_D01S_method_open_2,事情很單純。鎖匠下午單獨碰過那個筒子，到了晚上，筒子就空了。還需要別的解釋嗎？
 SCN_D01S_method_open_3,聽見沒有！跟本警督想的一模一樣！

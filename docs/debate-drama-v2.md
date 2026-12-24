@@ -164,6 +164,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 | 2 | `excuse_unknown_codicil` | — | `act1_win_cut`、`act1_win_links`、`act1_lose` | 沒有（`final_cut_10B` 自帶回咬） |
 
 * 「播出」包括戲段的行：行的 `existing_id`（換詞後）就是那個字串。值＝設下時的 `dRnd`；已設的不再改。
+* **只有真的播出才設**（寫手審 release 1 時確認）：說法事件本身不設旗標；戲段沒演（`once` 用掉、條件不成立、留到以後、`claim_scenes=False`）時，設它的是實際播出的那句預設台詞（例：截斷 L2 而沒有戲段時，他被打下的 `CARD_D01_L2_DOWN`），被戲段取代而沒播的預設台詞不設。ref 一直是這樣做的（`lines._Staged.emit` 先拿掉被取代的台詞，再對播出的每一行呼叫 `drama.note_line`）；`ref/tests/test_v2_drama_lines.py::test_excuse_flags_follow_played_lines` 檢查每個旗標的值＝第一個（非記下／擋下的）回合裡播出那句或那段戲的回合，戲段開與關都是。畫面：戲段列在顯示時（`lineP`）、播放的台詞在那一步顯示時（被取代而清空的不算）、戲段在播完時設。
 * **記下／擋下的回合（`dHeld` ＝ 1）不設任何旗標**（§16.9）；開場（回合 0）也不設。
 * `act1_win_links` 不設 `excuse_candle`（它沒有那句藉口）。
 
@@ -200,7 +201,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 
 ## 5. 一回合的播放（`lines.round_steps` 分段模式）
 
-步驟（`Step`）多兩種：`kind` ＝ `scene`（戲段的一行：`scene`、`row`、`line`＝`existing_id`／換詞後的字串或 `<scene>:<line>`、`who`、`staging`＝left, center, right, 表情, 燈光, fx、`args`＝`{claim}` 的值）與 `pick`（進入事態她出示的觀察卡，`line`＝卡的字串 `ENT_D01_<n>`）。其他步驟同 `docs/flows.md` §4.12（每筆紀錄＝前置步＋主步＋後置步）。`args` 也帶系統台詞的數字（只給 `routes_acts_lines.md` 看；畫面照舊自己填）。
+步驟（`Step`）多兩種：`kind` ＝ `scene`（戲段的一行：`scene`、`row`、`line`＝`existing_id`／換詞後的字串或 `<scene>:<line>`、`who`、`staging`＝left, center, right, 表情, 燈光, fx、`args`＝`{claim}` 的值）與 `pick`（進入事態她出示觀察卡的那一刻，`args` 的 `card`＝卡的字串 `ENT_D01_<n>`；答對時沒有台詞也沒有系統台詞〔畫面上不顯示〕，答錯時 `sys`＝卡的字串，見 §6）。其他步驟同 `docs/flows.md` §4.12（每筆紀錄＝前置步＋主步＋後置步）。`args` 也帶系統台詞的數字（只給 `routes_acts_lines.md` 看；畫面照舊自己填）。
 
 回合開始：`dRnd` ← 回合；`dHeld` ← 這回合有 `claim_noted`／`claim_blocked`。
 
@@ -247,7 +248,7 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 ## 6. 開場（`lines.staged_opening`）
 
 1. `SCR_D01_S07_L001`（旁白）。L002、L003 不播（章 0.3）。
-2. 進入事態：`entry.start` 的事件（`entry_start` → `entry_open`；`entry_reason` → `entry_reason_<n>`）。每次她出示一張卡：一步 `pick`，接著 `entry.answer` 的事件：答對 `entry_answer_<n>` 再 `entry_reason_<n+1>`；答錯 `entry_wrong` 再 `entry_reason_<n>`（同一理由再問一次）；最後 `entry_end` → `entry_win`／`entry_lose`。（索引裡 `entry_open → entry_reason_1`、`entry_answer_n → entry_reason_n+1`、`entry_answer_3 → entry_win` 的鏈在那一刻條件還不成立〔理由還沒換、結果還沒定〕，依規則 6 跳過，由事件播出：結果相同、不會重播。）
+2. 進入事態：`entry.start` 的事件（`entry_start` → `entry_open`；`entry_reason` → `entry_reason_<n>`）。每次她出示一張卡：一步 `pick`，接著 `entry.answer` 的事件：答對 `entry_answer_<n>` 再 `entry_reason_<n+1>`；答錯 `entry_wrong` 再 `entry_reason_<n>`（同一理由再問一次）。卡上的字是第三人稱的筆記，不是她說的話（寫手審 release 1）：**答對**時 `pick` 不顯示任何東西，直接接 `entry_answer_<n>`；**答錯**時 `pick` 把卡的字放在系統字幕（`sys`，沒有說話者），再接 `entry_wrong`。測試 `ref/tests/test_v2_drama_lines.py::test_entry_pick_shows_no_line_of_hers`；最後 `entry_end` → `entry_win`／`entry_lose`。（索引裡 `entry_open → entry_reason_1`、`entry_answer_n → entry_reason_n+1`、`entry_answer_3 → entry_win` 的鏈在那一刻條件還不成立〔理由還沒換、結果還沒定〕，依規則 6 跳過，由事件播出：結果相同、不會重播。）
 3. `SCR_D01_S07_L004`（系統）。
 4. 第 1 段開場：`debate_start_events` 的 `stage_open` → `method_open`。`entry_win`／`entry_lose` 的 `next: scene:method_open` 在進入事態時段號不符而跳過，所以 L004 夾在中間（章 0.3 的順序）。
 

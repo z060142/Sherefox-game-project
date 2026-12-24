@@ -5,6 +5,10 @@ Byte-identical copies of design repo files at commit **d5a9646** (`v2/demo/` unl
 delivery replaces the files and this commit line. Read by `ref/src/sherefox_ref/v2/drama.py`, which fails loudly on
 anything outside the fixed vocabulary (docs/debate-drama-v2.md).
 
+Exception: `method_scenes.csv`, `act1_scenes.csv` and `scenes_en.csv` are from design commit **c2f76b4** (the
+stage title cards: 「第 1 段　翻案」／「第 2 段　指認」, Part 1: Clearing His Name / Part 2: Naming the Culprit /
+Final: Proving It); every other file is still d5a9646's.
+
 | File | Source |
 | --- | --- |
 | scene_index.csv, scene_line_conditions.csv, scene_line_swaps.csv | v2/demo/ |

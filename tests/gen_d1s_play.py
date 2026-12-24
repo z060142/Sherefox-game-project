@@ -8,11 +8,14 @@ Every recording starts at the title, chooses the version row staged_debate (chap
 routes_acts route 1) and plays the staged debate on the d1sdebate screen: S07 L001, the entry exchange (a click per
 text step, a click on an observation card for each of her picks), S07 L004 and the first stage's opening, the rounds
 (action, evidence, claim, target, cover, lock; a click per text step of the playback, ref lines.round_steps with
-claim_scenes=False), the lines after the debate and the result overlay's 回到標題:
+the claim scenes on, CLAIM_SCENES), the lines after the debate and the result overlay's 回到標題:
 
 - tests/d1s_route<n>.atrec (tests/d1splay_harness<n>), n = 1..8: ref routes_acts route n, the opponent's moves pinned
   by the harness (the engine's d1sOppAct / d1sOppCard test hook), preceded by its entry (won or lost as the route
   says; the picks from check_debate_v2.entry_run on a fixed Python seed: some won entries have wrong picks).
+- tests/d1s_routec<n>.atrec (tests/d1splay_harnessc<n>), the coverage routes COVER: seeded debates of the oracle's
+  coverage test (ref/tests/drama_sim.py: player, carry set, seed; its entry picks) replayed with the opponent pinned
+  the same way, chosen by greedy cover so that the routes, the bot run and these reach every scene the oracle reaches.
 - tests/d1s_bot.atrec (the game itself, run seed BOT_SEED): nothing pinned; the opponent is the engine's AI on the
   debate seed the screen draws from the run's rng (check_debate_v2.ui_debate_seed: the first atrium.rng value), the
   player is ref play.bot (check_debate_v2.staged_play_debate), the entry won with the picks of entry_run.
@@ -36,7 +39,9 @@ TESTS = ROOT / "tests"
 sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "ref" / "src"))
+sys.path.insert(0, str(ROOT / "ref" / "tests"))
 import check_debate_v2 as CV  # noqa: E402
+import drama_sim as DS  # noqa: E402
 import gen_d1_play as gd  # noqa: E402
 import gen_playthrough as gp  # noqa: E402
 from sherefox_ref.v2 import known as K  # noqa: E402
@@ -66,7 +71,14 @@ CHOOSE_GAP = 60               # the last step before the cards -> the click on a
 ROUND_TAIL = gd.ROUND_TAIL
 # check_d1s_play check_wait: route 1's round 1 is left alone this long after its lock
 WAIT_ROUTE, WAIT_ROUND, WAIT_TICKS = "1", 1, 16 * 60
-ROUTES = tuple(RA.ROUTES)
+# the oracle's switch (docs/debate-drama-v2.md §4): the screen plays the claim-level scenes (tools/gen_debui_v2.py)
+CLAIM_SCENES = True
+# coverage routes (ref/tests/drama_sim.py debates: player, carry set, seed), greedy cover of the scenes the eight
+# routes and the bot run leave: c1 act1_03A_callback, deflect_opp, final_08B; c2 act1_land_12A, final_09A,
+# final_land_10B; c3 final_cut_10A; c4 final_cut_10B; c5 act1_cut_12A
+COVER = {"c1": ("seeker", "min", 19), "c2": ("seeker", "liars", 1), "c3": ("bot", "liars", 3),
+         "c4": ("random", "clock", 7), "c5": ("seeker", "liars", 11)}
+ROUTES = tuple(RA.ROUTES) + tuple(COVER)
 
 
 def table_y(i: int) -> int:
@@ -110,11 +122,18 @@ def waits(st) -> bool:
     return not (st.kind == "scene" and st.staging and st.staging[5] == "card")
 
 
+def shown(st) -> bool:
+    """A step the screen shows: not a right pick's marker (ref lines.staged_opening: it shows nothing)."""
+    return not (st.kind == "pick" and not st.sys)
+
+
 class Rec(gd.Rec):
     def steps(self, steps: list, key: str) -> None:
         """One click per waiting step (marks `key`: the click ticks); a title card adds its time first."""
         extra = 0
         for st in steps:
+            if not shown(st):
+                continue
             if not waits(st):
                 extra += CARD_WAIT
                 continue
@@ -163,7 +182,7 @@ def staged_play(rec: Rec, loadout, entry: str, picks: list[str], rounds: list, h
     gd.choose(rec, VERSION, 40)
     rec.marks["begin"] = rec.t
     rec.t += 20
-    memo = LN.Memo(claim_scenes=False)
+    memo = LN.Memo(claim_scenes=CLAIM_SCENES)
     s0 = initial_state(loadout, CH, entry)
     opening, result = LN.staged_opening(CH, picks, debate_start_events(s0), memo)
     if result != entry:
@@ -179,7 +198,7 @@ def staged_play(rec: Rec, loadout, entry: str, picks: list[str], rounds: list, h
             if stray and pk == 0:        # the advance input while the cards are offered does nothing
                 rec.click(UI, SKIP_XY, CHOOSE_GAP)
                 rec.marks["stray"] = rec.t
-            rec.click(UI, CARD_XY[int(st.line.rsplit("_", 1)[1])], CHOOSE_GAP + extra)
+            rec.click(UI, CARD_XY[int(dict(st.args)["card"].rsplit("_", 1)[1])], CHOOSE_GAP + extra)
             rec.marks.setdefault("picks", []).append(rec.t)
             pk += 1
         seg.append(st)
@@ -203,7 +222,22 @@ def staged_play(rec: Rec, loadout, entry: str, picks: list[str], rounds: list, h
     return {"opening": opening, "outro": outro, "entry": result}
 
 
+def loadout(route: str):
+    return DS.CARRY[COVER[route][1]] if route in COVER else RA.ROUTES[route].loadout
+
+
+def entry_of(route: str) -> str:
+    return DS.entry_result(DS.picks_for(COVER[route][2])) if route in COVER else RA.ROUTES[route].entry
+
+
+def route_picks(route: str) -> list[str]:
+    return list(DS.picks_for(COVER[route][2])) if route in COVER else entry_picks(entry_of(route), ENTRY_SEED[route])
+
+
 def forced(route: str) -> list:
+    if route in COVER:
+        player, carry, seed = COVER[route]
+        return DS.debate(carry, seed, player)[2]
     rt = RA.ROUTES[route]
     s = initial_state(rt.loadout, CH, rt.entry)
     out = []
@@ -232,8 +266,7 @@ def build_harness(route: str) -> None:
         shutil.copytree(ROOT / sub, out / sub)
     shutil.copytree(ROOT / "ui" / "bundle", out / "ui" / "bundle")
     game = json.loads((ROOT / "game.json").read_text(encoding="utf-8"))
-    rt = RA.ROUTES[route]
-    lo = rt.loadout
+    lo = loadout(route)
     nodes = [{"id": "late", "type": "timer", "params": {"interval": 0.02, "autostart": False, "repeat": False}},
              {"id": "isDev", "type": "compare", "params": {"op": "eq"}},
              {"id": "devIdx", "type": "constant", "params": {"value": gp.VERSIONS.index(VERSION)}},
@@ -297,14 +330,13 @@ def main() -> int:
     for route in ROUTES:
         build_harness(route)
     for route in ROUTES:
-        rt = RA.ROUTES[route]
         r = Rec(f"tests/d1splay_harness{route}")
-        parts = staged_play(r, rt.loadout, rt.entry, entry_picks(rt.entry, ENTRY_SEED[route]), forced(route),
-                            holds={WAIT_ROUND: WAIT_TICKS} if route == WAIT_ROUTE else None, stray=route == "1")
+        staged_play(r, loadout(route), entry_of(route), route_picks(route), forced(route),
+                    holds={WAIT_ROUND: WAIT_TICKS} if route == WAIT_ROUTE else None, stray=route == "1")
         name = f"d1s_route{route}"
         ticks[name] = r.write(name, 60)
         ticks[name + "_marks"] = r.marks
-        ticks[name + "_entry"] = entry_picks(rt.entry, ENTRY_SEED[route])
+        ticks[name + "_entry"] = route_picks(route)
     # a second debate in the same run (its first ticks)
     rt = RA.ROUTES["1"]
     r = Rec("tests/d1splay_harness1")

@@ -6,7 +6,12 @@
 (tests/gen_d1s_play.py), zh-TW and English, wgpu with msaa 4: the moments are found in each recording's port trace.
 
 Usage (from the project root):
-    uv run tests/shots_d1s.py OUT_DIR
+    uv run tests/shots_d1s.py OUT_DIR [--claims]
+
+--claims: the claim-level scenes instead (docs/debate-drama-v2.md §5.1): a land, a cut and the dismantle scene, an
+earlier stage's scene kept for the final stage, an excuse coming back (act1_03A_callback), the recall with its land
+scene, the do:break scene's end (the Break), the time limit's ending with whole-number credibility, a noted claim's
+choosing screen without a damage preview, the three stage title cards, a wrong entry pick in the system caption.
 """
 
 from __future__ import annotations
@@ -96,6 +101,84 @@ def plan(ticks: dict) -> list[tuple[str, str, int]]:
     return out
 
 
+def step_tick(at, m: dict, route: str, rn: int, pred) -> int | None:
+    """The tick at which the first shown oracle step of round `rn` (0 = the opening) matching `pred` appears: the
+    check's step list and the screen's text / card events align one to one (check_d1s_play check_steps)."""
+    from sherefox_ref.v2.resolve import debate_start_events
+    rounds = G.forced(route)
+    d = C.LN.staged_debate_steps(G.CH, G.route_picks(route), debate_start_events(rounds[0][0]), rounds,
+                                 [None] * len(rounds))
+    if rn == 0:
+        want, lo, hi = d["opening"], m["begin"], m["lock1"]
+    else:
+        want, lo, hi = d["rounds"][rn - 1]["steps"], m[f"lock{rn}"], m.get(f"lock{rn + 1}", m["end"])
+    want = [st for st in want if G.shown(st)]
+    got = C.ui_events(at, lo, hi)
+    for st, g in zip(want, got):
+        if pred(st):
+            return g[0]
+    return None
+
+
+def claims_plan(ticks: dict) -> list[tuple[str, str, int]]:
+    """(shot name, route, tick) of the claim-level scenes and this task's fixes (--claims)."""
+    out = []
+    cache: dict = {}
+
+    def tr(route):
+        if route not in cache:
+            name = f"d1s_route{route}"
+            cache[route] = (C.run(name, f"tests/d1splay_harness{route}", ticks[name], "zh-TW")[0],
+                            ticks[name + "_marks"])
+        return cache[route]
+
+    def scene_row(name, route, rn, scene, row=1, delay=25):
+        at, m = tr(route)
+        t = step_tick(at, m, route, rn, lambda st: st.kind == "scene" and st.scene == scene and st.row >= row)
+        if t is None:
+            raise SystemExit(f"{name}: {scene} row {row} not in route {route} round {rn}")
+        out.append((name, route, t + delay))
+    scene_row("01_land_method_land_01A", "5", 7, "method_land_01A", 2)
+    scene_row("02_cut_method_cut_01A", "1", 2, "method_cut_01A", 4)
+    scene_row("03_dismantle_act3_L2", "2", 7, "act3_dismantle_L2", 4)
+    scene_row("04_kept_scene_in_final_act1_04A", "3", 10, "act1_04A", 2)
+    scene_row("05_excuse_back_act1_03A_callback", "c1", 13, "act1_03A_callback", 1)
+    scene_row("06a_recall", "3", 2, "recall", 1)
+    scene_row("06b_recall_land_act1_land_11_row2", "3", 2, "act1_land_11", 2)
+    at, m = tr("2")
+    t = first(at, m["lock7"], lambda p, c: p.get("cutin.big") == "CUT_RONPA" and "cutin.big_seq" in c)
+    out.append(("07_do_break_ronpa", "2", t + 25))
+    scene_row("07b_do_break_scene_end", "2", 7, "act3_dismantle_L2", 13, 10)
+    at, m = tr("6")
+    t = step_tick(at, m, "6", len(G.forced("6")), lambda st: st.kind == "scene" and st.scene == "timeout_win"
+                  and st.row == 2)
+    out.append(("08_time_limit_whole_numbers", "6", t + 25))
+    # a noted claim selected: the amber warning and no damage preview (route 1's first bag probe that would be noted)
+    at, m = tr("1")
+    n = next(n for n in range(1, 20) if f"warnB{n}" in m and at.get(m[f"warnB{n}"], P("warn_kind")) == 1.0)
+    out.append(("09_noted_claim_no_preview", "1", m[f"warnB{n}"] + 2))
+    for i, (route, rn, sc) in enumerate((("1", 0, "method_open"), ("3", 2, "act1_open"), ("3", None, "final_open")), 1):
+        at, m = tr(route)
+        if rn is None:      # the round whose playback opens that stage
+            from sherefox_ref.v2.resolve import debate_start_events
+            rounds = G.forced(route)
+            d = C.LN.staged_debate_steps(G.CH, G.route_picks(route), debate_start_events(rounds[0][0]), rounds,
+                                         [None] * len(rounds))
+            rn = next(j for j, rd in enumerate(d["rounds"], 1) if any(st.scene == sc for st in rd["steps"]))
+        t = step_tick(at, m, route, rn, lambda st, sc=sc: st.kind == "scene" and st.scene == sc and st.row == 1)
+        if t is None:
+            raise SystemExit(f"title card {sc} not in route {route} round {rn}")
+        out.append((f"10{'abc'[i - 1]}_title_card_{sc}", route, t + 45))
+    # a wrong entry pick: the card's text in the system caption
+    for route in G.ROUTES:
+        at, m = tr(route)
+        t = step_tick(at, m, route, 0, lambda st: st.kind == "pick" and st.sys)
+        if t is not None:
+            out.append(("11_entry_wrong_pick_caption", route, t + 20))
+            break
+    return out
+
+
 def main() -> int:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -103,7 +186,7 @@ def main() -> int:
     try:
         subprocess.run([sys.executable, str(TESTS / "gen_d1s_play.py")], check=True, cwd=ROOT)
         ticks = json.loads((TESTS / "d1s_ticks.json").read_text(encoding="utf-8"))
-        shots = plan(ticks)
+        shots = claims_plan(ticks) if "--claims" in sys.argv else plan(ticks)
         by_route: dict[str, list[tuple[str, int]]] = {}
         for name, route, t in shots:
             by_route.setdefault(route, []).append((name, t))

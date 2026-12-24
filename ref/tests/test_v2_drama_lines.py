@@ -279,3 +279,58 @@ def test_fooled_value_is_his_credibility():
                     seen += 1
                     assert dict(st.args)["hp"] == LN._num(s2.opp_hp)
     assert seen > 0
+
+
+def test_entry_pick_shows_no_line_of_hers():
+    """Scene writer's review of release 1: an observation card is a third-person note, not her speech. A right pick
+    shows nothing of its own (the host's entry_answer_<n> follows at once); a wrong pick shows the card's text as the
+    system caption, without a speaker, before entry_wrong. The step stays as the pick's marker (args: the card)."""
+    from sherefox_ref.v2.model import initial_state
+    from sherefox_ref.v2.resolve import debate_start_events
+    for picks in S.PICKS:
+        s0 = initial_state(RA.ROUTES["1"].loadout, S.CH, S.entry_result(picks))
+        steps, _ = LN.staged_opening(S.CH, picks, debate_start_events(s0), LN.Memo())
+        marks = [j for j, x in enumerate(steps) if x.kind == "pick"]
+        assert marks
+        for j in marks:
+            x = steps[j]
+            key = dict(x.args)["card"]
+            assert not x.who and not x.line, x
+            nxt = steps[j + 1]
+            assert nxt.kind == "scene"
+            if x.sys:
+                assert x.sys == key and nxt.scene == "entry_wrong", (picks, x, nxt)
+            else:
+                assert nxt.scene.startswith("entry_answer_"), (picks, x, nxt)
+        assert any(steps[j].sys for j in marks) == any(p != r for p, r in zip(picks, ("ENT1", "ENT2", "ENT3")))
+
+
+def test_excuse_flags_follow_played_lines():
+    """Scene writer's review of release 1: an excuse flag is set by the flagged line being played (a scene row's key
+    after swaps, or a default line that was not replaced) or by the flagged scene having played, never by the claim
+    event alone: each flag's round is the first non-held round of the debate whose steps play such a line or scene
+    (none: the flag stays unset), with the claim scenes on and off."""
+    def first_round(d, evs, f):
+        for i, (rd, ev) in enumerate(zip(d["rounds"], evs), 1):
+            if any(e["kind"] in ("claim_noted", "claim_blocked") for e in ev):
+                continue
+            if any(x.line in f.lines for x in rd["steps"]) or any(sc in f.scenes for sc, _ in plays(rd["steps"])):
+                return i
+        return 0
+    cases = []
+    for name in ROUTES:
+        r, rp, _ = RL.route_debate(name)
+        rounds = [(rp.states[i - 1], r.rounds[i - 1][0], r.rounds[i - 1][1]) for i in range(1, len(rp.states))]
+        cases.append((f"route {name}", (RL.PICKS[r.entry], rp.events[0], rounds, [None] * len(rounds)), rp.events[1:]))
+    for carry in S.CARRY:
+        for seed in range(8):
+            picks, start, rounds, tells, evs = S.debate(carry, seed, "seeker")
+            cases.append((f"seeker {carry} {seed}", (picks, start, rounds, tells), evs))
+    n = 0
+    for label, args, evs in cases:
+        for on in (True, False):
+            dd = LN.staged_debate_steps(S.CH, *args, claim_scenes=on)
+            for i, f in enumerate(D.FLAGS):
+                assert dd["memo"].drama.flags[i] == first_round(dd, evs, f), (label, on, f.name)
+                n += dd["memo"].drama.flags[i] > 0
+    assert n > 0

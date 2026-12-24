@@ -66,7 +66,11 @@ def render(st: LN.Step) -> list[str]:
         out.append(f"- 〔{st.scene} {st.row}〕 {who}：{fill(scene_text(st), st.args)}{key}")
         return out
     if st.kind == "pick":
-        out.append(f"- （她出示觀察卡）「{text_of(st.line)}」 `{st.line}`")
+        card = dict(st.args)["card"]
+        if st.sys:      # a wrong pick: the card's text in the system caption
+            out.append(f"- （她出示觀察卡，答錯）【系統】{text_of(st.sys)} `{st.sys}`")
+        else:           # a right pick shows nothing of its own
+            out.append(f"- （她出示觀察卡〈{text_of(card)}〉，答對：不另顯示） `{card}`")
         return out
     if st.line:
         who = name_of(st.who) if st.who else "旁白"
