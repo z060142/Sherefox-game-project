@@ -92,16 +92,17 @@ headless). It also checks the game.json `display` block and that the settings su
 
 `uv run tests/check_settings.py` also checks the title's version panel (docs/ui-contracts.md「title：版本選單」). It
 regenerates eight recordings (`tests/gen_playthrough.py` `title_menus`): `title_menu.atrec`, `title_menu_debate.atrec`,
-`title_menu_trial.atrec`, `title_menu_staged.atrec`, and the same with `_en` (first the title's language toggle, so the panel's rows are written
+`title_menu_trial.atrec`, `title_menu_staged.atrec`, `title_menu_chapter.atrec`, and the same with `_en` (first the title's language toggle, so the panel's rows are written
 again in English), and replays each with `--ports` and with `xtatrium trace --signals world.*`:
 
 | Recording | What it asserts |
 |---|---|
-| (static) | `data/versions.json` has the rows staged, staged_debate, old, old_debate, trial in this order with their chapter, debateOnly and enabled (103/0/off, 103/1/off, 101/0, 101/1, 102/0); `game.json` registers the table; the imported `ui/project/title/title.xt`: the v2 entry emits `menu_open` and shows `UI_V2_TITLE_ENTRY`, `CHAP_D01_TITLE`, `UI_V2_MENU_VERSIONS`; the panel `#v2menu` is `display=menu_on`, `focus-trap`, Esc closes; `#ver-list` repeats `versions`, a row is `disabled=item(enabled) \| not` and sends `set(version, repeat.index)`, its title and note bind `item(title)` / `item(note)`, the tag `UI_V2_MENU_WIP` is `display=item(enabled) \| not`; no `v2dev` / `stagedev`; the chapter entries, settings, quit and the language toggle are disabled while the panel is open |
-| `title_menu`, `title_menu_en` | the rows the panel shows when it opens: the five titles and notes in the language of the moment, enabled false, true, true, true, true (`_en`: written in zh-TW at start, again in English after the toggle); `menu_on` true after each open, false after 返回, Esc on the panel, Esc on 返回 and the chosen row; the title's emits are exactly the opens, the closes, the chosen `version` (and `lang_toggle`): a click on the disabled row `staged`, where the v2 entry is, and on Ch.1's place outside the panel sends nothing while the panel stays open; the disabled rows never take the focus; from Enter on the entry the focus goes panel, 返回, rows 1, 2, 3, 4, panel, 返回, row 1 (Tab), row 2 (Down), row 1 (Up), row 2 (Down); after every close the focus is back on the entry; Enter on `old`: `world.stepRow` changes once, to D01_00, `world.verStart` with it, no `world.d1Dev`; the title is hidden |
+| (static) | `data/versions.json` has the rows staged, staged_debate, old, old_debate, trial in this order with their chapter, debateOnly and enabled (103/0, 103/1, 101/0, 101/1, 102/0, all enabled); `game.json` registers the table; the imported `ui/project/title/title.xt`: the v2 entry emits `menu_open` and shows `UI_V2_TITLE_ENTRY`, `CHAP_D01_TITLE`, `UI_V2_MENU_VERSIONS`; the panel `#v2menu` is `display=menu_on`, `focus-trap`, Esc closes; `#ver-list` repeats `versions`, a row is `disabled=item(enabled) \| not` and sends `set(version, repeat.index)`, its title and note bind `item(title)` / `item(note)`, the tag `UI_V2_MENU_WIP` is `display=item(enabled) \| not`; no `v2dev` / `stagedev`; the chapter entries, settings, quit and the language toggle are disabled while the panel is open |
+| `title_menu`, `title_menu_en` | the rows the panel shows when it opens: the five titles and notes in the language of the moment, enabled true for all five (`_en`: written in zh-TW at start, again in English after the toggle); `menu_on` true after each open, false after 返回, Esc on the panel, Esc on 返回 and the chosen row; the title's emits are exactly the opens, the closes, the chosen `version` (and `lang_toggle`): a click where the v2 entry is and on Ch.1's place outside the panel sends nothing while the panel stays open; a disabled row (none now) never takes the focus; from Enter on the entry the focus goes panel, 返回, rows 0, 1, 2, 3, 4, panel, 返回, row 0 (Tab), row 1 (Down), row 0 (Up), row 1, row 2 (Down); after every close the focus is back on the entry; Enter on `old`: `world.stepRow` changes once, to D01_00, `world.verStart` with it, no `world.d1Dev`; the title is hidden |
 | `title_menu_debate`, `_en` | the row `old_debate`: `world.stepRow` -> D01_06 (`d1debate`), `world.d1Dev` true, no `world.verStart` |
 | `title_menu_trial`, `_en` | the row `trial`: `world.stepRow` -> STG_00 (`d1show`), `world.verStart` |
 | `title_menu_staged`, `_en` | the row `staged_debate` (enabled since the staged screen, docs/flows.md §4.16): `world.stepRow` -> D01S_06 (`d1sdebate`, chapter 103), `world.d1Dev` true (the fixed loadout), no `world.verStart` |
+| `title_menu_chapter`, `_en` | the row `staged` (the whole chapter 103, docs/flows.md §4.17): `world.stepRow` -> D01S_00 (`paper`), `world.verStart`, no `world.d1Dev` |
 
 ## Investigation area arrows
 
@@ -607,6 +608,44 @@ recording's port trace: the entry with its cards, a wrong pick, `method_open`'s 
 the final stage, an amber and a red warning, a noted round's playback, a stage result scene and its line, stage 2's
 card and the recall, the break, the result overlay, a time-limit ending; zh-TW and English, `--renderer wgpu --msaa
 4`). The harness copies are removed afterwards.
+
+## Chapter 103, the whole staged chapter
+
+```
+uv run tests/check_d1s_chapter.py
+```
+
+`tests/gen_d1s_chapter.py` writes `tests/d1s_chapter.atrec` and the harness `tests/d1schap_harness` (tests/gen_d1_play.py's
+harness of route A, pinning chapter 101's opponent, plus a flow `d1stest` that pins the staged opponent to ref
+`routes_acts` route 1 by `world.d1sRound`; no loadout swap). One session from the title (docs/flows.md §4.17):
+
+1. the row `staged`: S01, S02, S03, `search_permit`, the investigation (every hotspot; A01 and A04, then E02, refused),
+   the carry screen (Ask Arthur on arrival, `routes_acts.FULL`'s eight, Ask Arthur twice, a ninth that does not fit,
+   confirm, yes), the staged debate through `tests/gen_d1s_play.py` `staged_play` itself (route 1's entry picks, rounds,
+   outro; started by the carry screen's yes), the result overlay's 繼續, S08, the result screen, S09, S10, S11's back;
+2. the row `old`: chapter 101 as `tests/gen_d1_full.py` plays route A (warm-up, investigation, carry, pinned debate,
+   ending, back to the title);
+3. the row `staged` again: the evidence hotspots only, A01, seven carried (`SECOND_CARRY`), up to the staged debate's
+   first choosing screen (`staged_play` without rounds).
+
+Replayed in zh-TW and English. Asserted: the warm-up never shows in chapter 103; S02, S03 and the six `search_permit`
+lines in order with their text and name plate (the scene file's speakers, each in focus); the investigation starts
+with 2 appraisals, nothing found, an empty notes page; after two appraisals the third is not offered and refused;
+W1-W3 not on the notes page; the carry list without E01, `{max}` 8, full at 8, the ninth refused with
+`UI_V2_CARRY_FULL`; Ask Arthur L008, L007, L012 with eight (L011 never) and L008, L007, L011 with seven; the confirm
+list of what stays (never E01); the first choosing screen's `ev_table` / `ev_bag` (ids, exhibit, source) equal the
+reference model's for the loadout handed over (`check_d1s_play.lists` on `initial_state`), both runs, and nothing left
+behind is offered; the overlay's button text `BTN_RES_CONTINUE`; S08, the result screen (grade, rounds, win,
+reputation rows, favour), the S09 headline and body, S10 against ref `epilogue` / `results.compute` of route 1's final
+state; S11 and back to the title; chapter 101 in between starts clean (its warm-up, 2 appraisals, nothing found, an
+empty notes page, 13 carry rows with `{max}` 9) and reaches its result and the title; chapter 103 again starts clean;
+every D01 screen settled on its first visible tick (`check_d1_full.check_settled`); no stderr line. The harness is
+removed at the end; nothing left in `%TEMP%`.
+
+Review screenshots: `uv run tests/shots_d1s_chapter.py OUT_DIR` (search_permit, the investigation, the evidence list
+after the refused third appraisal, the notes page, the carry screen with eight and the ninth refused, the first
+choosing screen, the overlay, S08, the result screen, S09, S10, S11, the second run's carry and choosing screens;
+zh-TW and English, `--renderer wgpu --msaa 4`).
 
 ## Temp-leak check (D01 checks)
 

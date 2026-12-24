@@ -51,7 +51,8 @@ def plan(info: dict) -> list[tuple[str, int]]:
             ("05_notes_page", m["notes_page"] + 10),
             ("06_carry_8_no_E01", m["chosen"] + 4),
             ("07_carry_ninth_refused", m["ninth"] + 4),
-            ("08_debate_first_choosing", first_choose(at, m["begin"]) + 10),
+            ("08a_debate_first_choosing", first_choose(at, m["begin"]) + 90),
+            ("08b_debate_first_choice_made", m["chosen1"]),
             ("09_result_overlay_continue", m["result"] + 5),
             ("10_s08_first_line", m[next(k for k in m if k.startswith("s08_"))] + 10),
             ("11_result_screen", m["over"] + 10),
@@ -59,7 +60,7 @@ def plan(info: dict) -> list[tuple[str, int]]:
             ("13_s10_notes", m[next(k for k in m if k.startswith("s10_"))] + 10),
             ("14_s11", m["s11"] + 10),
             ("15_again_carry_7", m["again_chosen"] + 4),
-            ("16_again_debate_first_choosing", first_choose(at, m["again_begin"]) + 10)]
+            ("16_again_debate_first_choosing", first_choose(at, m["again_begin"]) + 90)]
 
 
 def main() -> int:
