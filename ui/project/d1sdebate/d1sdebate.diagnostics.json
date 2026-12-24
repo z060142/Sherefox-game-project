@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "tool": "xtframe-import 0.15.0",
+  "source": "ui/boards",
+  "items": [
+    {
+      "code": "anchor.rewritten",
+      "severity": "info",
+      "message": "anchor: #bg-d01-parlour right: auto; width: 1280px; bottom: auto; height: 720px -> anchor: stretch stretch screen",
+      "element": "bg-d01-parlour",
+      "source": "D1sDebate.dc.html",
+      "line": 334,
+      "col": 0,
+      "ui": "d1sdebate",
+      "detail": {
+        "property": "anchor",
+        "from": "right: auto; width: 1280px; bottom: auto; height: 720px",
+        "to": "anchor: stretch stretch screen"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "maybe",
+        "editor": {
+          "op": "repair.anchor",
+          "args": {}
+        }
+      },
+      "accepted": false
+    },
+    {
+      "code": "style.geometryInline",
+      "severity": "info",
+      "message": "the board's inline geometry of 308 element(s) is written to their <layout> #id rules (#d1sdebate, #bg-d01-parlour, #sheet, #hud-of, #opp-fig, ...)",
+      "element": "",
+      "source": "D1sDebate.dc.html",
+      "line": 327,
+      "col": 0,
+      "ui": "d1sdebate",
+      "detail": {
+        "elements": "308",
+        "ids": "#d1sdebate #bg-d01-parlour #sheet #hud-of #opp-fig #cedric-composed #cedric-uneasy #cedric-cornered #cedric-angry #cedric-guilt #stage #st-scene #st-bg #st-slot-c #st-out-c #sto-c-cedric #st-zoom-c #st-push-c #st-ink-c #st-face-c #stf-c-cedric #st-slot-l #st-out-l #sto-l-cedric #st-zoom-l #st-push-l #st-ink-l #st-face-l #stf-l-cedric #st-slot-r #st-out-r #sto-r-cedric #st-zoom-r #st-push-r #st-ink-r #st-face-r #stf-r-cedric #st-spot-l #st-spot-c #st-spot-r #st-cold #st-warm #st-speed #st-speed-a #st-speed-a-svg #st-speed-b #st-speed-b-svg #st-sys #st-cap-ent #st-cap-mark #st-cap-wait #st-cap-more #st-dlg #st-rule #st-who #st-who-rule #st-line #st-more-ent #st-more #ent-head #ent-k #ent-wrong #st-me #st-me-l #st-me-track #st-me-fill #st-me-n #st-float-me #st-flash #opp-plate #opp-name #mast-bg #mast #mast-top #mast-name #mast-extra #round #mast-rule #seg-head #seg-title #seg-topic #seg-side #seg-res #seg-r1 #seg-r2 #seg-score #seg-round #opp-cred #opp-cred-l #opp-cred-n #opp-track #opp-fill #scn-fo #float-opp #guard-down #guard-down-t #psych #g-p #g-p-n #g-p-b0 #g-p-b1 #g-p-b2 #g-p-s1 #g-p-s2 #g-p-s3 #g-g #g-g-n #g-g-b0 #g-g-b1 #g-g-b2 #g-g-s1 #g-g-s2 #g-g-s3 #g-a #g-a-n #g-a-b0 #g-a-b1 #g-a-b2 #g-a-s1 #g-a-s2 #g-a-s3 #btn-record #btn-record-t #ochain-box #ochain-title #ochain-hint #ochain-empty #ochain #oc #oc-iss #oc-t #picker #pk-ev-k #pk-ev-scroll #ev-h-table #evt #evt-r #evt-t #evt-x #ev-e-table #ev-h-bag #evb #evb-r #evb-t #ev-e-bag #pk-cl-k #pk-cl-scroll #cls #clm #clm-kind #clm-t #clm-tags #clm-iss #hint-wrap #hint-box #hint-who #hint-text #hint2-box #hint2-who #hint2-text #thesis #th-k #th-chip #th-unsaid #th-on #th-down #th-label #th-goal #th-links #notebook #nb-k #nb-text #tell #tell-head #tell-last #tell-last-t #tell-bubble #tell-hes #tell-card #clar-c #clar-v #tell-cands #cand-a #cand-a-0 #cand-a-1 #cand-a-2 #cand-a-3 #cand-a-4 #cand-a-lk #cand-sep #cand-b #cand-b-0 #cand-b-1 #cand-b-2 #cand-b-3 #cand-b-4 #cand-b-lk #tell-pos #tell-gesture #tell-dying #me-cred #me-cred-l #me-track #me-fill #me-cred-n #me-combo #me-hk #me-hk-n #me-shisshu #hud-fm #float-me #pchain-box #pchain-title #ronpa-ready #ronpa-ready-t #ronpa-t #pchain-empty #pchain #pc #pc-iss #pc-crack #pc-t #confirm #sum-claim #sum-arrow #sum-target #sum-pv #sum-cc #sum-armed #desc-line #acts #acts-0 #act-1 #act-1-k #act-1-t #grp-rebut #act-2 #act-2-k #act-2-t #act-3 #act-3-k #act-3-t #act-4 #act-4-k #act-4-t #btn-guard #guard-t #guard-lamp #guard-n #acts-1 #eg-head #eg-prompt #act-5 #act-5-t #act-6 #act-6-t #acts-2 #ls-prompt #act-7 #act-7-t #act-6b #act-6b-t #warn #warn-mark #warn-text #btn-lock #btn-lock-t #hit #ent-cards #ent-1 #ent-1-k #ent-1-t #ent-2 #ent-2-k #ent-2-t #ent-3 #ent-3-k #ent-3-t #record #record-panel #rec-title #rec-desc #rec-cracks #rec-close #rec-close-t #rec-rule #rec-scroll #recs #rec #rec-n #rec-t #rec-use #rec-soph #rec-crack #rec-state #res #res-bg #res-dim #res-card #res-title #res-rule #res-grade #res-rounds #res-s1 #res-s2 #res-score #res-back #res-back-t"
+      },
+      "fix": {
+        "kind": "editor",
+        "applicability": "hint",
+        "editor": {
+          "op": "doc.source",
+          "args": {
+            "file": "layout"
+          }
+        }
+      },
+      "accepted": false
+    }
+  ]
+}

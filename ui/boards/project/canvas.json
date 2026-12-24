@@ -144,6 +144,14 @@
       "h": 720,
       "title": "D1End",
       "page": "main"
+    },
+    "D1sDebate.dc.html": {
+      "x": 0,
+      "y": 14400,
+      "w": 1280,
+      "h": 720,
+      "title": "D1sDebate",
+      "page": "main"
     }
   },
   "order": [
@@ -164,7 +172,8 @@
     "D1Carry.dc.html",
     "D1Warm.dc.html",
     "D1Result.dc.html",
-    "D1End.dc.html"
+    "D1End.dc.html",
+    "D1sDebate.dc.html"
   ],
   "pages": [
     "main"
