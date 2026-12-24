@@ -197,6 +197,24 @@ UTF-8，LF，有標頭：`id,bg,slot_l,slot_c,slot_r,focus,style,note`。每個 
 
 章 102 「演出試作」：`steps` 一列 `STG_00`，種類 `d1show`，`arg` ＝ `d1_show.csv` 的場景依序以逗號連接，每張操作卡 `ops_<step>` 插在它的戲段之前（`build_data.stage_playlist`）：`entry_open`、`ops_1`、`entry_reason_1`、`entry_answer_1`、`ops_2` …、`entry_win`、`ops_4`、`method_open`、`ops_5`、`method_land_W1A`、`ops_6`、`method_noted_E11`、`deflect_method`、`ops_7`、`method_cut_06A`、`ops_8`、`method_win`、`ops_9`、`recall`、`act1_land_11`（跳過第 1 列：說法台詞在 `method_noted_E11` 已說過）；最多 48 項（`gen_debui_v2.PLAYLIST_MAX`）。真正的遊戲裡三個 `entry_reason_*` 之後要等玩家選觀察卡，試作直接接著播答案的戲段。
 
+### 3.3 標題的版本選單：`versions`
+
+分支 `v2-stage`。標題 v2 項目的「選擇版本」面板（`docs/ui-contracts.md`「title：版本選單」、`docs/flows.md` §4.1）的列。來源 `source/staging/versions.csv`（本倉庫寫），`tools/build_data.py` `build_versions` 依 `order` 排序寫成 `data/versions.json`，`game.json` 的 `tables.versions`。面板的列號就是表的列號（`title.version`）。
+
+| CSV 欄 | 表欄 | 型別 | 意義 |
+|---|---|---|---|
+| `id` | `id` | string | 列的代號（`[a-z][a-z0-9_]*`，不重複；測試以它找列） |
+| `order` | `order` | number | 面板上的順序（整數，不重複；表依它排序） |
+| `title_key` | `titleKey` | string | 列的標題字串鍵 |
+| `note_key` | `noteKey` | string | 一行說明的字串鍵 |
+| `chapter` | `chapter` | number | 要開始的章（`steps.chapter`） |
+| `debate_only` | `debateOnly` | number | 0：從該章 idx 0 的列開始（整章）；1：從該章 kind 為 `d1debate` 的列開始，`world.d1Dev` true（固定攜帶組） |
+| `enabled` | `enabled` | bool（CSV 0／1） | false：面板上淡色、標「製作中」，點了什麼都不做 |
+
+目前五列：`staged`（章 103 整章，停用）、`staged_debate`（章 103 只玩論戰，停用）、`old`（章 101 整章）、`old_debate`（章 101 只玩論戰：原本的開發入口 `v2dev`）、`trial`（章 102：原本的 `stagedev`）。
+
+**開一列**：把該列的 `enabled` 改成 1，`uv run tools/build_data.py`（再 `xtatrium pack` 不需要：表是遊戲資料，不在 UI 包裡）。`build_data` 檢查：字串鍵存在、數字欄是整數、`debate_only`／`enabled` 為 0 或 1；`enabled` 的列其章要有步驟列，`debate_only` 的還要有 `d1debate` 列，否則建置失敗（所以章 103 還不存在時 `staged`／`staged_debate` 開不起來）。新增一列：CSV 加一行與它的兩個字串（遊戲側字串放 `source/localization/stage_placeholders.csv`），不必改流圖或板子。
+
 ## 4. `evidence`：證物卡（依 id；G-01、S-01、熱身觀察卡在最後）
 
 | 欄 | 型別 | 意義 | 來源 |

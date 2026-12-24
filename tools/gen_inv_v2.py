@@ -187,9 +187,12 @@ def gen_d01inv() -> Graph:
         seti(p, clear, g.k(0))
         return p
 
-    # ---- the chapter starts (the title's v2 entry chooses chapter 101): reset everything, the constant lists, the
+    # ---- the chapter starts (title.chapter = 101): reset everything, the constant lists, the
     # hotspot counts, the warm-up result's default
-    start = g.when("start", "ui#title.chapter.emitted", T("isD01", f"chSel == {D01_CHAPTER}"))
+    # (or the version menu's whole-chapter row for chapter 101: main's world.verStart with world.verChapter)
+    g.put("verCh", "world.verChapter")
+    start = g.merge("startAny", g.when("startCh", "ui#title.chapter.emitted", T("isD01", f"chSel == {D01_CHAPTER}")),
+                    g.when("startVer", "world.verStart", T("isD01v", f"verCh == {D01_CHAPTER}")))
     for coll in ("i1", "i1S", "i1SpSt", "i1Left", "i1LocSel", "i1LocDone", "i1CSel", "i1CMark", "i1OptSel",
                  "d1PrivNote"):
         g.edge(start, g.eff(f"clr_{coll}", "atrium.map.clear", coll))

@@ -293,11 +293,13 @@ class Graph:
         return f"{name}.trigger"
 
     def ui_list(self, name: str, port: str, source: str, fields: dict, localize: list | None = None,
-                bare: bool = False) -> str:
+                bare: bool = False, key: str | None = None) -> str:
         """atrium.ui.list (08 §8.4): `fields` maps a struct field to a source column of the collection (item / index;
         key / value / index) or a reference keyed by the row key (tref(), "coll:<n>.contains", "map:<n>"). `bare`:
         one field, written as a value array for a list<bool|number|string> port (AT-047)."""
         params = {"port": port, "source": source, "fields": json.dumps(fields, ensure_ascii=False)}
+        if key:
+            params["key"] = key   # a table source: the column holding the row key
         if localize:
             params["localize"] = localize
         if bare:
@@ -360,19 +362,11 @@ SCENE_BG = {"kitchen": "kitchen_morning", "clock_shop": "clockshop", "boiler_roo
 SCENE_NAME = {(1, "kitchen"): "SCENE_CH01_KITCHEN", (2, "clock_shop"): "SCENE_CH02_CLOCKSHOP",
               (3, "boiler_room"): "SCENE_CH03_BOILER", (3, "deck"): "SCENE_CH03_DECK", (3, "dock"): "SCENE_CH03_DOCK"}
 D01_CHAPTER = 101        # the v2 demo D01's chapter number in the steps table (tools/build_data.py D01_CHAPTER)
-D01_DEV_KIND = "d1debate"   # the title's dev shortcut enters the D01 row of this kind (docs/flows.md §4.13)
+# a debate_only row of the title's version menu enters its chapter's step of this kind (docs/flows.md §4.1;
+# tools/build_data.py VERSIONS_DEBATE_KIND)
+VERSIONS_DEBATE_KIND = "d1debate"
 D01_CLOSE_ARG = "D01_CLOSE"   # the D01 closing paper's step arg: main resolves it to D01_CLOSE_<world.d1Paper> (4.4)
-
-
-def d01_dev_row() -> str:
-    return next(s["id"] for s in load("steps") if s["chapter"] == D01_CHAPTER and s["kind"] == D01_DEV_KIND)
-
-
-STAGE_KIND = "d1show"   # the stage showcase (chapter 102): the title's second dev chip enters its row
-
-
-def stage_row() -> str:
-    return next(s["id"] for s in load("steps") if s["kind"] == STAGE_KIND)
+STAGE_KIND = "d1show"   # the stage showcase (chapter 102, the version menu's row `trial`)
 
 
 def scene_key(g: "Graph", name: str, chapter: str, scene: str) -> str:
@@ -539,6 +533,9 @@ SIGNALS = {
     "notesOpen": {"type": "pulse"},                     # debate_ui -> main: show the opponent notes overlay
     "notesShown": {"type": "bool", "initial": False},   # main: the opponent notes overlay is open
     "settingsShown": {"type": "bool", "initial": False},  # main: the settings overlay is open (the debate pauses)
+    # main: a whole-chapter row of the title's version menu started chapter verChapter (as title.chapter would)
+    "verStart": {"type": "pulse"},
+    "verChapter": {"type": "number", "initial": 0},
     # music (rulings H1-H3, the design's BGM cue table): the moment and the BGM id the `music` flow plays (the scene
     # cue's track while one is in effect, else the moment's; "" = silence) (docs/flows.md §4.10)
     "bgmMoment": {"type": "string", "initial": "title"},
@@ -853,53 +850,57 @@ def gen_main() -> Graph:
     g.node("chapter", "atrium.table.get", table="steps", column="chapter", type="number")
     g.node("begin", "filter", op="deadband", threshold=0)
     g.node("rebegin", "merge")
-    # the v2 demo's dev shortcut (title.v2dev) enters at the D01 debate row (docs/flows.md §4.13): the same latch and
-    # restart logic as a chapter, its row chosen by `entry` (switched before the pulses reach the latch); world.d1Dev
-    # tells the debate to load route A's fixed set (a chapter choice clears it)
+    # the title's version menu (docs/flows.md §4.1, docs/data-schema.md §3.3): a row of the panel sends its index in
+    # the versions table (title.version). An enabled row whose start is in the steps table starts like a chapter
+    # choice (the same latch and restart logic, its row chosen by `entry`, switched before the pulses reach the
+    # latch): debateOnly 0 at its chapter's first step (idx 0), debateOnly 1 at its chapter's debate step
+    # (VERSIONS_DEBATE_KIND) with world.d1Dev (the debate loads route A's fixed set; a chapter choice or a whole-chapter
+    # row clears it). A whole-chapter row also sends world.verChapter, then world.verStart: what title.chapter tells
+    # the chapter's own flows (d01inv resets D01 on it). A disabled row, or one whose start is not there, does nothing.
     # the v2 demo's S11 back to title (4.4) also goes through chPick: it samples -1 (no step) instead of the chosen
     # row (one value into cur.set; these edges come before every other edge of the same pulses)
-    # the stage showcase (title.stagedev, chapter 102's d1show row) enters the same way; when its scenes are done
-    # (world.d1ShowEnd: d01_debate_ui, its scene player done on a d1show step) it goes back to the title like S11's back
+    # chapter 102's showcase (a d1show step, its version row `trial`): when its scenes are done (world.d1ShowEnd:
+    # d01_debate_ui, its scene player done on a d1show step) it goes back to the title like S11's back
     showEnd = "world.d1ShowEnd"
+    g.put("verIdx", "ui#title.version")
+    g.tget("verCh", "versions", "chapter", "verIdx", "number")
+    g.tget("verDeb", "versions", "debateOnly", "verIdx", "number")
+    g.n("verOn", g.tget("verOnB", "versions", "enabled", "verIdx", "bool"))
+    g.tostr("verChT", "verCh")
+    g.tfind("verFirst", "steps", "chapter", "verChT", filters={"idx": "0"})
+    g.tfind("verDebRow", "steps", "chapter", "verChT", filters={"kind": VERSIONS_DEBATE_KIND})
+    g.x("verRow", "verDeb ? verDebRow : verFirst")
+    g.x("verOk", "verOn && verRow >= 0")
+    g.x("verWholeN", "!verDeb")
+    g.x("verDebN", "verDeb")
+    verGo = g.when("verGo", "ui#title.version.emitted", "verOk_t")
     g.toggle("endBack")
     g.edge("ui#d1end.back", "endBack.setTrue")
     g.edge(showEnd, "endBack.setTrue")
     g.edge("ui#title.chapter.emitted", "endBack.setFalse")
-    g.edge("ui#title.v2dev", "endBack.setFalse")
-    g.edge("ui#title.stagedev", "endBack.setFalse")
-    g.node("devRow", "atrium.table.find", table="steps", column="id")
-    g.edge(g.k(d01_dev_row()), "devRow.value")
-    g.node("stageRow", "atrium.table.find", table="steps", column="id")
-    g.edge(g.k(stage_row()), "stageRow.value")
-    g.node("entry", "state", initial="ch", states=["ch", "dev", "stage"],
-           transitions=[{"from": "*", "on": "ch", "to": "ch"}, {"from": "*", "on": "dev", "to": "dev"},
-                        {"from": "*", "on": "stage", "to": "stage"}])
+    g.edge(verGo, "endBack.setFalse")
+    g.node("entry", "state", initial="ch", states=["ch", "ver"],
+           transitions=[{"from": "*", "on": "ch", "to": "ch"}, {"from": "*", "on": "ver", "to": "ver"}])
     g.edge("ui#title.chapter.emitted", "entry.ch")
-    g.edge("ui#title.v2dev", "entry.dev")
-    g.edge("ui#title.stagedev", "entry.stage")
+    g.edge(verGo, "entry.ver")
     g.toggle("d1dev")
-    g.edge("ui#title.v2dev", "d1dev.setTrue")
+    g.edge(g.when("verDevOn", verGo, "verDebN_t"), "d1dev.setTrue")
     g.edge("ui#title.chapter.emitted", "d1dev.setFalse")
-    g.edge("ui#title.stagedev", "d1dev.setFalse")
+    verWhole = g.when("verWhole", verGo, "verWholeN_t")
+    g.edge(verWhole, "d1dev.setFalse")
     g.edge("d1dev.value", "world.d1Dev")
-    g.node("entryDev", "compare", op="eq")
-    g.edge("entry.index", "entryDev.a")
-    g.edge(g.k(1), "entryDev.b")
-    g.node("pickRow0", "select")
-    g.edge("entryDev.out", "pickRow0.cond")
-    g.edge("devRow.row", "pickRow0.a")
-    g.edge("chStart.row", "pickRow0.b")
-    g.node("entryStage", "compare", op="eq")
-    g.edge("entry.index", "entryStage.a")
-    g.edge(g.k(2), "entryStage.b")
+    g.edge("verCh", "world.verChapter")
+    g.edge(verWhole, "world.verStart")
+    g.node("entryVer", "compare", op="eq")
+    g.edge("entry.index", "entryVer.a")
+    g.edge(g.k(1), "entryVer.b")
     g.node("pickRow", "select")
-    g.edge("entryStage.out", "pickRow.cond")
-    g.edge("stageRow.row", "pickRow.a")
-    g.edge("pickRow0.out", "pickRow.b")
+    g.edge("entryVer.out", "pickRow.cond")
+    g.edge("verRow", "pickRow.a")
+    g.edge("chStart.row", "pickRow.b")
     g.node("pickGo", "merge")
     g.edge("ui#title.chapter.emitted", "pickGo.in")
-    g.edge("ui#title.v2dev", "pickGo.in")
-    g.edge("ui#title.stagedev", "pickGo.in")
+    g.edge(verGo, "pickGo.in")
     g.edge("ui#title.chapter", "chText.in")
     g.edge("chText.out", "chStart.value")
     g.edge("zeroText.out", "chStart.filterValue")
@@ -920,6 +921,7 @@ def gen_main() -> Graph:
     g.edge("world.debRetry", "retrying.setTrue")
     g.edge("world.stepDone", "retrying.setFalse")
     g.edge("ui#title.chapter.emitted", "retrying.setFalse")
+    g.edge(verGo, "retrying.setFalse")
     g.edge("retrying.value", "world.debRetrying")
     g.edge("world.stepDone", "cur.increment")
     # the v2 demo: the carry screen's back goes to the investigation row again
@@ -1007,6 +1009,26 @@ def gen_main() -> Graph:
     g.edge(g.when("debPreG", "rebegin.out", "debPre_t"), "screen.to_vn")
     g.edge(g.when("debNoPreG", "rebegin.out", "debNoPre_t"), "screen.to_debate")
     g.edge(g.when("d1NoPreG", "rebegin.out", "d1NoPre_t"), "screen.to_d1debate")
+
+    # The title's version panel (docs/ui-contracts.md title): the v2 entry opens it (menu_open), 返回 / Esc close it
+    # (menu_close), and so does a version that starts. Its rows (title.versions) are the versions table's, localized,
+    # written at start and again on a language change (the lang state's, isEnUi: main writes world.language itself),
+    # one tick later (a timer), when the language is settled.
+    g.node("menu", "state", initial="closed", states=["closed", "open"],
+           transitions=[{"from": "*", "on": "open", "to": "open"}, {"from": "*", "on": "close", "to": "closed"}])
+    g.edge("ui#title.menu_open", "menu.open")
+    g.edge("ui#title.menu_close", "menu.close")
+    g.edge(verGo, "menu.close")
+    g.node("menuVis", "lookup", values=[False, True])
+    g.edge("menu.index", "menuVis.index")
+    g.edge("menuVis.out", "ui#title.menu_on")
+    ver_start, ver_tick = g.timer("verListT")
+    g.node("verInit", "timer", interval=0.001, autostart=True, repeat=False)
+    for src in ("verInit.tick", "isEnUi.true", "isEnUi.false"):
+        g.edge(src, ver_start)
+    g.edge(ver_tick, g.ui_list("verList", "ui.title.versions", "versions",
+                               {"title": "titleKey", "note": "noteKey", "enabled": "enabled"},
+                               localize=["title", "note"], key="id"))
 
     # End card: shown while the step is `end` until the title's end_dismiss. The step stays `end`, so the chapter
     # list (no longer covered) starts a new run; entering an end step shows the card again.

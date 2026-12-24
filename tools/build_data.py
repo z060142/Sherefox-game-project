@@ -436,6 +436,57 @@ STAGE_GRADES = {"cold": 1, "warm": 2}
 STAGE_FX = ("flash", "shake", "speed", "zoom_l", "zoom_c", "zoom_r", "card")
 
 
+# The title's version menu (docs/data-schema.md §3.3, docs/ui-contracts.md title): one row per version the v2 entry's
+# panel lists, in `order`. A row starts its chapter from the first step (debate_only 0) or at the chapter's debate step
+# with the fixed loadout (debate_only 1); a row with enabled 0 is listed but does nothing. Table `versions`.
+VERSIONS_FILE = STAGE_DIR / "versions.csv"
+VERSIONS_COLUMNS = ["id", "order", "title_key", "note_key", "chapter", "debate_only", "enabled"]
+
+
+VERSIONS_DEBATE_KIND = "d1debate"   # a debate_only row enters its chapter's step of this kind (tools/gen_flows.py)
+
+
+def build_versions(strings: dict, steps: list[dict]) -> list[dict]:
+    """versions: the rows of versions.csv sorted by `order` (the panel's row index is the table row). An enabled row
+    must have its start in the steps table (its chapter's first step, or its debate step when debate_only)."""
+    if not VERSIONS_FILE.exists():
+        err(f"{VERSIONS_FILE.name} is missing")
+        return []
+    rows = read_csv(VERSIONS_FILE)
+    if rows and list(rows[0].keys()) != VERSIONS_COLUMNS:
+        err(f"{VERSIONS_FILE.name}: columns {list(rows[0].keys())} != {VERSIONS_COLUMNS}")
+        return []
+    out = []
+    for r in rows:
+        where = f"{VERSIONS_FILE.name} {r['id']!r}"
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", r["id"]):
+            err(f"{where}: id is not [a-z][a-z0-9_]*")
+        nums = {}
+        for col in ("order", "chapter", "debate_only", "enabled"):
+            if not re.fullmatch(r"\d+", r[col].strip()):
+                err(f"{where}: {col} {r[col]!r} is not a whole number")
+                nums[col] = 0
+            else:
+                nums[col] = int(r[col])
+        for col in ("debate_only", "enabled"):
+            if nums[col] not in (0, 1):
+                err(f"{where}: {col} must be 0 or 1")
+        for col in ("title_key", "note_key"):
+            if r[col] not in strings:
+                err(f"{where}: {col} {r[col]!r} is not a string key")
+        if nums["enabled"] == 1:
+            kinds = {x["kind"] for x in steps if x["chapter"] == nums["chapter"]}
+            if not kinds:
+                err(f"{where}: enabled, but chapter {nums['chapter']} has no steps")
+            elif nums["debate_only"] == 1 and VERSIONS_DEBATE_KIND not in kinds:
+                err(f"{where}: enabled and debate_only, but chapter {nums['chapter']} has no {VERSIONS_DEBATE_KIND} step")
+        out.append({"id": r["id"], "order": nums["order"], "titleKey": r["title_key"], "noteKey": r["note_key"],
+                    "chapter": nums["chapter"], "debateOnly": nums["debate_only"], "enabled": nums["enabled"] == 1})
+    if len({r["order"] for r in out}) != len(out):
+        err(f"{VERSIONS_FILE.name}: two rows with the same order")
+    return sorted(out, key=lambda r: r["order"])
+
+
 def stage_ops_rows() -> list[dict]:
     """The operation cards (d1_trial_ops.csv), as the file has them."""
     if not D1_OPS_FILE.exists():
@@ -588,7 +639,10 @@ def build_stage(strings: dict) -> tuple[list[dict], list[dict]]:
         if not k.startswith(("STG_D01_", "OPS_D01_")):
             if not r["zh-TW"] or not r["en"]:
                 err(f"{STAGE_PLACEHOLDERS.name}: {k} needs zh-TW and en")
-            strings[k] = {"zh-TW": r["zh-TW"], "en": r["en"]}
+            v = {"zh-TW": r["zh-TW"], "en": r["en"]}
+            if k in strings and strings[k] != v:
+                err(f"{STAGE_PLACEHOLDERS.name}: {k} is already a string with another text")
+            strings[k] = v
     used_stg = set()
     show = {sc: sk for sc, sk in stage_show() if sc != D1_OPS_END}
 
@@ -1815,12 +1869,13 @@ def main() -> int:
 
     # ---- the debate stage (docs/data-schema.md §3.2)
     d1_stage, d1_stage_line, d1_ops = build_stage(strings)
+    versions = build_versions(strings, steps)   # after build_stage: its keys are in stage_placeholders.csv
 
     tables = {"chapters": chapters, "steps": steps, "script": script, "evidence": evidence, "tags": tag_table,
               "hotspots": hotspots,
               "nodes": nodes, "opponents": opponents, "tells": tells, "papers": papers, "difficulty": difficulty,
               "debScript": deb_script, "bgmCues": bgm_cues, "d1Stage": d1_stage, "d1StageLine": d1_stage_line,
-              "d1Ops": d1_ops}
+              "d1Ops": d1_ops, "versions": versions}
 
     validate_templates(strings)
     validate(tables, strings, systems, base)
@@ -1859,6 +1914,7 @@ KEY_COLUMNS = {
     "d1Stage": ["who", "text", "textShow", "cardNo", "cardTitle"], "d1StageLine": ["key"],
     "d1Ops": ["stage", "title", "t1", "t2", "t3", "t4", "tNote", "b1", "b2", "b3", "b4", "bNote", "host", "tell", "op",
               "result"],
+    "versions": ["titleKey", "noteKey"],
 }
 # Engravings the paper board knows (ui#paper.picture; docs/ui-contracts.md paper). "" = no picture.
 PAPER_PICTURES = {"", "ch01", "ch02", "ch03", "ch04", "d01_wake"}   # d01_wake: the D01 opening paper (4.4)

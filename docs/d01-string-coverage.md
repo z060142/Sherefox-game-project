@@ -49,7 +49,7 @@ E7 列給企劃的 C 類全部有了裁定，依 v2 demo 計畫 E8 實作（先 
 
 覆蓋表 C 類沒有未被裁定涵蓋的 ID。
 
-依裁定或性質不顯示（同在 `NOT_DISPLAYED`）：`SYS_D01_LASTSTAND_PROMPT`、`SYS_D01_TELL_*` 4 句、`EXCL_D01_TEMPLATE`（4ac5faf 裁定）；`BEAT_D01_GIVEUP_1`、`UI_V2_GIVE_UP`（由 S07 L007／L008 取代）、`UI_V2_CARRY_COUNT`（由 S06 L002 取代）、`UI_V2_CRED`（用 `_PLAYER`／`_OPP`）；場景標題 `SCR_D01_S01/S02/S03/S07/S09/S10/S11_TITLE`；E8 的 6 個（上列）。
+依裁定或性質不顯示（同在 `NOT_DISPLAYED`）：`SYS_D01_LASTSTAND_PROMPT`、`SYS_D01_TELL_*` 4 句、`EXCL_D01_TEMPLATE`（4ac5faf 裁定）；`BEAT_D01_GIVEUP_1`、`UI_V2_GIVE_UP`（由 S07 L007／L008 取代）、`UI_V2_CARRY_COUNT`（由 S06 L002 取代）、`UI_V2_DEMO_NOTE`（`v2-stage` 的版本選單：標題的 v2 項目只留小標、章名與「選擇版本」）、`UI_V2_CRED`（用 `_PLAYER`／`_OPP`）；場景標題 `SCR_D01_S01/S02/S03/S07/S09/S10/S11_TITLE`；E8 的 6 個（上列）。
 
 ## 4. D 類：規則上到不了
 

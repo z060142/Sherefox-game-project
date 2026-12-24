@@ -236,20 +236,31 @@
 
 .v2-t {
   font-family: "Noto Serif", "Noto Sans TC", "Georgia";
-  font-size: 22px;
-  line-height: 30px;
+  font-size: 26px;
+  line-height: 36px;
   color: var(--ink);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.v2-n {
+:lang(en) .v2-t {
+  font-size: 24px;
+}
+
+.v2-go {
   font-family: "Noto Serif", "Noto Sans TC", "Georgia";
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--ink);
+  font-size: 16px;
+  line-height: 38px;
+  letter-spacing: 3px;
+  text-align: center;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  color: var(--paper);
+  background-color: var(--ink);
+  border: 1px #123a31;
+}
+
+:lang(en) .v2-go {
+  letter-spacing: 1px;
 }
 
 .v2-entry:hover .v2-k {
@@ -260,26 +271,143 @@
   color: var(--paper);
 }
 
-.v2-entry:hover .v2-n {
-  color: var(--paper);
+.v2-entry:hover .v2-go {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--paper);
 }
 
-.v2-dev {
+.menu-scrim {
+  background-color: #092e28a6;
+}
+
+.menu-sheet {
+  background-color: var(--paper);
+  border: 2px #092e28;
+  effect: shadow(8px 8px 0px 0px #00000059);
+}
+
+.menu-head {
   font-family: "Noto Serif", "Noto Sans TC", "Georgia";
-  font-size: 11px;
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--ink-deep);
+  white-space: nowrap;
+}
+
+:lang(en) .menu-head {
+  letter-spacing: 1px;
+}
+
+.menu-back {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 15px;
+  line-height: 38px;
+  letter-spacing: 2px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px #123a31;
+  effect: shadow(3px 3px 0px 0px #092e2866);
+  transition: background-color 120ms linear;
+}
+
+:lang(en) .menu-back {
+  letter-spacing: 1px;
+}
+
+.menu-back:hover {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
+.menu-back:focus {
+  outline: 2px solid #a65432;
+  outline-offset: -4px;
+}
+
+.ver-row {
+  background-color: var(--paper);
+  border: 1px #123a31;
+  border-left-width: 6px;
+  border-left-color: #b8322a;
+  transition: background-color 120ms linear;
+}
+
+.ver-row:hover {
+  background-color: var(--ink);
+}
+
+.ver-row:active {
+  background-color: var(--paper-old);
+}
+
+.ver-row:focus {
+  outline: 2px solid #a65432;
+  outline-offset: -4px;
+}
+
+.ver-t {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ver-n {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ver-tag {
+  font-family: "Noto Serif", "Noto Sans TC", "Georgia";
+  font-size: 13px;
   line-height: 22px;
+  letter-spacing: 2px;
   text-align: center;
   white-space: nowrap;
   color: var(--copper);
   background-color: var(--paper);
   border: 1px #a65432;
   border-style: dashed;
-  transition: background-color 150ms linear;
 }
 
-.v2-dev:hover {
+:lang(en) .ver-tag {
+  letter-spacing: 0px;
+}
+
+.ver-row:hover .ver-t {
   color: var(--paper);
-  background-color: var(--copper);
+}
+
+.ver-row:hover .ver-n {
+  color: var(--paper);
+}
+
+.ver-row:disabled {
+  background-color: var(--paper-old);
+  border: 1px #123a3166;
+  border-style: dashed;
+  border-left-width: 6px;
+  border-left-style: solid;
+  border-left-color: #123a3140;
+}
+
+.ver-row:disabled .ver-t {
+  color: #123a318c;
+}
+
+.ver-row:disabled .ver-n {
+  color: #123a318c;
 }
 
 :root {

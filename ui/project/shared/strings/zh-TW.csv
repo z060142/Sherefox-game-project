@@ -2601,6 +2601,18 @@ UI_V2_LAST_CARD,最後一張牌
 UI_V2_LAST_CARD_PROMPT,他還有話要說。截斷，還是承受？
 UI_V2_LINK_CRACKED,裂紋
 UI_V2_LOCK_IN,鎖定
+UI_V2_MENU_NOTE_OLD,分階段之前的版本，整章從頭玩。
+UI_V2_MENU_NOTE_OLD_DEBATE,用預設的證物直接開打，規則是舊的。
+UI_V2_MENU_NOTE_STAGED,從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。
+UI_V2_MENU_NOTE_STAGED_DEBATE,跳過故事與蒐證，用預設的證物直接從「說服警督」開打。
+UI_V2_MENU_NOTE_TRIAL,照稿演一段論戰裡的戲，中間插卡片說明玩家做了什麼。只能按下一句。
+UI_V2_MENU_OLD,示範關卡（舊：不分階段）
+UI_V2_MENU_OLD_DEBATE,只玩論戰（舊：不分階段）
+UI_V2_MENU_STAGED,示範關卡（新：分階段的論戰）
+UI_V2_MENU_STAGED_DEBATE,只玩論戰（新：分階段）
+UI_V2_MENU_TRIAL,演出試作（只能看，附操作說明卡）
+UI_V2_MENU_VERSIONS,選擇版本
+UI_V2_MENU_WIP,製作中
 UI_V2_MY_LAST_CARD,最後一張牌：選他的一句話，用正論駁倒它。
 UI_V2_NEXT_PLACEHOLDER,下一章預告（示範關卡到此結束）
 UI_V2_NOTES_DESC,不佔名額，也不能當證物出示。

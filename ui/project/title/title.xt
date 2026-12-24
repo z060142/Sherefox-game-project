@@ -11,14 +11,17 @@
     end_dismiss: event out
     open_settings: event out
     quit: event out
-    v2dev: event out
-    stagedev: event out
+    menu_on: bool in = false
+    versions: list<struct{title: string, note: string, enabled: bool}> in = [{"title":"示範關卡（新：分階段的論戰）","note":"從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。","enabled":false},{"title":"只玩論戰（新：分階段）","note":"跳過故事與蒐證，用預設的證物直接從「說服警督」開打。","enabled":false},{"title":"示範關卡（舊：不分階段）","note":"分階段之前的版本，整章從頭玩。","enabled":true},{"title":"只玩論戰（舊：不分階段）","note":"用預設的證物直接開打，規則是舊的。","enabled":true},{"title":"演出試作（只能看，附操作說明卡）","note":"照稿演一段論戰裡的戲，中間插卡片說明玩家做了什麼。只能按下一句。","enabled":true}]
+    menu_open: event out
+    menu_close: event out
+    version: number out = -1
   </ports>
 
   <body on:show="play(intro)">
     <div id="title">
       <div id="kicker" class="kicker">@UI_TITLE_KICKER</div>
-      <div id="lang-toggle" tabindex="0" on:click="emit(lang_toggle)">
+      <div id="lang-toggle" tabindex="0" on:click="emit(lang_toggle)" bind:disabled="menu_on">
         <div id="lang-label" class="kicker">@UI_TITLE_LANG</div>
         <div id="lang-switch">
           <div id="lang-zh" class="lang-opt active" bind:class.active="lang_en | not">@UI_TITLE_LANG_ZH</div>
@@ -44,34 +47,50 @@
         <div id="lead-rule" class="rule-thin"/>
         <p id="lead-deck">@UI_TITLE_SUB</p>
       </div>
-      <div id="btn-v2" class="v2-entry" tabindex="0" on:click="set(chapter, 101)">
+      <div id="btn-v2" class="v2-entry" tabindex="0" on:click="emit(menu_open)" on:port(menu_on)="if port(menu_on) eq false focus()" bind:disabled="menu_on">
         <div id="btn-v2-k" class="v2-k">@UI_V2_TITLE_ENTRY</div>
         <div id="btn-v2-t" class="v2-t">@CHAP_D01_TITLE</div>
-        <div id="btn-v2-n" class="v2-n">@UI_V2_DEMO_NOTE</div>
+        <div id="btn-v2-go" class="v2-go">@UI_V2_MENU_VERSIONS</div>
       </div>
-      <div id="btn-v2-dev" class="v2-dev" tabindex="0" on:click="emit(v2dev)">@UI_V2_DEV_DEBATE</div>
-      <div id="btn-stage-dev" class="v2-dev" tabindex="0" on:click="emit(stagedev)">@UI_STG_DEV_CHIP</div>
       <div id="rule-column" class="rule-thin"/>
       <div id="contents">
         <div id="contents-heading" class="kicker s-7ee933">@UI_TITLE_CONTENTS</div>
-        <div id="btn-ch1" class="entry" tabindex="0" on:click="set(chapter, 1)">
+        <div id="btn-ch1" class="entry" tabindex="0" on:click="set(chapter, 1)" bind:disabled="menu_on">
           <div id="btn-ch1-no" class="entry-no">Ch.1</div>
           <div id="btn-ch1-title" class="entry-title">@CHAP_01_TITLE</div>
         </div>
-        <div id="btn-ch2" class="entry" tabindex="0" on:click="set(chapter, 2)">
+        <div id="btn-ch2" class="entry" tabindex="0" on:click="set(chapter, 2)" bind:disabled="menu_on">
           <div id="btn-ch2-no" class="entry-no">Ch.2</div>
           <div id="btn-ch2-title" class="entry-title">@CHAP_02_TITLE</div>
         </div>
-        <div id="btn-ch3" class="entry" tabindex="0" on:click="set(chapter, 3)">
+        <div id="btn-ch3" class="entry" tabindex="0" on:click="set(chapter, 3)" bind:disabled="menu_on">
           <div id="btn-ch3-no" class="entry-no">Ch.3</div>
           <div id="btn-ch3-title" class="entry-title">@CHAP_03_TITLE</div>
         </div>
         <div id="contents-foot">
-          <div id="btn-settings" class="entry-sm" tabindex="0" on:click="emit(open_settings)">@BTN_SETTINGS</div>
-          <div id="btn-quit" class="entry-sm" tabindex="0" on:click="emit(quit)">@BTN_QUIT</div>
+          <div id="btn-settings" class="entry-sm" tabindex="0" on:click="emit(open_settings)" bind:disabled="menu_on">@BTN_SETTINGS</div>
+          <div id="btn-quit" class="entry-sm" tabindex="0" on:click="emit(quit)" bind:disabled="menu_on">@BTN_QUIT</div>
         </div>
       </div>
       <div id="rule-foot" class="rule-copper"/>
+      <div id="v2menu" class="menu-scrim" tabindex="0" focus-trap="" on:port(menu_on)="if port(menu_on) eq true focus(); if port(menu_on) eq true play(menu-in)" on:key(Escape)="emit(menu_close)" bind:display="menu_on">
+        <div id="menu-dock">
+          <div id="menu-sheet" class="menu-sheet">
+            <div id="menu-kicker" class="v2-k">@UI_V2_TITLE_ENTRY</div>
+            <div id="menu-head" class="menu-head">@UI_V2_MENU_VERSIONS</div>
+            <div id="menu-back" class="menu-back" tabindex="0" on:click="emit(menu_close)" on:key(Escape)="emit(menu_close)">@BTN_BACK</div>
+            <div id="menu-rule-a" class="rule-thick"/>
+            <div id="menu-rule-b" class="rule-thin"/>
+            <repeat id="ver-list" port="versions">
+              <div id="ver-row" class="ver-row" tabindex="0" on:click="set(version, repeat.index)" on:key(Escape)="emit(menu_close)" bind:disabled="item(enabled) | not">
+                <div id="ver-title" class="ver-t" bind:text="item(title)">示範關卡（新：分階段的論戰）</div>
+                <div id="ver-note" class="ver-n" bind:text="item(note)">從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。</div>
+                <div id="ver-tag" class="ver-tag" bind:display="item(enabled) | not">@UI_V2_MENU_WIP</div>
+              </div>
+            </repeat>
+          </div>
+        </div>
+      </div>
       <div id="end-card" class="end-card" tabindex="0" on:port(ended)="play(end-in); focus()" on:click="emit(end_dismiss)" bind:display="ended">
         <div id="end-dock">
           <div id="end-mast">
@@ -256,42 +275,26 @@
       height: 20px;
       left: 16px;
       position: absolute;
-      top: 6px;
-      width: 680px;
+      top: 8px;
+      width: 460px;
     }
     /* import: Title.dc.html:1/9/1 */
     #btn-v2-t {
-      height: 30px;
+      height: 36px;
       left: 16px;
       position: absolute;
-      top: 25px;
-      width: 680px;
+      top: 32px;
+      width: 460px;
     }
     /* import: Title.dc.html:1/9/2 */
-    #btn-v2-n {
-      height: 16px;
-      left: 16px;
+    #btn-v2-go {
+      height: 40px;
+      left: 484px;
       position: absolute;
-      top: 56px;
-      width: 680px;
+      top: 19px;
+      width: 196px;
     }
     /* import: Title.dc.html:1/10 */
-    #btn-v2-dev {
-      bottom: calc(1safe-bottom + 66px);
-      height: 24px;
-      left: calc(51.28% - 96.41px);
-      position: absolute;
-      width: 188px;
-    }
-    /* import: Title.dc.html:1/11 */
-    #btn-stage-dev {
-      bottom: calc(1safe-bottom + 38px);
-      height: 24px;
-      left: calc(51.28% - 96.41px);
-      position: absolute;
-      width: 188px;
-    }
-    /* import: Title.dc.html:1/12 */
     #rule-column {
       bottom: calc(1safe-bottom + 18px);
       height: 384px;
@@ -299,7 +302,7 @@
       position: absolute;
       width: 1px;
     }
-    /* import: Title.dc.html:1/13 */
+    /* import: Title.dc.html:1/11 */
     #contents {
       anchor: right bottom;
       display: flex;
@@ -308,58 +311,58 @@
       offset: 16px 18px;
       size: 408px 384px;
     }
-    /* import: Title.dc.html:1/13/0 */
+    /* import: Title.dc.html:1/11/0 */
     #contents-heading {
       flex-shrink: 0;
       height: 28px;
       width: 408px;
     }
-    /* import: Title.dc.html:1/13/1 */
+    /* import: Title.dc.html:1/11/1 */
     #btn-ch1 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/13/1/0 */
+    /* import: Title.dc.html:1/11/1/0 */
     #btn-ch1-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/1/1 */
+    /* import: Title.dc.html:1/11/1/1 */
     #btn-ch1-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/2 */
+    /* import: Title.dc.html:1/11/2 */
     #btn-ch2 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/13/2/0 */
+    /* import: Title.dc.html:1/11/2/0 */
     #btn-ch2-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/2/1 */
+    /* import: Title.dc.html:1/11/2/1 */
     #btn-ch2-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/3 */
+    /* import: Title.dc.html:1/11/3 */
     #btn-ch3 {
       flex-shrink: 0;
     }
-    /* import: Title.dc.html:1/13/3/0 */
+    /* import: Title.dc.html:1/11/3/0 */
     #btn-ch3-no {
       flex-shrink: 0;
       height: 22px;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/3/1 */
+    /* import: Title.dc.html:1/11/3/1 */
     #btn-ch3-title {
       flex-shrink: 0;
       width: 376px;
     }
-    /* import: Title.dc.html:1/13/4 */
+    /* import: Title.dc.html:1/11/4 */
     #contents-foot {
       display: flex;
       flex-direction: row;
@@ -372,17 +375,119 @@
       padding-top: 12px;
       width: 408px;
     }
-    /* import: Title.dc.html:1/14 */
+    /* import: Title.dc.html:1/12 */
     #rule-foot {
       anchor: left bottom;
       offset: 16px 9px;
       size: 1184px 1px;
     }
-    /* import: Title.dc.html:1/15 */
+    /* import: Title.dc.html:1/13 */
+    #v2menu {
+      anchor: stretch stretch screen;
+    }
+    /* import: Title.dc.html:1/13/0 */
+    #menu-dock {
+      height: 524px;
+      left: calc(50% - 430px);
+      position: absolute;
+      top: calc(50% - 262px);
+      width: 860px;
+    }
+    /* import: Title.dc.html:1/13/0/0 */
+    #menu-sheet {
+      height: 524px;
+      left: 0px;
+      position: absolute;
+      top: 0px;
+      width: 860px;
+    }
+    /* import: Title.dc.html:1/13/0/0/0 */
+    #menu-kicker {
+      height: 20px;
+      left: 32px;
+      position: absolute;
+      top: 16px;
+      width: 560px;
+    }
+    /* import: Title.dc.html:1/13/0/0/1 */
+    #menu-head {
+      height: 40px;
+      left: 32px;
+      position: absolute;
+      top: 38px;
+      width: 560px;
+    }
+    /* import: Title.dc.html:1/13/0/0/2 */
+    #menu-back {
+      height: 40px;
+      left: 700px;
+      position: absolute;
+      top: 30px;
+      width: 128px;
+    }
+    /* import: Title.dc.html:1/13/0/0/3 */
+    #menu-rule-a {
+      height: 3px;
+      left: 24px;
+      position: absolute;
+      top: 88px;
+      width: 808px;
+    }
+    /* import: Title.dc.html:1/13/0/0/4 */
+    #menu-rule-b {
+      height: 1px;
+      left: 24px;
+      position: absolute;
+      top: 94px;
+      width: 808px;
+    }
+    /* import: Title.dc.html:1/13/0/0/5 */
+    #ver-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 390px;
+      left: 32px;
+      position: absolute;
+      top: 110px;
+      width: 796px;
+    }
+    /* import: Title.dc.html:1/13/0/0/5/0 */
+    #ver-row {
+      flex-shrink: 0;
+      height: 72px;
+      position: relative;
+      width: 796px;
+    }
+    /* import: Title.dc.html:1/13/0/0/5/0/0 */
+    #ver-title {
+      height: 28px;
+      left: 22px;
+      position: absolute;
+      top: 10px;
+      width: 640px;
+    }
+    /* import: Title.dc.html:1/13/0/0/5/0/1 */
+    #ver-note {
+      height: 18px;
+      left: 22px;
+      position: absolute;
+      top: 42px;
+      width: 756px;
+    }
+    /* import: Title.dc.html:1/13/0/0/5/0/2 */
+    #ver-tag {
+      height: 24px;
+      left: 666px;
+      position: absolute;
+      top: 12px;
+      width: 108px;
+    }
+    /* import: Title.dc.html:1/14 */
     #end-card {
       anchor: stretch stretch screen;
     }
-    /* import: Title.dc.html:1/15/0 */
+    /* import: Title.dc.html:1/14/0 */
     #end-dock {
       height: 720px;
       left: calc(50% - 640px);
@@ -390,7 +495,7 @@
       top: calc(50% - 360px);
       width: 1280px;
     }
-    /* import: Title.dc.html:1/15/0/0 */
+    /* import: Title.dc.html:1/14/0/0 */
     #end-mast {
       height: 136px;
       left: 340px;
@@ -399,7 +504,7 @@
       top: 96px;
       width: 600px;
     }
-    /* import: Title.dc.html:1/15/0/0/0 */
+    /* import: Title.dc.html:1/14/0/0/0 */
     #end-mast-art {
       height: 200px;
       left: 0px;
@@ -407,7 +512,7 @@
       top: -27px;
       width: 600px;
     }
-    /* import: Title.dc.html:1/15/0/1 */
+    /* import: Title.dc.html:1/14/0/1 */
     #end-rule-a {
       height: 3px;
       left: 240px;
@@ -415,7 +520,7 @@
       top: 252px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/15/0/2 */
+    /* import: Title.dc.html:1/14/0/2 */
     #end-rule-b {
       height: 1px;
       left: 240px;
@@ -423,7 +528,7 @@
       top: 258px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/15/0/3 */
+    /* import: Title.dc.html:1/14/0/3 */
     #end-text {
       height: 160px;
       left: 240px;
@@ -431,7 +536,7 @@
       top: 284px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/15/0/4 */
+    /* import: Title.dc.html:1/14/0/4 */
     #end-rule-c {
       height: 1px;
       left: 240px;
@@ -439,7 +544,7 @@
       top: 470px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/15/0/5 */
+    /* import: Title.dc.html:1/14/0/5 */
     #end-rule-d {
       height: 3px;
       left: 240px;
@@ -447,7 +552,7 @@
       top: 474px;
       width: 800px;
     }
-    /* import: Title.dc.html:1/15/0/6 */
+    /* import: Title.dc.html:1/14/0/6 */
     #end-name {
       height: 28px;
       left: 340px;
@@ -480,10 +585,10 @@
     .v2-t {
       overflow: hidden;
     }
-    .v2-n {
+    .ver-t {
       overflow: hidden;
     }
-    .v2-dev {
+    .ver-n {
       overflow: hidden;
     }
   </layout>
@@ -565,6 +670,24 @@
         }
         550ms ease-out {
           opacity: 1;
+        }
+      }
+    }
+    @timeline menu-in {
+      #v2menu {
+        0ms {
+          opacity: 0;
+        }
+        160ms ease-out {
+          opacity: 1;
+        }
+      }
+      #menu-sheet {
+        0ms {
+          transform: translateY(14px);
+        }
+        200ms ease-out {
+          transform: translateY(0px);
         }
       }
     }

@@ -683,6 +683,13 @@
     "dbgD": {
       "type": "number",
       "initial": -9
+    },
+    "verStart": {
+      "type": "pulse"
+    },
+    "verChapter": {
+      "type": "number",
+      "initial": 0
     }
   },
   "input": {
@@ -845,6 +852,7 @@
     "d1Stage": "data/d1Stage.json",
     "d1StageLine": "data/d1StageLine.json",
     "d1Ops": "data/d1Ops.json",
+    "versions": "data/versions.json",
     "debCase": "data/debate/debCase.json",
     "debCard": "data/debate/debCard.json",
     "debNode": "data/debate/debNode.json",

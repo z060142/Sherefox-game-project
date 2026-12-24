@@ -2600,6 +2600,18 @@ UI_V2_LAST_CARD,His Last Card
 UI_V2_LAST_CARD_PROMPT,"He isn't finished. Cut in, or take it?"
 UI_V2_LINK_CRACKED,Cracked
 UI_V2_LOCK_IN,Lock In
+UI_V2_MENU_NOTE_OLD,The version before the stages: the whole chapter from the start.
+UI_V2_MENU_NOTE_OLD_DEBATE,"Straight into the debate with preset evidence, under the old rules."
+UI_V2_MENU_NOTE_STAGED,From the opening to the end. The debate in stages: convince the inspector → overturn → accuse → convict.
+UI_V2_MENU_NOTE_STAGED_DEBATE,"Skips the story and the investigation: preset evidence, straight into ""Convince the inspector""."
+UI_V2_MENU_NOTE_TRIAL,"A scripted stretch of the debate, with cards on what the player did. You can only go to the next line."
+UI_V2_MENU_OLD,Demo Chapter (old: unstaged)
+UI_V2_MENU_OLD_DEBATE,Debate only (old: unstaged)
+UI_V2_MENU_STAGED,Demo Chapter (new: staged debate)
+UI_V2_MENU_STAGED_DEBATE,Debate only (new: staged)
+UI_V2_MENU_TRIAL,"Staging trial (watch only, with operation cards)"
+UI_V2_MENU_VERSIONS,Choose a Version
+UI_V2_MENU_WIP,In progress
 UI_V2_MY_LAST_CARD,Your last card: pick one of his statements and refute it with a sound claim.
 UI_V2_NEXT_PLACEHOLDER,Next chapter (the demo ends here)
 UI_V2_NOTES_DESC,These take no room and cannot be presented.

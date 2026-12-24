@@ -44,7 +44,7 @@
   :lang(en) .end-text { font-size: 84px; letter-spacing: 6px }
   .end-kicker { font-family: var(--font-body); font-size: 16px; line-height: 28px; letter-spacing: 6px;
                 text-align: center; color: var(--ink) }
-  /* The v2 demo chapter: one entry under the lead story (the chapter list keeps its place). */
+  /* The v2 demo chapter: one entry under the lead story (the chapter list keeps its place); it opens the version panel. */
   .v2-entry { background-color: var(--paper); border: 1px solid var(--ink); border-left: 6px solid var(--vermilion);
               transition: background-color 150ms linear }
   .v2-entry:hover { background-color: var(--ink) }
@@ -52,17 +52,46 @@
   .v2-entry:focus { outline: 2px solid var(--copper); outline-offset: -4px }
   .v2-k { font-family: var(--font-body); font-size: 13px; line-height: 20px; letter-spacing: 3px; color: var(--vermilion); white-space: nowrap }
   :lang(en) .v2-k { letter-spacing: 1px }
-  .v2-t { font-family: var(--font-display); font-size: 22px; line-height: 30px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .v2-n { font-family: var(--font-body); font-size: 12px; line-height: 16px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .v2-t { font-family: var(--font-display); font-size: 26px; line-height: 36px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  :lang(en) .v2-t { font-size: 24px }
+  .v2-go { font-family: var(--font-body); font-size: 16px; line-height: 38px; letter-spacing: 3px; text-align: center; white-space: nowrap;
+           color: var(--paper); background-color: var(--ink); border: 1px solid var(--ink) }
+  :lang(en) .v2-go { letter-spacing: 1px }
   .v2-entry:hover .v2-k { color: var(--lamp-gold) }
   .v2-entry:hover .v2-t { color: var(--paper) }
-  .v2-entry:hover .v2-n { color: var(--paper) }
-  .v2-dev { font-family: var(--font-body); font-size: 11px; line-height: 22px; text-align: center; white-space: nowrap; overflow: hidden;
-            color: var(--copper); background-color: var(--paper); border: 1px dashed var(--copper); transition: background-color 150ms linear }
-  .v2-dev:hover { color: var(--paper); background-color: var(--copper) }
+  .v2-entry:hover .v2-go { color: var(--ink); background-color: var(--paper); border-color: var(--paper) }
+
+  /* The version panel (選擇版本): a newspaper sheet on the dimmed title; it takes every click while it is open. */
+  .menu-scrim { background-color: #092e28a6 }
+  .menu-sheet { background-color: var(--paper); border: 2px solid var(--ink-deep); box-shadow: 8px 8px 0px 0px #00000059 }
+  .menu-head { font-family: var(--font-display); font-size: 28px; line-height: 40px; font-weight: 700; letter-spacing: 4px;
+               color: var(--ink-deep); white-space: nowrap }
+  :lang(en) .menu-head { letter-spacing: 1px }
+  .menu-back { font-family: var(--font-body); font-size: 15px; line-height: 38px; letter-spacing: 2px; text-align: center; white-space: nowrap;
+               color: var(--ink); background-color: var(--paper); border: 1px solid var(--ink); box-shadow: 3px 3px 0px 0px #092e2866;
+               transition: background-color 120ms linear }
+  :lang(en) .menu-back { letter-spacing: 1px }
+  .menu-back:hover { color: var(--paper); background-color: var(--ink) }
+  .menu-back:focus { outline: 2px solid var(--copper); outline-offset: -4px }
+  .ver-row { background-color: var(--paper); border: 1px solid var(--ink); border-left: 6px solid var(--vermilion);
+             transition: background-color 120ms linear }
+  .ver-row:hover { background-color: var(--ink) }
+  .ver-row:active { background-color: var(--paper-old) }
+  .ver-row:focus { outline: 2px solid var(--copper); outline-offset: -4px }
+  .ver-t { font-family: var(--font-display); font-size: 20px; line-height: 28px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .ver-n { font-family: var(--font-body); font-size: 13px; line-height: 18px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .ver-tag { font-family: var(--font-body); font-size: 13px; line-height: 22px; letter-spacing: 2px; text-align: center; white-space: nowrap;
+             color: var(--copper); background-color: var(--paper); border: 1px dashed var(--copper) }
+  :lang(en) .ver-tag { letter-spacing: 0px }
+  .ver-row:hover .ver-t { color: var(--paper) }
+  .ver-row:hover .ver-n { color: var(--paper) }
+  /* A row that is not playable yet: no click, no focus (bound disabled), muted, with the 製作中 tag. */
+  .ver-row:disabled { background-color: var(--paper-old); border: 1px dashed #123a3166; border-left-width: 6px; border-left-style: solid; border-left-color: #123a3140 }
+  .ver-row:disabled .ver-t { color: #123a318c }
+  .ver-row:disabled .ver-n { color: #123a318c }
 </style></helmet>
 <div id="title" data-xt-uiscale="fit"
-     data-xt-port="chapter:number out = 0; lang_toggle:event out; lang_en:bool in = false; ended:bool in = false; end_dismiss:event out; open_settings:event out; quit:event out; v2dev:event out; stagedev:event out"
+     data-xt-port='chapter:number out = 0; lang_toggle:event out; lang_en:bool in = false; ended:bool in = false; end_dismiss:event out; open_settings:event out; quit:event out; menu_on:bool in = false; versions:list&lt;struct{title: string, note: string, enabled: bool}&gt; in = [{"title":"示範關卡（新：分階段的論戰）","note":"從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。","enabled":false},{"title":"只玩論戰（新：分階段）","note":"跳過故事與蒐證，用預設的證物直接從「說服警督」開打。","enabled":false},{"title":"示範關卡（舊：不分階段）","note":"分階段之前的版本，整章從頭玩。","enabled":true},{"title":"只玩論戰（舊：不分階段）","note":"用預設的證物直接開打，規則是舊的。","enabled":true},{"title":"演出試作（只能看，附操作說明卡）","note":"照稿演一段論戰裡的戲，中間插卡片說明玩家做了什麼。只能按下一句。","enabled":true}]; menu_open:event out; menu_close:event out; version:number out = -1'
      data-xt-trigger="show:play(intro)"
      style="position: relative; width: 1280px; height: 720px; overflow: hidden;
             background-color: var(--paper); font-family: var(--font-body); color: var(--ink);">
@@ -71,7 +100,7 @@
   <div id="kicker" class="kicker" data-xt-key="UI_TITLE_KICKER"
        style="position: absolute; left: 48px; top: 16px; width: 520px; height: 20px;">狐耳偵探事務所</div>
 
-  <div id="lang-toggle" data-xt-trigger="click:emit(lang_toggle)" tabindex="0"
+  <div id="lang-toggle" data-xt-trigger="click:emit(lang_toggle)" data-xt-bind="disabled=menu_on" tabindex="0"
        style="position: absolute; right: 48px; top: 10px; width: 320px; height: 30px;
               display: flex; flex-direction: row; align-items: center; gap: 8px;">
     <div id="lang-label" class="kicker" data-xt-key="UI_TITLE_LANG"
@@ -131,19 +160,15 @@
               font-size: 28px; line-height: 40px; color: var(--ink);">Sherefox：霧都的狐狸偵探</p>
   </div>
 
-  <!-- The v2 demo chapter (D01): chooses chapter 101 like the chapter list (its first step row D01_00). The small chip on its right is the dev shortcut straight to
-       the debate with route A's fixed loadout (a sibling over the entry, so its click does not reach the entry). -->
-  <div id="btn-v2" class="v2-entry" tabindex="0" data-xt-trigger="click:set(chapter, 101)"
+  <!-- The v2 demo chapter (D01): one entry that opens the version panel (menu_open; the flow sets menu_on). The rows of
+       the panel come from the versions table (docs/data-schema.md §3.3). Focus comes back here when the panel closes. -->
+  <div id="btn-v2" class="v2-entry" tabindex="0" data-xt-trigger="click:emit(menu_open); port(menu_on):if port(menu_on) eq false focus()"
+       data-xt-bind="disabled=menu_on"
        style="position: absolute; left: 48px; top: 604px; width: 712px; height: 78px;">
-    <div id="btn-v2-k" class="v2-k" data-xt-key="UI_V2_TITLE_ENTRY" style="position: absolute; left: 16px; top: 6px; width: 680px; height: 20px;">v2 示範關卡</div>
-    <div id="btn-v2-t" class="v2-t" data-xt-key="CHAP_D01_TITLE" style="position: absolute; left: 16px; top: 25px; width: 680px; height: 30px;">守靈夜消失的遺囑</div>
-    <div id="btn-v2-n" class="v2-n" data-xt-key="UI_V2_DEMO_NOTE" style="position: absolute; left: 16px; top: 56px; width: 680px; height: 16px;">示範關卡：獨立章節，不屬於正式遊戲的故事。</div>
+    <div id="btn-v2-k" class="v2-k" data-xt-key="UI_V2_TITLE_ENTRY" style="position: absolute; left: 16px; top: 8px; width: 460px; height: 20px;">v2 示範關卡</div>
+    <div id="btn-v2-t" class="v2-t" data-xt-key="CHAP_D01_TITLE" style="position: absolute; left: 16px; top: 32px; width: 460px; height: 36px;">守靈夜消失的遺囑</div>
+    <div id="btn-v2-go" class="v2-go" data-xt-key="UI_V2_MENU_VERSIONS" style="position: absolute; left: 484px; top: 19px; width: 196px; height: 40px;">選擇版本</div>
   </div>
-  <div id="btn-v2-dev" class="v2-dev" tabindex="0" data-xt-key="UI_V2_DEV_DEBATE" data-xt-trigger="click:emit(v2dev)"
-       style="position: absolute; left: 560px; top: 612px; width: 188px; height: 24px;">開發：直接進入論戰</div>
-  <!-- The stage prototype's showcase (chapter 102, one d1show step; the debate screen's stage): a second dev chip. -->
-  <div id="btn-stage-dev" class="v2-dev" tabindex="0" data-xt-key="UI_STG_DEV_CHIP" data-xt-trigger="click:emit(stagedev)"
-       style="position: absolute; left: 560px; top: 640px; width: 188px; height: 24px;">開發：演出試作</div>
 
   <div id="rule-column" class="rule-thin"
        style="position: absolute; left: 792px; top: 300px; width: 1px; height: 384px;"></div>
@@ -154,27 +179,66 @@
               display: flex; flex-direction: column; gap: 0px;">
     <div id="contents-heading" class="kicker" data-xt-key="UI_TITLE_CONTENTS"
          style="width: 408px; height: 28px; flex-shrink: 0; border-bottom: 3px solid var(--ink);">本期目錄</div>
-    <div id="btn-ch1" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 1)" style="flex-shrink: 0;">
+    <div id="btn-ch1" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 1)" data-xt-bind="disabled=menu_on" style="flex-shrink: 0;">
       <div id="btn-ch1-no" class="entry-no" style="width: 376px; height: 22px; flex-shrink: 0;">Ch.1</div>
       <div id="btn-ch1-title" class="entry-title" data-xt-key="CHAP_01_TITLE" style="width: 376px; flex-shrink: 0;">消失的發條焦糖布丁</div>
     </div>
-    <div id="btn-ch2" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 2)" style="flex-shrink: 0;">
+    <div id="btn-ch2" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 2)" data-xt-bind="disabled=menu_on" style="flex-shrink: 0;">
       <div id="btn-ch2-no" class="entry-no" style="width: 376px; height: 22px; flex-shrink: 0;">Ch.2</div>
       <div id="btn-ch2-title" class="entry-title" data-xt-key="CHAP_02_TITLE" style="width: 376px; flex-shrink: 0;">慢了三分鐘的報時鳥</div>
     </div>
-    <div id="btn-ch3" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 3)" style="flex-shrink: 0;">
+    <div id="btn-ch3" class="entry" tabindex="0" data-xt-trigger="click:set(chapter, 3)" data-xt-bind="disabled=menu_on" style="flex-shrink: 0;">
       <div id="btn-ch3-no" class="entry-no" style="width: 376px; height: 22px; flex-shrink: 0;">Ch.3</div>
       <div id="btn-ch3-title" class="entry-title" data-xt-key="CHAP_03_TITLE" style="width: 376px; flex-shrink: 0;">霧鎖泰晤士河的蒸汽駁船命案</div>
     </div>
     <div id="contents-foot" style="width: 408px; height: 56px; flex-shrink: 0; padding: 12px 0px 0px 0px;
          display: flex; flex-direction: row; gap: 8px;">
-      <div id="btn-settings" class="entry-sm" tabindex="0" data-xt-key="BTN_SETTINGS" data-xt-trigger="click:emit(open_settings)">設定</div>
-      <div id="btn-quit" class="entry-sm" tabindex="0" data-xt-key="BTN_QUIT" data-xt-trigger="click:emit(quit)">離開遊戲</div>
+      <div id="btn-settings" class="entry-sm" tabindex="0" data-xt-key="BTN_SETTINGS" data-xt-trigger="click:emit(open_settings)" data-xt-bind="disabled=menu_on">設定</div>
+      <div id="btn-quit" class="entry-sm" tabindex="0" data-xt-key="BTN_QUIT" data-xt-trigger="click:emit(quit)" data-xt-bind="disabled=menu_on">離開遊戲</div>
     </div>
   </div>
 
   <div id="rule-foot" class="rule-copper"
        style="position: absolute; left: 48px; top: 692px; width: 1184px; height: 1px;"></div>
+
+  <!-- The version panel: shown while menu_on (the flow: the entry's menu_open opens it; 返回, Esc and a started version
+       close it). The scrim covers the whole title and takes every click (nothing under it reacts); focus is trapped in
+       the panel (Tab / the arrows move between 返回 and the enabled rows, Enter chooses; key triggers do not bubble, so
+       Esc is on the panel and on each focusable element in it). One row per versions entry: a click (or Enter on a
+       focused row) sends its index as `version`; a row that is not enabled is disabled (no click, no focus), muted,
+       with the 製作中 tag. -->
+  <div id="v2menu" class="menu-scrim" tabindex="0" focus-trap data-xt-bind="display=menu_on"
+       data-xt-trigger="port(menu_on):if port(menu_on) eq true focus(); if port(menu_on) eq true play(menu-in); key(Escape):emit(menu_close)"
+       data-xt-timeline="menu-in: 0 opacity 0, 160ms ease-out opacity 1"
+       style="position: absolute; left: 0px; top: 0px; width: 1280px; height: 720px;">
+    <div id="menu-dock" style="position: absolute; left: calc(50% - 430px); top: calc(50% - 262px); width: 860px; height: 524px;">
+      <div id="menu-sheet" class="menu-sheet"
+           data-xt-timeline="menu-in: 0 transform translateY(14px), 200ms ease-out transform translateY(0px)"
+           style="position: absolute; left: 0px; top: 0px; width: 860px; height: 524px;">
+        <div id="menu-kicker" class="v2-k" data-xt-key="UI_V2_TITLE_ENTRY"
+             style="position: absolute; left: 32px; top: 16px; width: 560px; height: 20px;">v2 示範關卡</div>
+        <div id="menu-head" class="menu-head" data-xt-key="UI_V2_MENU_VERSIONS"
+             style="position: absolute; left: 32px; top: 38px; width: 560px; height: 40px;">選擇版本</div>
+        <div id="menu-back" class="menu-back" tabindex="0" data-xt-key="BTN_BACK" data-xt-trigger="click:emit(menu_close); key(Escape):emit(menu_close)"
+             style="position: absolute; left: 700px; top: 30px; width: 128px; height: 40px;">返回</div>
+        <div id="menu-rule-a" class="rule-thick" style="position: absolute; left: 24px; top: 88px; width: 808px; height: 3px;"></div>
+        <div id="menu-rule-b" class="rule-thin" style="position: absolute; left: 24px; top: 94px; width: 808px; height: 1px;"></div>
+        <div id="ver-list" data-xt-repeat="versions"
+             style="position: absolute; left: 32px; top: 110px; width: 796px; height: 390px; display: flex; flex-direction: column; gap: 6px;">
+          <div id="ver-row" class="ver-row" tabindex="0" data-xt-bind="disabled=item(enabled) | not"
+               data-xt-trigger="click:set(version, repeat.index); key(Escape):emit(menu_close)"
+               style="position: relative; width: 796px; height: 72px; flex-shrink: 0;">
+            <div id="ver-title" class="ver-t" data-xt-bind="text=item(title)"
+                 style="position: absolute; left: 22px; top: 10px; width: 640px; height: 28px;">示範關卡（新：分階段的論戰）</div>
+            <div id="ver-note" class="ver-n" data-xt-bind="text=item(note)"
+                 style="position: absolute; left: 22px; top: 42px; width: 756px; height: 18px;">從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。</div>
+            <div id="ver-tag" class="ver-tag" data-xt-key="UI_V2_MENU_WIP" data-xt-bind="display=item(enabled) | not"
+                 style="position: absolute; left: 666px; top: 12px; width: 108px; height: 24px;">製作中</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- End card (待續): covers the title while ended is true and takes every click. A click (or Enter / Space:
        the card takes the focus when it appears) sends end_dismiss; the flow then sets ended back to false. -->

@@ -1,6 +1,18 @@
 ID,zh-TW,en,note
 UI_STG_DEV_CHIP,開發：演出試作,Dev: staging prototype,PLACEHOLDER: title screen dev chip into chapter 102 (the debate stage showcase); not a player-facing feature
 CHAP_STG_TITLE,演出試作,Staging Prototype,PLACEHOLDER: chapter 102's title (the showcase)
+UI_V2_MENU_VERSIONS,選擇版本,Choose a Version,"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
+UI_V2_MENU_STAGED,示範關卡（新：分階段的論戰）,Demo Chapter (new: staged debate),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
+UI_V2_MENU_STAGED_DEBATE,只玩論戰（新：分階段）,Debate only (new: staged),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
+UI_V2_MENU_OLD,示範關卡（舊：不分階段）,Demo Chapter (old: unstaged),"design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
+UI_V2_MENU_TRIAL,演出試作（只能看，附操作說明卡）,"Staging trial (watch only, with operation cards)","design copy: localization/d01/ui_strings_d01.csv at b80cdc8, added by hand (the package import would overwrite the game's D01 text); drop this row when an import brings it"
+UI_V2_MENU_OLD_DEBATE,只玩論戰（舊：不分階段）,Debate only (old: unstaged),PLACEHOLDER: title version menu row old_debate (source/staging/versions.csv); English draft
+UI_V2_MENU_NOTE_STAGED,從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。,From the opening to the end. The debate in stages: convince the inspector → overturn → accuse → convict.,"PLACEHOLDER: title version menu, note of row staged; English draft"
+UI_V2_MENU_NOTE_STAGED_DEBATE,跳過故事與蒐證，用預設的證物直接從「說服警督」開打。,"Skips the story and the investigation: preset evidence, straight into ""Convince the inspector"".","PLACEHOLDER: title version menu, note of row staged_debate; English draft"
+UI_V2_MENU_NOTE_OLD,分階段之前的版本，整章從頭玩。,The version before the stages: the whole chapter from the start.,"PLACEHOLDER: title version menu, note of row old; English draft"
+UI_V2_MENU_NOTE_OLD_DEBATE,用預設的證物直接開打，規則是舊的。,"Straight into the debate with preset evidence, under the old rules.","PLACEHOLDER: title version menu, note of row old_debate; English draft"
+UI_V2_MENU_NOTE_TRIAL,照稿演一段論戰裡的戲，中間插卡片說明玩家做了什麼。只能按下一句。,"A scripted stretch of the debate, with cards on what the player did. You can only go to the next line.","PLACEHOLDER: title version menu, note of row trial; English draft"
+UI_V2_MENU_WIP,製作中,In progress,"PLACEHOLDER: title version menu, the tag of a row that is not playable yet; English draft"
 STG_D01_act1_win_cut_5,等等，塞德里克先生。本警督還沒說可以談下一件。,"Hold on, Mr Cedric. I haven't said we can move to the next point.",PLACEHOLDER: English draft; zh-TW is a copy of source/staging/d1_scenes/ (the build fails when they differ)
 STG_D01_act1_win_cut_6,（在筆記本上用力畫了一筆）這一件，狐狸小姐有理！下一件，也是最後一件！犯人為什麼要拿走附錄！,"(Makes a hard stroke in his notebook) On this point, Miss Fox is right! Next point, and the last one! Why did the culprit take the codicil!",PLACEHOLDER: English draft; zh-TW is a copy of source/staging/d1_scenes/ (the build fails when they differ)
 STG_D01_act1_win_cut_7,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I have never even looked at what the codicil says. That sort of thing has nothing to do with me.,PLACEHOLDER: English draft; zh-TW is a copy of source/staging/d1_scenes/ (the build fails when they differ)

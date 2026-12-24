@@ -245,8 +245,23 @@
       }
     },
     {
-      "id": "start",
+      "id": "startCh",
       "type": "atrium.gate"
+    },
+    {
+      "id": "isD01v",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "verCh == 101"
+      }
+    },
+    {
+      "id": "startVer",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "startAny",
+      "type": "merge"
     },
     {
       "id": "clr_i1",
@@ -4364,98 +4379,118 @@
     },
     {
       "from": "isD01.value",
-      "to": "start.cond"
+      "to": "startCh.cond"
     },
     {
       "from": "ui#title.chapter.emitted",
-      "to": "start.trigger"
+      "to": "startCh.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "world.verChapter",
+      "to": "isD01v.verCh"
+    },
+    {
+      "from": "isD01v.value",
+      "to": "startVer.cond"
+    },
+    {
+      "from": "world.verStart",
+      "to": "startVer.trigger"
+    },
+    {
+      "from": "startCh.pass",
+      "to": "startAny.in"
+    },
+    {
+      "from": "startVer.pass",
+      "to": "startAny.in"
+    },
+    {
+      "from": "startAny.out",
       "to": "clr_i1.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1S.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1SpSt.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Left.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1LocSel.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1LocDone.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1CSel.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1CMark.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1OptSel.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_d1PrivNote.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Seen.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Have.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Notes.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Appr.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1New.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Sel.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Said.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Here.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Book.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Opt.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1PN.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1Locs.trigger"
     },
     {
@@ -4463,11 +4498,11 @@
       "to": "add_i1Locs.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1Locs.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1All.trigger"
     },
     {
@@ -4475,11 +4510,11 @@
       "to": "add_i1All.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1All.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1NAll.trigger"
     },
     {
@@ -4487,11 +4522,11 @@
       "to": "add_i1NAll.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1NAll.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1AAll.trigger"
     },
     {
@@ -4499,11 +4534,11 @@
       "to": "add_i1AAll.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1AAll.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1PsyAll.trigger"
     },
     {
@@ -4511,11 +4546,11 @@
       "to": "add_i1PsyAll.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1PsyAll.trigger"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "clr_i1ClAll.trigger"
     },
     {
@@ -4523,7 +4558,7 @@
       "to": "add_i1ClAll.text"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "add_i1ClAll.trigger"
     },
     {
@@ -4535,7 +4570,7 @@
       "to": "left_PARLOR.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_PARLOR.trigger"
     },
     {
@@ -4547,7 +4582,7 @@
       "to": "left_STUDY.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_STUDY.trigger"
     },
     {
@@ -4559,7 +4594,7 @@
       "to": "left_BASEMENT.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_BASEMENT.trigger"
     },
     {
@@ -4571,7 +4606,7 @@
       "to": "left_ATTIC.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_ATTIC.trigger"
     },
     {
@@ -4583,7 +4618,7 @@
       "to": "left_BEDROOM.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_BEDROOM.trigger"
     },
     {
@@ -4595,7 +4630,7 @@
       "to": "left_HALL.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "left_HALL.trigger"
     },
     {
@@ -4607,7 +4642,7 @@
       "to": "i1S_loc_1.value"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "i1S_loc_1.trigger"
     },
     {
@@ -4615,7 +4650,7 @@
       "to": "wuDef.in"
     },
     {
-      "from": "start.pass",
+      "from": "startAny.out",
       "to": "wuDef.trigger"
     },
     {

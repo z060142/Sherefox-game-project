@@ -195,40 +195,109 @@
       "type": "merge"
     },
     {
-      "id": "endBack",
-      "type": "toggle",
+      "id": "verCh",
+      "type": "atrium.table.get",
       "params": {
-        "initial": false
+        "table": "versions",
+        "column": "chapter",
+        "type": "number"
       }
     },
     {
-      "id": "devRow",
-      "type": "atrium.table.find",
+      "id": "verDeb",
+      "type": "atrium.table.get",
       "params": {
-        "table": "steps",
-        "column": "id"
+        "table": "versions",
+        "column": "debateOnly",
+        "type": "number"
       }
+    },
+    {
+      "id": "verOnB",
+      "type": "atrium.table.get",
+      "params": {
+        "table": "versions",
+        "column": "enabled",
+        "type": "bool"
+      }
+    },
+    {
+      "id": "verOn",
+      "type": "select"
     },
     {
       "id": "K0",
       "type": "constant",
       "params": {
-        "value": "D01_06"
-      }
-    },
-    {
-      "id": "stageRow",
-      "type": "atrium.table.find",
-      "params": {
-        "table": "steps",
-        "column": "id"
+        "value": 1
       }
     },
     {
       "id": "K1",
       "type": "constant",
       "params": {
-        "value": "STG_00"
+        "value": 0
+      }
+    },
+    {
+      "id": "verChT",
+      "type": "toString"
+    },
+    {
+      "id": "verFirst",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "steps",
+        "column": "chapter",
+        "filters": "{\"idx\": \"0\"}"
+      }
+    },
+    {
+      "id": "verDebRow",
+      "type": "atrium.table.find",
+      "params": {
+        "table": "steps",
+        "column": "chapter",
+        "filters": "{\"kind\": \"d1debate\"}"
+      }
+    },
+    {
+      "id": "verRow",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "verDeb ? verDebRow : verFirst"
+      }
+    },
+    {
+      "id": "verOk",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "verOn && verRow >= 0"
+      }
+    },
+    {
+      "id": "verWholeN",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "!verDeb"
+      }
+    },
+    {
+      "id": "verDebN",
+      "type": "atrium.expr",
+      "params": {
+        "expr": "verDeb"
+      }
+    },
+    {
+      "id": "verGo",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "endBack",
+      "type": "toggle",
+      "params": {
+        "initial": false
       }
     },
     {
@@ -238,8 +307,7 @@
         "initial": "ch",
         "states": [
           "ch",
-          "dev",
-          "stage"
+          "ver"
         ],
         "transitions": [
           {
@@ -249,13 +317,8 @@
           },
           {
             "from": "*",
-            "on": "dev",
-            "to": "dev"
-          },
-          {
-            "from": "*",
-            "on": "stage",
-            "to": "stage"
+            "on": "ver",
+            "to": "ver"
           }
         ]
       }
@@ -268,35 +331,18 @@
       }
     },
     {
-      "id": "entryDev",
+      "id": "verDevOn",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "verWhole",
+      "type": "atrium.gate"
+    },
+    {
+      "id": "entryVer",
       "type": "compare",
       "params": {
         "op": "eq"
-      }
-    },
-    {
-      "id": "K2",
-      "type": "constant",
-      "params": {
-        "value": 1
-      }
-    },
-    {
-      "id": "pickRow0",
-      "type": "select"
-    },
-    {
-      "id": "entryStage",
-      "type": "compare",
-      "params": {
-        "op": "eq"
-      }
-    },
-    {
-      "id": "K3",
-      "type": "constant",
-      "params": {
-        "value": 2
       }
     },
     {
@@ -308,7 +354,7 @@
       "type": "merge"
     },
     {
-      "id": "K4",
+      "id": "K2",
       "type": "constant",
       "params": {
         "value": -1
@@ -360,7 +406,7 @@
       }
     },
     {
-      "id": "K5",
+      "id": "K3",
       "type": "constant",
       "params": {
         "value": "D01_CLOSE"
@@ -488,7 +534,7 @@
       }
     },
     {
-      "id": "K6",
+      "id": "K4",
       "type": "constant",
       "params": {
         "value": 101
@@ -757,13 +803,6 @@
       "type": "select"
     },
     {
-      "id": "K7",
-      "type": "constant",
-      "params": {
-        "value": 0
-      }
-    },
-    {
       "id": "isWarmN",
       "type": "select"
     },
@@ -837,6 +876,53 @@
     {
       "id": "d1NoPreG",
       "type": "atrium.gate"
+    },
+    {
+      "id": "menu",
+      "type": "state",
+      "params": {
+        "initial": "closed",
+        "states": [
+          "closed",
+          "open"
+        ],
+        "transitions": [
+          {
+            "from": "*",
+            "on": "open",
+            "to": "open"
+          },
+          {
+            "from": "*",
+            "on": "close",
+            "to": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "menuVis",
+      "type": "lookup",
+      "params": {
+        "values": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "verList",
+      "type": "atrium.ui.list",
+      "params": {
+        "port": "ui.title.versions",
+        "source": "versions",
+        "fields": "{\"title\": \"titleKey\", \"note\": \"noteKey\", \"enabled\": \"enabled\"}",
+        "key": "id",
+        "localize": [
+          "title",
+          "note"
+        ]
+      }
     },
     {
       "id": "card",
@@ -1382,6 +1468,24 @@
       }
     },
     {
+      "id": "verListT",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": false,
+        "repeat": false
+      }
+    },
+    {
+      "id": "verInit",
+      "type": "timer",
+      "params": {
+        "interval": 0.001,
+        "autostart": true,
+        "repeat": false
+      }
+    },
+    {
       "id": "d1bkLate",
       "type": "timer",
       "params": {
@@ -1477,6 +1581,78 @@
       "to": "ui#settings.lang_sel"
     },
     {
+      "from": "ui#title.version",
+      "to": "verCh.row"
+    },
+    {
+      "from": "ui#title.version",
+      "to": "verDeb.row"
+    },
+    {
+      "from": "ui#title.version",
+      "to": "verOnB.row"
+    },
+    {
+      "from": "verOnB.value",
+      "to": "verOn.cond"
+    },
+    {
+      "from": "K0.out",
+      "to": "verOn.a"
+    },
+    {
+      "from": "K1.out",
+      "to": "verOn.b"
+    },
+    {
+      "from": "verCh.value",
+      "to": "verChT.in"
+    },
+    {
+      "from": "verChT.out",
+      "to": "verFirst.value"
+    },
+    {
+      "from": "verChT.out",
+      "to": "verDebRow.value"
+    },
+    {
+      "from": "verDeb.value",
+      "to": "verRow.verDeb"
+    },
+    {
+      "from": "verDebRow.row",
+      "to": "verRow.verDebRow"
+    },
+    {
+      "from": "verFirst.row",
+      "to": "verRow.verFirst"
+    },
+    {
+      "from": "verOn.out",
+      "to": "verOk.verOn"
+    },
+    {
+      "from": "verRow.value",
+      "to": "verOk.verRow"
+    },
+    {
+      "from": "verDeb.value",
+      "to": "verWholeN.verDeb"
+    },
+    {
+      "from": "verDeb.value",
+      "to": "verDebN.verDeb"
+    },
+    {
+      "from": "verOk.value",
+      "to": "verGo.cond"
+    },
+    {
+      "from": "ui#title.version.emitted",
+      "to": "verGo.trigger"
+    },
+    {
       "from": "ui#d1end.back",
       "to": "endBack.setTrue"
     },
@@ -1489,35 +1665,27 @@
       "to": "endBack.setFalse"
     },
     {
-      "from": "ui#title.v2dev",
+      "from": "verGo.pass",
       "to": "endBack.setFalse"
-    },
-    {
-      "from": "ui#title.stagedev",
-      "to": "endBack.setFalse"
-    },
-    {
-      "from": "K0.out",
-      "to": "devRow.value"
-    },
-    {
-      "from": "K1.out",
-      "to": "stageRow.value"
     },
     {
       "from": "ui#title.chapter.emitted",
       "to": "entry.ch"
     },
     {
-      "from": "ui#title.v2dev",
-      "to": "entry.dev"
+      "from": "verGo.pass",
+      "to": "entry.ver"
     },
     {
-      "from": "ui#title.stagedev",
-      "to": "entry.stage"
+      "from": "verDebN.value",
+      "to": "verDevOn.cond"
     },
     {
-      "from": "ui#title.v2dev",
+      "from": "verGo.pass",
+      "to": "verDevOn.trigger"
+    },
+    {
+      "from": "verDevOn.pass",
       "to": "d1dev.setTrue"
     },
     {
@@ -1525,7 +1693,15 @@
       "to": "d1dev.setFalse"
     },
     {
-      "from": "ui#title.stagedev",
+      "from": "verWholeN.value",
+      "to": "verWhole.cond"
+    },
+    {
+      "from": "verGo.pass",
+      "to": "verWhole.trigger"
+    },
+    {
+      "from": "verWhole.pass",
       "to": "d1dev.setFalse"
     },
     {
@@ -1533,43 +1709,31 @@
       "to": "world.d1Dev"
     },
     {
-      "from": "entry.index",
-      "to": "entryDev.a"
+      "from": "verCh.value",
+      "to": "world.verChapter"
     },
     {
-      "from": "K2.out",
-      "to": "entryDev.b"
-    },
-    {
-      "from": "entryDev.out",
-      "to": "pickRow0.cond"
-    },
-    {
-      "from": "devRow.row",
-      "to": "pickRow0.a"
-    },
-    {
-      "from": "chStart.row",
-      "to": "pickRow0.b"
+      "from": "verWhole.pass",
+      "to": "world.verStart"
     },
     {
       "from": "entry.index",
-      "to": "entryStage.a"
+      "to": "entryVer.a"
     },
     {
-      "from": "K3.out",
-      "to": "entryStage.b"
+      "from": "K0.out",
+      "to": "entryVer.b"
     },
     {
-      "from": "entryStage.out",
+      "from": "entryVer.out",
       "to": "pickRow.cond"
     },
     {
-      "from": "stageRow.row",
+      "from": "verRow.value",
       "to": "pickRow.a"
     },
     {
-      "from": "pickRow0.out",
+      "from": "chStart.row",
       "to": "pickRow.b"
     },
     {
@@ -1577,11 +1741,7 @@
       "to": "pickGo.in"
     },
     {
-      "from": "ui#title.v2dev",
-      "to": "pickGo.in"
-    },
-    {
-      "from": "ui#title.stagedev",
+      "from": "verGo.pass",
       "to": "pickGo.in"
     },
     {
@@ -1601,7 +1761,7 @@
       "to": "pickOrBack.cond"
     },
     {
-      "from": "K4.out",
+      "from": "K2.out",
       "to": "pickOrBack.a"
     },
     {
@@ -1661,6 +1821,10 @@
       "to": "retrying.setFalse"
     },
     {
+      "from": "verGo.pass",
+      "to": "retrying.setFalse"
+    },
+    {
       "from": "retrying.value",
       "to": "world.debRetrying"
     },
@@ -1705,7 +1869,7 @@
       "to": "argD1Close.a"
     },
     {
-      "from": "K5.out",
+      "from": "K3.out",
       "to": "argD1Close.b"
     },
     {
@@ -1769,7 +1933,7 @@
       "to": "sceneKeyIsD1.a"
     },
     {
-      "from": "K6.out",
+      "from": "K4.out",
       "to": "sceneKeyIsD1.b"
     },
     {
@@ -1997,11 +2161,11 @@
       "to": "isDebN.cond"
     },
     {
-      "from": "K2.out",
+      "from": "K0.out",
       "to": "isDebN.a"
     },
     {
-      "from": "K7.out",
+      "from": "K1.out",
       "to": "isDebN.b"
     },
     {
@@ -2009,11 +2173,11 @@
       "to": "isWarmN.cond"
     },
     {
-      "from": "K2.out",
+      "from": "K0.out",
       "to": "isWarmN.a"
     },
     {
-      "from": "K7.out",
+      "from": "K1.out",
       "to": "isWarmN.b"
     },
     {
@@ -2021,11 +2185,11 @@
       "to": "retryN.cond"
     },
     {
-      "from": "K2.out",
+      "from": "K0.out",
       "to": "retryN.a"
     },
     {
-      "from": "K7.out",
+      "from": "K1.out",
       "to": "retryN.b"
     },
     {
@@ -2033,11 +2197,11 @@
       "to": "isD1DebN.cond"
     },
     {
-      "from": "K2.out",
+      "from": "K0.out",
       "to": "isD1DebN.a"
     },
     {
-      "from": "K7.out",
+      "from": "K1.out",
       "to": "isD1DebN.b"
     },
     {
@@ -2195,6 +2359,42 @@
     {
       "from": "d1NoPreG.pass",
       "to": "screen.to_d1debate"
+    },
+    {
+      "from": "ui#title.menu_open",
+      "to": "menu.open"
+    },
+    {
+      "from": "ui#title.menu_close",
+      "to": "menu.close"
+    },
+    {
+      "from": "verGo.pass",
+      "to": "menu.close"
+    },
+    {
+      "from": "menu.index",
+      "to": "menuVis.index"
+    },
+    {
+      "from": "menuVis.out",
+      "to": "ui#title.menu_on"
+    },
+    {
+      "from": "verInit.tick",
+      "to": "verListT.start"
+    },
+    {
+      "from": "isEnUi.true",
+      "to": "verListT.start"
+    },
+    {
+      "from": "isEnUi.false",
+      "to": "verListT.start"
+    },
+    {
+      "from": "verListT.tick",
+      "to": "verList.trigger"
     },
     {
       "from": "isEnd.true",

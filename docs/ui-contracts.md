@@ -628,7 +628,7 @@ vn 追加（4.4）：角色 `irene`（`char_irene.png`，三個位置），S08 L
 
 字串鍵：`SCR_D01_S06_TITLE`、`UI_V2_CARRY_TITLE`、`UI_V2_CARRY_ASK_ARTHUR`、`UI_V2_CARRY_CONFIRM`、`UI_V2_CARRY_LEFT_HEAD`、`BTN_BACK`、`BTN_OK`、`BTN_CANCEL`、`BTN_CONTINUE`。
 
-title（v2 demo M3）：「v2 示範關卡」項目改為 `set(chapter, 101)`（選 D01 章，`v2demo` 移除）；旁邊的小鈕 `v2dev`（event，out，`UI_V2_DEV_DEBATE` 預留列）＝ 開發入口，直接進入 D01 的論戰列。
+title（v2 demo M3）：「v2 示範關卡」項目改為 `set(chapter, 101)`（選 D01 章，`v2demo` 移除）；旁邊的小鈕 `v2dev`（event，out，`UI_V2_DEV_DEBATE` 預留列）＝ 開發入口，直接進入 D01 的論戰列。（已由版本選單取代：見下方「title：版本選單」。）
 
 d1debate（v2 demo M3）：加 `ronpa_ready_text`（string，in：`UI_V2_RONPA_READY`／`UI_V2_RONPA_READY_ISSUE`）；破竹的標籤改用 `UI_V2_F_HACHIKU`（英文 Unstoppable）。cutin（v2 demo M3）：加 `stamp_text`（string，in）與 `stamp` 值 `V2_TR`／`V2_BL`：文字印（右上／左下），字由 `d01_debate_ui` 寫（`UI_V2_STAMP_*`）。
 
@@ -659,7 +659,30 @@ d1debate（v2 demo M3）：加 `ronpa_ready_text`（string，in：`UI_V2_RONPA_R
 
 UI 側：`#stage` 在 `#sheet` 最底層，`phase` 1 時淡入（200 ms）；HUD 面板（鏈、說法選擇器、預兆、量表、行動與鎖定、確認列、說明、公開紀錄鈕、塞德里克的頭像）加 `hudp`，`#sheet.stage` 時淡出；報頭與對手可信度留著，我方可信度在舞台上另有一條（報頭下方）。人物進場：滑入 24 px＋200 ms 淡入（`port(st_x)`）。對白框是 vn 的樣子（名牌、台詞、▶），系統台詞是框上方的字幕帶。原本的播放帶 `#band` 拿掉；整個畫面的 `#hit` 照舊（播放中點任何地方＝下一筆）。自訂 shader（v3-op 的 spotlight／speedlines）沒有用：dc 轉換器丟掉 `effect: custom()` 與 effect 參數的關鍵影格，所以聚光是 radial-gradient、集中線是 SVG 三角形。
 
-cutin 追加：`card_no`、`card_title`（string，已在地化）、`card_seq`（number）＝幕的字卡（奶油色紙帶、深墨字、銅線，約 1.8 秒：進、停、出）；`cut_fx_seq`（number）＝集中線與白閃。title 追加：`stagedev`（event，out）＝「開發：演出試作」（`UI_STG_DEV_CHIP`）。
+cutin 追加：`card_no`、`card_title`（string，已在地化）、`card_seq`（number）＝幕的字卡（奶油色紙帶、深墨字、銅線，約 1.8 秒：進、停、出）；`cut_fx_seq`（number）＝集中線與白閃。title 追加：`stagedev`（event，out）＝「開發：演出試作」（`UI_STG_DEV_CHIP`）。（已由版本選單取代：見下方「title：版本選單」。）
+
+### title：版本選單（分支 `v2-stage`）
+
+標題的 v2 項目改成一個入口，點開「選擇版本」面板；兩顆開發小鈕（`v2dev`、`stagedev`）與它們的 port 移除。面板的列來自 `versions` 表（`docs/data-schema.md` §3.3），開關一列只改 `source/staging/versions.csv` 的一格再重建資料。
+
+| port | 型別 | 方向 | 意義 |
+|---|---|---|---|
+| `menu_open` | event | out | 點了 v2 項目（或焦點在它上面按 Enter／Space）：要求打開面板。UI 不自己開，流圖設 `menu_on`。 |
+| `menu_close` | event | out | 面板的「返回」（`BTN_BACK`），或面板裡按 Esc：要求關掉面板。 |
+| `menu_on` | bool | in | 面板開著（預設 `false`）。`main` 寫：`menu_open` → true；`menu_close` 或開始了一個版本 → false。 |
+| `versions` | `list<struct{title: string, note: string, enabled: bool}>` | in | 面板的列，依 `versions` 表的順序：`title`、`note` 已在地化（寫入當下的語言），`enabled` 為 false 的列不能選。`main` 在啟動與換語言之後各寫一次（`atrium.ui.list`，表來源、`key` 為 `id`）。 |
+| `version` | number | out | 選了一列：值為該列在清單（＝`versions` 表）中的索引（預設 −1）。每次選擇送出一次。 |
+
+流圖側（`flows/main.xtflow`，`docs/flows.md` §4.1）：`ui#title.version` → 查 `versions` 的那一列；`enabled` 且起點存在才開始（不然什麼都不做）。`debateOnly` 0：該章 `steps` 的第一列（idx 0），同時寫 `world.verChapter` 再發 `world.verStart`（章自己的流圖據此重置，同 `title.chapter`；`d01inv` 已接）；`debateOnly` 1：該章 kind 為 `d1debate` 的列，`world.d1Dev` true（論戰載入固定的攜帶組）。三列目前的去處：`old` → D01_00、`old_debate` → D01_06（原 `v2dev`）、`trial` → STG_00（原 `stagedev`）。
+
+UI 側（板子 `ui/boards/project/Title.dc.html`）：
+
+- **v2 項目** `#btn-v2`（712×78，`tabindex="0"`，朱紅左線）：小標 `UI_V2_TITLE_ENTRY`、章名 `CHAP_D01_TITLE`、右側深墨底的行動鈕樣字 `UI_V2_MENU_VERSIONS`（196×40）；`UI_V2_DEMO_NOTE` 不再顯示。點擊 → `emit(menu_open)`；`menu_on` 變回 false 時取回焦點。
+- **面板** `#v2menu`：蓋住整個標題的深綠半透明遮罩（`bind:display="menu_on"`，吃掉所有點擊，底下的項目都按不到），中央一張 860×524 的新聞紙（奶油底、深墨框、硬陰影，同設定頁）：小標 `UI_V2_TITLE_ENTRY`、大標 `UI_V2_MENU_VERSIONS`、右上「返回」、粗細雙線，下面每列一行（`#ver-list` repeat `versions`）：796×72，章名式的標題（20 px）與一行說明（13 px，單行省略）。`enabled` false 的列：`bind:disabled`（不能點、不能聚焦），舊紙底、虛線框、淡色字，右上虛線銅框標籤 `UI_V2_MENU_WIP`（「製作中」）。打開時播 `menu-in`（遮罩淡入、紙往上 14 px）。
+- **鍵盤**：標題原本的慣例只有 `tabindex` 加預設的鍵盤啟用（Tab／方向鍵移焦點，Enter／Space 觸發點擊）；面板沿用：打開時焦點在面板（`focus-trap`，Tab 只在面板裡繞），Tab／↓／↑ 在「返回」與可選的列之間移動（不能選的列跳過），Enter 選一列。Esc 關面板：key 觸發不會往上傳，所以 `key(Escape)` 寫在面板本身、「返回」與每一列上。關掉後焦點回到 v2 項目。
+- 面板開著時，目錄三章、設定、離開、語言切換與 v2 項目都 `bind:disabled="menu_on"`（遮罩之外的第二道保險，鍵盤也到不了）。
+
+字串鍵：`UI_V2_MENU_VERSIONS`、`UI_V2_MENU_STAGED`、`UI_V2_MENU_STAGED_DEBATE`、`UI_V2_MENU_OLD`、`UI_V2_MENU_TRIAL`（企劃 b80cdc8 的 `localization/d01/ui_strings_d01.csv`，手抄進 `source/localization/stage_placeholders.csv`：整包匯入會蓋掉遊戲改寫過的 D01 文字）、`UI_V2_MENU_OLD_DEBATE`、`UI_V2_MENU_NOTE_*`（五列的說明）、`UI_V2_MENU_WIP`（遊戲側預留列，英文為草稿）、`BTN_BACK`。不再使用但留著：`UI_V2_DEMO_NOTE`、`UI_V2_DEV_DEBATE`、`UI_STG_DEV_CHIP`。
 
 ### D01 各畫面追加（E8，企劃對 E7 未顯示字串的裁定）
 

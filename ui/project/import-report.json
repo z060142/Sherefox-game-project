@@ -124,7 +124,7 @@
       "contentHash": "c9bd1334bb763015",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 71,
+      "line": 100,
       "outId": "kicker",
       "selfHash": "34ee05a2f36b589f",
       "sourceId": "Title.dc.html:1/0",
@@ -149,7 +149,7 @@
       "contentHash": "52373fe4ec62526b",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 77,
+      "line": 106,
       "outId": "lang-label",
       "selfHash": "612af15ca1f61466",
       "sourceId": "Title.dc.html:1/1/0",
@@ -169,7 +169,7 @@
       "contentHash": "6df6d8fe670e465c",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 81,
+      "line": 110,
       "outId": "lang-zh",
       "selfHash": "4c10043df79e5244",
       "sourceId": "Title.dc.html:1/1/1/0",
@@ -189,7 +189,7 @@
       "contentHash": "3cabe25c3eeb841a",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 83,
+      "line": 112,
       "outId": "lang-en",
       "selfHash": "cbd4b27fcea17e83",
       "sourceId": "Title.dc.html:1/1/1/1",
@@ -218,7 +218,7 @@
       "contentHash": "479f5f2495856cd8",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 79,
+      "line": 108,
       "outId": "lang-switch",
       "selfHash": "d574f8e0e8d12ce8",
       "sourceId": "Title.dc.html:1/1/1",
@@ -229,6 +229,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "on:click": "emit(lang_toggle)",
           "tabindex": "0"
         },
@@ -242,12 +243,12 @@
           "size": "320px 30px"
         }
       },
-      "contentHash": "2c4024de5df0c684",
+      "contentHash": "3f614c5f29b232ed",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 74,
+      "line": 103,
       "outId": "lang-toggle",
-      "selfHash": "8f37f13d8d1698ae",
+      "selfHash": "1b1c593911f222fb",
       "sourceId": "Title.dc.html:1/1",
       "sourceName": "lang-toggle",
       "ui": "title",
@@ -267,7 +268,7 @@
       "contentHash": "9f8ae72ef13a4f78",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 88,
+      "line": 117,
       "outId": "rule-top",
       "selfHash": "74f353e1d4457593",
       "sourceId": "Title.dc.html:1/2",
@@ -292,7 +293,7 @@
       "contentHash": "d39477f38f9d66f6",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 96,
+      "line": 125,
       "outId": "masthead-art",
       "selfHash": "612390f61d339dbd",
       "sourceId": "Title.dc.html:1/3/0/0",
@@ -315,7 +316,7 @@
       "contentHash": "c0b20a76e06fdccd",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 94,
+      "line": 123,
       "outId": "masthead",
       "selfHash": "7a94dd2856d2b8a1",
       "sourceId": "Title.dc.html:1/3/0",
@@ -339,7 +340,7 @@
       "contentHash": "26598414c8264761",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 99,
+      "line": 128,
       "outId": "mast-tick",
       "selfHash": "8112e663c7e1bc68",
       "sourceId": "Title.dc.html:1/3/1",
@@ -359,7 +360,7 @@
       "contentHash": "7052e1fd74148d7d",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 93,
+      "line": 122,
       "outId": "mast-dock",
       "selfHash": "3d673906c470bc0a",
       "sourceId": "Title.dc.html:1/3",
@@ -383,7 +384,7 @@
       "contentHash": "9e9fc70be642bbe4",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 108,
+      "line": 137,
       "outId": "rule-mast-thick",
       "selfHash": "4c775b55937b1764",
       "sourceId": "Title.dc.html:1/4",
@@ -407,7 +408,7 @@
       "contentHash": "0191409c641f5b6c",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 110,
+      "line": 139,
       "outId": "rule-mast-thin",
       "selfHash": "ba2ed9e2ed01b1a9",
       "sourceId": "Title.dc.html:1/5",
@@ -436,7 +437,7 @@
       "contentHash": "a4730fd9b4bb56e3",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 112,
+      "line": 141,
       "outId": "paper-name",
       "selfHash": "7bebc8cda4750ea5",
       "sourceId": "Title.dc.html:1/6",
@@ -460,7 +461,7 @@
       "contentHash": "92f1397661c102ee",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 116,
+      "line": 145,
       "outId": "rule-name",
       "selfHash": "530a8219c7de4986",
       "sourceId": "Title.dc.html:1/7",
@@ -483,7 +484,7 @@
       "contentHash": "feaac93aee4e7e80",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 123,
+      "line": 152,
       "outId": "lead-kicker",
       "selfHash": "49135128b83fafa1",
       "sourceId": "Title.dc.html:1/8/0",
@@ -514,7 +515,7 @@
       "contentHash": "b12acc56e4edb4dd",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 125,
+      "line": 154,
       "outId": "lead-headline",
       "selfHash": "c2c91f544474b334",
       "sourceId": "Title.dc.html:1/8/1",
@@ -536,7 +537,7 @@
       "contentHash": "c13f55154d206bc7",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 128,
+      "line": 157,
       "outId": "lead-rule",
       "selfHash": "3fd9c460f3f595e4",
       "sourceId": "Title.dc.html:1/8/2",
@@ -565,7 +566,7 @@
       "contentHash": "52b1c7201f0aeb26",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 129,
+      "line": 158,
       "outId": "lead-deck",
       "selfHash": "4bc899ed63aaaa42",
       "sourceId": "Title.dc.html:1/8/3",
@@ -588,7 +589,7 @@
       "contentHash": "c0e68cf51343fa54",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 120,
+      "line": 149,
       "outId": "lead",
       "selfHash": "8b0923b256c11e12",
       "sourceId": "Title.dc.html:1/8",
@@ -605,17 +606,17 @@
           "height": "20px",
           "left": "16px",
           "position": "absolute",
-          "top": "6px",
-          "width": "680px"
+          "top": "8px",
+          "width": "460px"
         },
         "text": "@UI_V2_TITLE_ENTRY"
       },
-      "contentHash": "795409180f7a7f2d",
+      "contentHash": "841f29656033d6ab",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 138,
+      "line": 168,
       "outId": "btn-v2-k",
-      "selfHash": "d0d0738f7691dd70",
+      "selfHash": "1324f6c77455b256",
       "sourceId": "Title.dc.html:1/9/0",
       "sourceName": "btn-v2-k",
       "ui": "title",
@@ -627,20 +628,20 @@
           "class": "v2-t"
         },
         "decls": {
-          "height": "30px",
+          "height": "36px",
           "left": "16px",
           "position": "absolute",
-          "top": "25px",
-          "width": "680px"
+          "top": "32px",
+          "width": "460px"
         },
         "text": "@CHAP_D01_TITLE"
       },
-      "contentHash": "8b9ecd82dc50753b",
+      "contentHash": "ac04e08df9ff4d86",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 139,
+      "line": 169,
       "outId": "btn-v2-t",
-      "selfHash": "d94af95318bdfb7a",
+      "selfHash": "ecf6b5b4601189fc",
       "sourceId": "Title.dc.html:1/9/1",
       "sourceName": "btn-v2-t",
       "ui": "title",
@@ -649,33 +650,35 @@
     {
       "base": {
         "attrs": {
-          "class": "v2-n"
+          "class": "v2-go"
         },
         "decls": {
-          "height": "16px",
-          "left": "16px",
+          "height": "40px",
+          "left": "484px",
           "position": "absolute",
-          "top": "56px",
-          "width": "680px"
+          "top": "19px",
+          "width": "196px"
         },
-        "text": "@UI_V2_DEMO_NOTE"
+        "text": "@UI_V2_MENU_VERSIONS"
       },
-      "contentHash": "e47d42b88091ea61",
+      "contentHash": "759cc006b0944cff",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 140,
-      "outId": "btn-v2-n",
-      "selfHash": "3cc7a2ea17fb560b",
+      "line": 170,
+      "outId": "btn-v2-go",
+      "selfHash": "8744a62827d429dd",
       "sourceId": "Title.dc.html:1/9/2",
-      "sourceName": "btn-v2-n",
+      "sourceName": "btn-v2-go",
       "ui": "title",
       "warnings": []
     },
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "v2-entry",
-          "on:click": "set(chapter, 101)",
+          "on:click": "emit(menu_open)",
+          "on:port(menu_on)": "if port(menu_on) eq false focus()",
           "tabindex": "0"
         },
         "decls": {
@@ -684,68 +687,14 @@
           "size": "712px 78px"
         }
       },
-      "contentHash": "f92c53ea0baeaec2",
+      "contentHash": "3260f961ed588c9d",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 136,
+      "line": 165,
       "outId": "btn-v2",
-      "selfHash": "0c1ea10276d1229b",
+      "selfHash": "2384d723de0cf97b",
       "sourceId": "Title.dc.html:1/9",
       "sourceName": "btn-v2",
-      "ui": "title",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "class": "v2-dev",
-          "on:click": "emit(v2dev)",
-          "tabindex": "0"
-        },
-        "decls": {
-          "bottom": "calc(1safe-bottom + 66px)",
-          "height": "24px",
-          "left": "calc(51.28% - 96.41px)",
-          "position": "absolute",
-          "width": "188px"
-        },
-        "text": "@UI_V2_DEV_DEBATE"
-      },
-      "contentHash": "d88676aca78ce798",
-      "fidelity": "High",
-      "file": "Title.dc.html",
-      "line": 142,
-      "outId": "btn-v2-dev",
-      "selfHash": "346e188372f4a270",
-      "sourceId": "Title.dc.html:1/10",
-      "sourceName": "btn-v2-dev",
-      "ui": "title",
-      "warnings": []
-    },
-    {
-      "base": {
-        "attrs": {
-          "class": "v2-dev",
-          "on:click": "emit(stagedev)",
-          "tabindex": "0"
-        },
-        "decls": {
-          "bottom": "calc(1safe-bottom + 38px)",
-          "height": "24px",
-          "left": "calc(51.28% - 96.41px)",
-          "position": "absolute",
-          "width": "188px"
-        },
-        "text": "@UI_STG_DEV_CHIP"
-      },
-      "contentHash": "4b0317ef629eee47",
-      "fidelity": "High",
-      "file": "Title.dc.html",
-      "line": 145,
-      "outId": "btn-stage-dev",
-      "selfHash": "8c5cb9eeda53de00",
-      "sourceId": "Title.dc.html:1/11",
-      "sourceName": "btn-stage-dev",
       "ui": "title",
       "warnings": []
     },
@@ -765,10 +714,10 @@
       "contentHash": "1211d91114382c2c",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 148,
+      "line": 173,
       "outId": "rule-column",
       "selfHash": "e6cf287badf98534",
-      "sourceId": "Title.dc.html:1/12",
+      "sourceId": "Title.dc.html:1/10",
       "sourceName": "rule-column",
       "ui": "title",
       "warnings": []
@@ -788,10 +737,10 @@
       "contentHash": "233dc16bea35b975",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 155,
+      "line": 180,
       "outId": "contents-heading",
       "selfHash": "05f293093193f70e",
-      "sourceId": "Title.dc.html:1/13/0",
+      "sourceId": "Title.dc.html:1/11/0",
       "sourceName": "contents-heading",
       "ui": "title",
       "warnings": []
@@ -811,10 +760,10 @@
       "contentHash": "c698067b17c6612d",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 158,
+      "line": 183,
       "outId": "btn-ch1-no",
       "selfHash": "87f1f901f1e2b97b",
-      "sourceId": "Title.dc.html:1/13/1/0",
+      "sourceId": "Title.dc.html:1/11/1/0",
       "sourceName": "btn-ch1-no",
       "ui": "title",
       "warnings": []
@@ -833,10 +782,10 @@
       "contentHash": "d98d8c4159ff2bfa",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 159,
+      "line": 184,
       "outId": "btn-ch1-title",
       "selfHash": "d0c88b33f74cd4cc",
-      "sourceId": "Title.dc.html:1/13/1/1",
+      "sourceId": "Title.dc.html:1/11/1/1",
       "sourceName": "btn-ch1-title",
       "ui": "title",
       "warnings": []
@@ -844,6 +793,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "entry",
           "on:click": "set(chapter, 1)",
           "tabindex": "0"
@@ -852,13 +802,13 @@
           "flex-shrink": "0"
         }
       },
-      "contentHash": "8c72ed8d0703e3bd",
+      "contentHash": "3c0bcbcef83026f0",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 157,
+      "line": 182,
       "outId": "btn-ch1",
-      "selfHash": "4c2b9a5d56ba7057",
-      "sourceId": "Title.dc.html:1/13/1",
+      "selfHash": "dfe965bf3e0ee898",
+      "sourceId": "Title.dc.html:1/11/1",
       "sourceName": "btn-ch1",
       "ui": "title",
       "warnings": []
@@ -878,10 +828,10 @@
       "contentHash": "d6e4ac83cf46e3d4",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 162,
+      "line": 187,
       "outId": "btn-ch2-no",
       "selfHash": "d1cfd98f26e0e3ab",
-      "sourceId": "Title.dc.html:1/13/2/0",
+      "sourceId": "Title.dc.html:1/11/2/0",
       "sourceName": "btn-ch2-no",
       "ui": "title",
       "warnings": []
@@ -900,10 +850,10 @@
       "contentHash": "49aed684c6122047",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 163,
+      "line": 188,
       "outId": "btn-ch2-title",
       "selfHash": "9bcc2c1bc3b67e50",
-      "sourceId": "Title.dc.html:1/13/2/1",
+      "sourceId": "Title.dc.html:1/11/2/1",
       "sourceName": "btn-ch2-title",
       "ui": "title",
       "warnings": []
@@ -911,6 +861,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "entry",
           "on:click": "set(chapter, 2)",
           "tabindex": "0"
@@ -919,13 +870,13 @@
           "flex-shrink": "0"
         }
       },
-      "contentHash": "179994c2c6917c8f",
+      "contentHash": "5819c5108933ac78",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 161,
+      "line": 186,
       "outId": "btn-ch2",
-      "selfHash": "9d9e043d79fee23d",
-      "sourceId": "Title.dc.html:1/13/2",
+      "selfHash": "7f5c9cc2106042da",
+      "sourceId": "Title.dc.html:1/11/2",
       "sourceName": "btn-ch2",
       "ui": "title",
       "warnings": []
@@ -945,10 +896,10 @@
       "contentHash": "a04e87a29f64a96d",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 166,
+      "line": 191,
       "outId": "btn-ch3-no",
       "selfHash": "bfd22da34df1d8cf",
-      "sourceId": "Title.dc.html:1/13/3/0",
+      "sourceId": "Title.dc.html:1/11/3/0",
       "sourceName": "btn-ch3-no",
       "ui": "title",
       "warnings": []
@@ -967,10 +918,10 @@
       "contentHash": "47be5e010027e1bd",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 167,
+      "line": 192,
       "outId": "btn-ch3-title",
       "selfHash": "cd1763d84d255400",
-      "sourceId": "Title.dc.html:1/13/3/1",
+      "sourceId": "Title.dc.html:1/11/3/1",
       "sourceName": "btn-ch3-title",
       "ui": "title",
       "warnings": []
@@ -978,6 +929,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "entry",
           "on:click": "set(chapter, 3)",
           "tabindex": "0"
@@ -986,13 +938,13 @@
           "flex-shrink": "0"
         }
       },
-      "contentHash": "7d7f7ece068a2e21",
+      "contentHash": "434d2d855988834c",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 165,
+      "line": 190,
       "outId": "btn-ch3",
-      "selfHash": "aa57c5b222728017",
-      "sourceId": "Title.dc.html:1/13/3",
+      "selfHash": "8f600b51ddca2dd8",
+      "sourceId": "Title.dc.html:1/11/3",
       "sourceName": "btn-ch3",
       "ui": "title",
       "warnings": []
@@ -1000,6 +952,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "entry-sm",
           "on:click": "emit(open_settings)",
           "tabindex": "0"
@@ -1007,13 +960,13 @@
         "decls": {},
         "text": "@BTN_SETTINGS"
       },
-      "contentHash": "288d57bd574181e7",
+      "contentHash": "2c353cc542a7e2d2",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 171,
+      "line": 196,
       "outId": "btn-settings",
-      "selfHash": "39752d0adc7d8cac",
-      "sourceId": "Title.dc.html:1/13/4/0",
+      "selfHash": "21dc0548800f5a2b",
+      "sourceId": "Title.dc.html:1/11/4/0",
       "sourceName": "btn-settings",
       "ui": "title",
       "warnings": []
@@ -1021,6 +974,7 @@
     {
       "base": {
         "attrs": {
+          "bind:disabled": "menu_on",
           "class": "entry-sm",
           "on:click": "emit(quit)",
           "tabindex": "0"
@@ -1028,13 +982,13 @@
         "decls": {},
         "text": "@BTN_QUIT"
       },
-      "contentHash": "b4f992e68ec7b7bd",
+      "contentHash": "3d592dd462816014",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 172,
+      "line": 197,
       "outId": "btn-quit",
-      "selfHash": "055a7304fc7d830b",
-      "sourceId": "Title.dc.html:1/13/4/1",
+      "selfHash": "96e8ac282d917f40",
+      "sourceId": "Title.dc.html:1/11/4/1",
       "sourceName": "btn-quit",
       "ui": "title",
       "warnings": []
@@ -1055,13 +1009,13 @@
           "width": "408px"
         }
       },
-      "contentHash": "a898afd287eaa972",
+      "contentHash": "d3879e2bbb86ffa8",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 169,
+      "line": 194,
       "outId": "contents-foot",
       "selfHash": "f6a12f5eb207b030",
-      "sourceId": "Title.dc.html:1/13/4",
+      "sourceId": "Title.dc.html:1/11/4",
       "sourceName": "contents-foot",
       "ui": "title",
       "warnings": []
@@ -1078,13 +1032,13 @@
           "size": "408px 384px"
         }
       },
-      "contentHash": "47c52aecb61bef95",
+      "contentHash": "6e7d9002435d8958",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 152,
+      "line": 177,
       "outId": "contents",
       "selfHash": "2a8b825ec8cb116f",
-      "sourceId": "Title.dc.html:1/13",
+      "sourceId": "Title.dc.html:1/11",
       "sourceName": "contents",
       "ui": "title",
       "warnings": []
@@ -1103,11 +1057,340 @@
       "contentHash": "af23d1f1262aa2ef",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 176,
+      "line": 201,
       "outId": "rule-foot",
       "selfHash": "003a043cfa4db92f",
-      "sourceId": "Title.dc.html:1/14",
+      "sourceId": "Title.dc.html:1/12",
       "sourceName": "rule-foot",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "v2-k"
+        },
+        "decls": {
+          "height": "20px",
+          "left": "32px",
+          "position": "absolute",
+          "top": "16px",
+          "width": "560px"
+        },
+        "text": "@UI_V2_TITLE_ENTRY"
+      },
+      "contentHash": "8e6166e1d0032713",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 218,
+      "outId": "menu-kicker",
+      "selfHash": "9cbeb5919c506fe0",
+      "sourceId": "Title.dc.html:1/13/0/0/0",
+      "sourceName": "menu-kicker",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "menu-head"
+        },
+        "decls": {
+          "height": "40px",
+          "left": "32px",
+          "position": "absolute",
+          "top": "38px",
+          "width": "560px"
+        },
+        "text": "@UI_V2_MENU_VERSIONS"
+      },
+      "contentHash": "6c64c1b85a291572",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 220,
+      "outId": "menu-head",
+      "selfHash": "0885096d2ab7632f",
+      "sourceId": "Title.dc.html:1/13/0/0/1",
+      "sourceName": "menu-head",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "menu-back",
+          "on:click": "emit(menu_close)",
+          "on:key(Escape)": "emit(menu_close)",
+          "tabindex": "0"
+        },
+        "decls": {
+          "height": "40px",
+          "left": "700px",
+          "position": "absolute",
+          "top": "30px",
+          "width": "128px"
+        },
+        "text": "@BTN_BACK"
+      },
+      "contentHash": "9c537406ebebe7fc",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 222,
+      "outId": "menu-back",
+      "selfHash": "c6d87f9c582bf613",
+      "sourceId": "Title.dc.html:1/13/0/0/2",
+      "sourceName": "menu-back",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "rule-thick"
+        },
+        "decls": {
+          "height": "3px",
+          "left": "24px",
+          "position": "absolute",
+          "top": "88px",
+          "width": "808px"
+        }
+      },
+      "contentHash": "bed74fb9bcdf93dd",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 224,
+      "outId": "menu-rule-a",
+      "selfHash": "bae166dfe19ec6f6",
+      "sourceId": "Title.dc.html:1/13/0/0/3",
+      "sourceName": "menu-rule-a",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "rule-thin"
+        },
+        "decls": {
+          "height": "1px",
+          "left": "24px",
+          "position": "absolute",
+          "top": "94px",
+          "width": "808px"
+        }
+      },
+      "contentHash": "3287c7319a1e43f7",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 225,
+      "outId": "menu-rule-b",
+      "selfHash": "0c7efeb3f8a5da24",
+      "sourceId": "Title.dc.html:1/13/0/0/4",
+      "sourceName": "menu-rule-b",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:text": "item(title)",
+          "class": "ver-t"
+        },
+        "decls": {
+          "height": "28px",
+          "left": "22px",
+          "position": "absolute",
+          "top": "10px",
+          "width": "640px"
+        },
+        "text": "示範關卡（新：分階段的論戰）"
+      },
+      "contentHash": "85fdb6b4613876ea",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 231,
+      "outId": "ver-title",
+      "selfHash": "7fe605cc356c1c92",
+      "sourceId": "Title.dc.html:1/13/0/0/5/0/0",
+      "sourceName": "ver-title",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:text": "item(note)",
+          "class": "ver-n"
+        },
+        "decls": {
+          "height": "18px",
+          "left": "22px",
+          "position": "absolute",
+          "top": "42px",
+          "width": "756px"
+        },
+        "text": "從開場玩到結局。論戰分成：說服警督 → 翻案 → 指認 → 定罪。"
+      },
+      "contentHash": "9f8ff4a00a3cd4f2",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 233,
+      "outId": "ver-note",
+      "selfHash": "b6937d6b9db1a7a7",
+      "sourceId": "Title.dc.html:1/13/0/0/5/0/1",
+      "sourceName": "ver-note",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "item(enabled) | not",
+          "class": "ver-tag"
+        },
+        "decls": {
+          "height": "24px",
+          "left": "666px",
+          "position": "absolute",
+          "top": "12px",
+          "width": "108px"
+        },
+        "text": "@UI_V2_MENU_WIP"
+      },
+      "contentHash": "54483221abe9984e",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 235,
+      "outId": "ver-tag",
+      "selfHash": "d994a63d30fc9563",
+      "sourceId": "Title.dc.html:1/13/0/0/5/0/2",
+      "sourceName": "ver-tag",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:disabled": "item(enabled) | not",
+          "class": "ver-row",
+          "on:click": "set(version, repeat.index)",
+          "on:key(Escape)": "emit(menu_close)",
+          "tabindex": "0"
+        },
+        "decls": {
+          "flex-shrink": "0",
+          "height": "72px",
+          "position": "relative",
+          "width": "796px"
+        }
+      },
+      "contentHash": "7fbf2d12d4ac2188",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 228,
+      "outId": "ver-row",
+      "selfHash": "1cea4ebe57e14c2e",
+      "sourceId": "Title.dc.html:1/13/0/0/5/0",
+      "sourceName": "ver-row",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "port": "versions"
+        },
+        "decls": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "6px",
+          "height": "390px",
+          "left": "32px",
+          "position": "absolute",
+          "top": "110px",
+          "width": "796px"
+        }
+      },
+      "contentHash": "081534e98b397704",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 226,
+      "outId": "ver-list",
+      "selfHash": "932384e6cafd7195",
+      "sourceId": "Title.dc.html:1/13/0/0/5",
+      "sourceName": "ver-list",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "class": "menu-sheet"
+        },
+        "decls": {
+          "height": "524px",
+          "left": "0px",
+          "position": "absolute",
+          "top": "0px",
+          "width": "860px"
+        }
+      },
+      "contentHash": "7c5e2e42accfe75f",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 215,
+      "outId": "menu-sheet",
+      "selfHash": "2b626669bec7b6ae",
+      "sourceId": "Title.dc.html:1/13/0/0",
+      "sourceName": "menu-sheet",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {},
+        "decls": {
+          "height": "524px",
+          "left": "calc(50% - 430px)",
+          "position": "absolute",
+          "top": "calc(50% - 262px)",
+          "width": "860px"
+        }
+      },
+      "contentHash": "a805906d3bdaf429",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 214,
+      "outId": "menu-dock",
+      "selfHash": "3e8dc029b765c749",
+      "sourceId": "Title.dc.html:1/13/0",
+      "sourceName": "menu-dock",
+      "ui": "title",
+      "warnings": []
+    },
+    {
+      "base": {
+        "attrs": {
+          "bind:display": "menu_on",
+          "class": "menu-scrim",
+          "focus-trap": "",
+          "on:key(Escape)": "emit(menu_close)",
+          "on:port(menu_on)": "if port(menu_on) eq true focus(); if port(menu_on) eq true play(menu-in)",
+          "tabindex": "0"
+        },
+        "decls": {
+          "anchor": "stretch stretch screen"
+        }
+      },
+      "contentHash": "7039c5c018f35617",
+      "fidelity": "High",
+      "file": "Title.dc.html",
+      "line": 210,
+      "outId": "v2menu",
+      "selfHash": "e479c8edd7aa692c",
+      "sourceId": "Title.dc.html:1/13",
+      "sourceName": "v2menu",
       "ui": "title",
       "warnings": []
     },
@@ -1128,10 +1411,10 @@
       "contentHash": "9d9311710b97541a",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 187,
+      "line": 251,
       "outId": "end-mast-art",
       "selfHash": "ad2d5f8afe181de8",
-      "sourceId": "Title.dc.html:1/15/0/0/0",
+      "sourceId": "Title.dc.html:1/14/0/0/0",
       "sourceName": "end-mast-art",
       "ui": "title",
       "warnings": []
@@ -1151,10 +1434,10 @@
       "contentHash": "ad6641bf74edd5f6",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 186,
+      "line": 250,
       "outId": "end-mast",
       "selfHash": "924c2ac15ba401a2",
-      "sourceId": "Title.dc.html:1/15/0/0",
+      "sourceId": "Title.dc.html:1/14/0/0",
       "sourceName": "end-mast",
       "ui": "title",
       "warnings": []
@@ -1175,10 +1458,10 @@
       "contentHash": "e56ea059a3df441b",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 190,
+      "line": 254,
       "outId": "end-rule-a",
       "selfHash": "079b53f93c774f09",
-      "sourceId": "Title.dc.html:1/15/0/1",
+      "sourceId": "Title.dc.html:1/14/0/1",
       "sourceName": "end-rule-a",
       "ui": "title",
       "warnings": []
@@ -1199,10 +1482,10 @@
       "contentHash": "e9a6b2070b728379",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 191,
+      "line": 255,
       "outId": "end-rule-b",
       "selfHash": "dbde0159673de502",
-      "sourceId": "Title.dc.html:1/15/0/2",
+      "sourceId": "Title.dc.html:1/14/0/2",
       "sourceName": "end-rule-b",
       "ui": "title",
       "warnings": []
@@ -1224,10 +1507,10 @@
       "contentHash": "e9f02341ce2ad624",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 192,
+      "line": 256,
       "outId": "end-text",
       "selfHash": "dcb22d54c5ac6146",
-      "sourceId": "Title.dc.html:1/15/0/3",
+      "sourceId": "Title.dc.html:1/14/0/3",
       "sourceName": "end-text",
       "ui": "title",
       "warnings": []
@@ -1248,10 +1531,10 @@
       "contentHash": "5cd38174b78e8b4a",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 195,
+      "line": 259,
       "outId": "end-rule-c",
       "selfHash": "887cf4238550165d",
-      "sourceId": "Title.dc.html:1/15/0/4",
+      "sourceId": "Title.dc.html:1/14/0/4",
       "sourceName": "end-rule-c",
       "ui": "title",
       "warnings": []
@@ -1272,10 +1555,10 @@
       "contentHash": "9786b658d0767466",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 196,
+      "line": 260,
       "outId": "end-rule-d",
       "selfHash": "39e60eba3b1187b6",
-      "sourceId": "Title.dc.html:1/15/0/5",
+      "sourceId": "Title.dc.html:1/14/0/5",
       "sourceName": "end-rule-d",
       "ui": "title",
       "warnings": []
@@ -1297,10 +1580,10 @@
       "contentHash": "f83a4f4f37e2dfa3",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 197,
+      "line": 261,
       "outId": "end-name",
       "selfHash": "5d8ef2d558a3e80e",
-      "sourceId": "Title.dc.html:1/15/0/6",
+      "sourceId": "Title.dc.html:1/14/0/6",
       "sourceName": "end-name",
       "ui": "title",
       "warnings": []
@@ -1319,10 +1602,10 @@
       "contentHash": "e23b3fd5293d3bff",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 185,
+      "line": 249,
       "outId": "end-dock",
       "selfHash": "23ef726b795eae1a",
-      "sourceId": "Title.dc.html:1/15/0",
+      "sourceId": "Title.dc.html:1/14/0",
       "sourceName": "end-dock",
       "ui": "title",
       "warnings": []
@@ -1343,10 +1626,10 @@
       "contentHash": "14519bafcd9ebd0b",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 181,
+      "line": 245,
       "outId": "end-card",
       "selfHash": "31a9c4841798bfb5",
-      "sourceId": "Title.dc.html:1/15",
+      "sourceId": "Title.dc.html:1/14",
       "sourceName": "end-card",
       "ui": "title",
       "warnings": []
@@ -1368,10 +1651,10 @@
           "width": "100vw"
         }
       },
-      "contentHash": "c56205f35123b78f",
+      "contentHash": "107a5fe903f498d2",
       "fidelity": "High",
       "file": "Title.dc.html",
-      "line": 64,
+      "line": 93,
       "outId": "title",
       "selfHash": "aed19fb1d6d103ba",
       "sourceId": "Title.dc.html:1",
@@ -41169,340 +41452,6 @@
         {
           "by": "name",
           "confidence": 1.0,
-          "newId": "title",
-          "oldId": "title"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "kicker",
-          "oldId": "kicker"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lang-toggle",
-          "oldId": "lang-toggle"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lang-label",
-          "oldId": "lang-label"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lang-switch",
-          "oldId": "lang-switch"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lang-zh",
-          "oldId": "lang-zh"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lang-en",
-          "oldId": "lang-en"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-top",
-          "oldId": "rule-top"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "mast-dock",
-          "oldId": "mast-dock"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "masthead",
-          "oldId": "masthead"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "masthead-art",
-          "oldId": "masthead-art"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "mast-tick",
-          "oldId": "mast-tick"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "Stroke",
-          "oldId": "Stroke"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-mast-thick",
-          "oldId": "rule-mast-thick"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-mast-thin",
-          "oldId": "rule-mast-thin"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "paper-name",
-          "oldId": "paper-name"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-name",
-          "oldId": "rule-name"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lead",
-          "oldId": "lead"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lead-kicker",
-          "oldId": "lead-kicker"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lead-headline",
-          "oldId": "lead-headline"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lead-rule",
-          "oldId": "lead-rule"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "lead-deck",
-          "oldId": "lead-deck"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-v2",
-          "oldId": "btn-v2"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-v2-k",
-          "oldId": "btn-v2-k"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-v2-t",
-          "oldId": "btn-v2-t"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-v2-n",
-          "oldId": "btn-v2-n"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-v2-dev",
-          "oldId": "btn-v2-dev"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-stage-dev",
-          "oldId": "btn-stage-dev"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-column",
-          "oldId": "rule-column"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "contents",
-          "oldId": "contents"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "contents-heading",
-          "oldId": "contents-heading"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch1",
-          "oldId": "btn-ch1"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch1-no",
-          "oldId": "btn-ch1-no"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch1-title",
-          "oldId": "btn-ch1-title"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch2",
-          "oldId": "btn-ch2"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch2-no",
-          "oldId": "btn-ch2-no"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch2-title",
-          "oldId": "btn-ch2-title"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch3",
-          "oldId": "btn-ch3"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch3-no",
-          "oldId": "btn-ch3-no"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-ch3-title",
-          "oldId": "btn-ch3-title"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "contents-foot",
-          "oldId": "contents-foot"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-settings",
-          "oldId": "btn-settings"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "btn-quit",
-          "oldId": "btn-quit"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "rule-foot",
-          "oldId": "rule-foot"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-card",
-          "oldId": "end-card"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-dock",
-          "oldId": "end-dock"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-mast",
-          "oldId": "end-mast"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-mast-art",
-          "oldId": "end-mast-art"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-rule-a",
-          "oldId": "end-rule-a"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-rule-b",
-          "oldId": "end-rule-b"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-text",
-          "oldId": "end-text"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-rule-c",
-          "oldId": "end-rule-c"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-rule-d",
-          "oldId": "end-rule-d"
-        },
-        {
-          "by": "name",
-          "confidence": 1.0,
-          "newId": "end-name",
-          "oldId": "end-name"
-        }
-      ],
-      "ui": "title"
-    },
-    {
-      "added": [],
-      "conflicts": 0,
-      "failureRatio": 0.0,
-      "fallback": "",
-      "missing": [],
-      "pairs": [
-        {
-          "by": "name",
-          "confidence": 1.0,
           "newId": "vn",
           "oldId": "vn"
         },
@@ -48779,6 +48728,2188 @@
         {
           "by": "name",
           "confidence": 1.0,
+          "newId": "d1debate",
+          "oldId": "d1debate"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "bg-d01-parlour",
+          "oldId": "bg-d01-parlour"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sheet",
+          "oldId": "sheet"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hud-of",
+          "oldId": "hud-of"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-fig",
+          "oldId": "opp-fig"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-composed",
+          "oldId": "cedric-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-uneasy",
+          "oldId": "cedric-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-cornered",
+          "oldId": "cedric-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-angry",
+          "oldId": "cedric-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cedric-guilt",
+          "oldId": "cedric-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stage",
+          "oldId": "stage"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-scene",
+          "oldId": "st-scene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-bg",
+          "oldId": "st-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-c",
+          "oldId": "st-slot-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-c",
+          "oldId": "st-out-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-sherefox",
+          "oldId": "sto-c-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-arthur",
+          "oldId": "sto-c-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-baskerville",
+          "oldId": "sto-c-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-irene",
+          "oldId": "sto-c-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "fig-martha",
+          "oldId": "fig-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-mrs-hyde",
+          "oldId": "sto-c-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-briggs",
+          "oldId": "sto-c-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-cedric",
+          "oldId": "sto-c-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-composed",
+          "oldId": "sto-c-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-uneasy",
+          "oldId": "sto-c-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-cornered",
+          "oldId": "sto-c-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-angry",
+          "oldId": "sto-c-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-c-ced-guilt",
+          "oldId": "sto-c-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-c",
+          "oldId": "st-zoom-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-c",
+          "oldId": "st-push-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-c",
+          "oldId": "st-ink-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-c",
+          "oldId": "st-face-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-sherefox",
+          "oldId": "stf-c-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-arthur",
+          "oldId": "stf-c-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-baskerville",
+          "oldId": "stf-c-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-irene",
+          "oldId": "stf-c-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-martha",
+          "oldId": "stf-c-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-mrs-hyde",
+          "oldId": "stf-c-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-briggs",
+          "oldId": "stf-c-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-cedric",
+          "oldId": "stf-c-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-composed",
+          "oldId": "stf-c-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-uneasy",
+          "oldId": "stf-c-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-cornered",
+          "oldId": "stf-c-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-angry",
+          "oldId": "stf-c-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-c-ced-guilt",
+          "oldId": "stf-c-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-l",
+          "oldId": "st-slot-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-l",
+          "oldId": "st-out-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-sherefox",
+          "oldId": "sto-l-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-arthur",
+          "oldId": "sto-l-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-baskerville",
+          "oldId": "sto-l-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-irene",
+          "oldId": "sto-l-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-martha",
+          "oldId": "sto-l-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-mrs-hyde",
+          "oldId": "sto-l-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-briggs",
+          "oldId": "sto-l-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-cedric",
+          "oldId": "sto-l-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-composed",
+          "oldId": "sto-l-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-uneasy",
+          "oldId": "sto-l-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-cornered",
+          "oldId": "sto-l-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-angry",
+          "oldId": "sto-l-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-l-ced-guilt",
+          "oldId": "sto-l-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-l",
+          "oldId": "st-zoom-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-l",
+          "oldId": "st-push-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-l",
+          "oldId": "st-ink-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-l",
+          "oldId": "st-face-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-sherefox",
+          "oldId": "stf-l-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-arthur",
+          "oldId": "stf-l-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-baskerville",
+          "oldId": "stf-l-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-irene",
+          "oldId": "stf-l-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-martha",
+          "oldId": "stf-l-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-mrs-hyde",
+          "oldId": "stf-l-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-briggs",
+          "oldId": "stf-l-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-cedric",
+          "oldId": "stf-l-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-composed",
+          "oldId": "stf-l-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-uneasy",
+          "oldId": "stf-l-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-cornered",
+          "oldId": "stf-l-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-angry",
+          "oldId": "stf-l-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-l-ced-guilt",
+          "oldId": "stf-l-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-slot-r",
+          "oldId": "st-slot-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-out-r",
+          "oldId": "st-out-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-sherefox",
+          "oldId": "sto-r-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-arthur",
+          "oldId": "sto-r-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-baskerville",
+          "oldId": "sto-r-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-irene",
+          "oldId": "sto-r-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-martha",
+          "oldId": "sto-r-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-mrs-hyde",
+          "oldId": "sto-r-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-briggs",
+          "oldId": "sto-r-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-cedric",
+          "oldId": "sto-r-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-composed",
+          "oldId": "sto-r-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-uneasy",
+          "oldId": "sto-r-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-cornered",
+          "oldId": "sto-r-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-angry",
+          "oldId": "sto-r-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sto-r-ced-guilt",
+          "oldId": "sto-r-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-zoom-r",
+          "oldId": "st-zoom-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-push-r",
+          "oldId": "st-push-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-ink-r",
+          "oldId": "st-ink-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-face-r",
+          "oldId": "st-face-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-sherefox",
+          "oldId": "stf-r-sherefox"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-arthur",
+          "oldId": "stf-r-arthur"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-baskerville",
+          "oldId": "stf-r-baskerville"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-irene",
+          "oldId": "stf-r-irene"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-martha",
+          "oldId": "stf-r-martha"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-mrs-hyde",
+          "oldId": "stf-r-mrs-hyde"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-briggs",
+          "oldId": "stf-r-briggs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-cedric",
+          "oldId": "stf-r-cedric"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-composed",
+          "oldId": "stf-r-ced-composed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-uneasy",
+          "oldId": "stf-r-ced-uneasy"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-cornered",
+          "oldId": "stf-r-ced-cornered"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-angry",
+          "oldId": "stf-r-ced-angry"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "stf-r-ced-guilt",
+          "oldId": "stf-r-ced-guilt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-l",
+          "oldId": "st-spot-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-c",
+          "oldId": "st-spot-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-spot-r",
+          "oldId": "st-spot-r"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cold",
+          "oldId": "st-cold"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-warm",
+          "oldId": "st-warm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed",
+          "oldId": "st-speed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-a",
+          "oldId": "st-speed-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-a-svg",
+          "oldId": "st-speed-a-svg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Rays",
+          "oldId": "Rays"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-b",
+          "oldId": "st-speed-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-speed-b-svg",
+          "oldId": "st-speed-b-svg"
+        },
+        {
+          "by": "signals",
+          "confidence": 1.0,
+          "newId": "Rays",
+          "oldId": "Rays"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-sys",
+          "oldId": "st-sys"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-mark",
+          "oldId": "st-cap-mark"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-wait",
+          "oldId": "st-cap-wait"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-cap-more",
+          "oldId": "st-cap-more"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-dlg",
+          "oldId": "st-dlg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-rule",
+          "oldId": "st-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-who",
+          "oldId": "st-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-who-rule",
+          "oldId": "st-who-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-line",
+          "oldId": "st-line"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-more",
+          "oldId": "st-more"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me",
+          "oldId": "st-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-l",
+          "oldId": "st-me-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-track",
+          "oldId": "st-me-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-fill",
+          "oldId": "st-me-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-me-n",
+          "oldId": "st-me-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-float-me",
+          "oldId": "st-float-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "st-flash",
+          "oldId": "st-flash"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops",
+          "oldId": "ops"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-bg",
+          "oldId": "ops-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-dim",
+          "oldId": "ops-dim"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-card",
+          "oldId": "ops-card"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-body",
+          "oldId": "ops-body"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-stage",
+          "oldId": "ops-stage"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-title",
+          "oldId": "ops-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-rule",
+          "oldId": "ops-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-table",
+          "oldId": "ops-s-table"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-table",
+          "oldId": "ops-l-table"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-chips-t",
+          "oldId": "ops-chips-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-t1",
+          "oldId": "ops-t1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-t2",
+          "oldId": "ops-t2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-t3",
+          "oldId": "ops-t3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-t4",
+          "oldId": "ops-t4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-tn",
+          "oldId": "ops-tn"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-bag",
+          "oldId": "ops-s-bag"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-bag",
+          "oldId": "ops-l-bag"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-chips-b",
+          "oldId": "ops-chips-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-b1",
+          "oldId": "ops-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-b2",
+          "oldId": "ops-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-b3",
+          "oldId": "ops-b3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-b4",
+          "oldId": "ops-b4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-bn",
+          "oldId": "ops-bn"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-host",
+          "oldId": "ops-s-host"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-host",
+          "oldId": "ops-l-host"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-host",
+          "oldId": "ops-host"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-tell",
+          "oldId": "ops-s-tell"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-tell",
+          "oldId": "ops-l-tell"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-tell",
+          "oldId": "ops-tell"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-op",
+          "oldId": "ops-s-op"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-op",
+          "oldId": "ops-l-op"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-op",
+          "oldId": "ops-op"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-s-result",
+          "oldId": "ops-s-result"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-l-result",
+          "oldId": "ops-l-result"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-result",
+          "oldId": "ops-result"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ops-more",
+          "oldId": "ops-more"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-plate",
+          "oldId": "opp-plate"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-name",
+          "oldId": "opp-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-bg",
+          "oldId": "mast-bg"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast",
+          "oldId": "mast"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-name",
+          "oldId": "mast-name"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "mast-extra",
+          "oldId": "mast-extra"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "round",
+          "oldId": "round"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-record",
+          "oldId": "btn-record"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-record-t",
+          "oldId": "btn-record-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred",
+          "oldId": "opp-cred"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred-l",
+          "oldId": "opp-cred-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-cred-n",
+          "oldId": "opp-cred-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-track",
+          "oldId": "opp-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "opp-fill",
+          "oldId": "opp-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "scn-fo",
+          "oldId": "scn-fo"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "float-opp",
+          "oldId": "float-opp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-down",
+          "oldId": "guard-down"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-down-t",
+          "oldId": "guard-down-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "psych",
+          "oldId": "psych"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p",
+          "oldId": "g-p"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-n",
+          "oldId": "g-p-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b0",
+          "oldId": "g-p-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b1",
+          "oldId": "g-p-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-b2",
+          "oldId": "g-p-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s1",
+          "oldId": "g-p-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s2",
+          "oldId": "g-p-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-p-s3",
+          "oldId": "g-p-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g",
+          "oldId": "g-g"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-n",
+          "oldId": "g-g-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b0",
+          "oldId": "g-g-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b1",
+          "oldId": "g-g-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-b2",
+          "oldId": "g-g-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s1",
+          "oldId": "g-g-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s2",
+          "oldId": "g-g-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-g-s3",
+          "oldId": "g-g-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a",
+          "oldId": "g-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-n",
+          "oldId": "g-a-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b0",
+          "oldId": "g-a-b0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b1",
+          "oldId": "g-a-b1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-b2",
+          "oldId": "g-a-b2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s1",
+          "oldId": "g-a-s1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s2",
+          "oldId": "g-a-s2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "g-a-s3",
+          "oldId": "g-a-s3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-box",
+          "oldId": "ochain-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-title",
+          "oldId": "ochain-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-hint",
+          "oldId": "ochain-hint"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain-empty",
+          "oldId": "ochain-empty"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ochain",
+          "oldId": "ochain"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc",
+          "oldId": "oc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc-iss",
+          "oldId": "oc-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "oc-t",
+          "oldId": "oc-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "picker",
+          "oldId": "picker"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-ev-k",
+          "oldId": "pk-ev-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-ev-scroll",
+          "oldId": "pk-ev-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evs",
+          "oldId": "evs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evc",
+          "oldId": "evc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "evc-t",
+          "oldId": "evc-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-cl-k",
+          "oldId": "pk-cl-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pk-cl-scroll",
+          "oldId": "pk-cl-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cls",
+          "oldId": "cls"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm",
+          "oldId": "clm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-kind",
+          "oldId": "clm-kind"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-t",
+          "oldId": "clm-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-tags",
+          "oldId": "clm-tags"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-iss",
+          "oldId": "clm-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-crack",
+          "oldId": "clm-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-stand",
+          "oldId": "clm-stand"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-note",
+          "oldId": "clm-note"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clm-extra",
+          "oldId": "clm-extra"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-wrap",
+          "oldId": "hint-wrap"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-box",
+          "oldId": "hint-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-who",
+          "oldId": "hint-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint-text",
+          "oldId": "hint-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-box",
+          "oldId": "hint2-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-who",
+          "oldId": "hint2-who"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hint2-text",
+          "oldId": "hint2-text"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell",
+          "oldId": "tell"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-head",
+          "oldId": "tell-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-last",
+          "oldId": "tell-last"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-last-t",
+          "oldId": "tell-last-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-bubble",
+          "oldId": "tell-bubble"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-hes",
+          "oldId": "tell-hes"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-card",
+          "oldId": "tell-card"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clar-c",
+          "oldId": "clar-c"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "clar-v",
+          "oldId": "clar-v"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-cands",
+          "oldId": "tell-cands"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a",
+          "oldId": "cand-a"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-0",
+          "oldId": "cand-a-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-1",
+          "oldId": "cand-a-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-2",
+          "oldId": "cand-a-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-3",
+          "oldId": "cand-a-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-4",
+          "oldId": "cand-a-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-a-lk",
+          "oldId": "cand-a-lk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-sep",
+          "oldId": "cand-sep"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b",
+          "oldId": "cand-b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-0",
+          "oldId": "cand-b-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-1",
+          "oldId": "cand-b-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-2",
+          "oldId": "cand-b-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-3",
+          "oldId": "cand-b-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-4",
+          "oldId": "cand-b-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "cand-b-lk",
+          "oldId": "cand-b-lk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-pos",
+          "oldId": "tell-pos"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-gesture",
+          "oldId": "tell-gesture"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "tell-dying",
+          "oldId": "tell-dying"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred",
+          "oldId": "me-cred"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred-l",
+          "oldId": "me-cred-l"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-track",
+          "oldId": "me-track"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-fill",
+          "oldId": "me-fill"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-cred-n",
+          "oldId": "me-cred-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-combo",
+          "oldId": "me-combo"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-hk",
+          "oldId": "me-hk"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-hk-n",
+          "oldId": "me-hk-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "me-shisshu",
+          "oldId": "me-shisshu"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hud-fm",
+          "oldId": "hud-fm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "float-me",
+          "oldId": "float-me"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-box",
+          "oldId": "pchain-box"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-title",
+          "oldId": "pchain-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-ready",
+          "oldId": "ronpa-ready"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-ready-t",
+          "oldId": "ronpa-ready-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ronpa-t",
+          "oldId": "ronpa-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain-empty",
+          "oldId": "pchain-empty"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pchain",
+          "oldId": "pchain"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc",
+          "oldId": "pc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-iss",
+          "oldId": "pc-iss"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-crack",
+          "oldId": "pc-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "Crack",
+          "oldId": "Crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "pc-t",
+          "oldId": "pc-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "confirm",
+          "oldId": "confirm"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-claim",
+          "oldId": "sum-claim"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-arrow",
+          "oldId": "sum-arrow"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-target",
+          "oldId": "sum-target"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-pv",
+          "oldId": "sum-pv"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-cc",
+          "oldId": "sum-cc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "sum-armed",
+          "oldId": "sum-armed"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "desc-line",
+          "oldId": "desc-line"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts",
+          "oldId": "acts"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-0",
+          "oldId": "acts-0"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1",
+          "oldId": "act-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1-k",
+          "oldId": "act-1-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-1-t",
+          "oldId": "act-1-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "grp-rebut",
+          "oldId": "grp-rebut"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2",
+          "oldId": "act-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2-k",
+          "oldId": "act-2-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-2-t",
+          "oldId": "act-2-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3",
+          "oldId": "act-3"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3-k",
+          "oldId": "act-3-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-3-t",
+          "oldId": "act-3-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4",
+          "oldId": "act-4"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4-k",
+          "oldId": "act-4-k"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-4-t",
+          "oldId": "act-4-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-guard",
+          "oldId": "btn-guard"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-t",
+          "oldId": "guard-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-lamp",
+          "oldId": "guard-lamp"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "guard-n",
+          "oldId": "guard-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-1",
+          "oldId": "acts-1"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "eg-head",
+          "oldId": "eg-head"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "eg-prompt",
+          "oldId": "eg-prompt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-5",
+          "oldId": "act-5"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-5-t",
+          "oldId": "act-5-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6",
+          "oldId": "act-6"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6-t",
+          "oldId": "act-6-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "acts-2",
+          "oldId": "acts-2"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "ls-prompt",
+          "oldId": "ls-prompt"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-7",
+          "oldId": "act-7"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-7-t",
+          "oldId": "act-7-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6b",
+          "oldId": "act-6b"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "act-6b-t",
+          "oldId": "act-6b-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-lock",
+          "oldId": "btn-lock"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "btn-lock-t",
+          "oldId": "btn-lock-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "hit",
+          "oldId": "hit"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "record",
+          "oldId": "record"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "record-panel",
+          "oldId": "record-panel"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-title",
+          "oldId": "rec-title"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-desc",
+          "oldId": "rec-desc"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-cracks",
+          "oldId": "rec-cracks"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-close",
+          "oldId": "rec-close"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-close-t",
+          "oldId": "rec-close-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-rule",
+          "oldId": "rec-rule"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-scroll",
+          "oldId": "rec-scroll"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "recs",
+          "oldId": "recs"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec",
+          "oldId": "rec"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-n",
+          "oldId": "rec-n"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-t",
+          "oldId": "rec-t"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-use",
+          "oldId": "rec-use"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-soph",
+          "oldId": "rec-soph"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-crack",
+          "oldId": "rec-crack"
+        },
+        {
+          "by": "name",
+          "confidence": 1.0,
+          "newId": "rec-state",
+          "oldId": "rec-state"
+        }
+      ],
+      "ui": "d1debate"
+    },
+    {
+      "added": [],
+      "conflicts": 0,
+      "failureRatio": 0.0,
+      "fallback": "",
+      "missing": [],
+      "pairs": [
+        {
+          "by": "name",
+          "confidence": 1.0,
           "newId": "d1inv",
           "oldId": "d1inv"
         },
@@ -50137,11 +52268,11 @@
   "totals": {
     "assets": 62,
     "dropped": 0,
-    "high": 1689,
+    "high": 1700,
     "inlineSvg": 61,
     "low": 0,
     "medium": 0,
-    "nodes": 1689,
+    "nodes": 1700,
     "rasterized": 0,
     "vectors": 0
   },
