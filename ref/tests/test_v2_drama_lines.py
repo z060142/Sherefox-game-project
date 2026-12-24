@@ -74,6 +74,8 @@ def check_step(x):
 
 
 PRESS = {1: "method_press", 2: "act1_press"}     # stage -> its stage_last_round scene (scene_index.csv)
+VAN = {"rounds_left_4": "van_near", "rounds_left_1": "van_here"}     # the police van (design ca69901)
+VANS: collections.Counter = collections.Counter()   # (scene, round, stage) -> plays
 PRESSED: collections.Counter = collections.Counter()   # (stage, its limit, the round of the stage) -> press plays
 RESULT_SCENES = {"method_win", "method_lose", "act1_win_cut", "act1_win_links", "act1_lose"}
 OPEN_SCENES = {"act1_open", "final_open"}
@@ -95,11 +97,17 @@ def check_debate(out, rounds, evs, label, claim_scenes=True):
         for x in rd["press"]:
             check_step(x)
         pn = [p[0] for p in plays(rd["press"])]
+        ev_now = LN.round_start_event(s_now)
+        want_sc = VAN.get(ev_now) or (PRESS[s_now.stage] if ev_now == "stage_last_round" else None)
+        assert not set(pn) & (RESULT_SCENES | OPEN_SCENES | {"method_open"}), (label, i, pn)
         if pn:
-            assert LN.press_due(s_now) and pn == [PRESS[s_now.stage]], (label, i, pn)
-            PRESSED[(s_now.stage, s_now.stage_limit, s_now.stage_round + 1)] += 1
+            assert pn == [want_sc], (label, i, pn, ev_now)
+            if ev_now == "stage_last_round":
+                PRESSED[(s_now.stage, s_now.stage_limit, s_now.stage_round + 1)] += 1
+            else:
+                VANS[(pn[0], s_now.round, s_now.stage)] += 1
         else:
-            assert not LN.press_due(s_now) or once[PRESS[s_now.stage]], (label, i)
+            assert want_sc is None or once[want_sc], (label, i, ev_now)
         for sc in pn:
             once[sc] += 1
         kinds = [e["kind"] for e in ev]
@@ -403,3 +411,54 @@ def test_advice():
                 assert (k, a) == ("UI_V2_SEG_GOAL", ())
             seen.add(k)
     assert seen == {"UI_V2_SEG_GOAL", "UI_V2_SEG_BREAK_ALL", "UI_V2_SEG_BREAK_SOME", "UI_V2_SEG_BREAK_NONE"}, seen
+
+
+def test_police_van_at_four_and_one_rounds_left():
+    """Design ca69901: van_near when the round with 4 rounds left (that round included) begins, van_here when the last
+    one begins (from the data's limit: rounds 13 and 16 of 16), once each, in whatever stage (the final included);
+    a debate over before round 13 shows neither; check_debate: exactly then."""
+    deb = all_debates()
+    lim = S.CH.max_rounds
+    assert {(sc, r) for sc, r, _ in VANS} == {("van_near", lim - 3), ("van_here", lim)}, VANS
+    short = 0
+    for label, d, rounds, evs in deb:
+        names = [p[0] for rd in d["rounds"] for p in plays(rd["press"])]
+        assert names.count("van_near") <= 1 and names.count("van_here") <= 1, label
+        last = rounds[-1][0].round
+        assert ("van_near" in names) == (last >= lim - 3), (label, last)
+        assert ("van_here" in names) == (last >= lim), (label, last)
+        if last <= lim - 4:
+            short += 1
+    assert short > 0          # debates that end by round 12 never show either
+
+
+def _round_start(s, **kw):
+    """press_steps on a copy of s with fields set (a fresh drama state in s's stage)."""
+    import copy
+    s2 = copy.deepcopy(s)
+    for k, v in kw.items():
+        setattr(s2, k, v)
+    memo = LN.Memo()
+    memo.drama = D.new_state(DR)
+    memo.drama.stage = s2.stage
+    return LN.round_start_event(s2), [p[0] for p in plays(LN.press_steps(s2, memo))]
+
+
+def test_police_van_wins_over_the_stage_last_round_and_follows_an_opening():
+    """A round that is a stage's last and has 4 or 1 rounds left plays only the van; a round right after a stage's
+    opening (in the playback before it) plays the van after that opening (press after the previous round's steps)."""
+    lim = S.CH.max_rounds
+    s = next(s for _, d, rounds, _ in all_debates() for s, _, _ in rounds if LN.press_due(s))
+    assert _round_start(s) == ("stage_last_round", [PRESS[s.stage]])
+    assert _round_start(s, round=lim - 3) == ("rounds_left_4", ["van_near"])
+    assert _round_start(s, round=lim) == ("rounds_left_1", ["van_here"])
+    # just after an opening: the stage's first round (stage_round 0, its opening in the playback before it), the
+    # final stage included: the van plays after that opening (the press list follows the previous round's steps and
+    # never holds an opening: check_debate)
+    seen = 0
+    for _, d, rounds, _ in all_debates():
+        for j, (s, _, _) in enumerate(rounds):
+            if j and s.stage_round == 0 and any(st.scene in OPEN_SCENES for st in d["rounds"][j - 1]["steps"]):
+                assert _round_start(s, round=lim - 3) == ("rounds_left_4", ["van_near"])
+                seen += 1
+    assert seen > 0

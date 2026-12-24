@@ -1020,12 +1020,33 @@ def press_due(s: State) -> bool:
             and s.stage_round + 1 == s.stage_limit)
 
 
+def rounds_left(s: State) -> int:
+    """The rounds left of the debate's limit when round s begins, that round included (16 -> 1)."""
+    return s.ch.max_rounds - s.round + 1
+
+
+def round_start_event(s: State) -> str:
+    """The drama event when round s (the state before it) begins, before the player chooses ('' none): the police van
+    (design ca69901) when 4 / 1 rounds are left, that round included (rounds_left_4 / rounds_left_1: in any stage,
+    the final included); else the last round of a stage that is not the final (stage_last_round, press_due). A round
+    that is both plays only the van. Nothing once the debate is over."""
+    if s.ch.acts is None or s.outcome:
+        return ""
+    left = rounds_left(s)
+    if left == 4:
+        return "rounds_left_4"
+    if left == 1:
+        return "rounds_left_1"
+    return "stage_last_round" if press_due(s) else ""
+
+
 def press_steps(s: State, memo: Memo) -> list[Step]:
-    """The host's line when the last round of a stage begins (event stage_last_round: method_press / act1_press,
-    once each), before the choosing screen of round s; [] when it is not due or no scene plays. The rows of a
-    stage_last_round scene cannot read the round's context (drama.build checks): the scene plays before the round is
-    shown, with the drama state of the playback before it."""
-    if not press_due(s):
+    """The scene of the round-start event when round s begins (round_start_event: method_press / act1_press, van_near /
+    van_here, once each), before its choosing screen and after the playback before it (a stage's opening there comes
+    first); [] when none is due or no scene plays. The rows of such a scene cannot read the round's context
+    (drama.build checks): the scene plays before the round is shown, with the drama state of the playback before it."""
+    event = round_start_event(s)
+    if not event:
         return []
     from . import drama as D
     dr = D.load()
@@ -1033,7 +1054,7 @@ def press_steps(s: State, memo: Memo) -> list[Step]:
         memo.drama = D.new_state(dr)
     ds = memo.drama
     out: list[Step] = []
-    for p in D.play_event(dr, ds, D.Ctx("stage_last_round"), claim_scenes=memo.claim_scenes):
+    for p in D.play_event(dr, ds, D.Ctx(event), claim_scenes=memo.claim_scenes):
         if p.kind != "scene":
             continue
         rows = [Step(x.who, x.key or x.ident, kind="scene", scene=x.scene, row=x.line, staging=x.staging, args=x.args)

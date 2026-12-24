@@ -51,11 +51,14 @@ class DramaDataError(ValueError):
 # ------------------------------------------------------------------------------------------------ vocabulary
 
 # event codes (the flow's numbers; 22_debate_drama.md 「播放條件用固定的詞」, design 9d3db8f)
-# stage_last_round (design 0bbc7af, 16.14): the last round of a stage (not the final) begins, before the player
-# chooses (lines.press_steps); no ref event: the playback starts it from the state
+# Round-start events (no ref event: the playback starts them from the state when a round begins, before the player
+# chooses; lines.round_start_event / press_steps): stage_last_round (design 0bbc7af, 16.14) the last round of a stage
+# that is not the final; rounds_left_4 / rounds_left_1 (design ca69901) the round with 4 / 1 rounds left of the
+# debate's limit, that round included
 EVENTS = ("entry_start", "entry_reason", "entry_correct", "entry_wrong", "entry_end", "stage_open", "stage_end",
           "claim_land", "claim_cut", "claim_dismantle", "claim_noted", "claim_refused", "round_limit",
-          "stage_last_round")
+          "stage_last_round", "rounds_left_4", "rounds_left_1")
+ROUND_START_EVENTS = ("stage_last_round", "rounds_left_4", "rounds_left_1")
 EVENT_CODE = {e: i + 1 for i, e in enumerate(EVENTS)}
 CLAIM_EVENTS = ("claim_land", "claim_cut", "claim_dismantle")
 KINDS = ("scene", "prefix")
@@ -456,11 +459,12 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
                 raise DramaDataError(f"{w}: unknown action do:{na}")
         if r["once"] not in ("0", "1"):
             raise DramaDataError(f"{w}: once {r['once']!r}")
-        # stage_last_round plays before the round is shown: its rows cannot ask the round's context (lines.press_steps)
-        if "stage_last_round" in evs and (len(evs) > 1 or r["kind"] != "scene"
-                                          or _ctx_terms(parse_cond(r["requires"], names, w))):
-            raise DramaDataError(f"{w}: a stage_last_round scene is a scene of that event alone, without "
-                                 f"context terms in requires")
+        # a round-start event plays before the round is shown: its rows cannot ask the round's context
+        # (lines.press_steps)
+        if set(evs) & set(ROUND_START_EVENTS) and (len(evs) > 1 or r["kind"] != "scene"
+                                                   or _ctx_terms(parse_cond(r["requires"], names, w))):
+            raise DramaDataError(f"{w}: a round-start scene ({'/'.join(ROUND_START_EVENTS)}) is a scene of that event "
+                                 f"alone, without context terms in requires")
         if r["kind"] == "prefix" and not set(evs) <= set(CLAIM_EVENTS):
             raise DramaDataError(f"{w}: a prefix goes before a claim's scene; event {r['event']!r}")
         index.append(IndexRow(i, r["scene"], r["kind"], r["file"], r["stage"], stage_of[r["stage"]], evs, claims,
@@ -533,8 +537,8 @@ def build(d: Path, ch, package_keys: frozenset) -> Drama:
         if not any(x.line == n for x in rows.get(sc, ())):
             raise DramaDataError(f"line condition / swap {key} points at a missing line")
     for r in index:
-        if "stage_last_round" in r.events and any(_ctx_terms(conds[k]) for k in conds if k[0] == r.scene):
-            raise DramaDataError(f"{r.scene}: a stage_last_round scene's line condition reads the round's context")
+        if set(r.events) & set(ROUND_START_EVENTS) and any(_ctx_terms(conds[k]) for k in conds if k[0] == r.scene):
+            raise DramaDataError(f"{r.scene}: a round-start scene's line condition reads the round's context")
     for (sc, n) in en:
         if not any(x.line == n for x in rows.get(sc, ())):
             raise DramaDataError(f"scenes_en.csv {sc}:{n} points at a missing line")

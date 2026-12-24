@@ -33,7 +33,7 @@
 |---|---|---|
 | `kind` | `scene`、`prefix` | 1、2 |
 | `stage` | `entry`、`法`、`機`、`final`、`any`（章的 `acts.order` 的爭點名都可用） | 段號：`entry` 0、第 i 段 i、`final` N＋1（D01：3）、`any` −1 |
-| `event` | 下表 | 1～14 |
+| `event` | 下表 | 1～16 |
 | `next` | `scene:<索引裡的戲段>`、`line:<字串>`、`do:land_noted_claim`、`do:break` | 0 無、1 scene、2 line、3 do（do：1 land_noted_claim、2 break） |
 | `once` | 0、1 | |
 | `speaker` | Sherefox、塞德里克、亞瑟、巴斯克維爾、海德太太、布里格斯、瑪莎、艾琳、旁白、空白 | `SPK_*`（旁白沒有名牌，寫空字串） |
@@ -42,7 +42,7 @@
 | `light` | 空白、`cold`、`spot_c`、`spot_r` | |
 | `fx` | 空白、`flash`、`shake`、`speed`、`zoom_r`（`card` 在企劃的詞表裡，但 16.14 起分段的戲不能用：讀表時拒絕） | |
 
-另外檢查：索引的戲段在指定的檔裡有行、行號從 1 以上遞增（可以不從 1 開始、可以有缺號：企劃刪掉一行時其他行號不變，0bbc7af 的三段開場從第 2 行起）；`stage_last_round` 的列只有這一個事件、是 `scene`、條件不讀回合的值（§2.1 的 Ctx 詞：`stage_won`、`stage_claim_broken`、`topic_closed`、`opp_hp`、`opp_off_guard`、`player_pct?opp_pct`），逐行條件也一樣；`claims`／`card` 是章裡的說法與牌；`existing_id`、`text_id`、`line:` 是存在的字串；逐行條件與換詞指到存在的行；新寫的行都有英文；`drama.excuse_flags` 的旗標名與 §2.3 的表相同（章節資料沒有 `drama` 段時不比對）。`bridge_scenes.csv` 的 `search_permit` 不是論戰的戲（蒐證前播），讀表時檢查、不進索引。
+另外檢查：索引的戲段在指定的檔裡有行、行號從 1 以上遞增（可以不從 1 開始、可以有缺號：企劃刪掉一行時其他行號不變，0bbc7af 的三段開場從第 2 行起）；回合開始的事件（`stage_last_round`、`rounds_left_4`、`rounds_left_1`）的列只有這一個事件、是 `scene`、條件不讀回合的值（§2.1 的 Ctx 詞：`stage_won`、`stage_claim_broken`、`topic_closed`、`opp_hp`、`opp_off_guard`、`player_pct?opp_pct`），逐行條件也一樣；`claims`／`card` 是章裡的說法與牌；`existing_id`、`text_id`、`line:` 是存在的字串；逐行條件與換詞指到存在的行；新寫的行都有英文；`drama.excuse_flags` 的旗標名與 §2.3 的表相同（章節資料沒有 `drama` 段時不比對）。`bridge_scenes.csv` 的 `search_permit` 不是論戰的戲（蒐證前播），讀表時檢查、不進索引。
 
 ### 1.1 事件（`event` 欄）與 ref 事件的對應
 
@@ -62,6 +62,8 @@
 | 12 | `claim_refused` | `claim_blocked`（reason `notebook_full`／`past`） | claim、stage、belongs |
 | 13 | `round_limit` | `round_limit` | player_pct、opp_pct |
 | 14 | `stage_last_round` | 沒有 ref 事件：回合開始的狀態（`lines.press_due`：不是決勝、這一回合是這一段的最後一回合、論戰還沒結束） | （沒有；條件不讀 Ctx） |
+| 15 | `rounds_left_4` | 沒有 ref 事件：回合開始時整場還剩 4 回合（含這一回合；上限 16 時第 13 回合；`lines.rounds_left`），論戰還沒結束；任何段（含決勝） | （同上） |
+| 16 | `rounds_left_1` | 同上，剩 1 回合（最後一回合） | （同上） |
 
 `recall_land` 不是戲的事件：它由 `do:land_noted_claim` 使用。`keystone_break` 由 `do:break` 使用。
 
@@ -240,7 +242,11 @@ D01 的全部條件（`flow_tables()["cond"]`，依出現順序編號；0＝恆�
 5. 提回的紀錄（`recall_land` 之前可能有紅色裂紋的 `pDmg`、`redCrack`）：`pDmg|contradiction` 播亞瑟 `BEAT_D01_REDCRACK_1`、矛盾的兩句 `EXCL_*_CATCH`／`_SELL`（對象取公開紀錄裡最早的互斥說法，含這回合說的）、`SYS_D01_REDCRACK`，與一般接上相同；`recall_land` 主步 `SYS_D01_SEG_RECALLED`（`{claim}` 全名），後置步：詭辯（非心理牌）`SYS_D01_CRACK`、第一次心理牌 `SYS_D01_PSYCH_NOTE`、私事 `SYS_D01_PRIVATE`（每個說法一次）。
 6. **論破條件**（16.14 起不是播放的一步；`lines.advice`：玩家在決勝的選擇畫面按「問亞瑟的意見」時亞瑟說的話，第 1、2 段時是 `UI_V2_SEG_GOAL`）：贏的段數 ＝ N → `UI_V2_SEG_BREAK_ALL`；`break_need` 沒有值（0 段）→ `UI_V2_SEG_BREAK_NONE`；其他 → `UI_V2_SEG_BREAK_SOME`（`{n}` ＝ 決勝站著的節，含剛提回的）。
 
-### 5.5 段的最後一回合（`lines.press_steps`，事件 14 `stage_last_round`）
+### 5.5 回合開始的戲（`lines.round_start_event`／`press_steps`；事件 14～16）
+
+一回合開始、玩家選行動之前，最多一個事件：整場剩 4 回合 → `rounds_left_4`（`van_near`），剩 1 回合 → `rounds_left_1`（`van_here`，接著時限結局原本的第一句；設計 ca69901，囚車）；否則若是一段的最後一回合 → `stage_last_round`（下面）。同一回合兩者都成立時只播囚車（段的那一句不播）。播在上一回合的播放之後，所以那一次播放裡的開場戲（換段）在前、囚車在後。各 `once`；論戰已結束不播。`ref/tests/test_v2_drama_lines.py::test_police_van_at_four_and_one_rounds_left`、`::test_police_van_wins_over_the_stage_last_round_and_follows_an_opening`。
+
+段的最後一回合（事件 14 `stage_last_round`）：
 
 一段（不是決勝）的最後一回合開始、玩家選行動之前（`State.stage_round + 1 ＝ stage_limit`、沒有結果；第 1 段進入事態輸了只有 2 回合時是第 2 回合）：以這個事件選戲（`method_press`／`act1_press`，`once`），播在上一回合的播放之後、選擇畫面之前。段在最後一回合之前就結束（主張被打掉）時不播；決勝不播。戲的狀態是上一回合播完的狀態（`dRnd` 還是上一回合的），所以條件不能讀回合的值（§1）。`staged_debate_steps` 的每一回合多一欄 `press`。測試：`ref/tests/test_v2_drama_lines.py::test_stage_last_round_plays_once_per_stage_at_its_last_round`。
 

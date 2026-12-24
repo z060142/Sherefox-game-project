@@ -1978,10 +1978,12 @@ STAGED_KINDS = ("stageOpen", "claimNoted", "claimBlocked", "rebutVoid", "recall"
                 "claimCut", "claimDismantle", "thesisVoid", "retractCard", "cardDropped", "stageEnd",
                 "keystoneBreak", "roundLimit", "entryStart", "entryReason", "entryCorrect", "entryWrong", "entryEnd")
 CLAIM_EVENT_CODES = (8, 9, 10)
-# stage_last_round (design 0bbc7af, 16.14; ref lines.press_steps): the host's line when the last round of a stage that is
-# not the final begins, before the choosing screen; no record starts it: the press run (u1 prs) after the playback
-EV_PRESS = 14
-EV_LAST = 14
+# The round-start events (ref lines.round_start_event / press_steps): no record starts them; the press run (u1 prs = the
+# event's code) after the playback, before the round is shown. stage_last_round (design 0bbc7af, 16.14): the last
+# round of a stage that is not the final; rounds_left_4 / rounds_left_1 (design ca69901, the police van): 4 / 1
+# rounds left of the debate's limit, that round included (the van wins over stage_last_round)
+EV_STAGE_LAST, EV_LEFT4, EV_LEFT1 = 14, 15, 16
+EV_LAST = 16
 DRAMA_KEYS = ("dStg", "dRsn", "dEnt", "dSw", "dNote", "dRnd", "dHeld", "dScR")
 # the playback's own steps (u1.intro): 1 S07 L004, 2 S07 L001 (narration), 3 her pick (entry), 10.. the win outro,
 # 20.. the loss outro (ref lines.staged_opening / staged_outro)
@@ -2133,7 +2135,7 @@ def staged_player(g: Graph, T, setn, sets, stage, dd: dict):
     g.x("zx_pp", "zw_php / L_PlayerMax")
     g.x("zx_op", "zw_ohp / L_OppMax")
     # the round record: the looked-ahead claim event (staged_lookahead); a recall's land version: the recalled claim
-    g.x("zEv", f"d_prs == 1 ? {EV_PRESS} : k_round ? zLaEv : "
+    g.x("zEv", "d_prs > 0 ? d_prs : k_round ? zLaEv : "
                + " : ".join(f"k_{k} ? {c}" for k, c in EV_CODE.items()) + " : 0")
     zClaim = g.sel("zClaim", T("zClaimOn", "k_claimNoted || k_claimBlocked"), g.fmt("zClF1", "{a}", "f1"),
                    g.sel("zClaimR", "kc_round", "zLaClaim",
@@ -2627,14 +2629,21 @@ def staged_end(g: Graph, T, setn, sets, endT: str, stage) -> None:
     ansT = stage("ansG", "d_ansAt > 0 && now >= d_ansAt", "ansAt")
     for k, v in (("ev", 0), ("pb", 1)):
         setn(ansT, k, g.k(v))
-    # PRESS HOOK (16.14, design 0bbc7af; ref lines.press_due / press_steps): the round about to be shown is the last
-    # round of a stage that is not the final (the engine's values after the playback: d1sStageRound = the round of the
-    # stage, d1sStageLimit its limit) -> the press run plays the event stage_last_round (method_press / act1_press,
-    # once each) before the round is shown (staged_player zPrsEnd shows it); otherwise the round is shown at once
+    # ROUND-START HOOK (16.14; ref lines.round_start_event / press_steps): when the round about to be shown begins
+    # (the engine's values after the playback), the press run plays its event before the round is shown
+    # (staged_player zPrsEnd shows it), else the round is shown at once: 4 / 1 rounds left of the limit, that round
+    # included (d1sRound, d1sRoundLimit) -> rounds_left_4 / rounds_left_1 (van_near / van_here); else the last round
+    # of a stage that is not the final (d1sStageRound = the round of the stage, d1sStageLimit its limit) ->
+    # stage_last_round (method_press / act1_press); each scene once. A future round-start event goes here.
     g.put("wPrsR", "world.d1sStageRound")
     g.put("wPrsL", "world.d1sStageLimit")
     g.put("wPrsF", "world.d1sStageFinal")
-    g.x("prsDue", "wPrsF == 0 && wPrsL > 0 && wPrsR == wPrsL")
+    g.put("wRndN", "world.d1Round")
+    g.put("wRndL", "world.d1RoundLimit")
+    g.x("prsLeft", "wRndL - wRndN + 1")
+    g.x("prsEv", f"prsLeft == 4 ? {EV_LEFT4} : prsLeft == 1 ? {EV_LEFT1} : "
+                 f"(wPrsF == 0 && wPrsL > 0 && wPrsR == wPrsL) ? {EV_STAGE_LAST} : 0")
+    g.x("prsDue", "prsEv > 0")
     e5 = at("eRound1", f"d_seq == {SEQ_OPEN}")
     for k, v in (("seq", SEQ_DEBATE), ("pb", 0), ("intro", 0)):
         setn(e5, k, g.k(v))
@@ -2644,7 +2653,8 @@ def staged_end(g: Graph, T, setn, sets, endT: str, stage) -> None:
     e56 = g.merge("eRoundAny", e5, e6)
     setn(g.when("eShowG", e56, T("eShowOn", "!prsDue")), "rsAt", "endSoon")
     prsGo = g.when("ePrsG", e56, "prsDue_t")
-    for k, v in (("prs", 1), ("zGo", 1), ("zPh", 3)):
+    setn(prsGo, "prs", "prsEv")
+    for k, v in (("zGo", 1), ("zPh", 3)):
         setn(prsGo, k, g.k(v))
     g.n("ovWonN", g.cmp("ovWon", "world.d1Outcome", g.k("win")))
     e7 = at("eOutro", f"d_seq == {SEQ_DEBATE} && outOver")

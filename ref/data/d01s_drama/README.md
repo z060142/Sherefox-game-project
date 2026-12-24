@@ -12,6 +12,10 @@ new event `stage_last_round`; the keystone and chain-ready lines and the UI stri
 still d5a9646's (`scene_line_conditions.csv`, `scene_line_swaps.csv`, `entry_scenes.csv`, `act3_scenes.csv`,
 `ending_scenes.csv`, `bridge_scenes.csv`; they are the same at 0bbc7af).
 
+Since design commit **ca69901** (the police van replaces the 16-round counter): `scene_index.csv`, `scenes_en.csv`
+and `ending_scenes.csv` are that commit's (`van_near` on `rounds_left_4`, `van_here` on `rounds_left_1`); every other
+file of this folder is the same at ca69901 as listed above.
+
 | File | Source |
 | --- | --- |
 | scene_index.csv, scene_line_conditions.csv, scene_line_swaps.csv | v2/demo/ |

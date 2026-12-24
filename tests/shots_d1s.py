@@ -15,7 +15,7 @@ choosing screen without a damage preview, a wrong entry pick in the system capti
 
 --nolabels: 16.14 (stages are not announced): the entry with its cards, the first choosing screen of each topic (the
 topic line, the notebook's done lines), a stage change (the Inspector's line, no title card), the host's line before
-a stage's last round, a noted-claim warning ({topic}), Arthur's advice after 問亞瑟的意見 (a stage and the final), the
+a stage's last round, the police van (4 rounds left, the last round), a noted-claim warning ({topic}), Arthur's advice after 問亞瑟的意見 (a stage and the final), the
 result overlay (a win and a loss), the time limit's ending.
 """
 
@@ -202,6 +202,14 @@ def nolabels_plan(ticks: dict) -> list[tuple[str, str, int]]:
         for route in G.ROUTES:
             at, m = tr(route)
             t = first(at, m["begin"], lambda p, c: P("line_seq") in c and p.get(P("speech")) == zh[C.sk(f"{sc}:1")])
+            if t is not None:
+                out.append((f"04_{sc}", route, t + 25))
+                break
+    # the police van (design ca69901): 4 rounds left and the last round, the Inspector's line of each
+    for sc in ("van_near", "van_here"):
+        for route in G.ROUTES:
+            at, m = tr(route)
+            t = first(at, m["begin"], lambda p, c: P("line_seq") in c and p.get(P("speech")) == zh[C.sk(f"{sc}:2")])
             if t is not None:
                 out.append((f"04_{sc}", route, t + 25))
                 break

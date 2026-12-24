@@ -22,7 +22,7 @@ DR = D.load()
 
 
 def test_tables_load_and_every_index_scene_has_rows():
-    assert len(DR.index) == 54
+    assert len(DR.index) == 56
     assert DR.unindexed == ("search_permit",)          # bridge_scenes.csv: before the investigation, not a debate scene
     for r in DR.index:
         ns = [x.line for x in DR.rows[r.scene]]

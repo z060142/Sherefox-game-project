@@ -1269,6 +1269,12 @@ SCN_D01S_timeout_win_5,What is the meaning of this?
 SCN_D01S_timeout_win_6,"The longer this Inspector listens to you, the less he likes it! Until this is cleared up, nobody leaves this house!"
 SCN_D01S_timeout_win_7,"Then please search the study as well. From this moment, no one is to go in there alone."
 SCN_D01S_timeout_win_8,"For the first time, Cedric has nothing to say."
+SCN_D01S_van_here_1,"The sound of wheels turns into the forecourt, closer and closer."
+SCN_D01S_van_here_2,"(Looks at the door, then at Sherefox) It's, it's in the forecourt! If you've something to say, say it now!"
+SCN_D01S_van_here_3,(Quietly) Never mind what's outside. Just keep your eyes on him.
+SCN_D01S_van_near_1,"Hoofbeats in the distance, and wheels rattling over cobbles."
+SCN_D01S_van_near_2,"(Pricks up his ears) The police van! It's at the end of the street! Keep it short, Miss Fox!"
+SCN_D01S_van_near_3,"How prompt. Your men are most reliable, Inspector."
 SCR_CH01_S01_L001,Scene 1: Newspaper Front Page (Opening)
 SCR_CH01_S01_L002,"【The London Lantern · October 1887】Laurel Pastry Shop's Limited ""Clockwork Caramel Pudding"" Goes on Sale: Queue Winds Twice Around Baker Street"
 SCR_CH01_S01_L003,"Our correspondent reports: Laurel Pastry Shop on Baker Street yesterday launched its new ""Clockwork Caramel Pudding"", famed for its caramel topping shaped like a brass clockwork spring. Limited to forty a day, they sold out within an hour of opening. Among the queue were many ladies and gentlemen who had come specially, including one fox-eared girl whose tail was reportedly ""never still from start to finish"". Also, this paper's classified column carries a notice: ""Fox-Eared Detective Agency seeks a flatmate. Cooks preferred; those afraid of fox fur need not apply."""

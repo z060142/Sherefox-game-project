@@ -51,6 +51,8 @@
 {"no":49,"scene":"final_08B","kind":1,"stage":3,"events":256,"claims":"08B","card":"","cond":0,"next":0,"next_scene":-1,"next_line":"","next_do":0,"once":1,"nextKey":""},
 {"no":50,"scene":"any_07","kind":1,"stage":-1,"events":768,"claims":"07A|07B","card":"","cond":0,"next":0,"next_scene":-1,"next_line":"","next_do":0,"once":1,"nextKey":""},
 {"no":51,"scene":"act3_dismantle_L2","kind":1,"stage":3,"events":1536,"claims":"01A|06A","card":"L2","cond":16,"next":3,"next_scene":-1,"next_line":"","next_do":2,"once":1,"nextKey":""},
-{"no":52,"scene":"timeout_win","kind":1,"stage":-1,"events":8192,"claims":"","card":"","cond":17,"next":2,"next_scene":-1,"next_line":"SCR_D01_S07_L012","next_do":0,"once":1,"nextKey":"SCR_D01_S07_L012"},
-{"no":53,"scene":"timeout_lose","kind":1,"stage":-1,"events":8192,"claims":"","card":"","cond":18,"next":2,"next_scene":-1,"next_line":"SCR_D01_S07_L017","next_do":0,"once":1,"nextKey":"SCR_D01_S07_L017"}
+{"no":52,"scene":"van_near","kind":1,"stage":-1,"events":32768,"claims":"","card":"","cond":0,"next":0,"next_scene":-1,"next_line":"","next_do":0,"once":1,"nextKey":""},
+{"no":53,"scene":"van_here","kind":1,"stage":-1,"events":65536,"claims":"","card":"","cond":0,"next":0,"next_scene":-1,"next_line":"","next_do":0,"once":1,"nextKey":""},
+{"no":54,"scene":"timeout_win","kind":1,"stage":-1,"events":8192,"claims":"","card":"","cond":17,"next":2,"next_scene":-1,"next_line":"SCR_D01_S07_L012","next_do":0,"once":1,"nextKey":"SCR_D01_S07_L012"},
+{"no":55,"scene":"timeout_lose","kind":1,"stage":-1,"events":8192,"claims":"","card":"","cond":18,"next":2,"next_scene":-1,"next_line":"SCR_D01_S07_L017","next_do":0,"once":1,"nextKey":"SCR_D01_S07_L017"}
 ]
