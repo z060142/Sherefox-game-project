@@ -19,7 +19,7 @@ tests/d1s_chapter.atrec, one session from the title (harness tests/d1schap_harne
    investigation, the carry, the pinned debate, the ending, back to title). Marks `old_`.
 3. Chapter 103 again: the story, the investigation (the evidence hotspots only; E01 appraised), the carry screen with
    SECOND (seven: fewer than 8; Ask Arthur with seven chosen), confirm, yes, and the staged debate's opening up to its
-   first choosing screen (staged_play without rounds). Marks `again_`.
+   first choosing screen (staged_play without rounds), then 議論 so the picker shows. Marks `again_`.
 
 The harness is tests/gen_d1_play.py's for route A (101's opponent pinned by d1OppAct / d1OppCard) plus a flow
 d1stest that pins the staged opponent by world.d1sRound to routes_acts route 1 (tests/gen_d1s_play.py's pins, without
@@ -216,6 +216,9 @@ def again(r: Rec) -> None:
     found = [i for i in gm.ITEMS if any(i in s["ev"].split(",") for s in spots)]
     carry(r, SECOND_CARRY, found, full=False)
     debate(r, second_loadout(), [])
+    r.click("d1sdebate", GS.ACT_XY[1], 30)    # 議論: the picker shows the table and the bag (review screenshot)
+    r.mark("argue", 30)
+    r.t += 30
 
 
 def build_harness() -> None:

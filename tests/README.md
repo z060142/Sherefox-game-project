@@ -626,7 +626,7 @@ harness of route A, pinning chapter 101's opponent, plus a flow `d1stest` that p
 2. the row `old`: chapter 101 as `tests/gen_d1_full.py` plays route A (warm-up, investigation, carry, pinned debate,
    ending, back to the title);
 3. the row `staged` again: the evidence hotspots only, A01, seven carried (`SECOND_CARRY`), up to the staged debate's
-   first choosing screen (`staged_play` without rounds).
+   first choosing screen (`staged_play` without rounds), then 議論 so that the picker shows (screenshot).
 
 Replayed in zh-TW and English. Asserted: the warm-up never shows in chapter 103; S02, S03 and the six `search_permit`
 lines in order with their text and name plate (the scene file's speakers, each in focus); the investigation starts
