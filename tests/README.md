@@ -620,7 +620,7 @@ the final, a won and a lost result overlay, the time limit). The harness copies 
 ## The staged debate UI fuzz (d01s)
 
 ```
-uv run tests/check_d1s_fuzz.py                 # the default seeds: 23 debates, under two minutes (four runs at a time)
+uv run tests/check_d1s_fuzz.py                 # the default seeds: 25 debates, under two minutes (four runs at a time)
 uv run tests/check_d1s_fuzz.py --seeds N       # seeds 1..N, loadouts F and P in turn
 uv run tests/check_d1s_fuzz.py --only P:86     # one debate (loadout:seed)
 uv run tests/check_d1s_fuzz.py --plan 96       # oracle only: the situations each seed reaches (to pick seeds)
@@ -658,7 +658,7 @@ It prints a line per seed (rounds, outcome, grade, the situations reached), a su
 situation with the seeds that reached it): the entry won / lost, each of the first two stages won / lost, a claim
 noted, its warning cancelled, recalled later, a wasted round and its warning cancelled, a break, a win, a loss, a
 timeout, both police-van scenes, a stage's last round, a claim scene, Arthur asked in a stage and in the final, an
-endgame round, and a win of each grade (1-4). The default seeds (`CURATED`, picked by greedy cover of `--plan 96`, and
+endgame round, the §7.5 round, and a win of each grade (1-4). The default seeds (`CURATED`, picked by greedy cover of `--plan 96`, and
 seeds 1-20) reach every situation; a default run that misses one fails. `EXCLUDED` lists seeds left out of the default
 run because the screen and the oracle disagree and the oracle looks wrong (see its comment: the oracle fills the
 credibilities of `SYS_D01_CLASH` / `SYS_D01_SLIP_NODMG` with the end of the round's values, the screen with the value

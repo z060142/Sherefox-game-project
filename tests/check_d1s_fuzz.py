@@ -109,9 +109,10 @@ LOADOUTS = {"F": RA.ROUTES["1"].loadout,       # the staged_debate row's fixed c
 # (loadout, seed): picked by greedy cover of --plan 96 so that between them the default run reaches every situation of
 # SITUATIONS and every grade of a win (the summary fails a default run that misses one; a change to the planner's
 # draws reshuffles them: pick again): F79 a break and a grade 1 win after both police-van scenes, noted / recalled;
-# P86 a timeout won (grade 4); P67 the entry lost and a grade 3 win; F29 a grade 2 win; of seeds 1-20, F13 a timeout
-# lost, F1 a grade 4 win, the others mostly losses (random play loses most debates)
-CURATED = [("F", 79), ("P", 86), ("P", 67), ("F", 29)]
+# P86 a timeout won (grade 4); P67 the entry lost and a grade 3 win; F29 a grade 2 win; P48 his reverse break and her
+# last card in the §7.5 round (failed), F39 the §7.5 round given up (--plan finds 12 such seeds in 600); of seeds
+# 1-20, F13 a timeout lost, F1 a grade 4 win, the others mostly losses (random play loses most debates)
+CURATED = [("F", 79), ("P", 86), ("P", 67), ("F", 29), ("P", 48), ("F", 39)]
 DEFAULT_CYCLE = 20
 # Seeds left out of the default run: the oracle and the screen disagree and the oracle looks wrong (a design / oracle
 # question, not decided here; tests/README.md): ref lines._sys_args fills {hp_o} / {hp_p} of SYS_D01_CLASH and
@@ -122,7 +123,7 @@ EXCLUDED = {("P", 8), ("P", 26), ("P", 28), ("P", 36), ("F", 55), ("F", 57), ("P
 SITUATIONS = ("entry won", "entry lost", "stage 1 won", "stage 1 lost", "stage 2 won", "stage 2 lost",
               "noted", "noted cancelled", "recalled", "wasted", "wasted cancelled", "break", "win", "loss",
               "timeout", "van 4 left", "van last", "stage last round", "claim scene", "ask in a stage",
-              "ask in the final", "endgame")
+              "ask in the final", "endgame", "§7.5 round")
 GRADES = ("win grade 1", "win grade 2", "win grade 3", "win grade 4")    # every grade a win can have
 
 ACT, KIND, CLAIM_ACTS, UI_ACTS, OPP_CODE = F.ACT, F.KIND, F.CLAIM_ACTS, F.UI_ACTS, F.OPP_CODE
@@ -294,8 +295,10 @@ def round_situations(s, pa, ev, s2, press: list, steps: list) -> set[str]:
         out.add("recalled")
     if "ronpa" in kinds:
         out.add("break")
-    if s.endgame is not None or s.player_locked:
+    if s.endgame is not None:
         out.add("endgame")
+    if s.player_locked:
+        out.add("§7.5 round")
     if any(st.kind == "scene" for st in steps):
         out.add("claim scene")
     if press:
