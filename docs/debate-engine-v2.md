@@ -308,4 +308,4 @@ E4（企劃 3689f6d）：拆台失敗的扣血改為「正論打事實 −10，�
 
 - `ref/src/sherefox_ref/v2/routes_acts.py`：8 條強制對手的整場重播（`ref/routes_acts.md` 是產生的逐回合表；每一手都是 AI 做得出來的）。
 - `ref/tests/test_v2_acts_play.py`：`play.play(..., data="d01s")` 300 個種子×5 組攜帶，另有隨機合法行動玩家（會拿包裡的），每回合檢查不變量。
-- `ref/tests/test_v2_acts_sim_traces.py`：企劃的 11 場對照紀錄（設計 repo `da641c6` 的 `v2/sim/traces/acts_0_7_1.json`）。
+- `ref/tests/test_v2_acts_sim_traces.py`：企劃的 11 場對照紀錄（設計 repo `daf4b61` 的 `v2/sim/traces/acts_0_7_1.json`）。

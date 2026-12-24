@@ -84,9 +84,8 @@ def source_of(s: State, pa: PlayerAction) -> str:
         return SRC_TABLE
     if st < s.stage:
         return SRC_BLOCKED_PAST
-    # SPEC-QUESTION (data vs rules): acts.table.noted_claim.per_act = 1 and drama.recall ("earliest kept, rest
-    # dropped") describe one note per stage; rules 0.7.1 §16.3/§16.4 allow one pending note in the whole debate.
-    # The rules are followed, so drama.recall's "rest dropped" never happens.
+    # Rules 0.7.1 §16.3/§16.4: one pending note in the whole debate (data d479073:
+    # acts.table.noted_claim.pending_max = 1); a second bag play while one is pending is blocked.
     return SRC_BLOCKED_NOTED if s.note is not None else SRC_NOTED
 
 

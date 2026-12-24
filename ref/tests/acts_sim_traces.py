@@ -1,6 +1,6 @@
 """Replay the designers' forced-move traces of the staged debate through the model and compare.
 
-Source: design repo commit da641c6, ``v2/sim/traces/acts_0_7_1.json`` (rules 0.7.1, data b80cdc8), copied
+Source: design repo commit daf4b61, ``v2/sim/traces/acts_0_7_1.json`` (rules 0.7.1, traces made with data b80cdc8), copied
 byte-identical to ``tests/data/acts_0_7_1.json`` with its README. Both sides' moves are written out, so the
 policy is bypassed (as in routes.py).
 
@@ -29,7 +29,7 @@ from sherefox_ref.v2.model import (
 from sherefox_ref.v2.resolve import resolve_round
 
 TRACES = Path(__file__).resolve().parent / "data" / "acts_0_7_1.json"
-SOURCE_COMMIT = "da641c6"  # design repo, v2/sim/traces/acts_0_7_1.json
+SOURCE_COMMIT = "daf4b61"  # design repo, v2/sim/traces/acts_0_7_1.json
 NOTES = ("PN1", "PN2", "PN3", "PN4", "OBS01")  # phase_sim.py setup: check(path, notes="known")
 
 PLAYER = {"議論": PA.ARGUE, "截斷": PA.INTERCEPT, "拆台": PA.DISMANTLE, "打迷糊仗": PA.STALL, "承受": PA.ACCEPT}

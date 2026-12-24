@@ -2,7 +2,7 @@
   "format": "sherefox-debate-extra/1",
   "id": "d01_cedric_acts",
   "source": "v2/00_core_rules.md §16 (0.7.1), v2/20_act_rules.md, v2/demo/debate_data_acts.json",
-  "note": "Chapter fields that d01s_debate.json (= v2/demo/debate_data_acts.json at b80cdc8) lacks, for the staged debate (00_core_rules.md §16). Same kinds as d01_extra.json. Every block says where it comes from; blocks copied unchanged from d01_extra.json say so: the staged variant changes only what §16, 20_act_rules.md and the acts data change. The round limit is not here: it is acts.round_limit of the data file.",
+  "note": "Chapter fields that d01s_debate.json (= v2/demo/debate_data_acts.json at d479073) lacks, for the staged debate (00_core_rules.md §16). Same kinds as d01_extra.json. Every block says where it comes from; blocks copied unchanged from d01_extra.json say so: the staged variant changes only what §16, 20_act_rules.md and the acts data change. The round limit is not here: it is acts.round_limit of the data file.",
   "numbers": {
     "ref": "as d01_extra.json (11_demo_chapter.md §0.1, §12); 20_act_rules.md changes none of these. max_rounds is omitted: the staged data's acts.round_limit (§16.2: 3N+10) replaces it",
     "player_max_hp": 140,
