@@ -617,6 +617,54 @@ English, `--renderer wgpu --msaa 4`). `--nolabels`: the 16.14 review (the entry,
 a stage change, the host's lines before a stage's last round, a noted-claim warning, Arthur's advice in a stage and in
 the final, a won and a lost result overlay, the time limit). The harness copies are removed afterwards.
 
+## The staged debate UI fuzz (d01s)
+
+```
+uv run tests/check_d1s_fuzz.py                 # the default seeds: 23 debates, under two minutes (four runs at a time)
+uv run tests/check_d1s_fuzz.py --seeds N       # seeds 1..N, loadouts F and P in turn
+uv run tests/check_d1s_fuzz.py --only P:86     # one debate (loadout:seed)
+uv run tests/check_d1s_fuzz.py --plan 96       # oracle only: the situations each seed reaches (to pick seeds)
+```
+
+The staged screen's counterpart of the D01 fuzz above (`check_d1_fuzz.py`, whose `Ref`, `Sel` and expectations it
+imports; the staged ones come from `check_d1s_play.py` and `gen_d1s_play.py`). Each seed starts at the title's row
+`staged_debate` (debate only) with Cedric's real AI on the debate seed the screen draws (nothing pinned), on the fixed
+carry set (loadout F, the game itself) or the oracle's `psych` carry set (loadout P, `tests/d1sfuzz_harnessP`:
+`gen_d1s_play.build_harness` with that set and every round's `d1sOppAct` row empty, so the engine's AI decides; deleted
+at the end). The oracle (`ref/src/sherefox_ref/v2`) is stepped while the recording is written: the entry exchange's
+picks are drawn at random, wrong ones included (`ref entry`; won or lost), ref `legal.legal_moves` gives each round's
+legal commands, ref `policy.decide` his move. Per seed a skill sets how often the committed move is ref `play.bot`'s
+instead of a uniform draw among the legal ones (random play loses most debates). Before committing it wanders: other
+actions, evidence from the table and from the bag (so the yellow "will be noted" and red "this round is wasted"
+warnings show and are then left: cancelled; locking a claim with its warning up: confirmed), claims, targets, cover on
+and off, greyed-out items and keys that must do nothing (拆台 with his chain empty, illegal and void claim rows, targets
+for an action without one, cover when spent, lock, keys 1-4 and V in the endgame and §7.5), 問亞瑟的意見 (button or A) at
+random moments. Around it: the public record (button or R; closed with 關閉 or R: the open panel covers the button on
+this board), the settings overlay (F1 or Esc; Esc, Backspace or the dimmed screen) with the language switched from
+round 2 on, the entry's cards picked by click or key 1-3 with the advance input or key 4 sent while they are offered,
+the playback (claim scenes, the round-start scenes `stage_last_round` / `van_near` / `van_here`, cut-ins, the lines
+after the debate) clicked fast, anywhere for its first half, a few clicks on `ui#cutin`.
+
+| Checked | What it asserts |
+|---|---|
+| after every click | the enabled set equals the oracle's, both ways, naming the item: the action buttons (`mode`, `can_dismantle`), every row of `ev_table` and `ev_bag` (ids, exhibit / source, the chosen one: `check_d1s_play.lists`), every claim row's `ok` for the chosen action, a target chip taken exactly when the oracle allows it, `guard_ok`, `can_lock`, `need_target`, `picker_on`; the selection is what the clicks made (a click on a greyed-out item changed nothing); claim rows' labels (the staged keys), sophistry and restated / void tags; `preview_text` (`check_d1s_play.preview_want`), `crack_cost_text`, `desc_text`; the pre-lock warning (`check_d1s_play.warning`); the tell's lines before an ask, Arthur's advice in his slot after it (`check_d1s_play.advice_text`, ref `lines.advice`); `ronpa_ready`; `phase` 0 (else the screen stopped progressing) |
+| each round shown | `check_d1s_play.header` (the topic line, thesis, notebook, break-ready banner), both credibilities as whole numbers, both chains with their short labels, the tell (`tell_*`, `tell_possible`), the cover count and record cracks |
+| the playback | every step from S07 L001 to the last line after the debate (`check_d1s_play.check_steps`: the opening with its picks, each round's `round_steps` with the claim scenes on, the next round's `press_steps`, the outro), in the language of that round; every round's cut-ins |
+| the end | the result overlay (`res_title`, `res_grade`, `res_rounds`, `res_s1` / `res_s2`, `phase` 2) and 回到標題 back to the title |
+| 16.14 | the removed ports (`check_d1s_play.REMOVED_PORTS`) never exist in the trace; no string port of `d1sdebate` / `cutin` (list rows included) matches `check_d1s_play.STAGE_WORDS`, a stage number (第 N 段 / 幕, Stage / Part / Act N) or a round counter (Round N of M, N／M 回合, the removed `UI_V2_ROUND` / `UI_V2_SEG_ROUND` / `UI_V2_SEG_SCORE` templates); a design line that matches is printed as a NOTE, not failed |
+| always | a debate that does not end (40 rounds), nothing enabled, nothing on stderr (any `warning: script:` line included), nothing left in `%TEMP%` |
+
+It prints a line per seed (rounds, outcome, grade, the situations reached), a summary and a coverage table (each
+situation with the seeds that reached it): the entry won / lost, each of the first two stages won / lost, a claim
+noted, its warning cancelled, recalled later, a wasted round and its warning cancelled, a break, a win, a loss, a
+timeout, both police-van scenes, a stage's last round, a claim scene, Arthur asked in a stage and in the final, an
+endgame round, and a win of each grade (1-4). The default seeds (`CURATED`, picked by greedy cover of `--plan 96`, and
+seeds 1-20) reach every situation; a default run that misses one fails. `EXCLUDED` lists seeds left out of the default
+run because the screen and the oracle disagree and the oracle looks wrong (see its comment: the oracle fills the
+credibilities of `SYS_D01_CLASH` / `SYS_D01_SLIP_NODMG` with the end of the round's values, the screen with the value
+at that record). Found by this fuzz and fixed: when a round had two tail steps before a stage's end
+(`SYS_D01_HACHIKU_KEEP` and `SYS_D01_COVER_WASTED`), the second was played after the next stage's opening scene.
+
 ## Chapter 103, the whole staged chapter
 
 ```
@@ -711,7 +759,7 @@ the title; `check_d1_full.check_settled`; no stderr line; nothing left in `%TEMP
 
 ## Temp-leak check (D01 checks)
 
-The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`) count only what
+The D01 checks (`check_d1_play`, `check_d1_lines`, `check_d1_m3`, `check_d1_story`, `check_d1_full`, `check_d1_fuzz`, `check_d1_views`, `check_d1s_fuzz`) count only what
 their own run creates (`tests/tempwatch.py`; `shots_d1_labels.py` too): the run gets a directory `%TEMP%/sherefox-run-*` and points TEMP / TMP /
 TMPDIR and Python's tempfile at it, for itself and every child process (the xtatrium CLI included). Anything left in
 it at the end, or a new entry with one of our prefixes (`sherefox-`, `d1shots-`, `d1m3shots-`, `d1storyshots-`,
